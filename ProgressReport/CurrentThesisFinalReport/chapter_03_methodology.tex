@@ -493,7 +493,7 @@ Statistical convergence and spatial convergence are different requirements, and 
 \section{Survivability Optimization}
 \label{sec:ga_opt}
 
-The optimization process employs a genetic algorithm (GA) with an initial population that is a Latin hypercube sample of the design box. It excludes central composite screens, response surface data, Gaussian-process surrogates, and Bayesian acquisition methods. Each individual, including the initial population, is evaluated using the closed-form cost function defined by~\eqref{eq:ga_cost}. The high-fidelity DSMC solver is not integrated into the search loop; it is employed only for validating the baseline reference, pass-1 winner, and pass-2 winner of Sec.~\ref{sec:double_pass_ga}. The entire search from the design box to the accepted geometry is outlined in Figure~\ref{fig:optimization_flowchart}.
+The optimization process employs a genetic algorithm (GA) with an initial population that is a Latin hypercube sample of the design box. It excludes central composite screens, response surface data, Gaussian-process surrogates, and Bayesian acquisition methods. Each individual, including the initial population, is evaluated using the closed-form cost function defined by~\eqref{eq:ga_cost}. The high-fidelity DSMC solver is not integrated into the search loop; it is employed only for validating the baseline reference and the elites selected in Sec.~\ref{sec:double_pass_ga}. The entire search from the design box to the accepted geometry is outlined in Figure~\ref{fig:optimization_flowchart}.
 
 \begin{figure}[htbp]
     \centering
@@ -507,16 +507,16 @@ The optimization process employs a genetic algorithm (GA) with an initial popula
     % hypercube) -> Genetic algorithm, the removed CCD and Bayesian boxes are
     % gone from the artwork as they are from the text of this section, and two
     % bands were added below the loop: one generation of the genetic algorithm
-    % with its four operators and its stopping rule, and the double pass with
-    % the clamped correction factor.
-    \BeginAccSupp{method=escape,ActualText={Flowchart of the optimization pipeline in four bands read from top to bottom. Band one: the validation pipeline in twelve numbered stages arranged in two columns, 1 flight parameters, 2 geometry quality assurance, 3 generate HIAD surface, 4 write solver input script, 5 build solver container, 6 run DSMC simulation, then 7 parse surface dumps, 8 compute flight metrics, 9 survivability check, 10 sanity checks, 11 compare with IRVE-3 flight, 12 export fields and plots, with a Start terminal above stage 1, a Stop terminal below stage 12 and a wrap connector labelled continues. Band two: the geometry optimization loop, driven by the cost function and gated by DSMC re-simulation, with five boxes reading design space with Latin hypercube, genetic algorithm, cost function J of x, DSMC re-simulation and accept if q is at most the target heat load, plus a red reject and resample feedback path. Band three: inside the genetic algorithm, one generation, five boxes reading evaluate J of x in closed form, tournament selection with k equals 3, uniform crossover 0.7, Gaussian mutation 0.1 and elitism with the best two kept, with a magenta next generation path and the stopping rule of 200 generations or no gain of 1e-6 over 20 generations. Band four: the double pass of the same algorithm, where pass 1 sends a Latin hypercube of fifty through the genetic algorithm in closed form to a winner that is validated by 2200 steps of DSMC, the correction factor c clamped between 0.5 and 2.0 is applied to the heat-load term only, and pass 2 runs the same genetic algorithm again with the re-weighted heat load to a winner that is validated.}}%
+    % with its four operators and its stopping rule, and the ten-run seeded
+    % analytic GA band with post-search DSMC and the clamped correction factor.
+    \BeginAccSupp{method=escape,ActualText={Flowchart of the optimization pipeline in four bands read from top to bottom. Band one: the validation pipeline in twelve numbered stages arranged in two columns, 1 flight parameters, 2 geometry quality assurance, 3 generate HIAD surface, 4 write solver input script, 5 build solver container, 6 run DSMC simulation, then 7 parse surface dumps, 8 compute flight metrics, 9 survivability check, 10 sanity checks, 11 compare with IRVE-3 flight, 12 export fields and plots, with Start and Stop terminals and a connector labelled continues. Band two: the geometry optimization loop with five boxes reading design space with Latin hypercube, genetic algorithm, closed-form cost function J of x, elite selection and stop on convergence or 200 generations; the subtitle states closed-form cost only, no solver call, DSMC is post-search, with a reject and resample feedback path. Band three: inside the genetic algorithm, one generation, five boxes reading evaluate J of x in closed form, tournament selection with k equals 3, uniform crossover 0.7, Gaussian mutation 0.1 and elitism with best two kept, with a magenta next generation path and stopping rule of 200 generations or no gain of 1e-6 over 20. Band four: ten seeded analytic GA runs with DSMC outside the loops, where seeds 42 through 51 each run the analytic GA with no solver to give ten winners, the three lowest distinct costs are the elites, DSMC runs on each elite only and is compared with the IRVE-3 reference, and the correction factor c clamped between 0.5 and 2.0 is applied to the heat-load term with no second GA search.}}%
 \includegraphics[height=0.72\textheight, keepaspectratio]{figures/fignew_pipeline.png}%
 \EndAccSupp{}
-    \caption{Optimization pipeline flowchart: the twelve stages of the validation run, the geometry optimization loop driven by.}
+    \caption{Optimization pipeline: twelve validation stages, analytic search, ten-run protocol.}
     \label{fig:optimization_flowchart}
 \end{figure}
 
-Optimization pipeline flowchart: the twelve stages of the validation run, the geometry optimization loop driven by the cost function and gated by the DSMC re-simulation, one generation of the genetic algorithm with its four operators and its stopping rule, and the double pass that applies the solver-measured correction factor to the heat-load term alone. Stages 9 and 10 are pass/fail gates rather than branch points of the drawn flow, so they are tinted process boxes; their pass/fail consequence is not drawn as a separate edge.
+Optimization pipeline flowchart: the twelve stages of the validation run, the analytic geometry search (closed-form cost, no solver call), one generation of the genetic algorithm with its four operators and stopping rule, and the ten seeded analytic GA runs whose three lowest-cost distinct winners are the elites. DSMC is drawn only after elite selection, one leg per elite, and the bounded correction factor is applied to the heat-load term with no second search. Stages 9 and 10 are pass/fail gates rather than branch points of the drawn flow, so they are tinted process boxes; their pass/fail consequence is not drawn as a separate edge.
 
 
 \subsection{Design Space and Parameters}
@@ -635,32 +635,61 @@ The population is evaluated simultaneously. Each individual's cost is determined
 
 The search terminates when the generation cap is reached or when the best cost has not improved by more than $\epsilon = 10^{-6}$ for $G_{pat} = 20$ consecutive generations. The stagnation counter is maintained by a verified core routine that saturates instead of overflowing and rejects non-finite costs, so a failed evaluation is counted as "not stagnating" and the search continues rather than silently spinning. The recorded campaign reported in Chapter~\ref{ch:results} converged on the stagnation criterion after 38 generations and 1900 individual evaluations; the corrected pass-2 re-run used 201 generations and 10050 evaluations.
 
-\subsection{Double Pass GA Optimization}
+\subsection{Ten-Run Seeded Search and Post-Search Validation}
 \label{sec:double_pass_ga}
+The search is separated from the check. A low-fidelity closed-form cost is
+evaluated for every candidate and every one of ten predetermined seeds, so no
+solver call occurs inside the search. The high-fidelity SPARTA DSMC chain is
+applied only after elite selection, one leg per elite, to the reference and the
+selected geometries. This is the two-fidelity strategy stated in Chapter~1: the
+analytic model searches the whole design space; DSMC checks the finalists.
 
-The optimization process involves two distinct phases of the genetic algorithm, with a deliberate separation of high-fidelity simulations. The closed-form cost is deemed inexpensive to evaluate across thousands of iterations, making it suitable for the search itself. However, its scope is limited to specific decision points, where it is used to assess the vehicle's heat load.
+\textbf{Seed scheme and analytic runs.} The search uses ten predetermined
+distinct seeds, $42,43,\ldots,51$, implemented in the Python FFI wrapper with
+the Ada/SPARK core unchanged. For each seed the GA of
+Sec.~\ref{sec:ga_operators} minimizes the cost of Eq.~\eqref{eq:ga_cost} over
+the design box, every individual evaluated in closed form. Ten runs give ten
+winners $\mathbf{x}^{(1)},\ldots,\mathbf{x}^{(10)}$; each seed is a repeatable
+draw, so distinct seeds explore distinct basins rather than repeating one
+trajectory.
 
-\textbf{Pass 1 (model space).} The GA of Sec.~\ref{sec:ga_operators} minimizes the cost of Eq.~\eqref{eq:ga_cost} over the design box, every individual evaluated in closed form. No solver call is made inside this pass: the search explores thousands of candidate geometries, and the winner $\mathbf{x}^{(1)}$ is the optimum of the stated analytic objective.
+\textbf{Elite selection.} The winners are re-scored with the Ada FFI cost and
+the three with the lowest $J(\mathbf{x})$ are the elites, with ties broken by
+ascending seed and designs agreeing within $10^{-6}$ in every coordinate counted
+once. Elite selection is the only place where the ten runs are compared.
 
-\textbf{Validation of the pass-1 winner (physical space).} $\mathbf{x}^{(1)}$ is converted to a vehicle with Eq.~\eqref{eq:nose_ratio} and re-simulated with the full DSMC chain at 2200 steps; the refined pipeline returns the measured heat load $q_{hybrid}$ of that geometry. This is the only high-fidelity run of pass 1: the solver measures one design, it does not search.
+\textbf{Post-search DSMC of the elites.} Each elite is converted to a vehicle
+with Eq.~\eqref{eq:nose_ratio} and re-simulated with the full DSMC chain at
+2200 steps. These legs run \emph{after} the search, never inside it. Each leg
+returns the measured heat load $q_{\mathrm{hybrid}}$ and is compared with the
+IRVE-3 reference; the comparison is a diagnostic, not a solver-in-the-loop gate.
 
-\textbf{The correction factor.} The factor is a fidelity ratio between the high-fidelity solver and the correlation it is supposed to reproduce, and it is bounded before use,
+\textbf{The correction factor.} The factor is a fidelity ratio between the
+high-fidelity solver and the correlation it is supposed to reproduce, bounded
+before use,
 \begin{equation}
     c = \operatorname{clamp}\Bigl(\frac{q^{\mathrm{DSMC}}_{\mathrm{flux}}}{q^{\mathrm{SG}}_{\mathrm{flux}}},\;\allowbreak 0.5,\;\allowbreak 2.0\Bigr),
     \label{eq:correction_factor}
 \end{equation}
-The numerator is the peak surface convection flux measured by the DSMC run and the denominator is the Sutton-Graves prediction for the \emph{same} flown nose radius at the \emph{same} flight state, both sourced from the same run. The factor is therefore dimensionless, and it is bounded such that a single pathological simulation cannot collapse or invert the objective.
-
-Two properties of this construction are deliberate. First, the ratio is taken \emph{within} one run, not between the run and the screening model: the screening model evaluates its heat flux at the peak-heating snapshot of the trajectory ($51.8$\,km, $3379$\,m/s) while the run records its own correlation column at the baseline flight state ($2700$\,m/s), so a ratio taken across the two would measure the difference between two flight states rather than the fidelity of the correlation, and it would be pinned at the lower clamp for every geometry. Second, the factor is applied to the heat-load term alone: the drag and ballistic-coefficient terms of Eq.~\eqref{eq:ga_cost} are geometric integrals rather than thermal correlations, so they carry no thermal-model bias and are left untouched; correcting them would amount to fitting the geometry instead of the physics.
-
-\textbf{Pass 2 (model space).} The corrected objective is
+The numerator is the peak surface convection flux measured by the DSMC run and
+the denominator is the Sutton--Graves prediction for the \emph{same} flown nose
+radius at the \emph{same} flight state, both sourced from the same run. The
+ratio is taken within one run, not between the run and the screening model:
+the screening model evaluates its flux at the peak-heating snapshot while the
+run records its own correlation column at the baseline state, so a cross-state
+ratio would measure the difference between two flight states rather than the
+fidelity of the correlation. The factor is applied to the heat-load term alone;
+the drag and ballistic-coefficient terms of Eq.~\eqref{eq:ga_cost} are geometric
+integrals with no thermal-model bias. Because $|c-1|\leq 1$, the correction can
+at most halve or double the heat-load weight. The corrected objective is
 \begin{equation}
-    J^{(2)}(\mathbf{x}) = J(\mathbf{x}) + (c-1)\,\frac{Q(\mathbf{x})}{Q_{target}},
+    J^{(c)}(\mathbf{x}) = J(\mathbf{x}) + (c-1)\,\frac{Q(\mathbf{x})}{Q_{target}},
     \label{eq:corrected_cost}
 \end{equation}
-The unit weight of the heat-load term in Eq.~\eqref{eq:ga_cost}is algebraically identical to the re-weighting term in $c$. Pass 2, therefore penalizes the heat load of a design by the factor shown by the solver that correlated understates it. The implementation injects the correction as an effective heat-load weight and re-runs \emph{same}, with the same population, operators, and bounds. There is no second cost function or surrogate of the corrected objective. Pass 2 is a purely analytical pass, and its winner $\mathbf{x}^{(2)}$ is the corrected design.
-
-\textbf{Validation of the pass-2 winner (physical space).} $\mathbf{x}^{(2)}$ is re-simulated with the same 2200-step DSMC protocol. The two validations --- one per pass --- are the only high-fidelity runs of the pipeline. The bounded factor makes the correction conservative: because $|c-1| \leq 1$, the corrected cost can at most halve or double the weight of the heat-load term, so the second pass refines the design against the measured bias of the model without being able to run away from it.
+applied after elite selection to rank the measured elites, with no second GA
+search. The recorded campaign results are reported in Chapter~4 from their own
+artifact; every value quoted there is read from the regenerated campaign JSON
+rather than carried over from an earlier run.
 
 \section{Multi-Solver Architecture}
 
