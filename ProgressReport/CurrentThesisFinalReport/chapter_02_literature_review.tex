@@ -67,22 +67,9 @@ Inflatable Aerodynamic Decelerators (IADs) require a comprehensive understanding
 
 The transition from supersonic to hypersonic flow is generally defined by the rule of thumb $Ma > 5$. Unlike the transition from subsonic to supersonic flow ($Ma = 1$), which is marked by a distinct physical discontinuity (the formation of shock waves), the boundary for hypersonic flow is not physically discrete. Instead, $Ma \approx 5$ represents the threshold where certain physical approximations used in linear supersonic theory lose accuracy, and high-temperature gas dynamics become significant \cite{AndersonHypersonic}.
 \par
-
-The defining feature of this regime is the dominance of fluid flow kinetic energy over thermodynamic internal energy. According to the steady-flow energy equation, the total enthalpy $h_0$ remains constant across the shock wave.
-
-\begin{equation}
-    h_0 = h_{\infty} + \frac{1}{2}V_{\infty}^2 = h + \frac{1}{2}V^2
-\end{equation}
-
-Where $h$ is the static enthalpy and $V$ is the velocity. In the hypersonic regime, the freestream velocity $V_{\infty}$ is extremely high, meaning the kinetic energy term $\frac{1}{2}V_{\infty}^2$ is significantly larger than the static enthalpy $h_{\infty}$. As the flow decelerates to stagnation conditions ($V \approx 0$) at the nose of a blunt body (such as an IAD), this massive kinetic energy is converted almost entirely into internal energy (heat).
+The defining feature of this regime is the dominance of kinetic energy over internal energy: at hypersonic speed the term $\frac{1}{2}V_{\infty}^2$ dwarfs the static enthalpy $h_{\infty}$, so deceleration at a blunt nose converts kinetic energy almost entirely into heat. The steady-flow total-enthalpy relation $h_0 = h_{\infty} + \frac{1}{2}V_{\infty}^2$ is derived once in Sec.~\ref{sec:aero_heating} on aerodynamic heating and is not repeated here.
 \par
-The energy conversion scales with the square of the Mach number. For a calorically perfect gas, the ratio of stagnation temperature $T_0$ to freestream temperature $T_{\infty}$ is given by:
-
-\begin{equation}
-    \frac{T_0}{T_{\infty}} = 1 + \frac{\gamma - 1}{2} M_{\infty}^2
-\end{equation}
-\par
-A flight at $Ma = 5$ in standard air ($\gamma = 1.4$) experiences a temperature increase of 6, while at $Ma = 10$it rises by 21. This exponential rise in temperature necessitates coupling thermodynamics with aerodynamics (aerothermodynamics), as the assumption of constant specific heat ($C_p$) is no longer valid due to vibrational excitation and dissociation of gas molecules.
+The energy conversion scales with the square of the Mach number, so stagnation temperature rises sharply with flight speed; the calorically perfect relation $T_0/T_{\infty} = 1 + (\gamma-1)M_{\infty}^2/2$ is stated and used once in the peak-heating development of Section~\ref{sec:aero_heating}, giving a sixfold rise at $Ma=5$ and twentyfold at $Ma=10$ in standard air. This rise forces a coupling of thermodynamics with aerodynamics: constant $C_p$ fails once vibrational excitation and dissociation set in.
 
 \subsection{Shock Wave Formation and Properties}
 
@@ -175,6 +162,7 @@ Aerothermodynamic environment of a re-entry vehicle: detached bow shock, shock l
 
 
 \subsection{Mechanisms of Aerodynamic Heating (Kinetic to Thermal energy conversion)}
+\label{sec:aero_heating}
 
 Aerodynamic heating in hypersonic flight originates from the substantial kinetic energy of the surrounding airflow. As the vehicle encounters this flow, the kinetic energy is harnessed and transformed into thermal energy. This process is facilitated by two distinct physical mechanisms within the shock layer \cite{AndersonHypersonic}.
 
@@ -347,14 +335,6 @@ The primary load-bearing structure serves as the thermal protection, utilizing m
 
 While these rigid technologies fundamentally constrain the ballistic coefficient ($m/C_d A$) of the vehicle, they require increased drag area ($A$) to accommodate heavier payloads on Mars, necessitating a shift toward flexible, deployable architectures (\cite{DiNonnoLOFTID}).
 
-\begin{figure}[H]
-    \centering
-    \BeginAccSupp{method=escape,ActualText={Diagram of a reinforced nose-cap thermal protection system, showing the load-bearing nose structure and the insulating layer fitted over it.}}%
-\includegraphics[width=0.8\textwidth]{figures/ReinforcedNoseStaticTPS.png}%
-\EndAccSupp{}%
-    \caption{Conventional rigid TPS: a load-bearing nose structure with an insulating thermal protection layer.}
-    \label{fig:rigid_tps}
-\end{figure}
 
 \subsection{Hypersonic Inflatable Aerodynamic Decelerators (HIAD/LOFTID)}
 %\textit{Link with HIAD LOFTID}
@@ -872,14 +852,6 @@ For standard air, the coefficients used in this study are:
 
 Employing Sutherland's Law is essential for thermal analysis in the context of an IAD. As the aerodynamic heating is directly proportional to the square root of the viscosity product ($q_w \propto \sqrt{\rho \mu}$), ignoring the temperature dependence of $\mu$ could lead to a gross underestimation of surface heat flux.
 
-\begin{figure}[H]
-    \centering
-    \BeginAccSupp{method=escape,ActualText={Plot of the Sutherland viscosity law, showing how the dynamic viscosity of air varies with temperature.}}%
-\includegraphics[width=0.4\textwidth]{figures/sutherlandfx.png}%
-\EndAccSupp{}%
-    \caption{(Sutherland’s Law effect on Laminar Boundary Layer Insulated Flat Plate).}
-    \label{fig:sutherlands_law}
-\end{figure}
 
 %% ============================================================
 %% NEW SECTIONS: Kinetic Theory, DSMC, and Machine Learning
@@ -1157,14 +1129,6 @@ Rapisarda \cite{rapisarda2023mdao} developed a multidisciplinary design analysis
 Meridional half-section of the six-torus HIAD bladder stack, generated from the validated geometry model used by the DSMC solver. The nose-sphere shell arc ($R_N = 0.55$~m) is shown together with the toroidal bladders ($r_{\text{tor}} = 0.135$~m) at their computed centres along the $\theta_c = 60^\circ$ cone ($N_t = 6$), giving a nominal outer radius $R_{\max} = 1.90$~m (1.8802~m in the meshed reference geometry of Chapter~4) and a body length $L_{\text{body}} = 1.2694$~m. The aerodynamic skin aft of the nose tangent is omitted so that the bladder stack remains visible.
 
 
-\begin{figure}[htbp]
-    \centering
-    \BeginAccSupp{method=escape,ActualText={Bar chart of design-variable sensitivity for the parametric HIAD geometry, ranking the influence of nose radius, torus radius, half-cone angle and toroid count on the objective.}}%
-\includegraphics[width=0.95\textwidth]{figures/hiad_design_sensitivity.png}%
-\EndAccSupp{}%
-    \caption{Design variable sensitivity analysis for the parametric HIAD geometry. (a)~Toroid count vs.}
-    \label{fig:hiad_design_sensitivity}
-\end{figure}
 
 Design variable sensitivity analysis for the parametric HIAD geometry. (a)~Toroid count vs.\ effective inflated diameter, showing convergence to the 3.0~m target. (b)~Half-cone angle vs.\ nose sphere radius (Eq.~\ref{eq:structural_integration}), demonstrating the strong coupling between $\theta_c$ and $R_N$. (c)~Toroid count vs.\ individual toroid minor radius (Eq.~\ref{eq:toroid_radius}), showing the inverse relationship required to maintain geometric closure.
 
