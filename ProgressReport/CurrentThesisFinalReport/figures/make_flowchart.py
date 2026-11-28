@@ -31,41 +31,31 @@ decision with its feedback loop. The one addition is the branch label on that
 decision, which the original cropped away; it is included because without it the
 "Yes" path is indistinguishable from the loop path.
 
-LAYOUT (v2 -- this block describes what ``build`` actually draws)
-==================================================================
+LAYOUT (v3 -- 2026-11-29 revision, matched to the executed protocol)
+=====================================================================
 Vertical top-to-bottom spine, one feedback loop exiting to the right:
 
     Start                                     (terminator)
-      -> Various Papers Survey                (parallelogram: literature input)
-      -> Literature Study                     (process)
-      -> Data Retrieval and Familiar
-         Study Collection                     (process; replication of the
-                                               axisymmetric slice is a
-                                               sub-step of this box, so the
-                                               v1 "Adjustment Needed" diamond
-                                               no longer exists)
-      -> Simulate the Geometry at Mach 10.29    (process; the run condition is
-                                               SIM_MACH = 10.29 at 51.8 km,
-                                               V = 3378 m/s -- see
-                                               stellarorion_postprocessing.ads:71.
-                                               The v1 label read "Mach 5-6",
-                                               which appears nowhere in the
-                                               solver configuration.)
-      -> Simulation Result                    (parallelogram: solver output)
-      -> Theoretically valid? or
-         within error range?                  (THE ONLY decision diamond)
-           | No  -> Invalid                   -> back to Simulate
-           | Yes -> Yes: valid                -> Survivability Optimization
-      -> Survivability Optimization
-         (Genetic Algorithm)                  (process, v2 addition)
-      -> Data Analysis Simulation             (process)
-      -> Conclusion and Recommendation        (process)
-      -> End                                  (terminator)
+      -> Theory Anchors and Literature Study   (parallelogram)
+      -> Parametric HIAD Geometry              (process; CadQuery, Ada/SPARK core)
+      -> Ten Seeded Analytic GA Runs           (process; closed-form cost, no
+                                               solver, seeds 42..51, 3 elites
+                                               by lowest J -- BEFORE validation)
+      -> DSMC of Elites Only                   (process; archived reference
+                                               condition Mach 7.534, V~2472 m/s;
+                                               the nominal 3378 m/s point is a
+                                               separate Sutton-Graves evaluation)
+      -> Simulation Result                     (parallelogram: solver output)
+      -> IRVE-3 comparison: valid / within band? (THE ONLY decision diamond)
+           | No  -> Invalid                   -> back to DSMC of Elites
+           | Yes -> Yes: valid                -> Post-Search Data Analysis
+      -> Post-Search Data Analysis             (process)
+      -> Conclusion and Recommendation         (process)
+      -> End                                   (terminator)
 
 Eleven drawn nodes: two terminators, two parallelograms, six process
 rectangles, one decision diamond. One feedback loop. One branch label on each
-exit of the diamond ("No" and "Yes: valid"), and exactly one "Yes: valid"
-string in the whole figure -- a v1 duplicate of it was removed.
+exit of the diamond ("No" and "Yes: valid").
 
 USAGE
 =====
@@ -134,7 +124,7 @@ BOX_H = 0.052
 DIAMOND_H = 0.088
 
 # Label sizes. The original's failure was text competing with shape geometry;
-# these are set so the longest label ("Data Retrieval and Familiar Study
+# these are set so the longest label ("Ten Seeded Analytic GA Runs"
 # Collection") fits inside its box at the width given below.
 FS_BOX = 9.5
 FS_DIA = 9.0
@@ -327,25 +317,24 @@ def build(out_path: Path) -> None:
     w_dia = 0.58   # decision diamond width
 
     # ── Terminators and processes ───────────────────────────────────────────
-    # Revised workflow (v2): duplicate validation diamond removed (model
-    # replication folded into the Data Retrieval stage as a sub-step); a
-    # Survivability Optimization (GA) stage inserted before Data Analysis;
-    # single remaining validation gate is the simulation-validity decision.
+    # Revised workflow (v3, 2026-11-29): GA search BEFORE the validation gate.
+    # Stale v1/v2 labels removed; the executed protocol is now shown: theory
+    # anchors -> parametric geometry -> ten seeded analytic GA runs -> DSMC of
+    # elites only -> IRVE-3 validation gate -> data analysis -> conclusion.
+    # Ada/SPARK core named at geometry; run condition is the archived value.
     _box(ax, ys[0], "Start", w_ell, 0.040, kind="ellipse")
-    _box(ax, ys[1], "Various Papers\nSurvey", w_box, BOX_H, kind="par")
-    _box(ax, ys[2], "Literature Study", w_box, BOX_H)
-    _box(ax, ys[3], "Data Retrieval and Familiar\nStudy Collection\n"
-                    "(replicate axisymmetric slice;\nadjust if replication fails)",
+    _box(ax, ys[1], "Theory Anchors and\nLiterature Study", w_box, BOX_H, kind="par")
+    _box(ax, ys[2], "Parametric HIAD Geometry\n(CadQuery, Ada/SPARK core)", w_box, BOX_H)
+    _box(ax, ys[3], "Ten Seeded Analytic GA Runs\n(closed-form cost, no solver;\n3 elites by lowest J)",
          w_box, BOX_H * 1.55)
-    _box(ax, ys[4], "Simulate the Geometry\nat Mach 10.29",
+    _box(ax, ys[4], "DSMC of Elites Only\n(Mach 7.534, V~2472 m/s)",
          w_box, BOX_H * 1.30)
     _box(ax, ys[5], "Simulation Result", w_box, BOX_H, kind="par")
-    _diamond(ax, ys[6], "Theoretically valid? or\nwithin error range?",
+    _diamond(ax, ys[6], "IRVE-3 comparison:\nvalid / within band?",
              w_dia, DIAMOND_H)
-    _box(ax, ys[7], "Survivability Optimization\n(Genetic Algorithm)",
+    _box(ax, ys[7], "Post-Search\nData Analysis",
          w_box, BOX_H * 1.30)
-    _box(ax, ys[8], "Data Analysis\nSimulation", w_box, BOX_H * 1.30)
-    _box(ax, ys[9], "Conclusion and\nRecommendation",
+    _box(ax, ys[8], "Conclusion and\nRecommendation",
          w_box, BOX_H * 1.30)
 
 
