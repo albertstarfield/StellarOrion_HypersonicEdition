@@ -1223,7 +1223,7 @@ The HIAD design problem cannot be solved by engineering intuition alone for thre
 \begin{enumerate}
     \item \textbf{Coupled physics:} Increasing the cone angle $\theta_c$ reduces stagnation heating (larger nose radius) but increases the vehicle mass and shifts the center of pressure, affecting aerodynamic stability.
 
-    \item \textbf{Discrete--continuous interaction:} $N_t$ and $r_{\text{tor}}$ are discrete variables that mutually influence the design space, whiched in Fig.~\ref{eq:toroid_radius}.
+    \item \textbf{Discrete--continuous interaction:} $N_t$ and $r_{\text{tor}}$ are discrete variables that mutually influence the design space, as expressed by the toroid-radius relation of Eq.~\ref{eq:toroid_radius}.
 
     \item \textbf{Computational expense:} The high-fidelity DSMC solution requires 30--60~min per case, so the optimization loop is driven by an analytic cost and the DSMC chain is reserved for validation; the search must therefore be efficient in the number of solver cases it motivates, not in the number of analytic evaluations it performs, and a population GA satisfies that requirement without a surrogate-driven acquisition loop.
 \end{enumerate}
