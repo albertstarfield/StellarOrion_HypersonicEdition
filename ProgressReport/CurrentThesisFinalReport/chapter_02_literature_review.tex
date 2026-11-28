@@ -559,7 +559,7 @@ The Fay--Riddell equation, while physically complete, necessitates a thorough un
     \label{eq:sutton_graves_lit}
 \end{equation}
 
-\noindent where $C_{SG}$ is a gas-model-dependent coefficient, $\rho_{\infty}$ is the freestream density, $R_n$ is the nose radius, and $V_{\infty}$ is the freestream velocity. For a 5-species chemically reacting air model at hypersonic velocities, $C_{SG} = 1.7415 \times 10^{-4}$ in SI units, the value adopted throughout this study \cite{sutton1971gravesh}. This correlation captures the $V^{3}$ velocity dependence that arises from the combined effects of shock compression and boundary-layer energy transport, and is used throughout this study for baseline thermal assessment.
+\noindent where $C_{SG}$ is a gas-model-dependent coefficient, $\rho_{\infty}$ is the freestream density, $R_n$ is the nose radius, and $V_{\infty}$ is the freestream velocity. The correlation is a stagnation-point bound: it gives the maximum heat flux at the stagnation point, not a spatially resolved surface distribution. For a 5-species chemically reacting air model at hypersonic velocities, $C_{SG} = 1.7415 \times 10^{-4}$ in SI units, the value adopted throughout this study \cite{sutton1971gravesh}. This correlation captures the $V^{3}$ velocity dependence that arises from the combined effects of shock compression and boundary-layer energy transport, and is used throughout this study for baseline thermal assessment.
 
 Parametric evaluation of the Sutton--Graves stagnation heat flux correlation (Eq.~\ref{eq:sutton_graves_lit}) at $C_{SG} = 1.7415 \times 10^{-4}$ and $h = 51.8$~km. (Left) Variation of $\dot{q}_s$ with freestream velocity $V_{\infty}$ for nose radii $R_n = 0.1$--$3.0$~m, demonstrating the cubic velocity dependence. The IRVE-3 run condition ($R_n = 1.5$~m, $V_{\infty} = 3.378$~km/s) is marked, giving $\dot{q}_s = 15.36$~W/cm$^2$. (Right) Variation of $\dot{q}_s$ with nose radius at three fixed velocities, illustrating the $1/\sqrt{R_n}$ scaling that motivates the blunt-body design philosophy.
 
@@ -736,9 +736,7 @@ The terms on the right-hand side represent the specific mechanisms of energy tra
 \section{Thermodynamic Gas Models}
 
 \par
-In standard aerodynamic analysis (subsonic or supersonic), air is typically modeled as a perfect gas. This assumption includes that specific heats ($C_p$ and $C_v$) are constant and that internal energy is a linear function of temperature ($e = C_v T$). However, for vehicles entering the atmosphere at hypersonic speeds ($Ma > 5$), this assumption breaks down catastrophically (\cite{AndersonHypersonic}).
-\par
-The immense kinetic energy converted into heat raises the gas temperature to levels where the internal structure of the air molecules is altered. As the temperature rises, the gas undergoes a sequence of energy excitations.
+Subsonic and supersonic analysis usually treats air as a perfect gas with constant $C_p$, $C_v$ and $e = C_v T$; at hypersonic speed this fails because the converted kinetic energy excites molecular internal modes~\cite{AndersonHypersonic}. The relevant thresholds are:
 \begin{itemize}
     \item \textbf{$T > 800$ K:} Vibrational excitation of $N_2$ and $O_2$ molecules becomes significant. The gas becomes Thermally Perfect but Calorically Imperfect ($C_p = f(T)$).
 
@@ -754,7 +752,7 @@ The immense kinetic energy converted into heat raises the gas temperature to lev
     \BeginAccSupp{method=escape,ActualText={Chart of gas temperature against the chemical regimes a hypersonic flow passes through, marking the onset of vibrational excitation, dissociation and ionisation.}}%
 \includegraphics[width=0.85\textwidth]{figures/temperature_chemistry_regime.png}%
 \EndAccSupp{}%
-    \caption{Air chemistry regimes as a function of temperature, showing vibrational excitation, molecular dissociation, and.}
+    \caption{Air chemistry regimes versus temperature.}
     \label{fig:temperature_chemistry_regime}
 \end{figure}
 
