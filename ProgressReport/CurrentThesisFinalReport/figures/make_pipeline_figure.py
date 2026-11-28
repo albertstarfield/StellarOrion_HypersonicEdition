@@ -409,23 +409,23 @@ def main() -> int:
     fits_canvas.append((cont, WIDTH_IN, "continues"))
 
     # ------------------------------------------------------------------
-    # Band 2: the geometry optimization loop, with its rejection feedback.
-    # Driven by the cost function and gated by the DSMC re-simulation: the
-    # solver is never inside the search, it only accepts or rejects a design
-    # that the closed-form cost has already proposed.
+    # Band 2: the geometry optimization loop, with its generation feedback.
+    # The search is analytic: every candidate is scored by the closed-form
+    # cost J(x) with NO solver call. DSMC is NOT part of this loop -- the
+    # post-search validation gate is drawn in the bottom band (Rev item 516).
     # ------------------------------------------------------------------
     loop_head = ax.text(0.5, 0.504, "Geometry optimization loop",
                         ha="center", va="top", fontsize=LABEL_FS, weight="bold")
     fits_canvas.append((loop_head, WIDTH_IN, "loop heading"))
     loop_sub = ax.text(0.5, 0.478,
-                       "(driven by the cost function, gated by DSMC re-simulation)",
+                       "(closed-form cost only, no solver call; DSMC is post-search)",
                        ha="center", va="top", fontsize=LABEL_FS, style="italic")
     fits_canvas.append((loop_sub, WIDTH_IN, "loop subheading"))
     loop = ["Design space\n(Latin hypercube)",
             "Genetic\nalgorithm",
             "Cost function\n$J(x)$",
-            "DSMC\nre-simulation",
-            "Accept if\n$q \\leq Q_{target}$"]
+            "Elite\nselection",
+            "Stop: converge\nor 200 gen"]
     # 5*lw_ + 4*lgap must fit inside [0.020, 0.980]:
     # 5*0.182 + 4*0.012 = 0.958, ending at 0.978.
     lw_, lh, lgap = 0.182, 0.066, 0.012
@@ -501,22 +501,25 @@ def main() -> int:
     fits_canvas.append((stop_rule, WIDTH_IN, "stop rule"))
 
     # ------------------------------------------------------------------
-    # Band 4: the double pass. The same algorithm runs twice with one
-    # measurement in between; the correction factor is clamped to
-    # [0.5, 2.0] and applied to the heat-load term alone (Sec. 3.7.5).
+    # Band 4: the ten-run seeded search. Ten predetermined seeds (42..51)
+    # each run the analytic GA with NO solver call; the three lowest-cost
+    # distinct winners are the elites. DSMC runs only AFTER elite selection,
+    # once per elite, and is compared with the IRVE-3 reference. The bounded
+    # correction c = clamp(q_DSMC/q_SG, 0.5, 2.0) is applied to the heat-load
+    # term alone after the comparison (Rev_Nov27_2026.md:513-523).
     # ------------------------------------------------------------------
     band = FancyBboxPatch(
         (0.012, 0.020), 0.976, 0.118,
         boxstyle="round,pad=0,rounding_size=0.010", linewidth=0.9,
         edgecolor=C_EDGE, facecolor="#EDF2F9", zorder=1)
     ax.add_patch(band)
-    band_head = ax.text(0.5, 0.130, "Double pass of the same algorithm",
+    band_head = ax.text(0.5, 0.130, "Ten seeded analytic GA runs (DSMC outside the loops)",
                         ha="center", va="top", fontsize=LABEL_FS, weight="bold")
     fits_canvas.append((band_head, WIDTH_IN, "band 4 heading"))
     pass_lines = [
-        "Pass 1:  LHS 50  ->  GA in closed form  ->  winner x1  ->  DSMC 2200 steps",
-        "c = clamp(q_DSMC / q_SG, 0.5, 2.0)  applied to the heat-load term only",
-        "Pass 2:  the same GA with the re-weighted heat load  ->  validate winner x2",
+        "seeds 42..51 -> analytic GA (no solver) -> 10 winners -> elites: 3 lowest distinct J(x)",
+        "post-search DSMC on each elite only -> compare q_hybrid with IRVE-3 reference",
+        "c = clamp(q_DSMC / q_SG, 0.5, 2.0) applied to heat-load term; no second GA search",
     ]
     py = 0.106
     for n, line in enumerate(pass_lines):

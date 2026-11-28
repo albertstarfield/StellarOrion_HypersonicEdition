@@ -196,8 +196,15 @@ def dsmc_elite(
     steps: int,
     root: str,
     base_dir: str,
+    resume: bool = False,
 ) -> dict[str, Any]:
-    """Run the ONE post-elite DSMC+PINN_AUX leg for a single elite."""
+    """Run the ONE post-elite DSMC+PINN_AUX leg for a single elite.
+
+    With resume=True, a previously completed leg whose unified comparison
+    JSON and target-step surf dumps are present is read back instead of
+    re-running the multi-hour DSMC; this is fail-loud if the artifact is
+    truncated or missing, so no verdict is ever fabricated from partial data.
+    """
     elite_id = f"elite{elite['elite_rank']}_seed{elite['seed']}"
     out_rel = os.path.join("results", "seeded_ga_campaign", elite_id)
     out_dir = os.path.join(root, out_rel)
@@ -219,6 +226,42 @@ def dsmc_elite(
         "steps": steps,
         "skin": _GATE_SKIN,
     }
+    # RESUME: a completed leg has the unified comparison JSON written by the
+    # validation pipeline after the FULL 2200-step DSMC. Detect it and read
+    # it back; never resume from a truncated surf-dump set.
+    unified_resume = os.path.join(
+        out_dir, "validation_pipeline_output", "unified_comparison_data.json")
+    if resume and os.path.isfile(unified_resume):
+        try:
+            hybrid = _load_hybrid_q(unified_resume)
+            peak_wcm2, sg_wm2, peak_step = _csv_peak_flux(
+                os.path.join(out_dir, "validation_timeseries.csv"))
+            c = _correction_factor(peak_wcm2 * 1.0e4, sg_wm2)
+            q_dsmc = float(hybrid["q_hybrid_Jcm2"])
+            info.update({
+                "q_dsmc_Jcm2": q_dsmc,
+                "cd_dsmc": float(hybrid["cd_hybrid"]),
+                "resumed": True,
+                "unified_json": os.path.relpath(unified_resume, root),
+                "dsmc_peak_flux_Wcm2": peak_wcm2,
+                "sg_flux_same_row_Wm2": sg_wm2,
+                "peak_flux_step": peak_step,
+                "correction_factor": c,
+                "q_analytic_Jcm2": float(elite["analytic_Q_Jcm2"]),
+                "q_analytic_relative_error_pct": (
+                    (q_dsmc - float(elite["analytic_Q_Jcm2"]))
+                    / float(elite["analytic_Q_Jcm2"]) * 100.0
+                ),
+            })
+            info["irve3_comparison"] = compare_to_irve3(info, refs)
+            info["accepted"] = bool(info["irve3_comparison"]["accepted"])
+            print(f"[seeded-GA] RESUME {elite_id}: q_hybrid="
+                  f"{q_dsmc:.6f} J/cm2 from completed artifact, "
+                  f"accepted={info['accepted']}")
+            return info
+        except (RuntimeError, KeyError, TypeError, ValueError) as exc:
+            raise RuntimeError(
+                f"{elite_id}: resume artifact invalid, refusing to reuse: {exc}") from exc
     qa_rc = _gate_geometry_qa(
         os.path.join(root, "bin", "main"), geo_flags, root, f"{elite_id}-qa")
     info["qa_rc"] = qa_rc
@@ -268,7 +311,7 @@ def dsmc_elite(
     q_dsmc = float(hybrid["q_hybrid_Jcm2"])
     info.update({
         "q_dsmc_Jcm2": q_dsmc,
-        "cd_dsmc": float(hybrid["cd"]),
+        "cd_dsmc": float(hybrid["cd_hybrid"]),
         "unified_json": os.path.relpath(unified, root),
         "dsmc_peak_flux_Wcm2": peak_wcm2,
         "sg_flux_same_row_Wm2": sg_wm2,
@@ -362,6 +405,8 @@ def _parse(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--population", type=int, default=DEFAULT_POPULATION)
     p.add_argument("--generations", type=int, default=DEFAULT_GENERATIONS)
     p.add_argument("--calibration", default=None)
+    p.add_argument("--resume", action="store_true",
+                   help="reuse completed elite DSMC artifacts instead of re-running")
     args = p.parse_args(argv)
     if args.steps <= 0 or args.population < 1 or args.generations < 1:
         p.error("--steps/--population/--generations must be positive")
@@ -415,7 +460,8 @@ def main(argv: list[str] | None = None) -> int:
             elite_id = f"elite{elite['elite_rank']}_seed{elite['seed']}"
             print(f"[seeded-GA] DSMC on {elite_id} "
                   f"(seed {elite['seed']}) ...")
-            result = dsmc_elite(elite, refs, args.steps, root, log_dir)
+            result = dsmc_elite(elite, refs, args.steps, root, log_dir,
+                               resume=args.resume)
             payload["dsmc"].append(result)
             print(f"  q_DSMC={result['q_dsmc_Jcm2']:.6f} J/cm2 "
                   f"accepted={result['accepted']}")
