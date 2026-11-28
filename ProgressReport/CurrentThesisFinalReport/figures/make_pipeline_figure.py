@@ -310,8 +310,8 @@ def main() -> int:
                     ha="center", va="top", fontsize=LABEL_FS, weight="bold")
     fits_canvas.append((title, WIDTH_IN, "title"))
     sub = ax.text(0.5, 0.972,
-                  "Twelve stages, the optimization loop, one generation of the GA, "
-                  "the double pass",
+                  "Twelve stages, ten seeded analytic GA runs, elite selection, "
+                  "post-search DSMC",
                   ha="center", va="top", fontsize=LABEL_FS, style="italic")
     fits_canvas.append((sub, WIDTH_IN, "subtitle"))
 
