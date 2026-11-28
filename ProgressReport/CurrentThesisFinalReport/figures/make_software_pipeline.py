@@ -233,9 +233,9 @@ SOLVER_TEXTS = (
 )
 ML_TEXTS = (
     # PINN removed 2026-10 and the Gaussian-process surrogate removed
-    # 2026-10-21: the optimiser is a population GA over the analytic
-    # cost, so that is what the model column names.
-    "Genetic\n/ Algorithm\n/ population 50",
+    # 2026-10-21: the optimiser is ten seeded analytic GA runs with elite
+    # selection; DSMC is applied only to the elites after the search.
+    "10 seeded GA runs\n/ analytic cost\n/ 3 elites",
 )
 OUTPUT_TEXT = "ParaView\n/ VTK\n/ STL\n/ Rendering"
 
