@@ -97,7 +97,7 @@ The StellarOrion engine orchestrates the multi-solver pipeline shown in Figure~\
     \BeginAccSupp{method=escape,ActualText={Architecture diagram of the software pipeline in five columns: input, core engine, solvers, models and output. The input column holds CadQuery geometry export, flight conditions and the design variables. The core engine is the StellarOrion engine. The solvers column holds SPARTA as the DSMC solver in Docker and the one-dimensional layered thermal solver. The models column holds the Genetic Algorithm with a population of fifty. The output column holds ParaView VTK and STL rendering. An orange feedback arrow labelled GA optimization returns from the genetic algorithm to the core engine.}}%
 \includegraphics[width=\textwidth]{figures/software_pipeline.png}%
 \EndAccSupp{}%
-    \caption{StellarOrion engine software pipeline: input geometry and flight conditions $\rightarrow$ SPARTA DSMC solver and.}
+    \caption{StellarOrion engine software pipeline: input geometry and flight conditions to SPARTA DSMC.}
     \label{fig:software_pipeline}
 \end{figure}
 
@@ -154,7 +154,7 @@ To isolate the effects of the scalloped surface geometry, a methodology has been
 
     \item The\textbf{Particle-Based Simulation:} component initiates the DSMC simulation in a Docker containerized Linux environment, observing a vast array of particle trajectories through advection, molecular collisions, and surface interactions.
 % PINN NOTE (2026-11-26): PINN is not part of the reported pipeline; it is recorded only as future work in the conclusion.
-    \item The term\textbf{Survivability Optimization:} represents a Genetic Algorithm (GA) employing tournament selection, uniform crossover, Gaussian mutation, and elitism as components for automated multi-objective optimization of HIAD geometry.
+    \item \textbf{Survivability Optimization:} a Genetic Algorithm (GA) employing tournament selection, uniform crossover, Gaussian mutation, and elitism as components for automated multi-objective optimization of HIAD geometry.
 
     \item \textbf{Validation and Analysis:} Validation of the solution through a five-level grid independence study ($70\times70$, $100\times100$, $139\times139$, $200\times200$ and $250\times250$ cells, Figure~\ref{fig:grid_independence}) and validation of thermal results against the Sutton-Graves stagnation-point correlation and IRVE-3 flight data.
 \end{enumerate}
