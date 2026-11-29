@@ -75,15 +75,7 @@ The energy conversion scales with the square of the Mach number, so stagnation t
 
 In the hypersonic regime, vehicles traverse the atmosphere at velocities exceeding the speed of sound, effectively preventing pressure disturbances from propagating upstream. As a result, these disturbances coalesce ahead of the vehicle to form a strong shock wave, a thin region of abrupt discontinuity in fluid properties denoted by \cite{AndersonHypersonic}.
 \par
-The thermodynamic behavior of an ideal gas varies across a normal shock wave, adhering to the conservation principles of mass, momentum, and energy. These principles are termed the Rankine-Hugoniot relations, which describe the relationship between the upstream and downstream properties for a calorically perfect gas. The downstream properties, denoted as subscript 2, are expressed in terms of the upstream properties, subscript 1, and are dependent on the Mach number ($M_n$).
-\par
-\begin{equation}
-    \frac{p_2}{p_1} = 1 + \frac{2\gamma}{\gamma + 1} (M_n^2 - 1)
-\end{equation}
-
-\begin{equation}
-    \frac{T_2}{T_1} = \left[1 + \frac{2\gamma}{\gamma + 1} (M_n^2 - 1)\right] \left[ \frac{2 + (\gamma - 1)M_n^2}{(\gamma + 1)M_n^2} \right]
-\end{equation}
+The Rankine--Hugoniot pressure and temperature jump relations are textbook results; they are stated verbatim in Appendix~\ref{app:relocated_shock_relations} and are not repeated here. The density-ratio consequence used in this study follows.
 
 The critical distinction in hypersonic aerodynamics lies in the behavior of these ratios as the Mach number approaches infinity ($M \to \infty$). While pressure and temperature ratios increase indefinitely, leading to extreme aerodynamic heating, the density ratio approaches a finite limit.
 
@@ -104,12 +96,7 @@ For flat bodies such as the Inflatable Aerodynamic Decelerator (IAD), the bow sh
 The term "entropy layer" denotes a high-entropy vortical flow, which extends downstream and overlie the vehicle surface. In contrast to supersonic flow, where this layer is negligible, the entropy layer in hypersonic flow can be comparable in thickness to the boundary layer. This observation invalidates the standard boundary layer assumption that flow properties at the edge of the boundary layer are uniform or irrotational.
 \par
 
-\subsubsection*{Viscous Interaction}
-The fundamental assumption in classical Prandtl boundary layer theory is that the pressure gradient is imparted to the boundary layer through the outer flow, specifically denoted as $\partial p / \partial y \approx 0$. In hypersonic flow, the substantial conversion of kinetic energy into heat leads to significant temperature rise within the boundary layer. Because pressure remains constant across the layer, density decreases inversely with temperature ($\rho \propto 1/T$), resulting in rapid growth of the boundary layer displacement thickness ($\delta^*$).
-
-\begin{equation}
-    \delta^* \propto \frac{M_{\infty}^2}{\sqrt{Re_x}}
-\end{equation}
+The hypersonic viscous-interaction mechanism and its displacement-thickness scaling are developed verbatim in Appendix~\ref{app:relocated_boundary_layer}; the consequence for the IAD geometry is stated below.
 
 The boundary layer serves as an effective shape for the vehicle, displacing outer inviscid flow and creating a distinct pressure distribution inconsistent with what geometric shape alone would predict. This mutual relationship, where the boundary layer influences the pressure field and the field influences boundary layer growth, is termed Hypersonic Viscous Interaction. For the scalloped geometry of the IAD, this interaction is essential in valleys between toroids, where thick boundary layers may bridge gaps and alter the effective aerodynamic shape.
 
@@ -197,19 +184,7 @@ The edge density and velocity values denoted as $\rho_e$ and $u_e$ represent the
 \par
 The distinguishing feature of blunt-body aerodynamics in the hypersonic regime is the detachment of shock waves from the vehicle's nose. In contrast to sharp-edged bodies where shock waves may attach to the leading edge, the large radius of curvature of an inflatable aerodynamic decelerator (IAD) forces the formation of a strong, curved normal shock ahead of the stagnation point. The physical separation between the shock wave and the body along the stagnation streamline is defined as the shock stand-off distance ($\Delta$).
 \par
-The magnitude of this stand-off distance is critically dependent on the density ratio across the shock. As derived in classical hypersonic theory \cite{AndersonHypersonic}, the conservation of mass requires that the mass flow entering the shock must exit through the annular area between the shock and the body. Because the post-shock density ($\rho_2$) is significantly higher than the freestream density ($\rho_{\infty}$), the required flow area is small, resulting in a thin shock layer.
-
-For a spherical nose with radius $R$, the stand-off distance can be approximated by the correlation:
-
-\begin{equation}
-    \frac{\Delta}{R} \approx \frac{\rho_{\infty}}{\rho_2}
-\end{equation}
-
-The precise empirical correlations, including those derived by Billig's approximation for a sphere, underscore the underlying relationship between these parameters.
-
-\begin{equation}
-    \frac{\Delta}{R} = 0.143 \exp\left(\frac{3.24}{M_{\infty}^2}\right)
-\end{equation}
+The stand-off scaling and the Billig correlation are textbook shock relations; they are stated verbatim in Appendix~\ref{app:relocated_standoff} and are not repeated here. The density-ratio dependence and the design consequence are summarized below.
 
 This relationship has profound implications for IAD design. In hypersonic flow, where real gas effects can increase the density ratio $\rho_2/\rho_{\infty}$ beyond the ideal gas limit of 6, the stand-off distance shrinks further. A smaller $\Delta$ increases the velocity gradients within the shock layer, intensifying convective heat transfer to the wall. For scalloped geometries, if the stand-off distance becomes comparable to the depth of the valleys between toroids, it can lead to complex shock-shock interactions or shock impingement on the structural surface.
 
@@ -697,32 +672,10 @@ The Navier--Stokes equations presented in Section~\ref{sec:cfd_framework} are de
 
 \subsection{The Liouville Theorem and Phase Space}
 
-The gas state is characterized by the $N$-particle distribution function $f_N(\mathbf{r}_1,\allowbreak \mathbf{v}_1,\allowbreak t;\ldots;\allowbreak \mathbf{r}_N,\allowbreak \mathbf{v}_N,\allowbreak t)$, which specifies the probability of finding particle 1 at position $\mathbf{r}_1$ with velocity $\mathbf{v}_1$and particle 2 at $(\mathbf{r}_2, \mathbf{v}_2)$and beyond. The time evolution of $f_N$ is governed by Liouville's theorem.
-
-\begin{equation}
-    \frac{\partial f_N}{\partial t} + \sum_{i=1}^{N} \left( \mathbf{v}_i \cdot \nabla_{\mathbf{r}_i} f_N + \frac{\mathbf{F}_i}{m} \cdot \nabla_{\mathbf{v}_i} f_N \right) = 0
-    \label{eq:liouville}
-\end{equation}
-
-\noindent where $\mathbf{F}_i$ is the external force on particle $i$ and $m$ is the molecular mass. This equation is exact but intractable for $N \sim 10^{23}$ particles.
-
+The $N$-particle phase-space description and Liouville's theorem are developed verbatim in Appendix~\ref{app:relocated_liouville}; the main text retains only the continuum-breakdown consequence stated above.
 \subsection{The Boltzmann Transport Equation}
 
-The $N-1$ particle degrees of freedom are utilized across the Liouville equation, with the \textit{molecular chaos} assumption (Stosszahlansatz) introduced to address the uncorrelated pre-collision velocities of colliding pairs, yielding the \textit{Boltzmann transport equation} distribution function. This results in the distribution functions $f(\mathbf{r}, \mathbf{v}, t)$ and \cite{bird1994molecular}.
-
-\begin{equation}
-    \frac{\partial f}{\partial t} + \mathbf{v} \cdot \nabla_{\mathbf{r}} f + \frac{\mathbf{F}}{m} \cdot \nabla_{\mathbf{v}} f = \left( \frac{\partial f}{\partial t} \right)_{\text{coll}}
-    \label{eq:boltzmann}
-\end{equation}
-
-\noindent The right-hand side is the \textit{collision integral}, which accounts for binary molecular collisions:
-
-\begin{equation}
-    \left( \frac{\partial f}{\partial t} \right)_{\text{coll}} = \int \int \left( f' f'_1 - f f_1 \right) g \, \sigma(g, \Omega) \, d\Omega \, d\mathbf{v}_1
-    \label{eq:collision_integral}
-\end{equation}
-
-\noindent where $g = |\mathbf{v} - \mathbf{v}_1|$ is the relative speed, $\sigma(g, \Omega)$ is the differential scattering cross-section, and primed quantities denote post-collision values.
+The molecular-chaos closure, the Boltzmann transport equation and its collision integral are stated verbatim in Appendix~\ref{app:relocated_boltzmann}, together with the Liouville starting point; the thesis uses them only through the consequences recalled below.
 
 \subsection{The H-Theorem and Equilibrium Distribution}
 
@@ -730,29 +683,7 @@ The Boltzmann $H$-theorem makes the collision term a relaxation process: $H(t)=\
 
 \subsection{Chapman--Enskog Expansion: From Boltzmann to Navier--Stokes}
 
-The Chapman-Enskog expansion offers a systematic approach to deriving the Navier-Stokes equations as an initial approximation within the Boltzmann equation, specifically for the case of $Kn \to 0$ and \cite{bird1994molecular}. The distribution function is expanded as follows:
-
-\begin{equation}
-    f = f_{\text{eq}} \left( 1 + \Phi^{(1)} + \Phi^{(2)} + \cdots \right)
-    \label{eq:chapman_enskog}
-\end{equation}
-
-\noindent where $\Phi^{(1)}$ is the first-order perturbation proportional to $Kn$. Substituting into the Boltzmann equation and collecting terms at each order yields:
-
-\begin{itemize}
-    \item \textbf{Zeroth order} ($Kn^0$): Euler equations (inviscid, compressible flow).
-
-    \item \textbf{First order} ($Kn^1$): Navier--Stokes equations with transport coefficients.
-\end{itemize}
-
-The initial-order correction $\Phi^{(1)}$ represents a linear combination of Sonine polynomials, resulting in the second-order correction \textit{transport coefficients}.
-
-\begin{align}
-    \mu &= \frac{5}{16} \frac{\sqrt{\pi m k_B T}}{\pi d^2 \Omega_\mu^{(1,1)*}} \label{eq:chapman_viscosity} \\
-    \kappa &= \frac{25}{32} \frac{\sqrt{\pi m k_B T}}{\pi d^2 \Omega_\kappa^{(1,1)*}} \, c_v \label{eq:chapman_conductivity}
-\end{align}
-
-\noindent where $\Omega^{(l,s)*}$ are the reduced collision integrals. This expansion confirms that the Navier--Stokes equations are the \textit{continuum limit} of the Boltzmann equation, valid when $Kn \ll 1$.
+The Chapman--Enskog expansion and its transport coefficients are stated verbatim in Appendix~\ref{app:relocated_chapman_enskog}; the Navier--Stokes limit and its validity condition are the only conclusions used here.
 
 \section{The Direct Simulation Monte Carlo (DSMC) Method}
 
