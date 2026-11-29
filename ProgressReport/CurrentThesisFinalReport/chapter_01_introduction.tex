@@ -24,9 +24,11 @@ The development of IADs requires an approach that combines aerodynamics, structu
     \BeginAccSupp{method=escape,ActualText={Diagram of one inflatable aerodynamic decelerator layer: an inflatable toroidal ring with its gas pressure, fabric restraint layers and load-carrying tapes indicated by callout labels.}}%
 \includegraphics[width=0.25\textwidth]{figures/IADsLayer.png}%
 \EndAccSupp{}%
-    \caption{IADs Layer Example}
+    \caption{Composite layer setup of the flexible TPS: outer fabric, insulation plies and gas barrier over the inflatable toroid.}
     \label{fig:Hiadlayer}
 \end{figure}
+
+The flexible TPS is a composite stack rather than a single skin: an outer woven fabric takes the aerodynamic shear, one or more insulation plies set the backface temperature, and an internal gas barrier retains the inflation gas; load tapes carry the membrane loads into the toroidal structure~\cite{Guo2011Polyimide}.
 
 \section{Problem Statement}
 Designing a deployable HIAD requires predicting the aerothermodynamic environment in which structural flexibility and fluid--structure interaction couple the shape of the inflated aeroshell to its own heating. At hypersonic entry the freestream above 50\,km is already rarefied and the flow inside the shock layer and near the surface reaches the transitional regime (Kn between 0.01 and 1), where the continuum assumption behind Navier--Stokes CFD fails and particle methods such as DSMC~\cite{bird1994molecular} are required. Survivability then depends on balancing drag, peak heating, ballistic coefficient and structural mass over a high-dimensional design space that cannot be swept with solver-in-the-loop CFD. An integrated framework is therefore needed that couples rarefied-flow prediction, automated parametric geometry generation and a population-based optimiser; this study supplies that framework and validates it against IRVE-3 flight data.
