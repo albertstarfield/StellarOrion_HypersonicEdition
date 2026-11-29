@@ -31,6 +31,8 @@ The fixed target $Q_{target}=165.716$\,J/cm$^2$ coincides, to the precision quot
 so the pass-1 heat-load verdict is a \emph{fail}, by $5.95\,\%$ of the target. The analytic
 screening model had predicted $364.87$\,J/cm\textsuperscript{2} for the same geometry, so the model over-predicts the gate metric by $2.08$; the correction factor itself is built from the peak-flux fidelity ratio in the next paragraph, not from this heat-load ratio.
 
+The ten-seed campaign's first elite (seed 47) has completed its DSMC leg: $q_{\mathrm{hybrid}} = 136.354$\,J/cm\textsuperscript{2}, accepted against the 165.716\,J/cm\textsuperscript{2} target; the remaining two elites (seeds 46 and 48) and the full campaign JSON are pending. The historical pass-1 and pass-2 results above are retained as the 2026-10-21 campaign artifact.
+
 The correction is formed inside that same run, from the run's own peak surface convection flux ($1\,688\,940$ W/m\textsuperscript{2}) and the Sutton--Graves prediction for the same flown nose radius on the gate's baseline correlation state ($129\,293.3$ W/m\textsuperscript{2}). The raw ratio is $13.0629$, and $c = \operatorname{clamp}(\cdot, 0.5, 2.0) = 2.0$ sits at the upper bound. The second pass therefore runs the same genetic algorithm with an effective heat-load weight of $c = 2.0$, and the resulting vehicle $R_N = 3.0000$\,m (physical $D = 6.0000$\,m, nose $1.1000$\,m, torus $0.0500$\,m, half-cone $45.9656^\circ$) is re-simulated in
 \texttt{results/validation\_optimized\_round2}. That run returns
 \begin{equation}
