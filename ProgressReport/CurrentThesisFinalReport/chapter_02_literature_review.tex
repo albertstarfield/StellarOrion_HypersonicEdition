@@ -111,7 +111,7 @@ Consequently, the design of any re-entry system, including hypersonic inflatable
     \label{fig:aerothermodynamics}
 \end{figure}
 
-Aerothermodynamic environment of a re-entry vehicle: detached bow shock, shock layer and boundary layer. Adapted from Anderson~\cite{AndersonHypersonic}.
+Adapted from Anderson~\cite{AndersonHypersonic}.
 
 
 \subsection{Mechanisms of Aerodynamic Heating (Kinetic to Thermal energy conversion)}
@@ -252,7 +252,7 @@ Read plainly: the flow crosses successive crests and valleys; each crest carries
     \label{fig:scalloped_wall_flow}
 \end{figure}
 
-Schematic of hypersonic flow over a periodic wavy (scalloped) wall surface. Expansion fans form at the convex crests where the flow accelerates ($dp/dx < 0$), while compression and separation occur in the concave valleys where the adverse pressure gradient ($dp/dx > 0$) causes boundary layer thickening and recirculation zones. The trapped vortex mechanism in the valleys provides thermal shielding of the valley floor from the freestream.
+Expansion fans accelerate the flow at convex crests ($dp/dx<0$), whereas adverse pressure gradients in concave valleys ($dp/dx>0$) thicken the boundary layer and trap recirculation that thermally shields the valley floor.
 
 
 \subsection{Shock-Boundary Layer Interaction (SBLI) on Rough Surfaces}
@@ -279,7 +279,6 @@ The intersection of this reattachment shock with the boundary layer is a critica
     \label{fig:sbli}
 \end{figure}
 
-Shock-wave/boundary-layer interaction over a rough surface: separation ahead of the roughness element, reattachment and the induced shock.
 
 
 \subsection{Recirculation Zones and Stagnation in Surface Valleys}
@@ -313,7 +312,7 @@ The open-over-closed behavior, as analyzed by Lawson and Barakos~\cite{lawson201
     \label{fig:recirculation_zones}
 \end{figure}
 
-Illustrative cross-section of recirculation in a HIAD toroid valley: the shear layer bridges the valley mouth, a primary vortex is trapped beneath it, and a smaller counter-rotating eddy sits near the downstream corner. This is a flow-topology schematic and carries no solver data.
+This flow-topology schematic carries no solver data.
 
 
 \subsection{Localized Peak Heating Effects}
@@ -474,7 +473,7 @@ Subsonic and supersonic analysis usually treats air as a perfect gas with consta
     \label{fig:temperature_chemistry_regime}
 \end{figure}
 
-Air chemistry regimes as a function of temperature, showing vibrational excitation, molecular dissociation, and ionization thresholds \protect\cite{AndersonHypersonic}.
+The regime thresholds are adapted from Anderson~\cite{AndersonHypersonic}.
 
 
 Modeling the behavior of an Inflatable Aerodynamic Decelerator (IAD) accurately requires addressing variable specific heat, as this can lead to overestimation of post-shock temperature and underestimation of density, resulting in incorrect shock stand-off distances and non-physical heat flux.
@@ -573,7 +572,7 @@ The text can be paraphrased as follows: "The number of particles in the cell is 
     \label{fig:dsmc_flowchart}
 \end{figure}
 
-Flowchart of Bird's No-Time-Counter (NTC) DSMC algorithm. The two-phase alternation between particle movement (streamer phase) and collision pairing (collision phase) is shown, with macroscopic property sampling accumulating at each time step.
+The NTC alternates particle movement and collision pairing, with macroscopic properties sampled at each time step.
 
 
 \subsection{Statistical Accuracy}
@@ -722,7 +721,7 @@ Rapisarda \cite{rapisarda2023mdao} developed a multidisciplinary design analysis
     \label{fig:hiad_parametric_cross_section}
 \end{figure}
 
-Meridional half-section of the six-torus HIAD bladder stack, generated from the validated geometry model used by the DSMC solver. The nose-sphere shell arc ($R_N = 0.55$~m) is shown together with the toroidal bladders ($r_{\text{tor}} = 0.135$~m) at their computed centres along the $\theta_c = 60^\circ$ cone ($N_t = 6$), giving a nominal outer radius $R_{\max} = 1.90$~m (1.8802~m in the meshed reference geometry of Chapter~4) and a body length $L_{\text{body}} = 1.2694$~m. The first, nose-adjacent toroid T1 is the \emph{shoulder toroid}; it sets the shoulder radius and the nose-to-shoulder transition, and the remaining five continue the cone to the aft stack. The aerodynamic skin aft of the nose tangent is omitted so that the bladder stack remains visible.
+The validated geometry has $R_N=0.55$\,m, $r_{\mathrm{tor}}=0.135$\,m, $\theta_c=60^\circ$, $N_t=6$, $R_{\max}=1.90$\,m (1.8802\,m in the meshed reference) and $L_{\mathrm{body}}=1.2694$\,m; T1 is the shoulder toroid and the aft skin is omitted for visibility.
 
 
 
@@ -836,7 +835,7 @@ The HIAD design problem cannot be solved by engineering intuition alone for thre
     \label{fig:knudsen_regime_map}
 \end{figure}
 
-Knudsen regime map as a function of altitude for the 3.0~m HIAD. The Knudsen number $Kn = \lambda / L$ determines the appropriate flow solver: continuum Navier--Stokes ($Kn < 0.001$), slip flow ($0.001 < Kn < 0.01$), transitional DSMC ($0.01 < Kn < 1$), or free molecular ($Kn > 1$). At the IRVE-3 re-entry reference altitude of 52~km the freestream is near-continuum ($Kn \approx 3.4\times10^{-5}$ on the 3.0~m body); the transitional band is reached by the freestream near 90~km, and at 52~km it appears only inside the shock layer, on the local density-gradient length scale.
+With $Kn=\lambda/L$, the regimes are continuum ($Kn<0.001$), slip ($0.001<Kn<0.01$), transitional DSMC ($0.01<Kn<1$) and free molecular ($Kn>1$); at 52\,km the 3.0\,m-body freestream has $Kn\approx3.4\times10^{-5}$, the transitional freestream band is reached near 90\,km, and transitional values at 52\,km occur only on the shock-layer density-gradient length scale.
 
 
 \section{Construction of the Analysis Framework}

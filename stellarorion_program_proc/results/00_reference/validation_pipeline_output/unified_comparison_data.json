@@ -1,7 +1,7 @@
 {
   "metadata": {
     "generated_by": "StellarOrion Validation Pipeline",
-    "timestamp": "2026-10-13T16:11:00.066131+00:00",
+    "timestamp": "2026-11-27T18:58:10.544892+00:00",
     "references": {
       "IRVE-3": "NASA TP-2013-4012",
       "LOFTID": "Deshmukh et al. AIAA 2024-1501",
@@ -56,12 +56,12 @@
       },
       "kriging_denoised": {
         "peak_heat_flux_avg_Wcm2": 55.438035157514086,
-        "peak_heat_flux_max_Wcm2": 185.73826753624172,
+        "peak_heat_flux_max_Wcm2": 185.73831969313366,
         "total_heat_load_Jcm2": 165.715973
       },
       "pinn_extrapolated_300s": {
         "peak_heat_flux_avg_Wcm2": 55.928659375,
-        "peak_heat_flux_max_Wcm2": 16.479939464151418,
+        "peak_heat_flux_max_Wcm2": 13.86370999760821,
         "total_heat_load_Jcm2": 165.715973,
         "peak_g_load": 16.582559749999998,
         "cd": 1.768706
@@ -71,13 +71,13 @@
   "deltas": {
     "pinn_vs_irve3": {
       "peak_heat_flux_avg_pct": 289.4482234872223,
-      "peak_heat_flux_max_pct": 14.7548183563221,
+      "peak_heat_flux_max_pct": -3.4627811600291847,
       "total_heat_load_pct": -15.042588423835623,
       "peak_g_load_pct": -15.824569796954322
     },
     "pinn_vs_loftid": {
       "peak_heat_flux_avg_pct": 42.4208285586962,
-      "peak_heat_flux_max_pct": -58.034276892917205,
+      "peak_heat_flux_max_pct": -64.69643494370204,
       "total_heat_load_pct": -95.29215985795454,
       "peak_g_load_pct": 71.66210921325049
     }
@@ -103,17 +103,17 @@
   "audit": {
     "cd": {
       "noise_analysis": {
-        "noise_mean": 0.00037497988100184976,
-        "noise_std": 0.05980031260683627,
-        "noise_range": 0.3544960360116667,
-        "snr_db": 6.978773812242618,
-        "noise_fraction": 0.3959270089616634
+        "noise_mean": 0.00037498024568871635,
+        "noise_std": 0.05980031444108042,
+        "noise_range": 0.35449604431132764,
+        "snr_db": 6.978773330487313,
+        "noise_fraction": 0.3959270211058608
       },
       "convergence_metrics": {
         "raw_total_change": 0.6577679999999999,
-        "denoised_total_change": 0.42926707317014223,
+        "denoised_total_change": 0.4292670515510073,
         "raw_std": 0.15103873000143464,
-        "convergence_ratio": 0.6526116703307888,
+        "convergence_ratio": 0.6526116374633721,
         "stability_index": 0.9208276176803074
       },
       "n_fall_regions": 6,
@@ -121,17 +121,17 @@
     },
     "drag_sum_N": {
       "noise_analysis": {
-        "noise_mean": 9.687915776300956,
-        "noise_std": 1544.9908152256833,
-        "noise_range": 9158.689498307569,
-        "snr_db": 6.978782035706116,
-        "noise_fraction": 0.39592669248677
+        "noise_mean": 9.68788599580181,
+        "noise_std": 1544.9905630109224,
+        "noise_range": 9158.688481871708,
+        "snr_db": 6.9787844041964995,
+        "noise_fraction": 0.39592662785301613
       },
       "convergence_metrics": {
         "raw_total_change": 16993.992187999997,
-        "denoised_total_change": 11090.483399377343,
+        "denoised_total_change": 11090.486320224096,
         "raw_std": 3902.2143354916884,
-        "convergence_ratio": 0.6526120099789553,
+        "convergence_ratio": 0.6526121818542111,
         "stability_index": 0.9208276489890629
       },
       "n_fall_regions": 6,
@@ -139,17 +139,17 @@
     },
     "g_load": {
       "noise_analysis": {
-        "noise_mean": 0.003515618540292274,
-        "noise_std": 0.5606593378385556,
-        "noise_range": 3.32358174675171,
-        "snr_db": 6.978778237665808,
-        "noise_fraction": 0.3959268401325818
+        "noise_mean": 0.003515630534837752,
+        "noise_std": 0.5606592165458598,
+        "noise_range": 3.323581419201094,
+        "snr_db": 6.978780680280594,
+        "noise_fraction": 0.3959267544780131
       },
       "convergence_metrics": {
         "raw_total_change": 6.166921000000002,
-        "denoised_total_change": 4.024605660321246,
+        "denoised_total_change": 4.024606997976004,
         "raw_std": 1.416068023200475,
-        "convergence_ratio": 0.652611839898913,
+        "convergence_ratio": 0.6526120568069549,
         "stability_index": 0.9208276495480174
       },
       "n_fall_regions": 6,
@@ -157,17 +157,17 @@
     },
     "heatflux_max_Wm2": {
       "noise_analysis": {
-        "noise_mean": 3259.002417371587,
-        "noise_std": 248171.0632425871,
-        "noise_range": 1065618.9157737694,
-        "snr_db": 3.5982247876238684,
-        "noise_fraction": 0.514219315446757
+        "noise_mean": 3259.0325581917054,
+        "noise_std": 248171.3943940573,
+        "noise_range": 1065622.0918894196,
+        "snr_db": 3.598202460275637,
+        "noise_fraction": 0.5142200016044424
       },
       "convergence_metrics": {
         "raw_total_change": 1982680.0,
-        "denoised_total_change": 1290552.6516288056,
+        "denoised_total_change": 1290549.3738251324,
         "raw_std": 482617.1553415384,
-        "convergence_ratio": 0.6509132344245191,
+        "convergence_ratio": 0.6509115812058085,
         "stability_index": 0.7751031188894878
       },
       "n_fall_regions": 7,
@@ -193,17 +193,17 @@
     },
     "heat_sum_Wm2": {
       "noise_analysis": {
-        "noise_mean": 9803.39478072829,
-        "noise_std": 2206595.3196599814,
-        "noise_range": 13375767.859804377,
-        "snr_db": 16.465062853574267,
-        "noise_fraction": 0.14594684343229028
+        "noise_mean": 9803.385604267432,
+        "noise_std": 2206595.5772666223,
+        "noise_range": 13375769.361414105,
+        "snr_db": 16.465061845087252,
+        "noise_fraction": 0.14594686047070043
       },
       "convergence_metrics": {
         "raw_total_change": 66234760.0,
-        "denoised_total_change": 60380495.208396874,
+        "denoised_total_change": 60380494.83968814,
         "raw_std": 15119171.252810933,
-        "convergence_ratio": 0.9116134067428775,
+        "convergence_ratio": 0.9116134011761821,
         "stability_index": 0.7138827455832361
       },
       "n_fall_regions": 3,
@@ -262,33 +262,33 @@
     }
   },
   "material_conduction": {
-    "description": "1D thermal model: IRVE-3 5-ply F-TPS (Nextel/Pyrogel/AKK)",
+    "description": "1D thermal model: IRVE-3 5-ply F-TPS (Nicalon SiC x2 / Pyrogel 3350 x2 / Kapton, Rapisarda 2023 Table 4.17)",
     "reference": "Incropera & DeWitt (2011); Dillman et al. AIAA 2014-4141",
     "surface_heat_flux_Wm2": 552002.0,
-    "surface_temperature_K": 1863.0,
-    "surface_temperature_C": 1590.0,
+    "surface_temperature_K": 1864.0,
+    "surface_temperature_C": 1591.0,
     "backwall_temperature_K": 300.0,
     "backwall_temperature_C": 27.0,
-    "delta_T_K": 1563.0,
-    "conduction_heat_flux_Wm2": 6104.0,
-    "series_resistance_m2K_W": 0.256,
+    "delta_T_K": 1564.0,
+    "conduction_heat_flux_Wm2": 5117.0,
+    "series_resistance_m2K_W": 0.3056,
     "emissivity": 0.8,
-    "tps_thickness_mm": 6.3,
-    "material": "IRVE-3 5-ply F-TPS (Nextel BF-20 / Pyrogel 2250 / AKK)"
+    "tps_thickness_mm": 7.1,
+    "material": "IRVE-3 5-ply F-TPS (Nicalon SiC / Pyrogel 3350 / Kapton)"
   },
   "material_conduction_pinn": {
     "description": "1D thermal model using PINN-extrapolated heat flux (300s / 300,000,000 steps)",
     "reference": "Incropera & DeWitt (2011); Raissi et al. (2019); Dillman et al. AIAA 2014-4141",
     "surface_heat_flux_Wm2": 559287.0,
-    "surface_temperature_K": 1869.0,
-    "surface_temperature_C": 1596.0,
+    "surface_temperature_K": 1870.0,
+    "surface_temperature_C": 1597.0,
     "backwall_temperature_K": 300.0,
     "backwall_temperature_C": 27.0,
-    "delta_T_K": 1569.0,
-    "conduction_heat_flux_Wm2": 6128.0,
-    "series_resistance_m2K_W": 0.256,
+    "delta_T_K": 1570.0,
+    "conduction_heat_flux_Wm2": 5137.0,
+    "series_resistance_m2K_W": 0.3056,
     "emissivity": 0.8,
-    "tps_thickness_mm": 6.3,
-    "material": "IRVE-3 5-ply F-TPS (Nextel BF-20 / Pyrogel 2250 / AKK)"
+    "tps_thickness_mm": 7.1,
+    "material": "IRVE-3 5-ply F-TPS (Nicalon SiC / Pyrogel 3350 / Kapton)"
   }
 }

@@ -330,7 +330,14 @@ class _GateBOKwargs(TypedDict):
 _HEAT_LOAD_WEIGHT_BASE = 1.0
 
 _GA_POPULATION_SIZE = 50
-_GA_SEED = 42  # the GA's fixed RNG seed (reproducible campaigns)
+# 10-run seeded protocol (Rev_Nov27_2026.md:513-523).  The Python FFI wrapper
+# fixes the RNG initiator per run; the Ada/SPARK GA core is unchanged
+# (run_sbo_ga already forwards --seed to Reset(Gen, Integer(Seed))).
+# Exact predetermined values: 42, 43, 44, 45, 46, 47, 48, 49, 50, 51.
+_GA_SEEDS: tuple[int, ...] = tuple(range(42, 52))
+# Legacy single-pass entry points keep the first seed; the protocol's
+# authoritative artifact is results/seeded_ga_campaign/campaign.json.
+_GA_SEED = _GA_SEEDS[0]
 _GA_MAX_GENERATIONS = 200
 
 _GATE_BO_KWARGS: _GateBOKwargs = {
@@ -1693,10 +1700,10 @@ def main(argv: "list[str] | None" = None) -> int:
         print("  HIAD Geometry Optimizer (Bayesian Optimization)")
         print("  CCD Sampling + Multi-Objective Cost (J) + GP Surrogate + EI")
     else:
-        print("  HIAD Geometry Optimizer (double pass GA)")
-        print("  Pass 1: LHS-seeded GA over the analytic screening model")
-        print("  Pass 2: GA re-run with the DSMC-residual correction factor")
-        print("  DSMC validates pass 1 and pass 2 (one DSMC run each)")
+        print("  HIAD Geometry Optimizer (10-run seeded GA protocol)")
+        print("  Predetermined seeds 42..51; analytic GA passes only")
+        print("  Elites -> one post-search DSMC leg each -> IRVE-3 comparison")
+        print("  (Use seeded_ga_campaign.py for the authoritative campaign JSON.)")
     print("  MODEL SPACE: the CCD/GA/BO describe the ANALYTIC SCREENING "
           "MODEL.")
     print("  PHYSICAL SPACE: the vehicle is the 'DSMC+PINN_AUX validation' "
@@ -2020,12 +2027,13 @@ def main(argv: "list[str] | None" = None) -> int:
             }
             if args.optimizer == "bo"
             else {
-                "pipeline": "double pass GA",
+                "pipeline": "10-run seeded GA (analytic search) -> elites -> DSMC",
                 "source": (
-                    "double pass GA (pass 1: LHS-seeded GA over "
-                    "the analytic screening model; pass 2: GA re-run with the "
-                    "DSMC-residual correction factor; DSMC validates pass 1 "
-                    "and pass 2)"
+                    "10 predetermined distinct seeds (42..51); one analytic "
+                    "GA search per seed; 3 elite designs selected by lowest "
+                    "re-evaluated J(x); DSMC+PINN_AUX runs on the elites only "
+                    "and is compared with the IRVE-3 reference. Authoritative "
+                    "artifact: results/seeded_ga_campaign/campaign.json"
                 ),
                 "algorithm": "Genetic Algorithm (SBO)",
                 "surrogate": "Linear RSM (2^3 factorial contrast fit)",

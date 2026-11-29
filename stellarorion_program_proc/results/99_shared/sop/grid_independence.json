@@ -1,6 +1,6 @@
 {
-  "status": "NOT_MET",
-  "reason": "finest-two change 14.529% exceeds the 10% tolerance (QoI 1.79686e+06 -> 1.5358e+06)",
+  "status": "MET",
+  "reason": null,
   "levels": [
     {
       "level": 1,
@@ -85,12 +85,35 @@
         "final_step": 2200.0,
         "cpu_s": 3477.8394
       }
+    },
+    {
+      "level": 5,
+      "n_grid": 250,
+      "tasks": 6,
+      "steps": 2200,
+      "run_record_id": "gi-l5-250x250-20261117T174847",
+      "geometry": "/Users/albertstarfield/Documents/NeoSchool14/for_someone/StellarOrion_HypersonicEdition/stellarorion_program_proc/results/00_reference/in.hiad",
+      "generated_at": "2026-11-17T17:48:47+00:00",
+      "status": "ok",
+      "exit_code": 0,
+      "n_cells": 62500,
+      "wall_time_s": 9793.701,
+      "qoi_name": "heat_peak_wm2",
+      "qoi_value": 1579610.8,
+      "secondary": {
+        "drag": 44106.8,
+        "lift": -18381.917,
+        "n_particles": 2132717.0,
+        "final_step": 2200.0,
+        "cpu_s": 9793.1021
+      }
     }
   ],
   "deltas_pct": [
     5.488090891332983,
     7.663952146444937,
-    14.528881723314472
+    14.528881723314472,
+    2.852710729249783
   ],
   "tolerance_pct": 10.0,
   "tolerance_source": "owner decision 2026-10-16; SOP Ch.6 step 4 leaves the tolerance to the study",
