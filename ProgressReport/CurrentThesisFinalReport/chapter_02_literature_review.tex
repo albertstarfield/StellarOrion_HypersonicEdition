@@ -221,9 +221,9 @@ In the early development of supersonic flight, the prevailing design philosophy 
 The core concept is grounded in the energy balance of the vehicle. The total kinetic energy lost upon re-entry is transferred to two sinks: heating the air through shock compression and heating the vehicle body through viscous friction.
 
 \begin{enumerate}
-    \item The\textbf{Sharp Body:} fragment generates a weak, attached shock wave. The wave drag is low, indicating that air is not heated significantly. As a result, a large portion of the kinetic energy is dissipated through skin friction on the surface, leading to extreme aerodynamic heating that can melt conventional materials.
+    \item \textbf{Sharp Body:} the fragment generates a weak, attached shock wave. The wave drag is low, indicating that air is not heated significantly. As a result, a large portion of the kinetic energy is dissipated through skin friction on the surface, leading to extreme aerodynamic heating that can melt conventional materials.
 
-    \item The\textbf{Blunt Body:} component generates a pronounced bow shock wave. This wave generates significant pressure drag, dissipating a substantial portion of the kinetic energy into the airflow, resulting in a high-temperature wake behind the vehicle. The energy is dissipated into the atmosphere rather than the structure, reducing the heat load on the vehicle.
+    \item \textbf{Blunt Body:} the component generates a pronounced bow shock wave. This wave generates significant pressure drag, dissipating a substantial portion of the kinetic energy into the airflow, resulting in a high-temperature wake behind the vehicle. The energy is dissipated into the atmosphere rather than the structure, reducing the heat load on the vehicle.
 \end{enumerate}
 
 The stationarity heat flux ($q_s$) varies inversely with the square root of the nose radius ($R_n$), while the aerodynamic drag ($D$) scales linearly with the projected area ($R_n$).
@@ -247,9 +247,9 @@ Unlike other subsystems where redundancy can be engineered (e.g., avionics or pr
 TPS systems are classified using various methods to evaluate their heat management capabilities.
 
 \begin{enumerate}
-    \item These\textbf{Ablative TPS:} fragments are designed for extreme heating conditions, such as steep re-entry or planetary probes. They manage heat loads through phase change, chemically decomposing to create a char layer and release gases that thicken the boundary layer and block convective heating (blow effect). Examples include PICA (Phenolic Impregnated Carbon Ablator) and Avcoat \cite{TPS-stateofIndustryNASA}.
+    \item \textbf{Ablative TPS:} these fragments are designed for extreme heating conditions, such as steep re-entry or planetary probes. They manage heat loads through phase change, chemically decomposing to create a char layer and release gases that thicken the boundary layer and block convective heating (blow effect). Examples include PICA (Phenolic Impregnated Carbon Ablator) and Avcoat \cite{TPS-stateofIndustryNASA}.
 
-    \item The system utilizes the terms\textbf{Reusable TPS:},$\dot{q}_{rad} \propto \epsilon T^4$, and so forth to represent multiple flight modules, including the Space Shuttle and X-37B. These components are designed for missions requiring minimal refurbishment and rely on high-emissivity coatings to re-radiate a significant portion of incident heat flux into the atmosphere. They function as insulators to retard heat conduction to the substructure without undergoing phase change.
+    \item \textbf{Reusable TPS:} systems such as the Space Shuttle and X-37B use radiative cooling $\dot{q}_{rad} \propto \epsilon T^4$. These components are designed for missions requiring minimal refurbishment and rely on high-emissivity coatings to re-radiate a significant portion of incident heat flux into the atmosphere. They function as insulators to retard heat conduction to the substructure without undergoing phase change.
 \end{enumerate}
 
 Historically, TPS has been synonymous with rigid structures, including tiles, bricks, or monolithic shields. However, the geometric constraints of rigid aeroshells, which are governed by the vehicle's fairing diameter, have necessitated the development of flexible, deployable architectures like HIADs to enable the landing of heavier payloads on Mars \cite{DiNonnoLOFTID}.
@@ -353,7 +353,7 @@ LOFTID validated two critical advantages of this technology:
 
 The two advantages relevant to this configuration are:
 \begin{itemize}
-    \item The 6-meter aeroshell, composed of\textbf{Packaging Efficiency:}, was meticulously assembled into a space significantly smaller than its intended deployment size, ensuring its fit within the standard Atlas V payload fairing.
+    \item \textbf{Packaging Efficiency:} the 6-meter aeroshell was packed into a volume significantly smaller than its deployed size, ensuring its fit within the standard Atlas V payload fairing.
 
     \item \textbf{Ballistic Coefficient Management:} By deploying a large drag area ($A$), the ballistic coefficient ($\beta = m/C_d A$) is drastically reduced. This allows deceleration to occur higher in the atmosphere where density (and thus heating) is lower, a capability essential for landing heavy payloads on the high-elevation surface of Mars.
 \end{itemize}
@@ -635,9 +635,9 @@ The conservation of momentum is grounded in Newton's Second Law of Motion, asser
 \par
 The forces associated with an infinitesimal fluid element, denoted as $dV = dx dy dz$, are classified into two distinct categories.
 \begin{itemize}
-    \item The\textbf{Surface Forces:} element encompasses boundary forces, which encompass both pressure ($p$) and viscous stresses ($\tau$).
+    \item \textbf{Surface Forces:} forces acting on the boundary of an element, comprising pressure ($p$) and viscous stresses ($\tau$).
 
-    \item \textbf{Body Forces:} forces acting on the entire mass of an element, for example gravity, and is denoted by the source term $S_M$.
+    \item \textbf{Body Forces:} forces acting on the entire mass of an element, for example gravity, and are denoted by the source term $S_M$.
 \end{itemize}
 
 \subsubsection*{1. The Momentum Balance}
@@ -758,7 +758,7 @@ The term "Real Gas Effects" is frequently employed to characterize deviations fr
 \begin{enumerate}
     \item \textbf{Dense Gas Effects (Intermolecular Forces):} At extremely high pressures (e.g., deep atmospheric entry on Gas Giants), gas molecules are packed so tightly that intermolecular forces become significant. In this regime, the Ideal Gas Law is invalid, and a compressibility factor $Z$ is introduced ($p = \rho Z R T$). For Earth re-entry at high altitudes (low density), these effects are typically negligible, and the Ideal Gas EOS ($p = \rho R T$) remains valid.
 
-    \item The term "Real Gas" effect is exemplified by the\textbf{High-Temperature Effects (Chemistry):} component. As temperature increases, the chemical composition of the air changes, leading to dissociation. While $p = \rho R_{mix} T$ remains valid, the gas constant $R_{mix}$ is no longer constant due to changes in the molecular weight of the mixture, which is influenced by $N_2$ and $O_2$.
+    \item \textbf{High-Temperature Effects (Chemistry):} the real-gas effect in which rising temperature changes the chemical composition of the air, leading to dissociation. While $p = \rho R_{mix} T$ remains valid, the gas constant $R_{mix}$ is no longer constant due to changes in the molecular weight of the mixture, which is influenced by $N_2$ and $O_2$.
 \end{enumerate}
 
 A comparison of these modeling assumptions is presented in Table \ref{tab:gas_models}.

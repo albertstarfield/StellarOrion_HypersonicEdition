@@ -46,7 +46,7 @@ Bird's Direct Simulation Monte Carlo method~\cite{bird1994molecular} provides a 
 \begin{enumerate}
     \item \textbf{Advection:} Particles are moved ballistically for $\Delta t$.
 
-    \item The\textbf{Collisions:} pairs are configured using the VSS collision model within each cell.
+    \item \textbf{Collisions:} pairs are configured using the VSS collision model within each cell.
 
     \item \textbf{Sampling:} Macroscopic properties (density, temperature, velocity) are accumulated in each cell.
 \end{enumerate}
@@ -152,7 +152,7 @@ To isolate the effects of the scalloped surface geometry, a methodology has been
 
     \item \textbf{DSMC Simulation Setup:} Configuration of the SPARTA solver with freestream conditions matching the target trajectory point, including the 5-species air model (N$_2$, O$_2$, NO, N, O) with Variable Soft Sphere (VSS) collision physics.
 
-    \item The\textbf{Particle-Based Simulation:} component initiates the DSMC simulation in a Docker containerized Linux environment, observing a vast array of particle trajectories through advection, molecular collisions, and surface interactions.
+    \item \textbf{Particle-Based Simulation:} initiates the DSMC simulation in a Docker-containerized Linux environment, tracking a large population of particle trajectories through advection, molecular collisions, and surface interactions.
 % PINN NOTE (2026-11-26): PINN is not part of the reported pipeline; it is recorded only as future work in the conclusion.
     \item \textbf{Survivability Optimization:} a Genetic Algorithm (GA) employing tournament selection, uniform crossover, Gaussian mutation, and elitism as components for automated multi-objective optimization of HIAD geometry.
 
@@ -284,7 +284,7 @@ SPARTA tracks millions of simulated particles through three fundamental processe
 \begin{enumerate}
     \item \textbf{Advection:} Particles are moved ballistically through the domain according to their velocity vectors.
 
-    \item The\textbf{Collisions:} fragment is incorporated into the computational model by employing the VSS collision model, with collision partners defined via the nearest-neighbor pairing scheme.
+    \item \textbf{Collisions:} pairs are incorporated into the computational model using the VSS collision model, with partners defined by the nearest-neighbor pairing scheme.
 
     \item \textbf{Surface Interactions:} Particles hitting the vehicle surface are reflected according to the specified gas-surface interaction model (diffuse or specular reflection).
 \end{enumerate}
@@ -292,7 +292,7 @@ SPARTA tracks millions of simulated particles through three fundamental processe
 \subsection{Cartesian Grid and Collision Pairing}
 While DSMC is a particle-based approach, a Cartesian coordinate system is necessary to address these two key requirements.
 \begin{enumerate}
-    \item The\textbf{Collision Pairing:}, $O(N)$, and subsequent $O(N^2)$ fragments remain unchanged, as they are already verbatim in their original positions.
+    \item \textbf{Collision Pairing:} the $O(N)$ scheme is retained; the $O(N^2)$ alternative is not used.
 
     \item \textbf{Macroscopic Sampling:} Cells serve as sampling volumes for accumulating density, temperature, pressure, and velocity statistics from the particle data.
 \end{enumerate}
@@ -622,13 +622,13 @@ The GA maintains a population of $P = 50$ designs and evolves it for at most $G_
 \begin{enumerate}
     \item \textbf{Initialisation.} The first generation is the Latin hypercube of Sec.~\ref{sec:ga_opt}: one individual per stratum of every coordinate, with the stratum assignment drawn independently for each coordinate. There is no uniform-random start, no factorial design and no surrogate-trained start.
 
-    \item The tournament selection process involves drawing three individuals randomly from the set of\textbf{Selection.}, $k_t = 3$, and so forth, with the individual with the lowest cost becoming the parent. Tournament selection requires no fitness scaling and cannot be dominated by a single super-individual, ensuring moderate selection pressure while maintaining population dispersion.
+    \item \textbf{Selection:} tournament selection draws $k_t = 3$ individuals at random, with the lowest-cost individual becoming the parent. Tournament selection requires no fitness scaling and cannot be dominated by a single super-individual, ensuring moderate selection pressure while maintaining population dispersion.
 
     \item \textbf{Crossover.} Uniform crossover with probability $p_c = 0.7$. For each child, every gene is inherited from either parent according to an independent Bernoulli mask; if crossover is not applied, the child is a copy of one parent. Uniform crossover treats the coordinates symmetrically, which matters because the body radius and the torus radius act on different terms of the cost.
 
     \item \textbf{Mutation.} Gaussian mutation applied gene by gene with probability $p_m = 0.1$. A mutated gene is perturbed by a zero-mean Gaussian whose standard deviation is 10\,\% of that gene's range in Table~\ref{tab:design_variables}, and the result is clamped to the search box. Mutation is the only operator that can introduce a value absent from the current population.
 
-    \item In\textbf{Elitism.}, the original $E = 2$ entries are preserved, and the sequence continues in the same format. Elitism ensures that the cost values are non-increasing, which makes the convergence process for Chapter~\ref{ch:results} monotone in nature.
+    \item \textbf{Elitism:} the best $E = 2$ entries are preserved between generations. Elitism ensures that the cost values are non-increasing, which makes the convergence process for Chapter~\ref{ch:results} monotone in nature.
 \end{enumerate}
 
 The population is evaluated simultaneously. Each individual's cost is determined solely by that individual, ensuring that a pool of worker tasks retrieves indices from the published generation and records one cost per index. The master waits for the entire batch before proceeding to breed. The worker pool explicitly applies the Ravenscar restriction set within its context clause, which limits task allocation to a static set of tasks with protected-object rendezvous and no heap allocation. The parallel outcome is identical to the sequential outcome: the evaluation of an index depends on that index alone, so the order in which results are stored does not alter any costs.
