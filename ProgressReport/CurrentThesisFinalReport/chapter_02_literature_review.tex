@@ -368,15 +368,15 @@ The two advantages relevant to this configuration are:
 \end{figure}
 
 \subsection{Comparison of Rigid vs. Flexible Structures}
-\noindent The transition from conventional rigid aeroshells to flexible inflatable decelerators represents a paradigm shift in entry system design. While rigid TPS relies on a fixed outer mold line (OML) to maintain aerodynamic stability, flexible structures introduce a dynamic coupling between the aerodynamic loads and the structural response \cite{DiNonnoLOFTID}.
+\noindent In summary, this study uses the rigid, fully deployed HIAD configuration: the flexible architecture is context only, and the rigid-versus-flexible comparison is a stated assumption, not a theorem or a simulated structural coupling. The transition from conventional rigid aeroshells to flexible inflatable decelerators represents a paradigm shift in entry system design. While rigid TPS relies on a fixed outer mold line (OML) to maintain aerodynamic stability, flexible structures introduce a dynamic coupling between the aerodynamic loads and the structural response \cite{DiNonnoLOFTID}.
 
 The primary distinction lies in the management of the Ballistic Coefficient ($\beta$), as rigid vehicles are constrained by the launch shroud, forcing a high $\beta$, which results in peak heating occurring deep in the atmosphere. In contrast, HIADs decouple the entry diameter from the launch diameter, allowing for a much lower $\beta$. This enables deceleration at higher altitudes, significantly reducing the heat flux requirements.
 
 The IAD introduces complexities that are absent in rigid designs due to the "scalloped" surface of stacked toroids, which generates a rough aerodynamic profile that enhances local heating, and the structural deformation under drag loads can impact the vehicle's stability characteristics.
 
-\noindent In the present framework the flexibility described above is deliberately not modelled. Following the scope stated in Chapter~1, the HIAD is treated as fully deployed and rigid, with a frozen outer mold line and no finite-element structural response. The aerodynamic loads are therefore not coupled to a deforming structure, and no flexibility or inflation-transient simulation is performed. This simplification is adopted for clarity of the framework demonstration: it isolates the effect of surface topology on the flow field, and the dynamic coupling mentioned above remains a property of the physical architecture rather than a mechanism computed here.
+The present framework therefore treats flexibility as an assumption rather than a computed effect: following the scope stated in Chapter~1, the HIAD is fully deployed and rigid, with a frozen outer mold line and no finite-element structural response. The aerodynamic loads are not coupled to a deforming structure, and no flexibility or inflation-transient simulation is performed. This isolates the effect of surface topology on the flow field; the dynamic coupling described above remains a property of the physical architecture, not a mechanism computed here.
 
-The comparison between two architectures is illustrated in Table \ref{tab:tps_comparison}.
+The two architectures are summarised in Table \ref{tab:tps_comparison}; the table records the assumption used here, not a proved comparison theorem.
 
 \begin{table}[H]
     \centering
@@ -396,7 +396,7 @@ The comparison between two architectures is illustrated in Table \ref{tab:tps_co
 \section{Impact of Surface Geometry on Flow Physics}
 %\textit{Topology of Aerodynamics Scalloped physics (Sidenote: Can we compare this with a golf ball theorem then we can derived it from there)}
 %\par
-Aerodynamic design for conventional re-entry vehicles typically emphasizes smooth, continuous Outer Mold Lines (OML) to ensure predictable boundary layer development and uniform heat distribution. However, the structural architecture of a HIAD, composed of stacked pressurized toroids, inherently introduces a scalloped or wavy surface topology.
+\noindent In summary, the geometry analysed below is the scalloped HIAD surface: the flow mechanism is stated first, then applied to the toroid crests and valleys that drive the aerothermal results reported in Chapter~4. Aerodynamic design for conventional re-entry vehicles typically emphasizes smooth, continuous Outer Mold Lines (OML) to ensure predictable boundary layer development and uniform heat distribution. However, the structural architecture of a HIAD, composed of stacked pressurized toroids, inherently introduces a scalloped or wavy surface topology.
 \par
 The scalloped topology changes the flow field relative to a smooth OML. Its study here is concerned with the aerothermal consequence --- how the crests and valleys of the toroids modify the shock structure and the local heating rates~\cite{white2006viscous} --- rather than with a detailed boundary-layer analogy.
 
