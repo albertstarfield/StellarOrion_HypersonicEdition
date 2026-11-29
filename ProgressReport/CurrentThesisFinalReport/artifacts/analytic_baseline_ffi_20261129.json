@@ -1,0 +1,76 @@
+{
+  "schema": "stellarorion.analytic_baseline.v1",
+  "date": "2026-11-29",
+  "purpose": "Artifact-backed baseline analytic screening values for Rev_Nov27_2026.md items 344, 345, and 347.",
+  "source": {
+    "optimizer_artifact": "stellarorion_program_proc/src/python/hiad_optimization_results.json",
+    "optimizer_artifact_sha256": "3ae12d58cf553e35f4f120ef95be5e415b25e43a9963c6e64f8c8466e385e2e7",
+    "validation_artifact": "stellarorion_program_proc/results/00_reference/validation_pipeline_output/unified_comparison_data.json",
+    "validation_artifact_sha256": "18e9435cd0207fef033bab8e714b8ca7f70e1684cc5e374ca669e62d7c5060fd",
+    "ffi_library": "stellarorion_program_proc/lib/libstellarorion_pinn.dylib",
+    "ffi_symbols": [
+      "Estimate_Cd_C",
+      "HIAD_Cost_Components_C",
+      "Dynamic_Pressure_C",
+      "Deceleration_G_Load_C",
+      "stellarorion_optimization__compute_max_radius",
+      "stellarorion_optimization__compute_frontal_area"
+    ]
+  },
+  "baseline_geometry": {
+    "body_radius_m": 1.5,
+    "diameter_m": 3.0,
+    "physical_nose_radius_m": 0.55,
+    "torus_radius_m": 0.135,
+    "half_cone_deg": 60.0,
+    "toroid_count": 6,
+    "rmax_m": 1.317124605178833,
+    "frontal_area_m2": 5.450089454650879,
+    "mass_kg": 281.0
+  },
+  "flight_state": {
+    "altitude_km": 51.8,
+    "velocity_ms": 3378.0,
+    "density_kgm3": 0.0007851042319089174,
+    "dynamic_pressure_pa": 4479.36669921875,
+    "tau_s": 13.582459438757747
+  },
+  "analytic": {
+    "sutton_graves_physical_nose_Wcm2": 25.3620703125,
+    "sutton_graves_body_radius_Wcm2": 15.357496875,
+    "heat_load_Jcm2": 344.3397216796875,
+    "drag_coefficient": 1.6072782278060913,
+    "ballistic_coefficient_kgm2": 32.07831954956055,
+    "ballistic_ratio_to_validated_reference": 1.0984477122582204,
+    "snapshot_deceleration_g": 14.239157676696777,
+    "drag_force_n": 39238.40174325794,
+    "cost": 4.601665496826172
+  },
+  "flight_reference": {
+    "peak_heat_flux_Wcm2": 14.36,
+    "total_heat_load_Jcm2": 195.06,
+    "ballistic_coefficient_kgm2": 26.9,
+    "peak_deceleration_g": 19.7
+  },
+  "percentage_difference": {
+    "formula": "100 * (analytic - flight) / flight",
+    "peak_heat_flux_pct": 76.61608852715878,
+    "heat_load_pct": 76.53015568526992,
+    "ballistic_coefficient_pct": 19.250258548552225,
+    "snapshot_deceleration_pct": -27.720011793417378,
+    "ballistic_ratio_pct": 9.844771225822036
+  },
+  "rounded_thesis_values": {
+    "peak_heat_flux_Wcm2": 25.36,
+    "heat_load_Jcm2": 344.34,
+    "drag_coefficient": 1.6073,
+    "ballistic_coefficient_kgm2": 32.08,
+    "ballistic_ratio": 1.0984,
+    "snapshot_deceleration_g": 14.24,
+    "peak_heat_flux_pct": 76.6,
+    "heat_load_pct": 76.5,
+    "ballistic_coefficient_pct": 19.3,
+    "ballistic_ratio_pct": 9.84,
+    "snapshot_deceleration_pct": -27.7
+  }
+}

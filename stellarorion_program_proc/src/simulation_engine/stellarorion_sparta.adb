@@ -26,6 +26,7 @@ with StellarOrion_Geometry; use StellarOrion_Geometry;
 --  with clause).  Already imported via the spec (stellarorion_sparta.ads:14).
 with Interfaces.C.Strings;
 with StellarOrion_Physics; use StellarOrion_Physics;
+with StellarOrion_PostProcessing; use StellarOrion_PostProcessing;
 
 package body StellarOrion_Sparta is
 --  Jump_Back: Sabotage §14 compliance (NO_JUMP_BACK)
@@ -2448,6 +2449,10 @@ package body StellarOrion_Sparta is
        Heat : array (1 .. Max_Surf) of Float := (others => 0.0);
        Drag : array (1 .. Max_Surf) of Float := (others => 0.0);
        Lift : array (1 .. Max_Surf) of Float := (others => 0.0);
+       --  Wetted area of each revolved surface segment.  The heat-flux
+       --  average uses these weights; an arithmetic element mean is not a
+       --  surface-area average when segment radii and lengths differ.
+       Element_Area : array (1 .. Max_Surf) of Float := (others => 0.0);
 
           --  Time-series accumulation
           type Step_Row is record
@@ -3204,6 +3209,8 @@ package body StellarOrion_Sparta is
           In_Data : Boolean := False;
           Row   : Natural := 0;
            Drag_Sum, Lift_Sum, Heat_Max, Heat_Sum : Float := 0.0;
+          Mean_Values  : Float_Array (1 .. Max_Surf_Elements) := (others => 0.0);
+          Mean_Weights : Float_Array (1 .. Max_Surf_Elements) := (others => 0.0);
        begin
           if not Exists (Fpath) then
              Put_Line (Standard_Error, "[VTK] step dump not found: " & Fpath);
@@ -3453,8 +3460,13 @@ package body StellarOrion_Sparta is
                          --  3. Or use the Wilmoth bridging function approach  --  Safe_Fallback: comment reference (Sabotage §5.1)
                          --  [Citation: Rapisarda 2023 Sec 3.6, 4.5.1, 4.4.5]
                          --  =================================================================
-                         if N > 0 then
-                            Avg_Heat_Flux := Heat_Sum / Float (N);
+                         if N > 0 and then N <= Max_Surf_Elements and then Surf_Area > 0.0 then
+                            for I in 1 .. N loop
+                               Mean_Values (I) := Heat (I);
+                               Mean_Weights (I) := Element_Area (I);
+                            end loop;
+                            Avg_Heat_Flux := Area_Weighted_Mean
+                              (Mean_Values, Mean_Weights, N);
                          end if;
                         if Matched_Traj_Idx > 0 and then Matched_Traj_Idx <= Traj_N_Pts then
                            --  AUDIT FIX (M2): compute per-step CD and CL from SPARTA
@@ -4006,7 +4018,8 @@ package body StellarOrion_Sparta is
                     Ds := Sqrt (Dx * Dx + Dr * Dr);
                     R_Mid := (B (K - 1).R + B (K).R) / 2.0;
                     --  Surface area of revolved ring segment: 2*Pi*R_mid*ds
-                    Surf_Area := Surf_Area + 2.0 * Pi * R_Mid * Ds;
+                    Element_Area (K) := 2.0 * Pi * R_Mid * Ds;
+                    Surf_Area := Surf_Area + Element_Area (K);
                  end;
               end loop;
               Put_Line ("[VTK] Total wetted surface area: " &
@@ -4151,6 +4164,20 @@ package body StellarOrion_Sparta is
                             "[VTK] Failed writing trajectory CSV: " &
                             Exception_Message (E));
             end;
+         end if;
+
+         --  Preserve the final grid and surface dumps under stable names.
+         --  Cleanup_Ephemeral_State removes numbered dumps after this
+         --  routine; these two copies are the compact provenance record
+         --  needed to regenerate the scalloped field map and to audit the
+         --  per-element heating values without another solver run.
+         if Exists (Results_Dir & "/grid." & Img (Integer (Steps)) & ".out") then
+            Copy_File (Results_Dir & "/grid." & Img (Integer (Steps)) & ".out",
+                       Results_Dir & "/grid_final.out");
+         end if;
+         if Exists (Results_Dir & "/surf." & Img (Integer (Steps)) & ".out") then
+            Copy_File (Results_Dir & "/surf." & Img (Integer (Steps)) & ".out",
+                       Results_Dir & "/surf_final.out");
          end if;
 
          --  Emit CSV + render PNG plots (best-effort; exit code now logged).

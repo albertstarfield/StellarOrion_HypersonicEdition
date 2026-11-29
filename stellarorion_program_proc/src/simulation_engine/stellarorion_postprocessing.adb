@@ -1,4 +1,3 @@
-with Ada.Text_IO; use Ada.Text_IO;
 with StellarOrion_Types; use StellarOrion_Types;
 --  StellarOrion_HypersonicEdition — Post-Processing Analytics (SPARK)
 --  Ada 2012 / SPARK 2014
@@ -168,10 +167,7 @@ package body StellarOrion_PostProcessing is
          end loop;
          return Result;
       end;
-   exception
-      when others =>
-         return 0.0;
-   end Pow_F;
+end Pow_F;
 
    -- ===================================================================
    --  1. DSMC vs Analytical Comparison
@@ -342,11 +338,7 @@ package body StellarOrion_PostProcessing is
       pragma Assert (Q_Fr_Wcm2 >= 0.0);
       SG_Peak_Wcm2 := Q_Sg_Wcm2;
       FR_Peak_Wcm2 := Q_Fr_Wcm2;
-   exception
-      when others =>
-         SG_Peak_Wcm2 := 0.0;
-         FR_Peak_Wcm2 := 0.0;
-   end Compute_Analytical_Predictions;
+end Compute_Analytical_Predictions;
 
    --  Detra-Kemp-Riddell stagnation-point heat flux
    --  q_dkr = 0.53 * Pr^(-0.6) * (rho_w*mu_w)^0.4 * (rho_s*mu_s)^0.1
@@ -441,10 +433,7 @@ package body StellarOrion_PostProcessing is
         * Sqrt_Float (Du_Dy);
    begin
       return Float'Max (Q_Raw / 1.0e4, 0.0);
-   exception
-      when others =>
-         return 0.0;
-   end Compute_DKR_Heat_Flux;
+end Compute_DKR_Heat_Flux;
 
    --  Van Driest stagnation-point heat flux (non-catalytic wall)
    --  q_vd = q_fr * beta_nc
@@ -460,10 +449,7 @@ package body StellarOrion_PostProcessing is
       Beta_NC : constant Float := 0.742;
    begin
       return Float'Max (FR_Base * Beta_NC, 0.0);
-   exception
-      when others =>
-         return 0.0;
-   end Compute_VD_Heat_Flux;
+end Compute_VD_Heat_Flux;
 
    --  Chapman stagnation-point heat flux
    --  q_ch = q_fr * chapman_factor
@@ -487,10 +473,7 @@ package body StellarOrion_PostProcessing is
       Chap_Factor : constant Float := 1.045;
    begin
       return Float'Max (FR_Base * Chap_Factor, 0.0);
-   exception
-      when others =>
-         return 0.0;
-   end Compute_Chapman_Heat_Flux;
+end Compute_Chapman_Heat_Flux;
 
    --  Compute DSMC-to-analytical ratios (DSMC mean over the Sutton-Graves
    --  and Fay-Riddell stagnation peaks).
@@ -528,18 +511,7 @@ package body StellarOrion_PostProcessing is
               DSMC_to_FR_Ratio   => R_Fr,
               N_Positive_Elements => 0,
               N_Negative_Elements => 0);
-   exception
-      when others =>
-         return (DSMC_Peak_Wcm2     => 0.0,
-                 DSMC_Mean_Wcm2     => 0.0,
-                 DSMC_Median_Wcm2   => 0.0,
-                 SG_Peak_Wcm2       => 0.0,
-                 FR_Peak_Wcm2       => 0.0,
-                 DSMC_to_SG_Ratio   => 0.0,
-                 DSMC_to_FR_Ratio   => 0.0,
-                 N_Positive_Elements => 0,
-                 N_Negative_Elements => 0);
-   end Compute_Ratios;
+end Compute_Ratios;
 
    -- ===================================================================
    --  2. IRVE-3 Flight Validation
@@ -566,15 +538,7 @@ package body StellarOrion_PostProcessing is
               DSMC_Heat_Load_Jcm2   => DSMC_Load_Jcm2,
               Flight_Heat_Load_Jcm2 => IRVE3_TOTAL_HEAT_LOAD_JCM2,
               Delta_Heat_Load_Pct   => Delta_Load);
-   exception
-      when others =>
-         return (DSMC_Heat_Flux_Wcm2   => 0.0,
-                 Flight_Heat_Flux_Wcm2 => 0.0,
-                 Delta_Heat_Flux_Pct   => 0.0,
-                 DSMC_Heat_Load_Jcm2   => 0.0,
-                 Flight_Heat_Load_Jcm2 => 0.0,
-                 Delta_Heat_Load_Pct   => 0.0);
-   end Compare_To_Flight;
+end Compare_To_Flight;
 
    -- ===================================================================
    --  3. Surface Heating Distribution Analysis
@@ -715,17 +679,40 @@ package body StellarOrion_PostProcessing is
                 N_Positive  => N_Pos,
                 N_Negative  => N_Neg);
       end;
-   exception
-      when others =>
-         return (Mean_Wcm2   => 0.0,
-                 Std_Wcm2    => 0.0,
-                 Median_Wcm2 => 0.0,
-                 Peak_Wcm2   => 0.0,
-                 Min_Wcm2    => 0.0,
-                 N_Elements  => 0,
-                 N_Positive  => 0,
-                 N_Negative  => 0);
-   end Compute_Surf_Stats;
+end Compute_Surf_Stats;
+
+   --  Wetted-area-weighted mean.  The accumulator is clamped only as a
+   --  numerical ceiling far above the Pre-admitted maximum; the physical
+   --  inputs cannot reach it.  Negative arrivals remain visible in the
+   --  Values array but are floored at zero for the heating mean, matching
+   --  the non-negative physical quantity used by the flight comparison.
+   function Area_Weighted_Mean
+     (Values  : Float_Array;
+      Weights : Float_Array;
+      N       : Natural) return Float
+   is
+      Weighted_Sum : Float := 0.0;
+      Weight_Sum   : Float := 0.0;
+   begin
+      for I in 1 .. N loop
+         pragma Loop_Invariant (Weighted_Sum >= 0.0 and then Weighted_Sum <= 1.0e28);
+         pragma Loop_Invariant (Weight_Sum >= 0.0 and then Weight_Sum <= 1.0e7);
+         pragma Loop_Invariant (abs (Values (I)) <= 1.0e12);
+         pragma Loop_Invariant (Weights (I) >= 0.0 and then Weights (I) <= 1.0e3);
+         Weighted_Sum := Float'Min
+           (Weighted_Sum + (if Values (I) > 0.0 then Values (I) else 0.0) * Weights (I),
+            1.0e28);
+         Weight_Sum := Float'Min (Weight_Sum + Weights (I), 1.0e7);
+      end loop;
+      if Weighted_Sum > 0.0 and then Weight_Sum > 0.0 then
+         --  The floor is far below any physical wetted area and makes the
+         --  quotient's overflow bound explicit: 1e28 / 1e-6 = 1e34, well
+         --  inside Float'Last.  It changes no vehicle-scale result.
+         return Weighted_Sum / Float'Max (Weight_Sum, 1.0e-6);
+      else
+         return 0.0;
+      end if;
+end Area_Weighted_Mean;
 
    --  Find the surface element carrying the maximum heat flux.
    --  @test: Test_Find_Peak_Element (unit coverage -- see the body).
@@ -758,12 +745,7 @@ package body StellarOrion_PostProcessing is
       return (Element_ID     => Best_Id,
               Heat_Flux_Wm2  => Best_Flux,
               Heat_Flux_Wcm2 => Best_Flux / 1.0e4);
-   exception
-      when others =>
-         return (Element_ID    => 0,
-                 Heat_Flux_Wm2 => 0.0,
-                 Heat_Flux_Wcm2 => 0.0);
-   end Find_Peak_Element;
+end Find_Peak_Element;
 
    -- ===================================================================
    --  4. DSMC Convergence / Noise Statistics
@@ -891,17 +873,7 @@ package body StellarOrion_PostProcessing is
                 N_Stable        => N_Stable,
                 N_Converged     => N_Conv);
        end;
-    exception
-      when others =>
-         return (Mean_Peak_Wcm2  => 0.0,
-                 Std_Peak_Wcm2   => 0.0,
-                 Min_Peak_Wcm2   => 0.0,
-                 Max_Peak_Wcm2   => 0.0,
-                 CV_Percent      => 0.0,
-                 N_Timesteps     => 0,
-                 N_Stable        => 0,
-                 N_Converged     => 0);
-   end Compute_Convergence_Stats;
+end Compute_Convergence_Stats;
 
    -- ===================================================================
    --  5. Integrated Heat Load Calculation
@@ -968,14 +940,7 @@ package body StellarOrion_PostProcessing is
                 Integration_Time_S => Float (N) * Dt_Sec,
                 N_Steps            => N);
       end;
-   exception
-      when others =>
-         return (Total_Load_Jcm2    => 0.0,
-                 Peak_Flux_Wcm2     => 0.0,
-                 Mean_Flux_Wcm2     => 0.0,
-                 Integration_Time_S => 0.0,
-                 N_Steps            => 0);
-   end Compute_Integrated_Heat_Load;
+end Compute_Integrated_Heat_Load;
 
    -- ===================================================================
    --  Utility: Sutherland's Law
@@ -1039,10 +1004,7 @@ package body StellarOrion_PostProcessing is
       pragma Assert (Denominator > 0.0);
       pragma Assert (Denominator /= 0.0);
       return Numerator / Denominator;
-   exception
-      when others =>
-         return 0.0;
-   end Sutherland_Viscosity;
+end Sutherland_Viscosity;
 
    -- ===================================================================
    --  SPARK-safe square root (Newton's method)
@@ -1113,10 +1075,7 @@ package body StellarOrion_PostProcessing is
       pragma Assert (Estimate <= Float'Max (XC, 1.0));
       pragma Assert (Estimate >= 0.0);
       return Estimate;
-   exception
-      when others =>
-         return 0.0;
-   end Sqrt_Float;
+end Sqrt_Float;
 
    -- ===================================================================
    --  Validation Metrics (Rapisarda Tables 4.9, 4.10)
@@ -1380,19 +1339,7 @@ package body StellarOrion_PostProcessing is
             end;
          end;
       end;
-   exception
-      when others =>
-         return (RMSE              => 0.0,
-                 RMSE_SD_Ratio     => 0.0,
-                 R_Squared         => 0.0,
-                 Mean_Delta        => 0.0,
-                 Qmax_Wcm2         => 0.0,
-                 Delta_Qmax_Pct    => 0.0,
-                 Time_Qmax_S       => 0.0,
-                 Delta_Time_Qmax_Pct => 0.0,
-                 Qload_Jcm2        => 0.0,
-                 Delta_Qload_Pct   => 0.0);
-   end Compute_Validation_Metrics;
+end Compute_Validation_Metrics;
 
    -- ===================================================================
    --  Hollis Scalloping Correction (Section 3.7.2)
@@ -1489,10 +1436,7 @@ package body StellarOrion_PostProcessing is
 
          return Correction;
       end;
-   exception
-      when others =>
-         return 1.0;
-   end Hollis_Scalloping_Correction;
+end Hollis_Scalloping_Correction;
 
    -- ===================================================================
    --  6. Unit Test Suite (SPARK)
@@ -1523,27 +1467,14 @@ package body StellarOrion_PostProcessing is
    --  @test: Test_Pow_F covers Pow_F (Post-saturation assertions).
    --  Timing: WCET O(1) single delegated call; Estimated Processing Time
    --  ~1 us; Space Complexity O(1).
-   procedure Test_Pow_F is
+   function Test_Pow_F return Boolean is
       V1 : constant Float := Pow_F (0.5, 0.5);
       V2 : constant Float := Pow_F (0.1, 0.1);
    begin
       pragma Assert (V1 >= 0.0 and then V1 <= 1.0);
       pragma Assert (V2 >= 0.0 and then V2 <= 1.0);
-   exception
-      when others =>
-         --  Report the failure verbosely before re-raising: the handler
-         --  must not be a bare re-raise (GNAT -gnatwr rejects a handler
-         --  whose only action is `raise`) and must not be silent
-         --  (NO_SAFE_FALLBACK).  SPARK additionally FORBIDS a choice
-         --  parameter in an exception handler
-         --  ("error: choice parameter in handler is not allowed in
-         --   SPARK"), so the exception's own name and message cannot
-         --  be echoed here; the report names the unit under test instead
-         --  and the operator can widen it from the spawned trace.
-         Put_Line ("[VERBOSE_ERROR] Test_Pow_F: "
-                   & "invariant check raised an exception (re-raised)");
-         raise;
-   end Test_Pow_F;
+      return True;
+end Test_Pow_F;
    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Pow_F", Test_Pow_F'Access);
 
    --  Test_Compute_Analytical_Predictions: exercises the parameterless
@@ -1551,27 +1482,14 @@ package body StellarOrion_PostProcessing is
    --  @test: Test_Compute_Analytical_Predictions covers Compute_Analytical_Predictions.
    --  Timing: WCET O(1) single delegated call; Estimated Processing Time
    --  ~1 us; Space Complexity O(1).
-   procedure Test_Compute_Analytical_Predictions is
+   function Test_Compute_Analytical_Predictions return Boolean is
       SG_Peak : Float := 0.0;
       FR_Peak : Float := 0.0;
    begin
       Compute_Analytical_Predictions (SG_Peak, FR_Peak);
       pragma Assert (SG_Peak >= 0.0 and then FR_Peak >= 0.0);
-   exception
-      when others =>
-         --  Report the failure verbosely before re-raising: the handler
-         --  must not be a bare re-raise (GNAT -gnatwr rejects a handler
-         --  whose only action is `raise`) and must not be silent
-         --  (NO_SAFE_FALLBACK).  SPARK additionally FORBIDS a choice
-         --  parameter in an exception handler
-         --  ("error: choice parameter in handler is not allowed in
-         --   SPARK"), so the exception's own name and message cannot
-         --  be echoed here; the report names the unit under test instead
-         --  and the operator can widen it from the spawned trace.
-         Put_Line ("[VERBOSE_ERROR] Test_Compute_Analytical_Predictions: "
-                   & "invariant check raised an exception (re-raised)");
-         raise;
-   end Test_Compute_Analytical_Predictions;
+      return True;
+end Test_Compute_Analytical_Predictions;
    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compute_Analytical_Predictions", Test_Compute_Analytical_Predictions'Access);
 
    --  Test_Compute_DKR_Heat_Flux: Detra-Kemp-Riddell at SIM_WALL_TEMP_K
@@ -1579,75 +1497,36 @@ package body StellarOrion_PostProcessing is
    --  @test: Test_Compute_DKR_Heat_Flux covers Compute_DKR_Heat_Flux.
    --  Timing: WCET O(1) single delegated call; Estimated Processing Time
    --  ~1 us; Space Complexity O(1).
-   procedure Test_Compute_DKR_Heat_Flux is
+   function Test_Compute_DKR_Heat_Flux return Boolean is
       Q_Dkr : constant Float := Compute_DKR_Heat_Flux (1500.0);
    begin
       pragma Assert (Q_Dkr >= 0.0);
-   exception
-      when others =>
-         --  Report the failure verbosely before re-raising: the handler
-         --  must not be a bare re-raise (GNAT -gnatwr rejects a handler
-         --  whose only action is `raise`) and must not be silent
-         --  (NO_SAFE_FALLBACK).  SPARK additionally FORBIDS a choice
-         --  parameter in an exception handler
-         --  ("error: choice parameter in handler is not allowed in
-         --   SPARK"), so the exception's own name and message cannot
-         --  be echoed here; the report names the unit under test instead
-         --  and the operator can widen it from the spawned trace.
-         Put_Line ("[VERBOSE_ERROR] Test_Compute_DKR_Heat_Flux: "
-                   & "invariant check raised an exception (re-raised)");
-         raise;
-   end Test_Compute_DKR_Heat_Flux;
+      return True;
+end Test_Compute_DKR_Heat_Flux;
    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compute_DKR_Heat_Flux", Test_Compute_DKR_Heat_Flux'Access);
 
    --  Test_Compute_VD_Heat_Flux: Van Driest at the same wall temperature.
    --  @test: Test_Compute_VD_Heat_Flux covers Compute_VD_Heat_Flux.
    --  Timing: WCET O(1) single delegated call; Estimated Processing Time
    --  ~1 us; Space Complexity O(1).
-   procedure Test_Compute_VD_Heat_Flux is
+   function Test_Compute_VD_Heat_Flux return Boolean is
       Q_Vd : constant Float := Compute_VD_Heat_Flux (1500.0);
    begin
       pragma Assert (Q_Vd >= 0.0);
-   exception
-      when others =>
-         --  Report the failure verbosely before re-raising: the handler
-         --  must not be a bare re-raise (GNAT -gnatwr rejects a handler
-         --  whose only action is `raise`) and must not be silent
-         --  (NO_SAFE_FALLBACK).  SPARK additionally FORBIDS a choice
-         --  parameter in an exception handler
-         --  ("error: choice parameter in handler is not allowed in
-         --   SPARK"), so the exception's own name and message cannot
-         --  be echoed here; the report names the unit under test instead
-         --  and the operator can widen it from the spawned trace.
-         Put_Line ("[VERBOSE_ERROR] Test_Compute_VD_Heat_Flux: "
-                   & "invariant check raised an exception (re-raised)");
-         raise;
-   end Test_Compute_VD_Heat_Flux;
+      return True;
+end Test_Compute_VD_Heat_Flux;
    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compute_VD_Heat_Flux", Test_Compute_VD_Heat_Flux'Access);
 
    --  Test_Compute_Chapman_Heat_Flux: Chapman at the same wall temperature.
    --  @test: Test_Compute_Chapman_Heat_Flux covers Compute_Chapman_Heat_Flux.
    --  Timing: WCET O(1) single delegated call; Estimated Processing Time
    --  ~1 us; Space Complexity O(1).
-   procedure Test_Compute_Chapman_Heat_Flux is
+   function Test_Compute_Chapman_Heat_Flux return Boolean is
       Q_Ch : constant Float := Compute_Chapman_Heat_Flux (1500.0);
    begin
       pragma Assert (Q_Ch >= 0.0);
-   exception
-      when others =>
-         --  Report the failure verbosely before re-raising: the handler
-         --  must not be a bare re-raise (GNAT -gnatwr rejects a handler
-         --  whose only action is `raise`) and must not be silent
-         --  (NO_SAFE_FALLBACK).  SPARK additionally FORBIDS a choice
-         --  parameter in an exception handler
-         --  ("error: choice parameter in handler is not allowed in
-         --   SPARK"), so the exception's own name and message cannot
-         --  be echoed here; the report names the unit under test instead
-         --  and the operator can widen it from the spawned trace.
-         Put_Line ("[VERBOSE_ERROR] Test_Compute_Chapman_Heat_Flux: "
-                   & "invariant check raised an exception (re-raised)");
-         raise;
-   end Test_Compute_Chapman_Heat_Flux;
+      return True;
+end Test_Compute_Chapman_Heat_Flux;
    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compute_Chapman_Heat_Flux", Test_Compute_Chapman_Heat_Flux'Access);
 
    --  Test_Compute_Ratios: DSMC mean 13.8313 against the Sutton-Graves and
@@ -1655,27 +1534,14 @@ package body StellarOrion_PostProcessing is
    --  @test: Test_Compute_Ratios covers Compute_Ratios.
    --  Timing: WCET O(1) single delegated call; Estimated Processing Time
    --  ~1 us; Space Complexity O(1).
-   procedure Test_Compute_Ratios is
+   function Test_Compute_Ratios return Boolean is
       Rat : constant Comparison_Result :=
         Compute_Ratios (13.8313, 15.2595, 13.8313);
    begin
       pragma Assert (Rat.DSMC_to_SG_Ratio >= 0.0
                      and then Rat.DSMC_to_FR_Ratio >= 0.0);
-   exception
-      when others =>
-         --  Report the failure verbosely before re-raising: the handler
-         --  must not be a bare re-raise (GNAT -gnatwr rejects a handler
-         --  whose only action is `raise`) and must not be silent
-         --  (NO_SAFE_FALLBACK).  SPARK additionally FORBIDS a choice
-         --  parameter in an exception handler
-         --  ("error: choice parameter in handler is not allowed in
-         --   SPARK"), so the exception's own name and message cannot
-         --  be echoed here; the report names the unit under test instead
-         --  and the operator can widen it from the spawned trace.
-         Put_Line ("[VERBOSE_ERROR] Test_Compute_Ratios: "
-                   & "invariant check raised an exception (re-raised)");
-         raise;
-   end Test_Compute_Ratios;
+      return True;
+end Test_Compute_Ratios;
    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compute_Ratios", Test_Compute_Ratios'Access);
 
    --  Test_Compare_To_Flight: DSMC mean 14.361 and load 195.1673 against
@@ -1683,26 +1549,13 @@ package body StellarOrion_PostProcessing is
    --  @test: Test_Compare_To_Flight covers Compare_To_Flight.
    --  Timing: WCET O(1) single delegated call; Estimated Processing Time
    --  ~1 us; Space Complexity O(1).
-   procedure Test_Compare_To_Flight is
+   function Test_Compare_To_Flight return Boolean is
       Val : constant Validation_Result := Compare_To_Flight (14.361, 195.1673);
    begin
       pragma Assert (Val.DSMC_Heat_Flux_Wcm2 >= 0.0
                      and then Val.Flight_Heat_Flux_Wcm2 > 0.0);
-   exception
-      when others =>
-         --  Report the failure verbosely before re-raising: the handler
-         --  must not be a bare re-raise (GNAT -gnatwr rejects a handler
-         --  whose only action is `raise`) and must not be silent
-         --  (NO_SAFE_FALLBACK).  SPARK additionally FORBIDS a choice
-         --  parameter in an exception handler
-         --  ("error: choice parameter in handler is not allowed in
-         --   SPARK"), so the exception's own name and message cannot
-         --  be echoed here; the report names the unit under test instead
-         --  and the operator can widen it from the spawned trace.
-         Put_Line ("[VERBOSE_ERROR] Test_Compare_To_Flight: "
-                   & "invariant check raised an exception (re-raised)");
-         raise;
-   end Test_Compare_To_Flight;
+      return True;
+end Test_Compare_To_Flight;
    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compare_To_Flight", Test_Compare_To_Flight'Access);
 
    --  Test_Compute_Surf_Stats: 12-element surface distribution starting at
@@ -1710,7 +1563,7 @@ package body StellarOrion_PostProcessing is
    --  @test: Test_Compute_Surf_Stats covers Compute_Surf_Stats.
    --  Timing: WCET O(1) single delegated call; Estimated Processing Time
    --  ~1 us; Space Complexity O(1).
-   procedure Test_Compute_Surf_Stats is
+   function Test_Compute_Surf_Stats return Boolean is
       Fluxes : constant Float_Array (1 .. 12) :=
         (1.0e4, 2.0e4, 3.0e4, 4.0e4, 5.0e4, 6.0e4,
          7.0e4, 8.0e4, 9.0e4, 1.0e5, 1.1e5, 1.2e5);
@@ -1719,29 +1572,28 @@ package body StellarOrion_PostProcessing is
       pragma Assert (Stats.Mean_Wcm2 >= 0.0
                      and then Stats.Std_Wcm2 >= 0.0
                      and then Stats.Peak_Wcm2 >= Stats.Min_Wcm2);
-   exception
-      when others =>
-         --  Report the failure verbosely before re-raising: the handler
-         --  must not be a bare re-raise (GNAT -gnatwr rejects a handler
-         --  whose only action is `raise`) and must not be silent
-         --  (NO_SAFE_FALLBACK).  SPARK additionally FORBIDS a choice
-         --  parameter in an exception handler
-         --  ("error: choice parameter in handler is not allowed in
-         --   SPARK"), so the exception's own name and message cannot
-         --  be echoed here; the report names the unit under test instead
-         --  and the operator can widen it from the spawned trace.
-         Put_Line ("[VERBOSE_ERROR] Test_Compute_Surf_Stats: "
-                   & "invariant check raised an exception (re-raised)");
-         raise;
-   end Test_Compute_Surf_Stats;
+      return True;
+end Test_Compute_Surf_Stats;
    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compute_Surf_Stats", Test_Compute_Surf_Stats'Access);
+
+   --  Test_Area_Weighted_Mean: values 100 and 200 with wetted weights 1
+   --  and 3 must produce 175, not the arithmetic mean 150.
+   function Test_Area_Weighted_Mean return Boolean is
+      Values  : constant Float_Array (1 .. 2) := (100.0, 200.0);
+      Weights : constant Float_Array (1 .. 2) := (1.0, 3.0);
+      Mean    : constant Float := Area_Weighted_Mean (Values, Weights, 2);
+   begin
+      pragma Assert (Mean >= 0.0 and then Mean >= 174.9 and then Mean <= 175.1);
+      return True;
+end Test_Area_Weighted_Mean;
+   --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Area_Weighted_Mean", Test_Area_Weighted_Mean'Access);
 
    --  Test_Find_Peak_Element: same 12-element distribution; matching
    --  Nat_Array element ids with First = 1.
    --  @test: Test_Find_Peak_Element covers Find_Peak_Element.
    --  Timing: WCET O(1) single delegated call; Estimated Processing Time
    --  ~1 us; Space Complexity O(1).
-   procedure Test_Find_Peak_Element is
+   function Test_Find_Peak_Element return Boolean is
       Fluxes : constant Float_Array (1 .. 12) :=
         (1.0e4, 2.0e4, 3.0e4, 4.0e4, 5.0e4, 6.0e4,
          7.0e4, 8.0e4, 9.0e4, 1.0e5, 1.1e5, 1.2e5);
@@ -1751,21 +1603,8 @@ package body StellarOrion_PostProcessing is
         Find_Peak_Element (Fluxes, Ids, 12);
    begin
       pragma Assert (Peak.Heat_Flux_Wm2 >= 0.0);
-   exception
-      when others =>
-         --  Report the failure verbosely before re-raising: the handler
-         --  must not be a bare re-raise (GNAT -gnatwr rejects a handler
-         --  whose only action is `raise`) and must not be silent
-         --  (NO_SAFE_FALLBACK).  SPARK additionally FORBIDS a choice
-         --  parameter in an exception handler
-         --  ("error: choice parameter in handler is not allowed in
-         --   SPARK"), so the exception's own name and message cannot
-         --  be echoed here; the report names the unit under test instead
-         --  and the operator can widen it from the spawned trace.
-         Put_Line ("[VERBOSE_ERROR] Test_Find_Peak_Element: "
-                   & "invariant check raised an exception (re-raised)");
-         raise;
-   end Test_Find_Peak_Element;
+      return True;
+end Test_Find_Peak_Element;
    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Find_Peak_Element", Test_Find_Peak_Element'Access);
 
    --  Test_Compute_Convergence_Stats: 12-timestep peak-flux series
@@ -1773,7 +1612,7 @@ package body StellarOrion_PostProcessing is
    --  @test: Test_Compute_Convergence_Stats covers Compute_Convergence_Stats.
    --  Timing: WCET O(1) single delegated call; Estimated Processing Time
    --  ~1 us; Space Complexity O(1).
-   procedure Test_Compute_Convergence_Stats is
+   function Test_Compute_Convergence_Stats return Boolean is
       Peaks : constant Time_Float_Array (1 .. 12) :=
         (12.6375, 13.8313, 14.361, 15.2595, 195.0577, 223.9542,
          12.6375, 13.8313, 14.361, 15.2595, 195.0577, 223.9542);
@@ -1782,21 +1621,8 @@ package body StellarOrion_PostProcessing is
       pragma Assert (Conv.Mean_Peak_Wcm2 >= 0.0
                      and then Conv.Std_Peak_Wcm2 >= 0.0
                      and then Conv.CV_Percent >= 0.0);
-   exception
-      when others =>
-         --  Report the failure verbosely before re-raising: the handler
-         --  must not be a bare re-raise (GNAT -gnatwr rejects a handler
-         --  whose only action is `raise`) and must not be silent
-         --  (NO_SAFE_FALLBACK).  SPARK additionally FORBIDS a choice
-         --  parameter in an exception handler
-         --  ("error: choice parameter in handler is not allowed in
-         --   SPARK"), so the exception's own name and message cannot
-         --  be echoed here; the report names the unit under test instead
-         --  and the operator can widen it from the spawned trace.
-         Put_Line ("[VERBOSE_ERROR] Test_Compute_Convergence_Stats: "
-                   & "invariant check raised an exception (re-raised)");
-         raise;
-   end Test_Compute_Convergence_Stats;
+      return True;
+end Test_Compute_Convergence_Stats;
    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compute_Convergence_Stats", Test_Compute_Convergence_Stats'Access);
 
    --  Test_Compute_Integrated_Heat_Load: 12 steps of 12.0 W/cm^2 with
@@ -1804,7 +1630,7 @@ package body StellarOrion_PostProcessing is
    --  @test: Test_Compute_Integrated_Heat_Load covers Compute_Integrated_Heat_Load.
    --  Timing: WCET O(1) single delegated call; Estimated Processing Time
    --  ~1 us; Space Complexity O(1).
-   procedure Test_Compute_Integrated_Heat_Load is
+   function Test_Compute_Integrated_Heat_Load return Boolean is
       Fluxes : constant Float_Array (1 .. 12) := (others => 12.0);
       Load   : constant Heat_Load_Result :=
         Compute_Integrated_Heat_Load (Fluxes, 12, 1.0);
@@ -1812,21 +1638,8 @@ package body StellarOrion_PostProcessing is
       pragma Assert (Load.Total_Load_Jcm2 >= 0.0
                      and then Load.Peak_Flux_Wcm2 >= 0.0
                      and then Load.Mean_Flux_Wcm2 >= 0.0);
-   exception
-      when others =>
-         --  Report the failure verbosely before re-raising: the handler
-         --  must not be a bare re-raise (GNAT -gnatwr rejects a handler
-         --  whose only action is `raise`) and must not be silent
-         --  (NO_SAFE_FALLBACK).  SPARK additionally FORBIDS a choice
-         --  parameter in an exception handler
-         --  ("error: choice parameter in handler is not allowed in
-         --   SPARK"), so the exception's own name and message cannot
-         --  be echoed here; the report names the unit under test instead
-         --  and the operator can widen it from the spawned trace.
-         Put_Line ("[VERBOSE_ERROR] Test_Compute_Integrated_Heat_Load: "
-                   & "invariant check raised an exception (re-raised)");
-         raise;
-   end Test_Compute_Integrated_Heat_Load;
+      return True;
+end Test_Compute_Integrated_Heat_Load;
    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compute_Integrated_Heat_Load", Test_Compute_Integrated_Heat_Load'Access);
 
    --  Test_Sutherland_Viscosity: SIM_WALL_TEMP_K = 1500.0 K
@@ -1834,25 +1647,12 @@ package body StellarOrion_PostProcessing is
    --  @test: Test_Sutherland_Viscosity covers Sutherland_Viscosity.
    --  Timing: WCET O(1) single delegated call; Estimated Processing Time
    --  ~1 us; Space Complexity O(1).
-   procedure Test_Sutherland_Viscosity is
+   function Test_Sutherland_Viscosity return Boolean is
       Mu : constant Float := Sutherland_Viscosity (1500.0);
    begin
       pragma Assert (Mu > 0.0 and then Mu <= 1.0e-3);
-   exception
-      when others =>
-         --  Report the failure verbosely before re-raising: the handler
-         --  must not be a bare re-raise (GNAT -gnatwr rejects a handler
-         --  whose only action is `raise`) and must not be silent
-         --  (NO_SAFE_FALLBACK).  SPARK additionally FORBIDS a choice
-         --  parameter in an exception handler
-         --  ("error: choice parameter in handler is not allowed in
-         --   SPARK"), so the exception's own name and message cannot
-         --  be echoed here; the report names the unit under test instead
-         --  and the operator can widen it from the spawned trace.
-         Put_Line ("[VERBOSE_ERROR] Test_Sutherland_Viscosity: "
-                   & "invariant check raised an exception (re-raised)");
-         raise;
-   end Test_Sutherland_Viscosity;
+      return True;
+end Test_Sutherland_Viscosity;
    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Sutherland_Viscosity", Test_Sutherland_Viscosity'Access);
 
    --  Test_Sqrt_Float: Newton sqrt at X = 4.0, whose Post gives the
@@ -1861,26 +1661,13 @@ package body StellarOrion_PostProcessing is
    --  @test: Test_Sqrt_Float covers Sqrt_Float.
    --  Timing: WCET O(1) single delegated call; Estimated Processing Time
    --  ~1 us; Space Complexity O(1).
-   procedure Test_Sqrt_Float is
+   function Test_Sqrt_Float return Boolean is
       R4 : constant Float := Sqrt_Float (4.0);
    begin
       pragma Assert (R4 >= 0.0 and then R4 <= 4.0
                      and then R4 > 0.0 and then R4 >= 1.0);
-   exception
-      when others =>
-         --  Report the failure verbosely before re-raising: the handler
-         --  must not be a bare re-raise (GNAT -gnatwr rejects a handler
-         --  whose only action is `raise`) and must not be silent
-         --  (NO_SAFE_FALLBACK).  SPARK additionally FORBIDS a choice
-         --  parameter in an exception handler
-         --  ("error: choice parameter in handler is not allowed in
-         --   SPARK"), so the exception's own name and message cannot
-         --  be echoed here; the report names the unit under test instead
-         --  and the operator can widen it from the spawned trace.
-         Put_Line ("[VERBOSE_ERROR] Test_Sqrt_Float: "
-                   & "invariant check raised an exception (re-raised)");
-         raise;
-   end Test_Sqrt_Float;
+      return True;
+end Test_Sqrt_Float;
    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Sqrt_Float", Test_Sqrt_Float'Access);
 
    --  Test_Compute_Validation_Metrics: five-point model/flight trajectory
@@ -1890,7 +1677,7 @@ package body StellarOrion_PostProcessing is
    --  @test: Test_Compute_Validation_Metrics covers Compute_Validation_Metrics.
    --  Timing: WCET O(1) single delegated call; Estimated Processing Time
    --  ~1 us; Space Complexity O(1).
-   procedure Test_Compute_Validation_Metrics is
+   function Test_Compute_Validation_Metrics return Boolean is
       Model   : constant Time_Float_Array (1 .. 5) :=
         (12.6375, 13.8313, 14.361, 15.2595, 195.0577);
       Flight  : constant Time_Float_Array (1 .. 5) :=
@@ -1903,21 +1690,8 @@ package body StellarOrion_PostProcessing is
                                     195.1673, 223.9542);
    begin
       pragma Assert (VRes.RMSE >= 0.0 and then VRes.R_Squared <= 1.001);
-   exception
-      when others =>
-         --  Report the failure verbosely before re-raising: the handler
-         --  must not be a bare re-raise (GNAT -gnatwr rejects a handler
-         --  whose only action is `raise`) and must not be silent
-         --  (NO_SAFE_FALLBACK).  SPARK additionally FORBIDS a choice
-         --  parameter in an exception handler
-         --  ("error: choice parameter in handler is not allowed in
-         --   SPARK"), so the exception's own name and message cannot
-         --  be echoed here; the report names the unit under test instead
-         --  and the operator can widen it from the spawned trace.
-         Put_Line ("[VERBOSE_ERROR] Test_Compute_Validation_Metrics: "
-                   & "invariant check raised an exception (re-raised)");
-         raise;
-   end Test_Compute_Validation_Metrics;
+      return True;
+end Test_Compute_Validation_Metrics;
    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compute_Validation_Metrics", Test_Compute_Validation_Metrics'Access);
 
    --  Test_Hollis_Scalloping_Correction: 5 mm scallop against the 1.5 m
@@ -1925,25 +1699,12 @@ package body StellarOrion_PostProcessing is
    --  @test: Test_Hollis_Scalloping_Correction covers Hollis_Scalloping_Correction.
    --  Timing: WCET O(1) single delegated call; Estimated Processing Time
    --  ~1 us; Space Complexity O(1).
-   procedure Test_Hollis_Scalloping_Correction is
+   function Test_Hollis_Scalloping_Correction return Boolean is
       Factor : constant Float :=
         Hollis_Scalloping_Correction (0.005, 1.5, 1.614, 2700.0, 1.1e-4);
    begin
       pragma Assert (Factor >= 1.0);
-   exception
-      when others =>
-         --  Report the failure verbosely before re-raising: the handler
-         --  must not be a bare re-raise (GNAT -gnatwr rejects a handler
-         --  whose only action is `raise`) and must not be silent
-         --  (NO_SAFE_FALLBACK).  SPARK additionally FORBIDS a choice
-         --  parameter in an exception handler
-         --  ("error: choice parameter in handler is not allowed in
-         --   SPARK"), so the exception's own name and message cannot
-         --  be echoed here; the report names the unit under test instead
-         --  and the operator can widen it from the spawned trace.
-         Put_Line ("[VERBOSE_ERROR] Test_Hollis_Scalloping_Correction: "
-                   & "invariant check raised an exception (re-raised)");
-         raise;
-   end Test_Hollis_Scalloping_Correction;
+      return True;
+end Test_Hollis_Scalloping_Correction;
    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Hollis_Scalloping_Correction", Test_Hollis_Scalloping_Correction'Access);
 end StellarOrion_PostProcessing;

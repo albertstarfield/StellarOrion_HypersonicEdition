@@ -131,7 +131,7 @@ package StellarOrion_PostProcessing is
    --
    --  @test: Test_Compute_Analytical_Predictions (unit coverage -- see the
    --         Test_Compute_Analytical_Predictions procedure in the body).
-   --  Registry: GNATCOLL.Register_Routine (Suite, "Compute_Analytical_Predictions", Test_Compute_Analytical_Predictions'Access);
+   --  Registry: GNATCOLL.Register_Routine (Suite, "Compute_Analytical_Predictions", Test_Compute_Analytical_Predictions);
    --
    --  Source: Sutton & Graves (1971); Fay & Riddell (1958)
    procedure Compute_Analytical_Predictions
@@ -151,7 +151,7 @@ package StellarOrion_PostProcessing is
    --
    --  Source: Detra, Kemp & Riddell (1959); Rapisarda (2023) Eq 3.83
    --  @test: Test_Compute_DKR_Heat_Flux (unit coverage -- see the body).
-   --  Registry: GNATCOLL.Register_Routine (Suite, "Compute_DKR_Heat_Flux", Test_Compute_DKR_Heat_Flux'Access);
+   --  Registry: GNATCOLL.Register_Routine (Suite, "Compute_DKR_Heat_Flux", Test_Compute_DKR_Heat_Flux);
    function Compute_DKR_Heat_Flux (T : Float) return Float
      --  Bounded band added 2026-10-05: the body divides by T
      --  (Rho_W = Rho_S*T_Stag/T) and feeds T into
@@ -178,7 +178,7 @@ package StellarOrion_PostProcessing is
    --
    --  Source: Van Driest (1959); Rapisarda (2023) Eq 3.84
    --  @test: Test_Compute_VD_Heat_Flux (unit coverage -- see the body).
-   --  Registry: GNATCOLL.Register_Routine (Suite, "Compute_VD_Heat_Flux", Test_Compute_VD_Heat_Flux'Access);
+   --  Registry: GNATCOLL.Register_Routine (Suite, "Compute_VD_Heat_Flux", Test_Compute_VD_Heat_Flux);
    function Compute_VD_Heat_Flux (T : Float) return Float
      --  Bounded band added 2026-10-05: the body divides by T
      --  (Rho_W = Rho_S*T_Stag/T) and feeds T into
@@ -205,7 +205,7 @@ package StellarOrion_PostProcessing is
    --
    --  Source: Chapman (1959); Rapisarda (2023) Eq 3.85
    --  @test: Test_Compute_Chapman_Heat_Flux (unit coverage -- see the body).
-   --  Registry: GNATCOLL.Register_Routine (Suite, "Compute_Chapman_Heat_Flux", Test_Compute_Chapman_Heat_Flux'Access);
+   --  Registry: GNATCOLL.Register_Routine (Suite, "Compute_Chapman_Heat_Flux", Test_Compute_Chapman_Heat_Flux);
    function Compute_Chapman_Heat_Flux (T : Float) return Float
      --  Bounded band added 2026-10-05: the body divides by T
      --  (Rho_W = Rho_S*T_Stag/T) and feeds T into
@@ -228,7 +228,7 @@ package StellarOrion_PostProcessing is
    --
    --  Source: Standard comparison methodology
    --  @test: Test_Compute_Ratios (unit coverage -- see the body).
-   --  Registry: GNATCOLL.Register_Routine (Suite, "Compute_Ratios", Test_Compute_Ratios'Access);
+   --  Registry: GNATCOLL.Register_Routine (Suite, "Compute_Ratios", Test_Compute_Ratios);
    function Compute_Ratios
      (DSMC_Mean_Wcm2 : Float;
       SG_Peak_Wcm2   : Float;
@@ -271,7 +271,7 @@ package StellarOrion_PostProcessing is
    --
    --  Source: NASA TP-2013-4012; Rapisarda Table 4.10
    --  @test: Test_Compare_To_Flight (unit coverage -- see the body).
-   --  Registry: GNATCOLL.Register_Routine (Suite, "Compare_To_Flight", Test_Compare_To_Flight'Access);
+   --  Registry: GNATCOLL.Register_Routine (Suite, "Compare_To_Flight", Test_Compare_To_Flight);
    function Compare_To_Flight
      (DSMC_Mean_Wcm2 : Float;
        DSMC_Load_Jcm2 : Float) return Validation_Result
@@ -318,7 +318,7 @@ package StellarOrion_PostProcessing is
    --
    --  Source: Standard statistical analysis (Bird 1994, Sec 2.3)
    --  @test: Test_Compute_Surf_Stats (unit coverage -- see the body).
-   --  Registry: GNATCOLL.Register_Routine (Suite, "Compute_Surf_Stats", Test_Compute_Surf_Stats'Access);
+   --  Registry: GNATCOLL.Register_Routine (Suite, "Compute_Surf_Stats", Test_Compute_Surf_Stats);
    function Compute_Surf_Stats
      (Heat_Fluxes : Float_Array;
        N           : Natural) return Surf_Stats
@@ -346,6 +346,30 @@ package StellarOrion_PostProcessing is
                    and then Compute_Surf_Stats'Result.Std_Wcm2 >= 0.0
                    and then Compute_Surf_Stats'Result.Peak_Wcm2 >= Compute_Surf_Stats'Result.Min_Wcm2;
 
+   --  Compute the wetted-area-weighted mean of per-element heat flux.
+   --  Unlike an arithmetic element mean, each surface segment contributes
+   --  in proportion to its revolved area 2*pi*R_mid*ds.
+   --  PRE: N > 0, equal array lengths, index origin 1, finite non-negative
+   --  weights, and at least one strictly positive weight.
+   --  POST: result is non-negative.
+   --  @test: Test_Area_Weighted_Mean
+   function Area_Weighted_Mean
+     (Values  : Float_Array;
+      Weights : Float_Array;
+      N       : Natural) return Float
+     with Pre  => N > 0
+                  and then N <= Values'Length
+                  and then N <= Weights'Length
+                  and then Values'First = 1
+                  and then Weights'First = 1
+                  and then N <= Max_Surf_Elements
+                  and then (for all K in 1 .. N =>
+                              abs (Values (K)) <= 1.0e12
+                              and then Weights (K) >= 0.0
+                              and then Weights (K) <= 1.0e3)
+                  and then (for some K in 1 .. N => Weights (K) > 0.0),
+          Post => Area_Weighted_Mean'Result >= 0.0;
+
    --  Find the element with maximum heat flux.
    --
    --  PRE: N > 0, N <= Max_Surf_Elements.
@@ -353,7 +377,7 @@ package StellarOrion_PostProcessing is
    --
    --  Source: Standard max-find
    --  @test: Test_Find_Peak_Element (unit coverage -- see the body).
-   --  Registry: GNATCOLL.Register_Routine (Suite, "Find_Peak_Element", Test_Find_Peak_Element'Access);
+   --  Registry: GNATCOLL.Register_Routine (Suite, "Find_Peak_Element", Test_Find_Peak_Element);
    function Find_Peak_Element
      (Heat_Fluxes : Float_Array;
        Element_Ids : Nat_Array;
@@ -395,7 +419,7 @@ package StellarOrion_PostProcessing is
    --
    --  Source: Bird (1994), DSMC noise theory: CV ~ 1/sqrt(N_particles)
    --  @test: Test_Compute_Convergence_Stats (unit coverage -- see the body).
-   --  Registry: GNATCOLL.Register_Routine (Suite, "Compute_Convergence_Stats", Test_Compute_Convergence_Stats'Access);
+   --  Registry: GNATCOLL.Register_Routine (Suite, "Compute_Convergence_Stats", Test_Compute_Convergence_Stats);
    function Compute_Convergence_Stats
      (Peak_Fluxes : Time_Float_Array;
        N           : Natural) return Conv_Stats
@@ -439,7 +463,7 @@ package StellarOrion_PostProcessing is
    --
    --  Source: Standard numerical integration (trapezoidal rule)
    --  @test: Test_Compute_Integrated_Heat_Load (unit coverage -- see the body).
-   --  Registry: GNATCOLL.Register_Routine (Suite, "Compute_Integrated_Heat_Load", Test_Compute_Integrated_Heat_Load'Access);
+   --  Registry: GNATCOLL.Register_Routine (Suite, "Compute_Integrated_Heat_Load", Test_Compute_Integrated_Heat_Load);
    function Compute_Integrated_Heat_Load
      (Mean_Fluxes_Wcm2 : Float_Array;
        N                : Natural;
@@ -496,7 +520,7 @@ package StellarOrion_PostProcessing is
    --
    --  Source: Sutherland (1893); NASA CEA technical notes
    --  @test: Test_Sutherland_Viscosity (unit coverage -- see the body).
-   --  Registry: GNATCOLL.Register_Routine (Suite, "Sutherland_Viscosity", Test_Sutherland_Viscosity'Access);
+   --  Registry: GNATCOLL.Register_Routine (Suite, "Sutherland_Viscosity", Test_Sutherland_Viscosity);
    function Sutherland_Viscosity (T : Float) return Float
      --  PRE floor raised from T > 0.0 to T >= 1.0 (2026-10-06): as T -> 0+
      --  mu = mu_ref*(T/T_ref)^1.5*(T_ref+S)/(T+S) -> 0 and the product
@@ -536,7 +560,7 @@ package StellarOrion_PostProcessing is
    --
    --  [Citation: Newton 1671; Burden & Faires, Numerical Analysis, Sec 2.1]
    --  @test: Test_Sqrt_Float (unit coverage -- see the body).
-   --  Registry: GNATCOLL.Register_Routine (Suite, "Sqrt_Float", Test_Sqrt_Float'Access);
+   --  Registry: GNATCOLL.Register_Routine (Suite, "Sqrt_Float", Test_Sqrt_Float);
    function Sqrt_Float (X : Float) return Float
      with Pre  => X >= 0.0,
           Post => Sqrt_Float'Result >= 0.0
@@ -698,7 +722,7 @@ package StellarOrion_PostProcessing is
    --  Source: Hollis (2016), NASA/TM-2016-219072
    --          Rapisarda (2023) Section 3.7.2, Equations 3.105-3.107
    --  @test: Test_Hollis_Scalloping_Correction (unit coverage -- see the body).
-   --  Registry: GNATCOLL.Register_Routine (Suite, "Hollis_Scalloping_Correction", Test_Hollis_Scalloping_Correction'Access);
+   --  Registry: GNATCOLL.Register_Routine (Suite, "Hollis_Scalloping_Correction", Test_Hollis_Scalloping_Correction);
    function Hollis_Scalloping_Correction
       (Scallop_Depth_M : Float;
        Rinflated_M     : Float;
@@ -750,93 +774,100 @@ package StellarOrion_PostProcessing is
     --  Exercise Pow_F on a known fractional exponent and on its X <= 0.0
     --  short-circuit branch.
     --  @test: Test_Pow_F
-    procedure Test_Pow_F
+    function Test_Pow_F return Boolean
       with Pre => True, Post => True;
-    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Pow_F", Test_Pow_F'Access);
+    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Pow_F", Test_Pow_F);
 
     --  Exercise Compute_Analytical_Predictions at the SIM_* operating point.
     --  @test: Test_Compute_Analytical_Predictions
-    procedure Test_Compute_Analytical_Predictions
+    function Test_Compute_Analytical_Predictions return Boolean
       with Pre => True, Post => True;
-    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compute_Analytical_Predictions", Test_Compute_Analytical_Predictions'Access);
+    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compute_Analytical_Predictions", Test_Compute_Analytical_Predictions);
 
     --  Exercise Compute_DKR_Heat_Flux at SIM_WALL_TEMP_K.
     --  @test: Test_Compute_DKR_Heat_Flux
-    procedure Test_Compute_DKR_Heat_Flux
+    function Test_Compute_DKR_Heat_Flux return Boolean
       with Pre => True, Post => True;
-    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compute_DKR_Heat_Flux", Test_Compute_DKR_Heat_Flux'Access);
+    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compute_DKR_Heat_Flux", Test_Compute_DKR_Heat_Flux);
 
     --  Exercise Compute_VD_Heat_Flux at SIM_WALL_TEMP_K.
     --  @test: Test_Compute_VD_Heat_Flux
-    procedure Test_Compute_VD_Heat_Flux
+    function Test_Compute_VD_Heat_Flux return Boolean
       with Pre => True, Post => True;
-    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compute_VD_Heat_Flux", Test_Compute_VD_Heat_Flux'Access);
+    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compute_VD_Heat_Flux", Test_Compute_VD_Heat_Flux);
 
     --  Exercise Compute_Chapman_Heat_Flux at SIM_WALL_TEMP_K.
     --  @test: Test_Compute_Chapman_Heat_Flux
-    procedure Test_Compute_Chapman_Heat_Flux
+    function Test_Compute_Chapman_Heat_Flux return Boolean
       with Pre => True, Post => True;
-    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compute_Chapman_Heat_Flux", Test_Compute_Chapman_Heat_Flux'Access);
+    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compute_Chapman_Heat_Flux", Test_Compute_Chapman_Heat_Flux);
 
     --  Exercise Compute_Ratios with a normal and a zero-mean input.
     --  @test: Test_Compute_Ratios
-    procedure Test_Compute_Ratios
+    function Test_Compute_Ratios return Boolean
       with Pre => True, Post => True;
-    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compute_Ratios", Test_Compute_Ratios'Access);
+    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compute_Ratios", Test_Compute_Ratios);
 
     --  Exercise Compare_To_Flight against the IRVE-3 reference constants.
     --  @test: Test_Compare_To_Flight
-    procedure Test_Compare_To_Flight
+    function Test_Compare_To_Flight return Boolean
       with Pre => True, Post => True;
-    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compare_To_Flight", Test_Compare_To_Flight'Access);
+    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compare_To_Flight", Test_Compare_To_Flight);
 
     --  Exercise Compute_Surf_Stats on a four-element ramp.
     --  @test: Test_Compute_Surf_Stats
-    procedure Test_Compute_Surf_Stats
+    function Test_Compute_Surf_Stats return Boolean
       with Pre => True, Post => True;
-    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compute_Surf_Stats", Test_Compute_Surf_Stats'Access);
+    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compute_Surf_Stats", Test_Compute_Surf_Stats);
 
-    --  Exercise Find_Peak_Element on a three-element ramp.
-    --  @test: Test_Find_Peak_Element
-    procedure Test_Find_Peak_Element
+    --  Exercise Area_Weighted_Mean on a two-element distribution whose
+    --  arithmetic mean (150) differs from the wetted-area mean (175).
+    --  @test: Test_Area_Weighted_Mean
+    function Test_Area_Weighted_Mean return Boolean
       with Pre => True, Post => True;
-    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Find_Peak_Element", Test_Find_Peak_Element'Access);
+    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Area_Weighted_Mean", Test_Area_Weighted_Mean);
+
+   --  Exercise Find_Peak_Element on a three-element ramp.
+    --  @test: Test_Find_Peak_Element
+    function Test_Find_Peak_Element return Boolean
+      with Pre => True, Post => True;
+    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Find_Peak_Element", Test_Find_Peak_Element);
 
     --  Exercise Compute_Convergence_Stats on a constant time series.
     --  @test: Test_Compute_Convergence_Stats
-    procedure Test_Compute_Convergence_Stats
+    function Test_Compute_Convergence_Stats return Boolean
       with Pre => True, Post => True;
-    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compute_Convergence_Stats", Test_Compute_Convergence_Stats'Access);
+    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compute_Convergence_Stats", Test_Compute_Convergence_Stats);
 
     --  Exercise Compute_Integrated_Heat_Load on a constant flux series.
     --  @test: Test_Compute_Integrated_Heat_Load
-    procedure Test_Compute_Integrated_Heat_Load
+    function Test_Compute_Integrated_Heat_Load return Boolean
       with Pre => True, Post => True;
-    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compute_Integrated_Heat_Load", Test_Compute_Integrated_Heat_Load'Access);
+    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compute_Integrated_Heat_Load", Test_Compute_Integrated_Heat_Load);
 
     --  Exercise Sutherland_Viscosity at the wall and at a cold-wall value.
     --  @test: Test_Sutherland_Viscosity
-    procedure Test_Sutherland_Viscosity
+    function Test_Sutherland_Viscosity return Boolean
       with Pre => True, Post => True;
-    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Sutherland_Viscosity", Test_Sutherland_Viscosity'Access);
+    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Sutherland_Viscosity", Test_Sutherland_Viscosity);
 
     --  Exercise Sqrt_Float on a perfect square, a sub-unity value and zero.
     --  @test: Test_Sqrt_Float
-    procedure Test_Sqrt_Float
+    function Test_Sqrt_Float return Boolean
       with Pre => True, Post => True;
-    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Sqrt_Float", Test_Sqrt_Float'Access);
+    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Sqrt_Float", Test_Sqrt_Float);
 
     --  Exercise Compute_Validation_Metrics on a synthetic model/flight pair.
     --  @test: Test_Compute_Validation_Metrics
-    procedure Test_Compute_Validation_Metrics
+    function Test_Compute_Validation_Metrics return Boolean
       with Pre => True, Post => True;
-    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compute_Validation_Metrics", Test_Compute_Validation_Metrics'Access);
+    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Compute_Validation_Metrics", Test_Compute_Validation_Metrics);
 
     --  Exercise Hollis_Scalloping_Correction at two scallop depths and at
     --  zero depth.
     --  @test: Test_Hollis_Scalloping_Correction
-    procedure Test_Hollis_Scalloping_Correction
+    function Test_Hollis_Scalloping_Correction return Boolean
       with Pre => True, Post => True;
-    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Hollis_Scalloping_Correction", Test_Hollis_Scalloping_Correction'Access);
+    --  Registry: GNATCOLL.Register_Routine (Suite, "Test_Hollis_Scalloping_Correction", Test_Hollis_Scalloping_Correction);
 
 end StellarOrion_PostProcessing;

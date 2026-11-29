@@ -102,23 +102,25 @@ import json
 import os
 import sys
 from pathlib import Path
+from typing import Any, cast
 
 import matplotlib
 
 matplotlib.use("Agg")
 
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-from matplotlib import colors as mcolors  # noqa: E402
-from matplotlib import ticker as mticker  # noqa: E402
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib import colors as mcolors
+from matplotlib import ticker as mticker
 
 FIG_DIR = Path(__file__).resolve().parent
-REPO_ROOT = FIG_DIR.parent.parent.parent.parent
+REPO_ROOT = FIG_DIR.parents[2]
 ARTIFACT = REPO_ROOT / "stellarorion_program_proc/src/python/hiad_optimization_results.json"
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import fig_metrics as fm  # noqa: E402  sibling module, text measurement
-import print_fit as pf  # noqa: E402  sibling module, print geometry
+import fig_metrics as fm
+import print_fit as pf
+from ga_math import cumulative_min
 
 PRINT_W_IN = pf.TEXT_W_IN
 MIN_PRINTED_PT = 8.0
@@ -229,7 +231,6 @@ def load_campaign() -> dict:
                 f"artifact={actual!r} thesis={expected!r}")
     return data
 
-
 def accepted_designs(history: list[dict]) -> list[dict]:
     """Return the recorded generations whose best design actually changed.
 
@@ -293,9 +294,7 @@ def _overlaps(box_a, box_b, pad: float) -> bool:
     """
     if box_a.x1 + pad <= box_b.x0 or box_b.x1 + pad <= box_a.x0:
         return False
-    if box_a.y1 + pad <= box_b.y0 or box_b.y1 + pad <= box_a.y0:
-        return False
-    return True
+    return not (box_a.y1 + pad <= box_b.y0 or box_b.y1 + pad <= box_a.y0)
 
 
 def place_point_labels(ax, fig, points, texts, fontsize, color,
@@ -365,8 +364,8 @@ def place_point_labels(ax, fig, points, texts, fontsize, color,
         ax.annotate(
             "", xy=(x, y), xycoords="data", xytext=(dx, dy),
             textcoords="offset points", zorder=6, annotation_clip=False,
-            arrowprops=dict(arrowstyle="-", color=color, lw=0.6,
-                            shrinkA=0.5, shrinkB=2.5))
+            arrowprops={"arrowstyle": "-", "color": color, "lw": 0.6,
+                        "shrinkA": 0.5, "shrinkB": 2.5})
         placed.append(chosen.get_window_extent(renderer=fig.canvas.get_renderer()))
         artists.append(chosen)
     return artists
@@ -407,11 +406,7 @@ def build_convergence(data: dict) -> plt.Figure:
     history = data["history"]
     generations = [int(row["iteration"]) for row in history]
     costs = [float(row["cost"]) for row in history]
-    recorded: list[float] = []
-    for value in costs:
-        recorded.append(value if not recorded else min(recorded[-1], value))
-    if any(b > a + 1e-12 for a, b in zip(recorded, recorded[1:])):
-        raise RuntimeError("recorded best cost is not non-increasing")
+    recorded = cumulative_min(costs)
 
     baseline = float(data["default"]["cost"])
     optimum = float(data["optimized"]["cost"])
@@ -424,7 +419,7 @@ def build_convergence(data: dict) -> plt.Figure:
                     if recorded[i] < recorded[i - 1] - 1e-12]
 
     fig = plt.figure(figsize=(PRINT_W_IN, CONV_HEIGHT_IN))
-    ax = fig.add_axes([0.155, 0.150, 0.820, 0.735])
+    ax = fig.add_axes((0.155, 0.150, 0.820, 0.735))
     style_axes(ax)
 
     ax.step(generations, recorded, where="post", lw=1.9, color=CB[0],
@@ -517,7 +512,6 @@ def build_trajectory(data: dict) -> plt.Figure:
     rt = [float(row["r_tor"]) for row in accepted]
     cone = [float(row["half_cone_deg"]) for row in accepted]
     rt_spread = max(rt) - min(rt)
-    rt_value = float(opt["r_tor"])
 
     fig = plt.figure(figsize=(PRINT_W_IN, TRAJ_HEIGHT_IN))
 
@@ -528,7 +522,7 @@ def build_trajectory(data: dict) -> plt.Figure:
     # in the angle. A wide panel gives those five designs as much room as the
     # printed width allows, and the wide empty region under the path is where
     # the note and the key go.
-    ax = fig.add_axes([0.115, 0.560, 0.800, 0.320])
+    ax = fig.add_axes((0.115, 0.560, 0.800, 0.320))
     ax.set_title("Generation-best design path\nin the ($X_1$, $X_3$) plane",
                  fontsize=TITLE_PT, pad=6)
     ax.plot(x1, cone, lw=2.0, color=PATH_GREY, zorder=2, solid_capstyle="round")
@@ -568,7 +562,7 @@ def build_trajectory(data: dict) -> plt.Figure:
                clip_on=False)
     ax.text(0.962, 0.955, "IRVE-3 baseline (off scale)", transform=ax.transAxes,
             ha="right", va="center", fontsize=NOTE_PT, color=CB[2], zorder=7,
-            bbox=dict(facecolor="white", edgecolor="none", pad=1.0))
+            bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.0})
 
 
     handles = [
@@ -599,7 +593,7 @@ def build_trajectory(data: dict) -> plt.Figure:
                     xycoords="data", xytext=offset, textcoords="offset points",
                     ha="left", va=("top" if offset[1] < 0 else "bottom"),
                     fontsize=POINT_PT, color=INK, zorder=10,
-                    bbox=dict(facecolor="white", edgecolor="none", pad=0.9))
+                    bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.9})
 
     #  WHY: 0.44 rather than 0.62, because the generation-6 label sits at the
     #  top right of the panel and the note box overlapped it at 0.62.
@@ -617,12 +611,12 @@ def build_trajectory(data: dict) -> plt.Figure:
     # line instead of being rotated into the panel beside it. The label sits
     # ABOVE the bar, between the bar and the panel (a) x axis label, because
     # the bar's own tick labels are already printed below it.
-    cax = fig.add_axes([0.315, 0.426, 0.400, 0.019])
+    cax = fig.add_axes((0.315, 0.426, 0.400, 0.019))
     scatter = ax.collections[0]
     bar = fig.colorbar(scatter, cax=cax, orientation="horizontal")
     bar.set_ticks(list(range(0, n_generations, 10)) + [n_generations - 1])
     bar.ax.tick_params(labelsize=POINT_PT, pad=1)
-    bar.outline.set_linewidth(0.6)
+    cast(Any, bar.outline).set_linewidth(0.6)
     fig.text(0.515, 0.460,
              f"generation (of {n_generations} recorded; only {len(accepted)} "
              f"changed the design)",
@@ -632,14 +626,14 @@ def build_trajectory(data: dict) -> plt.Figure:
     # The bar rows are named with mathtext, so their labels sit at
     # SCRIPT_SAFE_PT and are wrapped onto two lines to keep the widest one
     # inside the printed width.
-    axb = fig.add_axes([0.360, 0.105, 0.555, 0.235])
+    axb = fig.add_axes((0.360, 0.105, 0.555, 0.235))
     axb.set_title("Change from the IRVE-3 baseline", fontsize=TITLE_PT, pad=7)
     variables = [
-        ("$X_1$ body radius\n$D/2$ (m)", float(base["R_N"]), float(opt["R_N"]),
+        ("Body radius (m)", float(base["R_N"]), float(opt["R_N"]),
          "m", 4),
-        ("$X_2$ torus radius\n$r_{tor}$ (m)", float(base["r_tor"]),
+        ("Torus radius (m)", float(base["r_tor"]),
          float(opt["r_tor"]), "m", 4),
-        ("$X_3$ half-cone\nangle $\\theta_c$ (deg)", float(base["half_cone_deg"]),
+        ("Half-cone angle (deg)", float(base["half_cone_deg"]),
          float(opt["half_cone_deg"]), "deg", 2),
     ]
     positions = np.arange(len(variables), dtype=float)
