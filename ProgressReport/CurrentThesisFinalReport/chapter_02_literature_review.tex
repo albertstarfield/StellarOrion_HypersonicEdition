@@ -892,20 +892,7 @@ The $N-1$ particle degrees of freedom are utilized across the Liouville equation
 
 \subsection{The H-Theorem and Equilibrium Distribution}
 
-Boltzmann's $H$-theorem states that the quantity $H(t) = \int f \ln f \, d\mathbf{v}$ is non-increasing in time ($dH/dt \leq 0$), reaching a minimum at thermodynamic equilibrium. The equilibrium distribution is the Maxwell--Boltzmann distribution:
-
-\begin{equation}
-    f_{\text{eq}} = n \left( \frac{m}{2\pi k_B T} \right)^{3/2} \exp\left( -\frac{m|\mathbf{v} - \mathbf{u}|^2}{2 k_B T} \right)
-    \label{eq:maxwell_boltzmann}
-\end{equation}
-
-\noindent where $n$ is the number density, $\mathbf{u}$ is the bulk velocity, $T$ is the temperature, and $k_B$ is the Boltzmann constant. Macroscopic quantities are recovered as moments of $f$:
-
-\begin{align}
-    n &= \int f \, d\mathbf{v} \label{eq:moment_density} \\
-    n\mathbf{u} &= \int \mathbf{v} f \, d\mathbf{v} \label{eq:moment_momentum} \\
-    \frac{3}{2} n k_B T &= \int \frac{1}{2} m |\mathbf{v} - \mathbf{u}|^2 f \, d\mathbf{v} \label{eq:moment_energy}
-\end{align}
+The Boltzmann $H$-theorem makes the collision term a relaxation process: $H(t)=\int f\ln f\,d\mathbf{v}$ never increases, and reaches its minimum at the Maxwell--Boltzmann equilibrium distribution. Macroscopic density, momentum and temperature are the first three moments of $f$. The full distribution, its moments and the Chapman--Enskog expansion that recovers the Navier--Stokes limit are derived in Appendix~E (the moment operation, Maxwellian distribution and Chapman--Enskog expansion)); Chapter~2 retains only these consequences and does not repeat the derivation.
 
 \subsection{Chapman--Enskog Expansion: From Boltzmann to Navier--Stokes}
 
