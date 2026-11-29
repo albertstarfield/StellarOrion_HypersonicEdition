@@ -215,14 +215,8 @@ Launch configuration of the HIAD system, showing the stowed constraint. Reproduc
 
 \section{DSMC Simulation Framework}
 
-\subsection{Governing Equations: The Boltzmann Equation}
-Unlike continuum CFD methods that solve the Reynolds-Averaged Navier--Stokes (RANS) equations, this study employs the Direct Simulation Monte Carlo (DSMC) method, which solves the Boltzmann equation for rarefied gas dynamics~\cite{bird1994molecular}. The Boltzmann equation describes the evolution of the molecular velocity distribution function $f(\mathbf{r}, \mathbf{v}, t)$:
-
-\begin{equation}
-    \frac{\partial f}{\partial t} + \mathbf{v} \cdot \nabla_{\mathbf{r}} f + \frac{\mathbf{F}}{m} \cdot \nabla_{\mathbf{v}} f = \left(\frac{\partial f}{\partial t}\right)_{coll}
-\end{equation}
-
-The terms $\mathbf{F}$, $m$, and so forth denote external forces per molecule and molecular mass, while the right-hand side represents the Boltzmann collision integral. DSMC offers a stochastic approach to solving this equation by tracking representative particles through advection and collisions.
+\subsection{Solver Basis: DSMC}
+Unlike continuum CFD methods that solve the Reynolds-Averaged Navier--Stokes (RANS) equations, this study employs the Direct Simulation Monte Carlo (DSMC) method, which solves the Boltzmann equation for rarefied gas dynamics~\cite{bird1994molecular}. The governing equation, its collision integral and the molecular-kinetic assumptions are stated in Chapter~2 and derived in Appendix~E (Eq.~\eqref{eq:boltzmann}); they are not repeated here. This section gives only the solver procedure: DSMC treats the equation stochastically by tracking particles in advection, collision and sampling steps.
 
 \subsection{Knudsen Number and Flow Regime}
 The Knudsen number compares the mean free path with a characteristic length; the defining relations are given in Chapter~\ref{chap:literature} and derived in Appendix~\ref{app:governing_derivations}, and are not repeated here. In those relations $d$ is the molecular diameter and $n$ is the number density. At the $51.8$\,km condition used throughout this thesis, $\rho_\infty = 7.851\times10^{-4}$\,kg\,m$^{-3}$ gives $n = \rho_\infty/m_{\mathrm{air}} = 1.632\times10^{22}$\,m$^{-3}$, so with $d = 3.7\times10^{-10}$\,m Eq.~\eqref{eq:app_mfp} gives $\lambda = 1.007\times10^{-4}$\,m and, for the $3.0$\,m aeroshell diameter, $Kn = 3.36\times10^{-5}$. That is three orders of magnitude below the $0.01$ threshold, so the $51.8$\,km run condition is a continuum condition; for this vehicle the transitional band $0.01 < Kn < 1$ is reached only near $90$\,km, where the density has fallen to about $2.6\times10^{-6}$\,kg\,m$^{-3}$. The DSMC runs of this thesis are used as the high-fidelity reference for the surface flux and the shock-layer structure rather than because the continuum description fails at the run condition, and it is in the rarefied band that DSMC becomes unavoidable~\cite{bird1994molecular,tsien1946}. Appendix~\ref{app:governing_derivations} derives both relations from the Boltzmann equation.
