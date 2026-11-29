@@ -336,8 +336,8 @@ _GA_POPULATION_SIZE = 50
 # keeps only the legacy single-seed double-pass entry points: they use the
 # first predetermined seed, and their JSON provenance says so.  The campaign
 # driver's current GA-only artifact is results/seeded_ga_campaign/ga_only.json;
-# results/seeded_ga_campaign/campaign.json exists only after the full
-# three-elite DSMC campaign completes.
+# campaign.json is refused in --ga-only mode and carries complete=true only
+# when every selected elite has a DSMC verdict.
 # Exact predetermined values: 42, 43, 44, 45, 46, 47, 48, 49, 50, 51.
 _GA_SEEDS: tuple[int, ...] = tuple(range(42, 52))
 _GA_SEED = _GA_SEEDS[0]  # legacy single-seed paths below
@@ -2038,8 +2038,8 @@ def main(argv: "list[str] | None" = None) -> int:
                     "--out results/seeded_ga_campaign/campaign.json. Its "
                     "current GA-only artifact is "
                     "results/seeded_ga_campaign/ga_only.json; campaign.json "
-                    "exists only after the full three-elite DSMC campaign "
-                    "completes."
+                    "is refused in --ga-only mode and carries complete=true "
+                    "only when every selected elite has a DSMC verdict."
                 ),
                 "algorithm": "Genetic Algorithm (SBO)",
                 "surrogate": "Linear RSM (2^3 factorial contrast fit)",
