@@ -457,7 +457,7 @@ The optimization process employs a genetic algorithm (GA) with an initial popula
     % bands were added below the loop: one generation of the genetic algorithm
     % with its four operators and its stopping rule, and the ten-run seeded
     % analytic GA band with post-search DSMC and the clamped correction factor.
-    \BeginAccSupp{method=escape,ActualText={Flowchart of the optimization pipeline in four bands read from top to bottom. Band one: the validation pipeline in twelve numbered stages arranged in two columns, 1 flight parameters, 2 geometry quality assurance, 3 generate HIAD surface, 4 write solver input script, 5 build solver container, 6 run DSMC simulation, then 7 parse surface dumps, 8 compute flight metrics, 9 survivability check, 10 sanity checks, 11 compare with IRVE-3 flight, 12 export fields and plots, with Start and Stop terminals and a connector labelled continues. Band two: the geometry optimization loop with five boxes reading design space with Latin hypercube, genetic algorithm, closed-form cost function J of x, best-of-ten selection and stop on convergence or 200 generations; the subtitle states closed-form cost only, no solver call, DSMC is post-search, with a reject and resample feedback path. Band three: inside the genetic algorithm, one generation, five boxes reading evaluate J of x in closed form, tournament selection with k equals 3, uniform crossover 0.7, Gaussian mutation 0.1 and elitism with best two kept, with a magenta next generation path and stopping rule of 200 generations or no gain of 1e-6 over 20. Band four: ten seeded analytic GA runs with DSMC outside the loops, where seeds 42 through 51 each run the analytic GA with no solver to give ten winners, the single lowest distinct cost is selected and DSMC runs on that one design only before comparison with the IRVE-3 reference, and the correction factor c clamped between 0.5 and 2.0 is applied to the heat-load term with no second GA search.}}%
+    \BeginAccSupp{method=escape,ActualText={Flowchart of the optimization pipeline in four bands read from top to bottom. Band one: the validation pipeline in twelve numbered stages arranged in two columns, 1 flight parameters, 2 geometry quality assurance, 3 generate HIAD surface, 4 write solver input script, 5 build solver container, 6 run DSMC simulation, then 7 parse surface dumps, 8 compute flight metrics, 9 survivability check, 10 sanity checks, 11 compare with IRVE-3 flight, 12 export fields and plots, with Start and Stop terminals and a connector labelled continues. Band two: the geometry optimization loop with five boxes reading design space with Latin hypercube, genetic algorithm, closed-form cost function J of x, best-of-ten selection and stop on convergence or 200 generations; the subtitle states closed-form cost only, no solver call, DSMC is post-search, with a reject and resample feedback path. Band three: inside the genetic algorithm, one generation, five boxes reading evaluate J of x in closed form, tournament selection with k equals 3, uniform crossover 0.7, Gaussian mutation 0.1 and elitism with best two kept, with a magenta next generation path and stopping rule of 200 generations or no gain of 1e-6 over 20. Band four: ten seeded analytic GA runs with DSMC outside the loops, where seeds 42 through 51 each run the analytic GA with no solver to give ten winners, the three lowest distinct costs are selected and DSMC runs on each of the three designs before comparison with the IRVE-3 reference, and the correction factor c clamped between 0.5 and 2.0 is applied to the heat-load term with no second GA search.}}%
 \includegraphics[height=0.72\textheight, keepaspectratio]{figures/fignew_pipeline.png}%
 \EndAccSupp{}
     \caption{Optimization pipeline: twelve validation stages, analytic search, ten-run protocol.}
@@ -588,7 +588,7 @@ The search terminates when the generation cap is reached or when the best cost h
 The search is separated from the check. A low-fidelity closed-form cost is
 evaluated for every candidate and every one of ten predetermined seeds, so no
 solver call occurs inside the search. The high-fidelity SPARTA DSMC chain is
-applied only after the selection, one leg for the single selected design,
+applied only after the selection, one leg for each of the three selected elites,
 to the reference and the optimized geometry. This is the two-fidelity strategy stated in Chapter~1: the
 analytic model searches the whole design space; DSMC checks the finalists.
 
@@ -601,17 +601,18 @@ winners $\mathbf{x}^{(1)},\ldots,\mathbf{x}^{(10)}$; each seed is a repeatable
 draw, so distinct seeds explore distinct basins rather than repeating one
 trajectory.
 
-\textbf{Selection of the single best design.} The ten winners are re-scored with
-the Ada FFI cost, and the one with the lowest $J(\mathbf{x})$ is selected, with
-ties broken by ascending seed and designs agreeing within $10^{-6}$ in every
-coordinate counted once. Comparing the ten runs happens only here, and it yields
-exactly one design, not a set.
+\textbf{Selection of the three elite designs.} The ten winners are re-scored with
+the Ada FFI cost, and the three with the lowest distinct $J(\mathbf{x})$ are
+selected, with ties broken by ascending seed and designs agreeing within
+$10^{-6}$ in every coordinate counted once. Comparing the ten runs happens only
+here, and it yields exactly three distinct designs, not a single winner.
 
-\textbf{Post-search DSMC of the single design.} The selected design is converted
-to a vehicle with Eq.~\eqref{eq:nose_ratio} and re-simulated once with the full
-DSMC chain at 2200 steps. That leg runs \emph{after} the search, never inside it.
-It returns the measured heat load $q_{\mathrm{hybrid}}$, which is compared with
-the IRVE-3 reference as a diagnostic, not a solver-in-the-loop gate.
+\textbf{Post-search DSMC of the three elite designs.} Each selected design is
+converted to a vehicle with Eq.~\eqref{eq:nose_ratio} and re-simulated once with
+the full DSMC chain at 2200 steps. Those legs run \emph{after} the search, never
+inside it. Each returns the measured heat load $q_{\mathrm{hybrid}}$, which is
+compared with the IRVE-3 reference as a diagnostic, not a solver-in-the-loop
+gate.
 
 \textbf{The correction factor.} The factor is a fidelity ratio between the
 high-fidelity solver and the correlation it is supposed to reproduce, bounded
@@ -635,7 +636,7 @@ at most halve or double the heat-load weight. The corrected objective is
     J^{(c)}(\mathbf{x}) = J(\mathbf{x}) + (c-1)\,\frac{Q(\mathbf{x})}{Q_{target}},
     \label{eq:corrected_cost}
 \end{equation}
-applied after the selection to score the single measured design, with no second GA
+applied after the selection to score each measured elite design, with no second GA
 search. The ten-seed campaign JSON is pending completion; Chapter~4 therefore
 reports the recorded 2026-10-21 campaign from its own artifact, not as output of
 the ten-seed protocol.
