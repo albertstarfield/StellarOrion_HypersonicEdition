@@ -330,14 +330,17 @@ class _GateBOKwargs(TypedDict):
 _HEAT_LOAD_WEIGHT_BASE = 1.0
 
 _GA_POPULATION_SIZE = 50
-# 10-run seeded protocol (Rev_Nov27_2026.md:513-523).  The Python FFI wrapper
-# fixes the RNG initiator per run; the Ada/SPARK GA core is unchanged
-# (run_sbo_ga already forwards --seed to Reset(Gen, Integer(Seed))).
+# The ten-seed protocol (Rev_Nov27_2026.md:513-523) is implemented by
+# seeded_ga_campaign.py, which runs one analytic GA pass per seed and writes
+# its full DSMC-elite campaign to the path passed through --out.  This module
+# keeps only the legacy single-seed double-pass entry points: they use the
+# first predetermined seed, and their JSON provenance says so.  The campaign
+# driver's current GA-only artifact is results/seeded_ga_campaign/ga_only.json;
+# results/seeded_ga_campaign/campaign.json exists only after the full
+# three-elite DSMC campaign completes.
 # Exact predetermined values: 42, 43, 44, 45, 46, 47, 48, 49, 50, 51.
 _GA_SEEDS: tuple[int, ...] = tuple(range(42, 52))
-# Legacy single-pass entry points keep the first seed; the protocol's
-# authoritative artifact is results/seeded_ga_campaign/campaign.json.
-_GA_SEED = _GA_SEEDS[0]
+_GA_SEED = _GA_SEEDS[0]  # legacy single-seed paths below
 _GA_MAX_GENERATIONS = 200
 
 _GATE_BO_KWARGS: _GateBOKwargs = {
@@ -1700,10 +1703,9 @@ def main(argv: "list[str] | None" = None) -> int:
         print("  HIAD Geometry Optimizer (Bayesian Optimization)")
         print("  CCD Sampling + Multi-Objective Cost (J) + GP Surrogate + EI")
     else:
-        print("  HIAD Geometry Optimizer (10-run seeded GA protocol)")
-        print("  Predetermined seeds 42..51; analytic GA passes only")
-        print("  Elites -> one post-search DSMC leg each -> IRVE-3 comparison")
-        print("  (Use seeded_ga_campaign.py for the authoritative campaign JSON.)")
+        print("  HIAD Geometry Optimizer (legacy single-seed double-pass GA)")
+        print("  Pass 1 analytic GA; DSMC gate; pass 2 only if the gate fails")
+        print("  (Ten-seed protocol: run seeded_ga_campaign.py separately.)")
     print("  MODEL SPACE: the CCD/GA/BO describe the ANALYTIC SCREENING "
           "MODEL.")
     print("  PHYSICAL SPACE: the vehicle is the 'DSMC+PINN_AUX validation' "
@@ -2027,13 +2029,17 @@ def main(argv: "list[str] | None" = None) -> int:
             }
             if args.optimizer == "bo"
             else {
-                "pipeline": "10-run seeded GA (analytic search) -> elites -> DSMC",
+                "pipeline": "legacy single-seed double-pass GA (this entry point)",
                 "source": (
-                    "10 predetermined distinct seeds (42..51); one analytic "
-                    "GA search per seed; 3 elite designs selected by lowest "
-                    "re-evaluated J(x); DSMC+PINN_AUX runs on the elites only "
-                    "and is compared with the IRVE-3 reference. Authoritative "
-                    "artifact: results/seeded_ga_campaign/campaign.json"
+                    "This entry point runs the legacy double-pass GA with "
+                    "seed 42: pass 1 analytic GA, DSMC gate, and a pass-2 "
+                    "analytic GA only if the gate fails. The ten-seed "
+                    "protocol is a separate driver: seeded_ga_campaign.py "
+                    "--out results/seeded_ga_campaign/campaign.json. Its "
+                    "current GA-only artifact is "
+                    "results/seeded_ga_campaign/ga_only.json; campaign.json "
+                    "exists only after the full three-elite DSMC campaign "
+                    "completes."
                 ),
                 "algorithm": "Genetic Algorithm (SBO)",
                 "surrogate": "Linear RSM (2^3 factorial contrast fit)",
