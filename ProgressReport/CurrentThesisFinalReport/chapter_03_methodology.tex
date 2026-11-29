@@ -34,15 +34,9 @@ TA6 & DSMC converges to Boltzmann equation as $N \to \infty$ & Statistical conve
 The methodology is constructed by sequentially applying theory anchors through a series of mathematical derivations. Each step involves the use of specific equations or methods implemented in the software pipeline.
 
 \paragraph{Step 1: Boltzmann Equation (TA1, TA2, TA4).}
-The Boltzmann transport equation governs the evolution of the molecular velocity distribution function $f(\mathbf{x}, \mathbf{v}, t)$.
-\begin{equation}
-\frac{\partial f}{\partial t} + \mathbf{v} \cdot \nabla_{\mathbf{x}} f + \frac{\mathbf{F}}{m} \cdot \nabla_{\mathbf{v}} f = \left(\frac{\delta f}{\delta t}\right)_{\text{coll}}
-\label{eq:boltzmann_dsmc}
-\end{equation}
-The equilibrium state is defined by the collision integral, conditioned on molecular chaos (anchor TA2), and characterized by Maxwell's distribution (anchor TA4).
-
+The starting point is the Boltzmann transport equation for the molecular velocity distribution function, stated and derived in Chapter~2 and Appendix~E (Eq.~\eqref{eq:boltzmann}). This chapter does not restate it: the procedure below applies it through the DSMC solver.
 \paragraph{Step 2: DSMC Method (TA6).}
-Bird's Direct Simulation Monte Carlo method~\cite{bird1994molecular} provides a stochastic solution to Equation~\eqref{eq:boltzmann_dsmc}. As the number of simulated particles $N \to \infty$, the DSMC solution converges to the exact Boltzmann solution (anchor TA6). The DSMC algorithm proceeds in three steps per time step:
+Bird's Direct Simulation Monte Carlo method~\cite{bird1994molecular} provides a stochastic solution to the Boltzmann equation of Chapter~2. As the number of simulated particles $N \to \infty$, the DSMC solution converges to the exact Boltzmann solution (anchor TA6). The DSMC algorithm proceeds in three steps per time step:
 \begin{enumerate}
     \item \textbf{Advection:} Particles are moved ballistically for $\Delta t$.
 
@@ -55,12 +49,7 @@ Bird's Direct Simulation Monte Carlo method~\cite{bird1994molecular} provides a 
 In the continuum limit ($Kn \to 0$), the Boltzmann equation reduces to the compressible Navier--Stokes equations via the Chapman--Enskog expansion~\cite{chapman1970kinetic}.
 
 \paragraph{Step 4: Sutton--Graves Correlation (A5).}
-For rapid engineering estimates, the stagnation-point heat flux is approximated by~\cite{sutton1971gravesh}:
-\begin{equation}
-\dot{q}_s = k \sqrt{\frac{\rho_\infty}{R_n}} \, V_\infty^3
-\label{eq:sutton_graves_methodology}
-\end{equation}
-where $k$ is a gas-specific constant, $\rho_\infty$ is the freestream density, $R_n$ is the nose radius, and $V_\infty$ is the flight velocity. This correlation is used both for initial thermal loading estimates and as a validation benchmark against DSMC results.
+For rapid engineering estimates, the stagnation-point heat flux uses the Sutton--Graves correlation stated in Chapter~2 (Eq.~\eqref{eq:sutton_graves_lit})~\cite{sutton1971gravesh}; the procedure evaluates it at the design-box nose radius, and the formula is not repeated here. This correlation is used both for initial thermal loading estimates and as a validation benchmark against DSMC results.
 
 % PINN NOTE (2026-11-26): PINN is not part of the reported pipeline; it is recorded only as future work in the conclusion.
 % to produce the optimized body, so all PINN material is removed from this
@@ -458,7 +447,7 @@ Statistical convergence and spatial convergence are different requirements, and 
 \section{Survivability Optimization}
 \label{sec:ga_opt}
 
-The optimization process employs a genetic algorithm (GA) with an initial population that is a Latin hypercube sample of the design box. It excludes central composite screens, response surface data, Gaussian-process surrogates, and Bayesian acquisition methods. Each individual, including the initial population, is evaluated using the closed-form cost function defined by~\eqref{eq:ga_cost}. The high-fidelity DSMC solver is not integrated into the search loop; it is employed only for validating the baseline reference and the elites selected in Sec.~\ref{sec:double_pass_ga}. The entire search from the design box to the accepted geometry is outlined in Figure~\ref{fig:optimization_flowchart}.
+The optimization process employs a genetic algorithm (GA) with an initial population that is a Latin hypercube sample of the design box. It excludes central composite screens, response surface data, Gaussian-process surrogates, and Bayesian acquisition methods. Each individual, including the initial population, is evaluated using the closed-form cost function defined by~\eqref{eq:ga_cost}. The high-fidelity DSMC solver is not integrated into the search loop; it is employed only for validating the baseline reference and the single design selected in Sec.~\ref{sec:double_pass_ga}. The entire search from the design box to the accepted geometry is outlined in Figure~\ref{fig:optimization_flowchart}.
 
 \begin{figure}[htbp]
     \centering
@@ -474,14 +463,14 @@ The optimization process employs a genetic algorithm (GA) with an initial popula
     % bands were added below the loop: one generation of the genetic algorithm
     % with its four operators and its stopping rule, and the ten-run seeded
     % analytic GA band with post-search DSMC and the clamped correction factor.
-    \BeginAccSupp{method=escape,ActualText={Flowchart of the optimization pipeline in four bands read from top to bottom. Band one: the validation pipeline in twelve numbered stages arranged in two columns, 1 flight parameters, 2 geometry quality assurance, 3 generate HIAD surface, 4 write solver input script, 5 build solver container, 6 run DSMC simulation, then 7 parse surface dumps, 8 compute flight metrics, 9 survivability check, 10 sanity checks, 11 compare with IRVE-3 flight, 12 export fields and plots, with Start and Stop terminals and a connector labelled continues. Band two: the geometry optimization loop with five boxes reading design space with Latin hypercube, genetic algorithm, closed-form cost function J of x, elite selection and stop on convergence or 200 generations; the subtitle states closed-form cost only, no solver call, DSMC is post-search, with a reject and resample feedback path. Band three: inside the genetic algorithm, one generation, five boxes reading evaluate J of x in closed form, tournament selection with k equals 3, uniform crossover 0.7, Gaussian mutation 0.1 and elitism with best two kept, with a magenta next generation path and stopping rule of 200 generations or no gain of 1e-6 over 20. Band four: ten seeded analytic GA runs with DSMC outside the loops, where seeds 42 through 51 each run the analytic GA with no solver to give ten winners, the three lowest distinct costs are the elites, DSMC runs on each elite only and is compared with the IRVE-3 reference, and the correction factor c clamped between 0.5 and 2.0 is applied to the heat-load term with no second GA search.}}%
+    \BeginAccSupp{method=escape,ActualText={Flowchart of the optimization pipeline in four bands read from top to bottom. Band one: the validation pipeline in twelve numbered stages arranged in two columns, 1 flight parameters, 2 geometry quality assurance, 3 generate HIAD surface, 4 write solver input script, 5 build solver container, 6 run DSMC simulation, then 7 parse surface dumps, 8 compute flight metrics, 9 survivability check, 10 sanity checks, 11 compare with IRVE-3 flight, 12 export fields and plots, with Start and Stop terminals and a connector labelled continues. Band two: the geometry optimization loop with five boxes reading design space with Latin hypercube, genetic algorithm, closed-form cost function J of x, best-of-ten selection and stop on convergence or 200 generations; the subtitle states closed-form cost only, no solver call, DSMC is post-search, with a reject and resample feedback path. Band three: inside the genetic algorithm, one generation, five boxes reading evaluate J of x in closed form, tournament selection with k equals 3, uniform crossover 0.7, Gaussian mutation 0.1 and elitism with best two kept, with a magenta next generation path and stopping rule of 200 generations or no gain of 1e-6 over 20. Band four: ten seeded analytic GA runs with DSMC outside the loops, where seeds 42 through 51 each run the analytic GA with no solver to give ten winners, the single lowest distinct cost is selected and DSMC runs on that one design only before comparison with the IRVE-3 reference, and the correction factor c clamped between 0.5 and 2.0 is applied to the heat-load term with no second GA search.}}%
 \includegraphics[height=0.72\textheight, keepaspectratio]{figures/fignew_pipeline.png}%
 \EndAccSupp{}
     \caption{Optimization pipeline: twelve validation stages, analytic search, ten-run protocol.}
     \label{fig:optimization_flowchart}
 \end{figure}
 
-Optimization pipeline flowchart: the twelve stages of the validation run, the analytic geometry search (closed-form cost, no solver call), one generation of the genetic algorithm with its four operators and stopping rule, and the ten seeded analytic GA runs whose three lowest-cost distinct winners are the elites. DSMC is drawn only after elite selection, one leg per elite, and the bounded correction factor is applied to the heat-load term with no second search. Stages 9 and 10 are pass/fail gates rather than branch points of the drawn flow, so they are tinted process boxes; their pass/fail consequence is not drawn as a separate edge.
+Optimization pipeline flowchart: the twelve stages of the validation run, the analytic geometry search (closed-form cost, no solver call), one generation of the genetic algorithm with its four operators and stopping rule, and the ten seeded analytic GA runs reduced to the single best winner. DSMC is drawn only after that selection, one leg for the selected design, and the bounded correction factor is applied to the heat-load term with no second search. Stages 9 and 10 are pass/fail gates rather than branch points of the drawn flow, so they are tinted process boxes; their pass/fail consequence is not drawn as a separate edge.
 
 
 \subsection{Design Space and Parameters}
@@ -605,8 +594,8 @@ The search terminates when the generation cap is reached or when the best cost h
 The search is separated from the check. A low-fidelity closed-form cost is
 evaluated for every candidate and every one of ten predetermined seeds, so no
 solver call occurs inside the search. The high-fidelity SPARTA DSMC chain is
-applied only after elite selection, one leg per elite, to the reference and the
-selected geometries. This is the two-fidelity strategy stated in Chapter~1: the
+applied only after the selection, one leg for the single selected design,
+to the reference and the optimized geometry. This is the two-fidelity strategy stated in Chapter~1: the
 analytic model searches the whole design space; DSMC checks the finalists.
 
 \textbf{Seed scheme and analytic runs.} The search uses ten predetermined
@@ -618,16 +607,17 @@ winners $\mathbf{x}^{(1)},\ldots,\mathbf{x}^{(10)}$; each seed is a repeatable
 draw, so distinct seeds explore distinct basins rather than repeating one
 trajectory.
 
-\textbf{Elite selection.} The winners are re-scored with the Ada FFI cost and
-the three with the lowest $J(\mathbf{x})$ are the elites, with ties broken by
-ascending seed and designs agreeing within $10^{-6}$ in every coordinate counted
-once. Elite selection is the only place where the ten runs are compared.
+\textbf{Selection of the single best design.} The ten winners are re-scored with
+the Ada FFI cost, and the one with the lowest $J(\mathbf{x})$ is selected, with
+ties broken by ascending seed and designs agreeing within $10^{-6}$ in every
+coordinate counted once. Comparing the ten runs happens only here, and it yields
+exactly one design, not a set.
 
-\textbf{Post-search DSMC of the elites.} Each elite is converted to a vehicle
-with Eq.~\eqref{eq:nose_ratio} and re-simulated with the full DSMC chain at
-2200 steps. These legs run \emph{after} the search, never inside it. Each leg
-returns the measured heat load $q_{\mathrm{hybrid}}$ and is compared with the
-IRVE-3 reference; the comparison is a diagnostic, not a solver-in-the-loop gate.
+\textbf{Post-search DSMC of the single design.} The selected design is converted
+to a vehicle with Eq.~\eqref{eq:nose_ratio} and re-simulated once with the full
+DSMC chain at 2200 steps. That leg runs \emph{after} the search, never inside it.
+It returns the measured heat load $q_{\mathrm{hybrid}}$, which is compared with
+the IRVE-3 reference as a diagnostic, not a solver-in-the-loop gate.
 
 \textbf{The correction factor.} The factor is a fidelity ratio between the
 high-fidelity solver and the correlation it is supposed to reproduce, bounded
@@ -651,7 +641,7 @@ at most halve or double the heat-load weight. The corrected objective is
     J^{(c)}(\mathbf{x}) = J(\mathbf{x}) + (c-1)\,\frac{Q(\mathbf{x})}{Q_{target}},
     \label{eq:corrected_cost}
 \end{equation}
-applied after elite selection to rank the measured elites, with no second GA
+applied after the selection to score the single measured design, with no second GA
 search. The recorded campaign results are reported in Chapter~4 from their own
 artifact; every value quoted there is read from the regenerated campaign JSON
 rather than carried over from an earlier run.

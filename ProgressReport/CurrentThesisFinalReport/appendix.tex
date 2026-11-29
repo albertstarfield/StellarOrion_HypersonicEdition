@@ -364,7 +364,7 @@ Table~\ref{tab:app_chain} is the map. The left column is the level of descriptio
 \textbf{Level} & \textbf{Description} & \textbf{Operation to the next level} & \textbf{Result} \\
 \midrule
 0 & Postulates & Liouville's theorem on $N$ molecules & $N$-body phase-space density \\
-1 & Kinetic & integration over $N-1$ molecules, molecular chaos & Boltzmann equation, Eq.~\eqref{eq:boltzmann_dsmc} \\
+1 & Kinetic & integration over $N-1$ molecules, molecular chaos & Boltzmann equation, Eq.~\eqref{eq:boltzmann} \\
 2 & Moments & multiply by $m$, $m\mathbf{v}$, $\tfrac12 m v^2$ and integrate & exact conservation laws \\
 3 & Continuum & Reynolds transport theorem, Cauchy's stress theorem & Cauchy momentum and energy equations \\
 4 & Closure & Newtonian and Fourier constitutive laws & compressible Navier--Stokes system \\
@@ -432,7 +432,7 @@ Apply P3: for molecules that are approaching one another, $f_2(z_1,z_2,t) = f_1(
     = \iint \Bigl[f(\mathbf{v}')f(\mathbf{v}_1') - f(\mathbf{v})f(\mathbf{v}_1)\Bigr]\, g\,\sigma(g,\Omega)\,\mathrm{d}\Omega\,\mathrm{d}^3\mathbf{v}_1 ,
     \label{eq:app_boltzmann}
 \end{equation}
-where $f \equiv f_1$, $g = |\mathbf{v}-\mathbf{v}_1|$ is the relative speed, $\sigma$ the differential cross-section, and $(\mathbf{v},\mathbf{v}_1) \mapsto (\mathbf{v}',\mathbf{v}_1')$ is the elastic collision map. Equation~\eqref{eq:app_boltzmann} is Eq.~\eqref{eq:boltzmann_dsmc} of Chapter~\ref{ch:methodology}, written there with the collision term abbreviated as $(\delta f/\delta t)_{\mathrm{coll}}$~\cite{boltzmann1872,cercignani1988}.
+where $f \equiv f_1$, $g = |\mathbf{v}-\mathbf{v}_1|$ is the relative speed, $\sigma$ the differential cross-section, and $(\mathbf{v},\mathbf{v}_1) \mapsto (\mathbf{v}',\mathbf{v}_1')$ is the elastic collision map. Equation~\eqref{eq:app_boltzmann} is Eq.~\eqref{eq:boltzmann} of Chapter~\ref{ch:methodology}, written there with the collision term abbreviated as $(\delta f/\delta t)_{\mathrm{coll}}$~\cite{boltzmann1872,cercignani1988}.
 
 Three properties of the collision term are used repeatedly below and they follow directly from P2. First, the collision map is its own inverse, so the transformation $(\mathbf{v},\mathbf{v}_1)\mapsto(\mathbf{v}',\mathbf{v}_1')$ has unit Jacobian and can be applied to the integral without changing its value. Second, $g' = g$ for an elastic collision. Third, the map conserves the five quantities $1$, $\mathbf{v}$ and $v^2$ in the sense that $\psi + \psi_1 = \psi' + \psi_1'$ for $\psi \in \{m, m\mathbf{v}, \tfrac12 m v^2\}$.
 
@@ -980,8 +980,8 @@ Table~\ref{tab:app_results} lists every equation derived above against the equat
 \toprule
 \textbf{Result} & \textbf{Derived from} & \textbf{Used at} \\
 \midrule
-Continuity, Eq.~\eqref{eq:app_continuity} & zeroth moment of Boltzmann & Eq.~\eqref{eq:boltzmann_dsmc} \\
-Momentum, Eq.~\eqref{eq:app_momentum} & first moment & Eq.~\eqref{eq:boltzmann_dsmc} \\
+Continuity, Eq.~\eqref{eq:app_continuity} & zeroth moment of Boltzmann & Eq.~\eqref{eq:boltzmann} \\
+Momentum, Eq.~\eqref{eq:app_momentum} & first moment & Eq.~\eqref{eq:boltzmann} \\
 Internal energy, Eq.~\eqref{eq:app_internal_energy} & second moment minus mechanical energy & thermal chain \\
 Navier--Stokes, Eq.~\eqref{eq:app_ns} & Cauchy plus Newtonian closure & continuum solvers \\
 Transport coefficients, Eq.~\eqref{eq:app_mu_kappa} & Chapman--Enskog first order & DSMC gas model \\

@@ -212,126 +212,12 @@ This relationship demonstrates that enhancing vehicle bluntness not only increas
 Here is example of the effect of the blunt body~\cite{aerospace9120800BluntBodyTheory}
 
 \section{Thermal Protection Systems (TPS) Technology}
-%\textit{Link with TPS AIAA or Nasa definition of TPS Paper technology about re-entry}
 
-\par
-The Thermal Protection System (TPS) serves as the critical interface between the extreme aerothermal environment and the vehicle's structure, primarily ensuring that the inner structural bondline temperature remains below critical material limits, typically $< 175^\circ$C for aluminum or composite structures, while enduring surface temperatures that can exceed $2000^\circ$C and \cite{TPS-stateofIndustryNASA}.
-\par
-Unlike other subsystems where redundancy can be engineered (e.g., avionics or propulsion), the TPS is often a single point of failure; any breach or significant failure in the thermal barrier typically results in the loss of the vehicle \cite{AndersonHypersonic}.
+The Thermal Protection System (TPS) is the interface between the aerothermal environment and the vehicle structure: it keeps the bondline below roughly $175^\circ$C while the surface may exceed $2000^\circ$C~\cite{TPS-stateofIndustryNASA}. Two families cover the flown systems. Ablative materials (PICA, Avcoat) absorb heat by pyrolysis and blowing and are single-use; reusable insulations (LI-900 tiles, reinforced carbon--carbon) re-radiate with emissivity near $\epsilon \approx 0.9$ and survive repeated flights. Both are rigid, so the aeroshell diameter is bounded by the launch fairing.
 
-TPS systems are classified using various methods to evaluate their heat management capabilities.
+Deployable Hypersonic Inflatable Aerodynamic Decelerators (HIADs) remove that bound. A stack of pressurised toroidal tubes forms a blunt cone whose scalloped skin creates crests and valleys, and the large deployed area lowers the ballistic coefficient $\beta = m/C_d A$ so deceleration happens higher, where heating is lower~\cite{DiNonnoLOFTID}. LOFTID, a 6\,m aeroshell flown on 10 November 2022, demonstrated the concept at a surface temperature above $1400^\circ$C~\cite{DiNonnoLOFTID}.
 
-\begin{enumerate}
-    \item \textbf{Ablative TPS:} these fragments are designed for extreme heating conditions, such as steep re-entry or planetary probes. They manage heat loads through phase change, chemically decomposing to create a char layer and release gases that thicken the boundary layer and block convective heating (blow effect). Examples include PICA (Phenolic Impregnated Carbon Ablator) and Avcoat \cite{TPS-stateofIndustryNASA}.
-
-    \item \textbf{Reusable TPS:} systems such as the Space Shuttle and X-37B use radiative cooling $\dot{q}_{rad} \propto \epsilon T^4$. These components are designed for missions requiring minimal refurbishment and rely on high-emissivity coatings to re-radiate a significant portion of incident heat flux into the atmosphere. They function as insulators to retard heat conduction to the substructure without undergoing phase change.
-\end{enumerate}
-
-Historically, TPS has been synonymous with rigid structures, including tiles, bricks, or monolithic shields. However, the geometric constraints of rigid aeroshells, which are governed by the vehicle's fairing diameter, have necessitated the development of flexible, deployable architectures like HIADs to enable the landing of heavier payloads on Mars \cite{DiNonnoLOFTID}.
-
-\begin{figure}[htbp]
-    \centering
-
-    \begin{minipage}[t]{0.45\textwidth}
-        \centering
-        \BeginAccSupp{method=escape,ActualText={Cut-away schematic of two adjacent rigid thermal protection tiles mounted on a vehicle skin; the right tile is sectioned to expose a lighter densified outer band within the tile body. Each tile carries a reaction-cured glass coating and is bonded to the substrate by a room-temperature vulcanizing adhesive layer over a strain-isolation pad. A filler bar occupies the tile-to-tile gap, and the substrate is labelled Koropon-primed structure.}}%
-\includegraphics[width=0.9\linewidth]{figures/FigureTPSType0.png}%
-\EndAccSupp{}%
-        \vspace{0.3em}
-
-        {\small \textbf{(a)} Rigid ceramic tile TPS (RSI)}
-    \end{minipage}
-    \hfill
-    \begin{minipage}[t]{0.45\textwidth}
-        \centering
-        \BeginAccSupp{method=escape,ActualText={Cut-away of two adjacent metallic sandwich thermal protection panels; each has a flat outer face sheet over an encapsulated insulation layer, and the panels rest on L-shaped attachment stand-off brackets above external stiffened beams. A panel-to-panel seal runs between the face sheets, and fastener access covers sit on the face.}}%
-\includegraphics[width=0.9\linewidth]{figures/FigureTPSType1.png}%
-\EndAccSupp{}%
-        \vspace{0.3em}
-
-        {\small \textbf{(b)} Metallic sandwich-panel TPS}
-    \end{minipage}
-
-    \vspace{0.5em}
-
-    \begin{minipage}[t]{0.45\textwidth}
-        \centering
-        \BeginAccSupp{method=escape,ActualText={Left: labelled cross-section of a nose-cap assembly showing a reinforced carbon-carbon outer shell, Inconel 718 fittings at the top and bottom, an aluminium layer, and Inconel-Dynaflex, LI 2200 and LI internal components. Right: a photograph of a black conical nose cap bearing NASA and United States Air Force insignia.}}%
-\includegraphics[width=0.9\linewidth]{figures/FigureTPSType2.png}%
-\EndAccSupp{}%
-        \vspace{0.3em}
-
-        {\small \textbf{(c)} Reinforced carbon-carbon cap}
-    \end{minipage}
-    \hfill
-    \begin{minipage}[t]{0.45\textwidth}
-        \centering
-        \BeginAccSupp{method=escape,ActualText={Schematic of ablative material response in depth beneath a boundary layer, showing a char layer over a pyrolysis zone and virgin material enclosed by a dashed reacting-region outline, with arrows for incoming and outgoing radiation, convective and conductive flux, and chemical species diffusion, and with pyrolysis gases and reaction products driven out through the surface together with mechanical removal of the surface.}}%
-\includegraphics[width=0.5\linewidth]{figures/FigureTPSType3.png}%
-\EndAccSupp{}%
-        \vspace{0.3em}
-
-        {\small \textbf{(d)} Ablative material response}
-    \end{minipage}
-
-    \caption{Representative thermal protection system constructions and ablative material response.}
-    \label{fig:tps_technology_grid}
-\end{figure}
-
-Representative thermal protection system constructions and ablative material response. Panels (a)--(c) show structural systems of flown vehicles, whereas (d) is a material-response schematic rather than a vehicle structure, so the four panels do not form a single technology ladder. The reusable mechanisms in (a) and (b) and the ablative mechanism in (d) are the two heat-management modes described above; the deployable flexible architectures that motivate this work are treated separately in Fig.~\ref{fig:LoftidMission}.
-
-
-\subsection{Conventional Rigid TPS (Ablative and Re-usable tiles)}
-%% Link with TPS AIAA or Nasa definition of TPS State of the Industry 3 types (removed draft note)
-\par
-In the past, the established standard for atmospheric entry has been rigid TPS, which can be broadly categorized into three architectures based on their functionality and integration with the vehicle structure \cite{TPS-stateofIndustryNASA}.
-
-\subsubsection*{1. Ablative TPS}
-The ablative systems serve as essential components for high-energy planetary entry, exemplified by the Apollo missions. These systems operate by strategically sacrificing materials to manage extreme heat loads. As surface temperatures rise, the polymer matrix undergoes pyrolysis, a thermally endothermic chemical decomposition process that absorbs energy. This process generates a porous char layer that radiates heat away ($\epsilon \approx 0.9$) and releases pyrolysis gases (blowing), which thicken the boundary layer and push the high-temperature shock layer away from the wall.
-\begin{itemize}
-    \item \textbf{Example:} PICA (Phenolic Impregnated Carbon Ablator) used on SpaceX Dragon and NASA's Stardust mission.
-
-    \item \textbf{Limitation:} These are typically single-use items with heavy weight and their rigid construction restricts the vehicle's diameter to that of the entryway.
-\end{itemize}
-
-\subsubsection*{2. Reusable Surface Insulation (RSI)}
-Made famous by the Space Shuttle Orbiter, these systems consist of lightweight ceramic tiles or blankets (e.g., LI-900 silica tiles) designed to survive thousands of degrees without ablating. They rely on extremely low thermal conductivity to insulate the aluminum airframe and high surface emissivity to re-radiate up to 90\% of the incident heat back into space.
-\begin{itemize}
-    \item \textbf{Example:} HRSI (High-Temperature Reusable Surface Insulation) black tiles.
-
-    \item \textbf{Limitation:} They are extremely fragile, labor-intensive to install/maintain, and cannot withstand the heat fluxes associated with high-speed lunar or Martian return trajectories.
-\end{itemize}
-
-\subsubsection*{3. Hot Structures}
-The primary load-bearing structure serves as the thermal protection, utilizing materials such as carbon-carbon (C-C) or ceramic matrix composites (CMCs) for nose caps and wing leading edges where temperatures are highest ($> 1500^\circ$C).
-\begin{itemize}
-    \item \textbf{Example:} The Reinforced Carbon-Carbon (RCC) nose cap of the Space Shuttle.
-\end{itemize}
-
-While these rigid technologies fundamentally constrain the ballistic coefficient ($m/C_d A$) of the vehicle, they require increased drag area ($A$) to accommodate heavier payloads on Mars, necessitating a shift toward flexible, deployable architectures (\cite{DiNonnoLOFTID}).
-
-
-\subsection{Hypersonic Inflatable Aerodynamic Decelerators (HIAD/LOFTID)}
-%\textit{Link with HIAD LOFTID}
-%\par
-To address the diameter constraints of launch vehicle fairings, NASA and commercial partners have engineered deployable aerodynamic decelerators, known as Hypersonic Inflatable Aerodynamic Decelerators (HIADs). Each HIAD is composed of an inflatable structural backbone, in conjunction with a Flexible Thermal Protection System (FTPS) component designated as \cite{DiNonnoLOFTID}.
-
-\subsubsection*{Structural Architecture}
-The structural core of a HIAD typically comprises a stack of pressurized toroidal tubes (tori) made of high-strength braided synthetic fibers (e.g., Kevlar or Vectran). These toroids are strapped together to form a blunt cone shape. Unlike a smooth rigid shell, this construction inherently creates a "scalloped" or wavy surface topology, where the radius of each toroid creates a series of peaks (crests) and valleys. This specific geometry is the focus of the aerodynamic analysis in this thesis, as it introduces complex flow interactions not present on smooth bodies.
-
-\subsubsection*{The LOFTID Mission}
-The technology achieved a significant milestone with the Low-Earth Orbit Flight Test of an Inflatable Decelerator (LOFTID), launched on November 10, 2022. The LOFTID vehicle, a 6-meter diameter aeroshell, demonstrated its ability to withstand the hypersonic heat pulse experienced during re-entry, as evidenced by the$> 1400^\circ$C designation, and successfully decelerate a payload to the velocity \cite{DiNonnoLOFTID}.
-
-LOFTID validated two critical advantages of this technology:
-
-\noindent For the present study the full LOFTID trajectory is not simulated. The analysis begins intentionally at a single post-deployment point, after the aeroshell is fully inflated and the entry flow is established; the deployment sequence, the inflation transient, and the earlier flight phases are outside the scope. The dynamics of that fully deployed configuration are the object of study here, while LOFTID is cited as flight context for the geometry and its heating environment~\cite{DiNonnoLOFTID}.
-
-The two advantages relevant to this configuration are:
-\begin{itemize}
-    \item \textbf{Packaging Efficiency:} the 6-meter aeroshell was packed into a volume significantly smaller than its deployed size, ensuring its fit within the standard Atlas V payload fairing.
-
-    \item \textbf{Ballistic Coefficient Management:} By deploying a large drag area ($A$), the ballistic coefficient ($\beta = m/C_d A$) is drastically reduced. This allows deceleration to occur higher in the atmosphere where density (and thus heating) is lower, a capability essential for landing heavy payloads on the high-elevation surface of Mars.
-\end{itemize}
+For this study the HIAD is treated as rigid and fully deployed: the flexible architecture is context only, and the rigid-versus-flexible comparison is a stated assumption rather than a theorem or a simulated structural coupling. Table~\ref{tab:tps_comparison} records that assumption and its two consequences, the larger drag area and the scalloped surface.
 
 \begin{figure}[H]
     \centering
@@ -342,17 +228,6 @@ The two advantages relevant to this configuration are:
     \label{fig:LoftidMission}
 \end{figure}
 
-\subsection{Comparison of Rigid vs. Flexible Structures}
-\noindent In summary, this study uses the rigid, fully deployed HIAD configuration: the flexible architecture is context only, and the rigid-versus-flexible comparison is a stated assumption, not a theorem or a simulated structural coupling. The transition from conventional rigid aeroshells to flexible inflatable decelerators represents a paradigm shift in entry system design. While rigid TPS relies on a fixed outer mold line (OML) to maintain aerodynamic stability, flexible structures introduce a dynamic coupling between the aerodynamic loads and the structural response \cite{DiNonnoLOFTID}.
-
-The primary distinction lies in the management of the Ballistic Coefficient ($\beta$), as rigid vehicles are constrained by the launch shroud, forcing a high $\beta$, which results in peak heating occurring deep in the atmosphere. In contrast, HIADs decouple the entry diameter from the launch diameter, allowing for a much lower $\beta$. This enables deceleration at higher altitudes, significantly reducing the heat flux requirements.
-
-The IAD introduces complexities that are absent in rigid designs due to the "scalloped" surface of stacked toroids, which generates a rough aerodynamic profile that enhances local heating, and the structural deformation under drag loads can impact the vehicle's stability characteristics.
-
-The present framework therefore treats flexibility as an assumption rather than a computed effect: following the scope stated in Chapter~1, the HIAD is fully deployed and rigid, with a frozen outer mold line and no finite-element structural response. The aerodynamic loads are not coupled to a deforming structure, and no flexibility or inflation-transient simulation is performed. This isolates the effect of surface topology on the flow field; the dynamic coupling described above remains a property of the physical architecture, not a mechanism computed here.
-
-The two architectures are summarised in Table \ref{tab:tps_comparison}; the table records the assumption used here, not a proved comparison theorem.
-
 \begin{table}[H]
     \centering
     \caption{Comparison of Conventional Rigid TPS and Hypersonic Inflatable Aerodynamic Decelerators (HIAD).}
@@ -360,14 +235,15 @@ The two architectures are summarised in Table \ref{tab:tps_comparison}; the tabl
     \begin{tabularx}{\textwidth}{|l|X|X|}
         \hline
         \rowcolor{gray!20} \textbf{Parameter} & \textbf{Rigid Aeroshell (Capsule)} & \textbf{Flexible/Inflatable (HIAD)} \\ \hline
-        \textbf{Launch Constraint} & Diameter limited by launch vehicle fairing (e.g., 4-5 m). & Packable; deployed diameter can exceed fairing size (e.g., $>$ 10 m). \\ \hline
+        \textbf{Launch Constraint} & Diameter limited by launch vehicle fairing (e.g., 4-5 m). & Packable; deployed diameter can exceed fairing size (e.g., $>$ 10 m). \\ 
         \textbf{Surface Geometry} & Smooth, continuous Outer Mold Line (OML). & Scalloped/Wavy surface due to stacked toroids. \\ \hline
         \textbf{Aerodynamic Drag} & Lower drag area ($A$); higher Ballistic Coefficient. & Massive drag area ($A$); lower Ballistic Coefficient. \\ \hline
         \textbf{Thermal Management} & Ablation (phase change) or Re-radiation (tiles). & Flexible insulation layers (FTPS) with gas barriers. \\ \hline
-        \textbf{Structural Response} & Static; shape remains constant under load. & Dynamic; structure deforms/deflects under aerodynamic load (FSI). \\ \hline %FSI (This is not flexible perhaps other part)
+        \textbf{Structural Response} & Static; shape remains constant under load. & Dynamic; structure deforms/deflects under aerodynamic load (FSI). \\ \hline
         \textbf{Mission Profile} & Lunar return, LEO return, small Mars probes. & Heavy-mass Mars landers, engine recovery. \\ \hline
     \end{tabularx}
 \end{table}
+
 \section{Impact of Surface Geometry on Flow Physics}
 %\textit{Topology of Aerodynamics Scalloped physics (Sidenote: Can we compare this with a golf ball theorem then we can derived it from there)}
 %\par
@@ -699,7 +575,7 @@ DSMC models the gas as a system composed of discrete-time particles, where each 
     \item \textbf{Collision Phase:} Within each computational cell, particle pairs are selected for collision. The collision probability is proportional to the relative speed $g$ and the collision cross-section $\sigma$. Post-collision velocities are determined by conservation of momentum and energy.
 \end{enumerate}
 
-\subsection{The Bird Algorithm}
+\subsection{The NTC Algorithm}
 
 The standard DSMC implementation follows Bird's No-Time-Counter (NTC) algorithm:
 
@@ -1004,7 +880,7 @@ The preceding sections review the physical ingredients of the problem separately
 
 The chain begins with the Boltzmann transport equation for the molecular velocity distribution $f(\mathbf{x},\mathbf{v},t)$, which is the fundamental description of a gas outside strict continuum conditions~\cite{bird1994molecular}. Conservation of mass, momentum and energy, molecular chaos (Stosszahlansatz) and the Maxwell--Boltzmann equilibrium distribution together supply the closure of its collision term; these are anchors TA1, TA2 and TA4 in Table~\ref{tab:theory_anchors}. The second layer is Bird's DSMC method~\cite{bird1994molecular}: particles are advanced ballistically, collided with the Variable Soft Sphere model and sampled in cells, so that as the simulated particle count increases the solution converges to the Boltzmann solution (TA6). What this layer delivers to the rest of the framework is a resolved surface heat flux and pressure distribution on the inflated outer mold line.
 
-The third layer is the continuum reduction. Chapman--Enskog expansion of the Boltzmann equation recovers the compressible Navier--Stokes equations as the $Kn \to 0$ limit (TA3)~\cite{chapman1970kinetic}, which provides the conservation-law benchmark against which the particle solution is interpreted. Because the optimiser must evaluate thousands of candidate shapes, the fourth layer replaces the resolved flux with the Sutton--Graves stagnation-point correlation (TA5)~\cite{sutton1971gravesh}, $\dot{q}_s \propto \sqrt{\rho_\infty/R_n}\,V_\infty^3$, with the gas-dependent coefficient fixed at $1.7415\times10^{-4}$ in SI units for the five-species air model used here. This is the closure that makes the search tractable: the correlation supplies a closed-form heat-load estimate at each physical nose radius without a solver call. The fifth layer couples that cost to the five-variable HIAD geometry of Rapisarda's modified IRVE-3 configuration~\cite{rapisarda2023mdao,dillman2015irve3}, where the structural-integration and toroid-radius relations constrain the design box, and ten seeded analytic GA runs (seeds 42--51) search it for survivability before elite selection. The complete chain, with the governing equation and theory anchor of every layer, is shown in Figure~\ref{fig:governing_equations}. In the implementation the split is explicit: the low-fidelity analytic model scores every LHS and GA individual across the design space, while the high-fidelity SPARTA DSMC chain is reserved for final checking and in-depth analysis of the reference and optimized geometries.
+The third layer is the continuum reduction. Chapman--Enskog expansion of the Boltzmann equation recovers the compressible Navier--Stokes equations as the $Kn \to 0$ limit (TA3)~\cite{chapman1970kinetic}, which provides the conservation-law benchmark against which the particle solution is interpreted. Because the optimiser must evaluate thousands of candidate shapes, the fourth layer replaces the resolved flux with the Sutton--Graves stagnation-point correlation (TA5)~\cite{sutton1971gravesh}, $\dot{q}_s \propto \sqrt{\rho_\infty/R_n}\,V_\infty^3$, with the gas-dependent coefficient fixed at $1.7415\times10^{-4}$ in SI units for the five-species air model used here. This is the closure that makes the search tractable: the correlation supplies a closed-form heat-load estimate at each physical nose radius without a solver call. The fifth layer couples that cost to the five-variable HIAD geometry of Rapisarda's modified IRVE-3 configuration~\cite{rapisarda2023mdao,dillman2015irve3}, where the structural-integration and toroid-radius relations constrain the design box, and ten seeded analytic GA runs (seeds 42--51) search it for survivability before selection of the single best design. The complete chain, with the governing equation and theory anchor of every layer, is shown in Figure~\ref{fig:governing_equations}. In the implementation the split is explicit: the low-fidelity analytic model scores every LHS and GA individual across the design space, while the high-fidelity SPARTA DSMC chain is reserved for final checking and in-depth analysis of the reference and optimized geometries.
 
 
 
@@ -1023,7 +899,7 @@ Boltzmann kinetic description & TA1, TA2, TA4 & Distribution function $f$ and it
 DSMC particle solution & TA6 & Resolved surface pressure and heat flux on the OML \\
 Navier--Stokes continuum limit & TA3 & Conservation-law benchmark for $Kn \to 0$ \\
 Sutton--Graves correlation & TA5 & Closed-form $q_s(R_n,V_\infty,\rho_\infty)$ for the cost \\
-Ten seeded analytic GA runs + elite selection & TA1, TA5 with MDO geometry & Survivability cost over the constrained design box \\
+Ten seeded analytic GA runs + best-of-ten selection & TA1, TA5 with MDO geometry & Survivability cost over the constrained design box \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -1048,7 +924,7 @@ The literature review establishes the theoretical foundations across six pillars
 
     \item \textbf{Parametric HIAD Geometry:} The HIAD OML is parameterized by five design variables ($D$, $\theta_c$, $N_t$, $r_{\text{tor}}$, $R_N$) with two governing equations: the structural integration constraint (Eq.~\ref{eq:structural_integration}) and the toroid radius derivation (Eq.~\ref{eq:toroid_radius}). The Rapisarda MDAO framework provides an optimized adaptation of the original IRVE-3 material configuration (Section 2.13).
 
-    \item \textbf{Optimization Theory:} Multidisciplinary design optimization (MDO) combined with ten seeded analytic genetic-algorithm runs and elite selection provides the theoretical framework for navigating the coupled aerodynamic--thermal--structural design space (Section~\ref{sec:optimization_theory}).
+    \item \textbf{Optimization Theory:} Multidisciplinary design optimization (MDO) combined with ten seeded analytic genetic-algorithm runs and best-of-ten selection provides the theoretical framework for navigating the coupled aerodynamic--thermal--structural design space (Section~\ref{sec:optimization_theory}).
 \end{enumerate}
 
 \noindent These foundations justify the methodology adopted in Chapter~3: a parametric HIAD geometry engine based on Rapisarda's modified IRVE-3 configuration, DSMC-based simulation (SPARTA) for the primary flow-field computation, and genetic algorithm optimization for survivability maximization.
