@@ -781,28 +781,8 @@ This section outlines the criteria that ensure the optimization campaign's repro
 The design is transformed into geometry, and the cost of Eq.~\eqref{eq:ga_cost} is evaluated in closed form using Eqs.~\eqref{eq:rmax}--\eqref{eq:cd_law}. The Sutton-Graves correlation is utilized to determine the stagnation heat flux at the physical nose radius, while the flux is calculated over the effective heating time to obtain the total heat load. Ballistic and drag coefficients are derived from the geometry. No internal solver is invoked within the optimization loop. The DSMC solution validates the closed-form correlations against flight data (Chapter~\ref{ch:results}) rather than evaluating individual parameters, allowing for the evaluation of a population of 50 for hundreds of generations at negligible cost.
 
 \subsection{Optimization Configuration}
-The configuration listed in Table~\ref{tab:ga_hparams} represents the setup for the campaign. Each entry consists of a default value within the optimization package, allowing for reproducible execution without the need for modifications.
+The configuration listed in Table~\ref{tab:default_params} represents the setup for the campaign. Each entry consists of a default value within the optimization package, allowing for reproducible execution without the need for modifications.
 
-\begin{table}[H]
-    \centering
-    \caption{Genetic-algorithm configuration of the recorded campaign.}
-    \label{tab:ga_hparams}
-    \begin{tabular}{|l|l|}
-        \hline
-        \textbf{Component} & \textbf{Specification} \\ \hline
-        Search & Simple genetic algorithm (no acquisition function) \\ \hline
-        Design variables & $X_1$, $X_2$, $X_3$, $N_t$, $m$ \\ \hline
-        Initial population & Latin hypercube, one individual per stratum \\ \hline
-        Population size & 50 \\ \hline
-        Generation cap & 200 \\ \hline
-        Selection & Tournament, $k_t = 3$ \\ \hline
-        Crossover & Uniform, $p_c = 0.7$ \\ \hline
-        Mutation & Gaussian, $p_m = 0.1$, $\sigma$ = 10\,\% of range \\ \hline
-        Elitism & 2 individuals \\ \hline
-        Termination & 20 stagnant generations at $\epsilon = 10^{-6}$ \\ \hline
-        Evaluation & Analytic cost, Eq.~\eqref{eq:ga_cost} \\ \hline
-    \end{tabular}
-\end{table}
 
 \subsection{Validation Metrics}
 The analytical results are assessed against the DSMC solution and IRVE-3 flight data using the validation metrics of Table~\ref{tab:validation}; no model-training metrics are reported because the pipeline contains no trained ML model.
