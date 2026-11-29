@@ -39,6 +39,7 @@ with StellarOrion_Types;       use StellarOrion_Types;
 with StellarOrion_Physics;     use StellarOrion_Physics;
 with StellarOrion_Geometry;    use StellarOrion_Geometry;
 with StellarOrion_Environment; use StellarOrion_Environment;
+with StellarOrion_PostProcessing; use StellarOrion_PostProcessing;
 with StellarOrion_Atomic_Parity;
 with StellarOrion_Dual_Watchdog;
 
@@ -249,6 +250,19 @@ begin
              V_Max > 5.47e4 and V_Max < 5.52e4
              and V_Max < Velocity_Range'Last,
              "V = " & Float'Image (V_Max));
+   end;
+
+   -------------------------------------------------------------
+   --  Post-processing: wetted-area-weighted surface heating
+   -------------------------------------------------------------
+   declare
+      Values  : constant Float_Array (1 .. 2) := (100.0, 200.0);
+      Weights : constant Float_Array (1 .. 2) := (1.0, 3.0);
+      Mean    : constant Float := Area_Weighted_Mean (Values, Weights, 2);
+   begin
+      Check ("Area_Weighted_Mean uses wetted area, not element count",
+             Mean >= 0.0 and then abs (Mean - 175.0) < 1.0e-4,
+             "mean = " & Float'Image (Mean));
    end;
 
    -------------------------------------------------------------

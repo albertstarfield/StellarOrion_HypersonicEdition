@@ -47,10 +47,10 @@ import matplotlib
 
 matplotlib.use("Agg")
 
-import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.pyplot as plt
 
 FIG_DIR = Path(__file__).resolve().parent
-REPO_ROOT = FIG_DIR.parent.parent.parent.parent
+REPO_ROOT = FIG_DIR.parents[2]
 RESULTS = REPO_ROOT / "stellarorion_program_proc/results"
 
 RUNS = (

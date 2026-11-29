@@ -29,7 +29,7 @@ The baseline analysis is anchored at the IRVE-3 peak-heating condition of the re
 The itemized state is the reference peak-heating condition and the state at which the Sutton--Graves correlation of Sec.~\ref{sec:validation_irve3} is evaluated. It is not the state recorded by the reference DSMC run itself: that run's own time series (\texttt{results/00\_reference/validation\_timeseries.csv}) records $t = 97$\,s, altitude $52.0692$\,km, $V_{\infty} = 3101.08$\,m/s, $M_{\infty} = 9.4553$, $q_{\infty} = 3655.03$\,Pa and $T_{\infty} = 267.66$\,K, and the total heat load, drag coefficient, final drag and peak deceleration entries of Table~\ref{tab:validation} are that run's values at that recorded state. The two states are reported side by side rather than conflated, because the Sutton--Graves flux scales as $V^3$ and a comparison drawn across them would not be like-for-like.
 
 Using the total-temperature relation of Section~\ref{sec:cfd_framework}, the specified freestream condition gives $T_0 = 5952$\,K.
-However, the 5-species air model (N$_2$, O$_2$, NO, N, O) with VSS collisions captures real-gas effects including vibrational excitation above $\sim$800\,K and dissociation above $\sim$2000\,K, resulting in a lower effective translational temperature~\cite{bird1994molecular}.
+However, the 5-species air model (N$_2$, O$_2$, NO, N, O) with VSS collisions captures real-gas effects including vibrational excitation above $\sim$800\,K and dissociation above $\sim$2000\,K, resulting in a lower effective translational temperature~\cite{bird1994molecular}. The wall is fully diffuse at $T_{wall}=1000$\,K with accommodation coefficient $1.0$, and the gas-phase chemistry has no catalytic surface-recombination model; that non-catalytic default is a plausible source of heating bias and is retained as an explicit limitation rather than silently treated as flight-representative.
 
 \section{Surface Heat Flux Distribution}
 The stagnation-point heat flux is evaluated with the Sutton--Graves correlation of Eq.~\eqref{eq:sutton_graves_lit}, with the Earth-air coefficient $C_{SG} = 1.7415 \times 10^{-4}$ in SI units adopted in Section~\ref{sec:validation_irve3}.
@@ -75,7 +75,7 @@ The field panels of this section are reference-tree renders: they are produced f
     \label{fig:thermal_map}
 \end{figure}
 
-Surface temperature distribution on the smooth-skinned toroid-stack configuration from SPARTA DSMC, shown as an axial--radial meridional slice. The panel is rendered from the step-2200 grid dump of the validation reference run (\texttt{results/00\_reference/grid.2200.out}) at $M_{\infty} = 7.53$, $T_{\infty} = 267.85$\,K and a derived $V_{\infty} \approx 2472$\,m/s, on a grid of 19321 child cells. The authoritative run condition is the one quoted here and not any condition legend printed inside the panel image, which belongs to a superseded campaign. The skin is smooth, so the scalloped grooving quantified in the preceding paragraph is \emph{not} present in this render --- the repository contains no scalloped field map. The panel is produced at the reference-run condition rather than at the $3{,}378$\,m/s trajectory point used for the scalar validation metrics of Table~\ref{tab:validation_full}, and is used as a qualitative field visualisation only.
+Rendered from \texttt{results/00\_reference/grid.2200.out} at $M_\infty=7.53$, $T_\infty=267.85$\,K and $V_\infty\approx2472$\,m/s on 19321 cells, the smooth-skin panel is qualitative only: it contains no scalloped grooving, no scalloped field map exists in the repository, and the render is not the $3378$\,m/s state used for the scalar validation metrics.
 
 
 \section{Pressure and Force Distribution}
@@ -90,7 +90,7 @@ The axial drag force ($f_x$) and transverse force components are determined by t
     \label{fig:pressure_map}
 \end{figure}
 
-Surface pressure distribution on the smooth-skinned toroid-stack configuration, shown as an axial--radial meridional slice in which the elevated-pressure band follows the windward face along the stacked tori. The panel is rendered from the step-2200 grid dump of the validation reference run (\texttt{results/00\_reference/grid.2200.out}) at $M_{\infty} = 7.53$, $T_{\infty} = 267.85$\,K and a derived $V_{\infty} \approx 2472$\,m/s, on a grid of 19321 child cells. The authoritative run condition is the one quoted here and not any condition legend printed inside the panel image, which belongs to a superseded campaign. Because the panel is a meridional cut it cannot show the circumferential periodicity of the toroid stack, so no periodic peak structure is claimed here.
+Rendered from \texttt{results/00\_reference/grid.2200.out} at $M_\infty=7.53$, $T_\infty=267.85$\,K and $V_\infty\approx2472$\,m/s on 19321 cells, this meridional cut cannot show circumferential periodicity, so no periodic peak structure is claimed.
 
 
 \subsection{Drag Coefficient}
@@ -110,7 +110,7 @@ The Mach number field, denoted as~\ref{fig:mach_map}, represents the bow shock s
     \label{fig:mach_map}
 \end{figure}
 
-Mach number field around the smooth-skinned toroid-stack configuration, again a meridional slice of the same toroid-stack geometry as Figure~\ref{fig:thermal_map} rather than a body without tori. The panel is rendered from the step-2200 grid dump of the validation reference run (\texttt{results/00\_reference/grid.2200.out}) at $M_{\infty} = 7.53$, $T_{\infty} = 267.85$\,K and a derived $V_{\infty} \approx 2472$\,m/s, on a grid of 19321 child cells. The authoritative run condition is the one quoted here and not any condition legend printed inside the panel image, which belongs to a superseded campaign. The freestream is near the run Mach number and a low-Mach region of order Mach 4 encloses the forward and aft faces; this region is sub-freestream but \emph{not} subsonic. The wake behind the body is unpopulated and renders as white speckle, so no Mach value is claimed for it.
+Rendered from \texttt{results/00\_reference/grid.2200.out} at $M_\infty=7.53$, $T_\infty=267.85$\,K and $V_\infty\approx2472$\,m/s on 19321 cells, the forward and aft low-Mach region is about Mach~4 (sub-freestream, not subsonic), and the white wake speckle is unpopulated rather than a reported Mach value.
 
 
 \subsection{Velocity Vector Field}
@@ -125,7 +125,7 @@ The velocity vectors (Figure~\ref{fig:velocity_vectors}) show the strong deceler
     \label{fig:velocity_vectors}
 \end{figure}
 
-Velocity vector field on the smooth-skinned toroid-stack configuration, showing the decelerated wake region downstream of the toroid stack. The panel is rendered from the step-2200 grid dump of the validation reference run (\texttt{results/00\_reference/grid.2200.out}) at $M_{\infty} = 7.53$, $T_{\infty} = 267.85$\,K and a derived $V_{\infty} \approx 2472$\,m/s, on a grid of 19321 child cells, so it shares the run condition of Figures~\ref{fig:thermal_map}, \ref{fig:pressure_map} and \ref{fig:mach_map} and of the rarefaction panel of Figure~\ref{fig:knudsen_map}: the velocity, pressure, temperature and rarefaction panels are directly comparable. The authoritative run condition is the one quoted here and not any condition legend printed inside the panel image, which belongs to a superseded campaign.
+Rendered from \texttt{results/00\_reference/grid.2200.out} at $M_\infty=7.53$, $T_\infty=267.85$\,K and $V_\infty\approx2472$\,m/s on 19321 cells, this panel shares the run condition of Figures~\ref{fig:thermal_map}, \ref{fig:pressure_map}, \ref{fig:mach_map} and \ref{fig:knudsen_map} and is directly comparable with them.
 
 
 \subsection{Knudsen Number Distribution}
@@ -151,7 +151,7 @@ A distribution validating the utilization of DSMC for a majority of the flow fie
     \label{fig:knudsen_map}
 \end{figure}
 
-Local Knudsen number on the smooth-skinned toroid-stack reference configuration, rendered from the step-2200 grid dump of the validation reference tree (\texttt{results/00\_reference/grid.2200.out}). The run condition is Mach~7.53, $T_{\infty} = 267.85$\,K and derived $V_{\infty} \approx 2472$\,m/s on 19321 child cells, and it is restated in the box inside the panel. The field is drawn as filled cell tiles so that the domain reads as a continuous map; the grey outline is the reference body. The visible range runs from $10^{-5}$ to $1.15\times10^{-2}$, so the flow is transitional to near-continuum but never free-molecular. This is the reference geometry, not the optimized design.
+The filled-cell map spans $10^{-5}$ to $1.15\times10^{-2}$ at Mach~7.53, $T_\infty=267.85$\,K and $V_\infty\approx2472$\,m/s on 19321 cells, so the reference flow is transitional to near-continuum but never free-molecular.
 
 
 \section{Grid Independence Study}
@@ -185,7 +185,6 @@ L5 & $250\times250$ & 62\,500 & 1.580 & 44.107 \\
     \label{fig:grid_mesh}
 \end{figure}
 
-Computational grid used in the SPARTA DSMC simulation with grid-factor 0.7. Figure~\ref{fig:mesh_stats} is a second rendering of the same mesh, with the body outlines, a shoulder zoom and the mesh statistics added.
 
 
 \section{Validation Against IRVE-3 Flight Data}
@@ -212,7 +211,7 @@ The simulation results are validated against the IRVE-3 post-flight aerothermal 
     \end{tabularx}
     \normalsize
 \end{table}
-\noindent The analytic model used to score the search is evaluated in Table~\ref{tab:analytic_validation} at the baseline geometry ($D=3.0$\,m, $R_n=0.55$\,m, $r_{tor}=0.135$\,m, $60^\circ$ half-cone, six toroids), not at either optimized pass. The flux and load use Eq.~\eqref{eq:sutton_graves} and Eq.~\eqref{eq:heat_load} with $\rho_\infty=7.851\times10^{-4}$\,kg/m\textsuperscript{3}, $V_\infty=3{,}378$\,m/s, $C_{SG}=1.7415\times10^{-4}$ and $\tau=13.582459$\,s; the drag coefficient uses Eq.~\eqref{eq:cd_law} at its baseline value. The percentage is $(\text{analytic}-\text{flight})/\text{flight}$.
+\noindent The analytic model used to score the search is evaluated in Table~\ref{tab:analytic_validation} at the baseline geometry ($D=3.0$\,m, $R_n=0.55$\,m, $r_{tor}=0.135$\,m, $60^\circ$ half-cone, six toroids), not at either optimized pass. The Ada/SPARK evaluation uses $\rho_\infty=7.8510423\times10^{-4}$\,kg/m\textsuperscript{3}, $V_\infty=3{,}378$\,m/s, $C_{SG}=1.7415\times10^{-4}$, $\tau=13.5824594388$\,s, $m=281$\,kg, $R_{\max}=1.3171246$\,m and $A=5.4500895$\,m\textsuperscript{2}. The flux and load use Eqs.~\eqref{eq:sutton_graves} and~\eqref{eq:heat_load}; the drag coefficient uses Eq.~\eqref{eq:cd_law}; the ballistic coefficient and deceleration use Eqs.~\eqref{eq:beta_ratio} and the snapshot load defined in Sec.~\ref{sec:ga_opt}. The percentage is $(\text{analytic}-\text{flight})/\text{flight}$, except for the explicitly normalized $\beta/\beta_{\mathrm{ref}}$ row. All absolute analytic values and normalized ratios are read through the Ada FFI, not recomputed in Python.
 
 \begin{table}[H]
     \centering
@@ -224,15 +223,17 @@ The simulation results are validated against the IRVE-3 post-flight aerothermal 
         \textbf{Quantity} & \textbf{Analytic (baseline)} & \textbf{IRVE-3 flight} & $\Delta$ & \textbf{Like-for-like?} \\
         \hline
         Peak heat flux $\dot{q}_{SG}$ & 25.36~W/cm\textsuperscript{2} & 14.36~W/cm\textsuperscript{2} & $+76.6\%$ & No: physical nose radius, single snapshot \\
-        Heat load $Q=\dot{q}_{SG}\tau$ & 344.48~J/cm\textsuperscript{2} & 195.06~J/cm\textsuperscript{2} & $+76.6\%$ & No: constant-flux window, not trajectory-integrated \\
+        Heat load $Q=\dot{q}_{SG}\tau$ & 344.34~J/cm\textsuperscript{2} & 195.06~J/cm\textsuperscript{2} & $+76.5\%$ & No: constant-flux window, not trajectory-integrated \\
         Drag coefficient $C_d$ & 1.6073 & -- & -- & No flight value quoted \\
-        Peak deceleration & reported but not priced (Eq.~\ref{eq:ga_cost}) & 19.7\,$g$ & -- & No: solver value 22.72\,$g$ is a different instant \\
+        Ballistic coefficient $\beta$ & 32.08~kg/m\textsuperscript{2} & 26.9~kg/m\textsuperscript{2} & $+19.3\%$ & No: analytic $m/(C_dA)$, not flight reconstruction \\
+        $\beta/\beta_{\mathrm{ref}}$ & 1.0984 & 1.0000 & $+9.84\%$ & No: normalized to validated reference, not flight \\
+        Snapshot deceleration $n$ & 14.24\,$g$ & 19.7\,$g$ & $-27.7\%$ & No: analytic snapshot, flight peak is trajectory-wide \\
         \hline
     \end{tabularx}
     \normalsize
 \end{table}
 
-\noindent \textbf{Acceptance criterion.} The comparison target for DSMC against the IRVE-3 reference is a difference below $10\,\%$, ideally $5$--$7\,\%$, and it applies only to like-for-like quantities. Against the flight values in Table~\ref{tab:validation} the heat-flux entry is $+6.9\,\%$ but is a Sutton--Graves evaluation, not a solver-resolved peak; the total heat load is $-15.0\,\%$ and the peak deceleration $+15.3\,\%$, both outside the band, because the run samples one trajectory point and its deceleration maximum occurs at step 100 rather than at the flight peak. The ballistic-coefficient comparison is $+3.0\,\%$ (27.70 against 26.9\,kg/m\textsuperscript{2}) and lies inside the band. The criterion is therefore stated here as an acceptance target: no like-for-like integrated quantity is claimed as passed, and the single-point flux comparison is reported as a scale comparison only.
+\noindent \textbf{Acceptance criterion.} The comparison target for DSMC against the IRVE-3 reference is a difference below $10\,\%$, ideally $5$--$7\,\%$, and it applies only to like-for-like quantities. Against the flight values in Table~\ref{tab:validation} the heat-flux entry is $+6.9\,\%$ but is a Sutton--Graves evaluation, not a solver-resolved peak; the total heat load is $-15.0\,\%$ and the peak deceleration $+15.3\,\%$, both outside the band, because the run samples one trajectory point and its deceleration maximum occurs at step 100 rather than at the flight peak. The ballistic-coefficient comparison is $+3.0\,\%$ (27.70 against 26.9\,kg/m\textsuperscript{2}) and lies inside the band. The criterion is therefore stated here as an acceptance target: no like-for-like integrated quantity is claimed as passed, and the single-point flux comparison is reported as a scale comparison only. The analytic screening rows are not promoted to validation either: flux is $+76.6\,\%$, heat load is $+76.5\,\%$, absolute ballistic coefficient is $+19.3\,\%$, the normalized ballistic ratio is $+9.84\,\%$, and snapshot deceleration is $-27.7\,\%$. Their deviations have different stated causes---physical-nose-radius correlation, constant-flux time window, analytic drag area and reference normalization, and snapshot-versus-trajectory-peak timing---so none is a like-for-like pass.
 
 \noindent A related caveat concerns the labels carried by the validation export itself. That export's \texttt{Status} column marks its heat-flux row ($12.20$\,W/cm$^2$ against a $13.80$\,W/cm$^2$ target, $11.57\,\%$) and its heat-load row ($165.72$\,J/cm$^2$ against a $188.00$\,J/cm$^2$ target, $11.85\,\%$) as \texttt{PASS}. Both differences exceed the $10\,\%$ acceptance band stated above, and both rows are the non-like-for-like single-point quantities already described: the flux is the legacy correlation evaluation and the load is the single-trajectory-point value, not a trajectory-integrated flight peak. Those \texttt{PASS} labels are export bookkeeping and are not adopted here as validation verdicts.
 
@@ -256,7 +257,7 @@ The temperature distribution within the toroidal pockets demonstrates that the r
     \label{fig:scallop_pocket}
 \end{figure}
 
-Axial temperature trace sampled at the centre of a scallop pocket. The panel is rendered from the step-2200 dump of the validation reference run (\texttt{results/00\_reference/grid.2200.out}) at $M_{\infty} = 7.53$, $T_{\infty} = 267.85$\,K and a derived $V_{\infty} \approx 2472$\,m/s, on a grid of 19321 child cells. The authoritative run condition is the one quoted here and not any condition legend printed inside the panel image, which belongs to a superseded campaign. The trace is flat at ambient temperature upwind of the pocket, rises sharply through the shock at the pocket leading edge to a peak near $3.6 \times 10^3$\,K, and decays through the recirculation region, quantifying the thermal shelter that the pocket provides relative to the heated crests.
+Rendered from \texttt{results/00\_reference/grid.2200.out} at $M_\infty=7.53$, $T_\infty=267.85$\,K and $V_\infty\approx2472$\,m/s on 19321 cells, the trace peaks near $3.6\times10^3$\,K at the pocket leading edge and decays through the recirculation region, quantifying pocket thermal shelter.
 
 
 \section{TPS Conduction, Re-radiation and Lateral Coupling}
@@ -273,7 +274,7 @@ The thermal-propagation chain for Sec.~\ref{sec:thermal_chain} is analyzed by de
     \label{fig:tps_ply}
 \end{figure}
 
-Through-thickness and per-ply thermal response of the FTPS layup at the final step. Panel (a): temperature profiles for five surface elements of the reference run, four of which carry the stagnation load and one of which is sheltered. Panel (b): per-ply temperatures of the first element for the reference and the optimized geometry. Source: \texttt{results/tps\_conduction/00\_reference} and \texttt{results/tps\_conduction/03\_opt\_geometry}, \texttt{tps\_step2200\_profiles.csv}, \texttt{tps\_step2200\_layers.csv} and \texttt{tps\_step2200\_elements.csv}; generated by \texttt{figures/make\_tps\_ply\_figure.py}.
+The panel is generated by \texttt{figures/make\_tps\_ply\_figure.py} from \texttt{tps\_step2200\_profiles.csv}, \texttt{tps\_step2200\_layers.csv} and \texttt{tps\_step2200\_elements.csv} in \texttt{results/tps\_conduction/00\_reference} and \texttt{results/tps\_conduction/03\_opt\_geometry}.
 
 
 The profiles confirm the balance of Eq.~\eqref{eq:thermal_balance}. The hot face sits at $T_{surf}\approx1327$\,K while the backface remains at 300\,K, so the layup resistance carries only $\dot{q}_{cond}=3{,}362$\,W/m$^2$ against a convective load of $143{,}760$\,W/m$^2$; the remaining $140{,}399$\,W/m$^2$ leaves the surface by radiation. The insulation therefore works mainly by keeping the hot face cold enough for the radiative path, not by absorbing the load. % Supervisor approval (2026-10-26): the 1D transient backface model is retained.
@@ -294,7 +295,7 @@ The DSMC simulation convergence is monitored via residual tracking (Figure~\ref{
     \label{fig:convergence}
 \end{figure}
 
-Convergence history of the SPARTA DSMC simulation, plotted as the normalized residual $|x - x_{\mathrm{ref}}|/|x_{\mathrm{ref}}|$ of the drag coefficient, the lift coefficient and the per-element heat-flux average against particle-time step. The residuals fall by over an order of magnitude over steps 100--2200 with residual statistical scatter, which is the expected behavior of a finite-sample particle estimator rather than a monotone error bound. The processed Sutton-Graves correlation value is deliberately not plotted here: it is a function of the fixed freestream state and is bit-identical at every step, so it carries no convergence information. Regenerated by \texttt{figures/make\_convergence\_residuals.py}.
+The normalized residuals $|x-x_{\mathrm{ref}}|/|x_{\mathrm{ref}}|$ for drag, lift and per-element heat flux fall by over an order of magnitude over steps~100--2200 with statistical scatter, the fixed-state Sutton--Graves value is omitted because it is bit-identical at every step, and \texttt{figures/make\_convergence\_residuals.py} regenerates the panel.
 
 
 \section{Mesh Quality Statistics}
@@ -309,7 +310,7 @@ The quantitative evidence for the chosen grid is the five-level grid-independenc
     \label{fig:mesh_stats}
 \end{figure}
 
-Computational mesh of the SPARTA domain at the validation reference condition (139$\times$139$\times$1 grid, 19321 child cells), with the reference body (red solid) and the optimized candidate (yellow dashed) drawn on the same mesh, a shoulder zoom in panel~(b), and the mesh statistics in the text block. Cell size is $0.10072$\,m axially and $0.02833$\,m radially, an aspect ratio of $3.56$; 12.6 cells span the body length and 66.4 its radius, and 430 cells lie inside the body, 145 overlap the surface and 18746 are in the free stream. This is the same Cartesian mesh as Figure~\ref{fig:grid_mesh}, with the outlines, the zoom and the quantitative block added.
+The $139\times139\times1$ mesh has 19321 cells, $0.10072$\,m axial by $0.02833$\,m radial cells, aspect ratio $3.56$, 12.6 cells along and 66.4 across the body, and 430 inside, 145 surface-overlap and 18746 free-stream cells; it is the same mesh as Figure~\ref{fig:grid_mesh}, with outlines, zoom and statistics added.
 
 
 \section{Discussion of the DSMC Results}
@@ -382,7 +383,7 @@ Figure~\ref{fig:ga_convergence} presents the best search score for the campaign 
     \label{fig:ga_convergence}
 \end{figure}
 
-Recorded generation-best cost of the LHS-seeded GA campaign against generation. The vertical axis is limited to the recorded band, $4.2090$ to $4.2140$, so that all eight improvements are resolved; the baseline $4.6017$ and the double-precision re-evaluation of the optimum $4.1788$ lie outside that band and are annotated at the right edge as off-scale values instead of being drawn as lines.
+The axis is limited to $4.2090$--$4.2140$ to resolve all eight improvements, while the baseline $4.6017$ and double-precision optimum $4.1788$ are off-scale annotations rather than drawn lines.
 
 
 The search improves in discrete steps: the recorded best falls from $4.2142$ in generation 0 to $4.2089$ by generation 37, with eight strict improvements, the first at generation 4. The final optimum, re-evaluated in double precision with Eq.~\eqref{eq:ga_cost}, is $4.1788$; the $-0.72\,\%$ difference from the recorded single-precision search score is a precision effect, not a fidelity penalty. Both reference values lie outside the plotted band and are annotated as off-scale in Figure~\ref{fig:ga_convergence}, so neither is conflated with the recorded curve.
@@ -401,7 +402,7 @@ Figure~\ref{fig:ga_trajectory} represents the trajectory of the generation-best 
     \label{fig:ga_trajectory}
 \end{figure}
 
-Generation-best design path in the plane of body radius $X_1$ against half-cone angle $X_3$, colored by generation; the torus radius is effectively constant at $0.1796$\,m along the accepted path, so the recorded trajectory is two-dimensional in this plane. Only generations 0, 4, 6 and 7 are numbered, because generations 8, 14, 15, 16 and 17 fall within $0.0002$\,m of one another; the gold star is the final optimum and the IRVE-3 baseline is keyed as off scale in the upper right. The lower panel gives the change from the baseline: half-cone angle $-2.32\,\%$, torus radius $+33.04\,\%$, body radius $-10.94\,\%$.
+The torus radius stays near $0.1796$\,m (spread $2.92\times10^{-5}$\,m), only generations~0, 4, 6 and 7 are numbered because generations~8, 14, 15, 16 and 17 lie within $0.0002$\,m in this plane, and the lower panel reports half-cone $-2.32\,\%$, torus-radius $+33.04\,\%$ and body-radius $-10.94\,\%$ changes.
 
 
 The path has a clear physical reading. The optimizer reduces the body radius from $1.5$ to $1.3359$\,m, increases the torus radius from $0.135$ to $0.1796$\,m, and reduces the half-cone angle from $60^\circ$ to $58.61^\circ$. The smaller body radius shrinks the physical nose radius from $0.55$ to $0.4898$\,m, and because Sutton--Graves scales as $1/\sqrt{R_n}$ the stagnation flux rises by $+5.96\,\%$; the drag coefficient rises by $+2.14\,\%$, which is the reward the objective pays for.
@@ -427,7 +428,7 @@ The convergence record and design path define the search process. The subsequent
     \label{fig:topology_comparison}
 \end{figure}
 
-The meridians in Figure~\ref{fig:topology_comparison} are read directly from \texttt{results/\textit{tree}/HIAD\_custom.surf}, the surface file SPARTA integrated, so no geometry is reconstructed and no simulation is re-run. The reference and the optimized candidate share a length of $1.269$\,m and differ only in the outer envelope, by at most $50.4$\,mm; gate pass~1 grew to $1.597$\,m and failed the heat gate at $175.580$\,J/cm\textsuperscript{2}, while gate pass~2 shrank to $0.803$\,m and passed at $117.526$\,J/cm\textsuperscript{2}. The optimized candidate has since been flown through the gate\textquotesingle s DSMC leg (\texttt{results/validation\_optimized\_smooth}: 2200 steps, $D = 3.0$\,m, $R_n = 0.55$\,m, $r_{tor} = 0.135$\,m, $60^\circ$ half-cone, smooth skin, $n_{grid} = 139$), and every DSMC column of the earlier \texttt{results/03\_opt\_geometry} tree is reproduced exactly, confirming the solver\textquotesingle s determinism. Its recorded gate heat load is $165.716$\,J/cm\textsuperscript{2}, equal to the reference\textquotesingle s to the printed precision, but that equality is structural rather than thermal: the gate heat-load column is the Sutton--Graves stagnation flux multiplied by a fixed $13.58$\,s window, so it is fixed by the nose radius and the matched trajectory and unchanged by removing the scallop. The geometry-sensitive quantity is the measured surface load, $1972.73$\,J/cm\textsuperscript{2} for the smooth body against $1978.765$\,J/cm\textsuperscript{2} for the scalloped reference, a difference of $0.305\,\%$; the final-step area-averaged surface flux is $575\,839$ against $565\,865$\,W/m\textsuperscript{2} ($+1.76\,\%$) and its surface maximum $1\,788\,250$ against $1\,824\,880$\,W/m\textsuperscript{2} ($-2.01\,\%$). The scallop therefore does not drive the thermal outcome, and the verdict on this body is a formality: it passes, and it would pass for any skin at this nose radius.
+The meridians are read from \texttt{results/\textit{tree}/HIAD\_custom.surf}: the reference and optimized candidate share $1.269$\,m length and differ by at most $50.4$\,mm, gate pass~1 grew to $1.597$\,m and failed at $175.580$\,J/cm\textsuperscript{2}, gate pass~2 shrank to $0.803$\,m and passed at $117.526$\,J/cm\textsuperscript{2}, the smooth rerun in \texttt{results/validation\_optimized\_smooth} used 2200 steps with $D=3.0$\,m, $R_n=0.55$\,m, $r_{tor}=0.135$\,m, $60^\circ$ and $n_{grid}=139$ and reproduced every DSMC column of the earlier \texttt{results/03\_opt\_geometry} tree exactly, its structural gate load is $165.716$\,J/cm\textsuperscript{2} because the fixed $13.58$\,s Sutton--Graves window depends on nose radius rather than skin, while its measured surface load is $1972.73$ against $1978.765$\,J/cm\textsuperscript{2} ($0.305\,\%$), final area-averaged flux is $575839$ against $565865$\,W/m\textsuperscript{2} ($+1.76\,\%$) and surface maximum is $1788250$ against $1824880$\,W/m\textsuperscript{2} ($-2.01\,\%$).
 
 \begin{figure}[H]
     \centering
@@ -440,7 +441,7 @@ The meridians in Figure~\ref{fig:topology_comparison} are read directly from \te
 
 
 
-Figure~\ref{fig:tps_reuse} compares the reference and the optimized topology. The upper strips give the through-thickness temperature of two elements per tree, the peak-heating element and the element at the median of the heated population, with the node temperature of every ply thicker than the printed hairline written in kelvin beside its band, and the $25$\,$\mu$m Kapton film at the back face stated here because its band is thinner than a hairline at the printed scale (its node computes to $300.8$\,K); the lower panel gives the per-ply heat flux over all $3648$ surface elements, so each box is a population and not a sample. Both trees were flown at step 2200 of the same condition ($52.07$\,km, $3101$\,m/s), so the two columns are directly comparable. Peak surface heat flux is $q_{peak} = q_{SG} = 193\,154.22$\,W/m\textsuperscript{2} ($19.315$\,W/cm\textsuperscript{2}, against $30$\,W/cm\textsuperscript{2} for Nextel BF20); this is the Sutton--Graves value at the TPS-run condition and not the $15.36$\,W/cm\textsuperscript{2} baseline of Sec.~\ref{sec:validation_irve3}, which is evaluated at $h = 51.8$\,km and $V = 3378$\,m/s. The mean surface temperature is $801.35$\,K for the reference against $830.03$\,K for the optimized body, the peak is $1430.25$\,K in both, $2064$ against $2160$ elements exceed $523.15$\,K, $912$ against $960$ elements carry zero flux, and the back-face temperature is pinned at $300$\,K by the boundary condition in both runs, where its deepest node computes to $300.8$\,K, so only the surface field is informative. The panels are drawn at their printed size, $6.8$--$8$\,pt (ticks $6.78$, axis labels $7.48$, titles $7.98$), from the run\textquotesingle s own element, layer and profile records with the program\textquotesingle s loaders, and the plotted values are recomputed from those records and asserted against the run\textquotesingle s summary before a pixel is written; the earlier wide-format post-processing images, whose $4.6$--$9$\,pt type printed at $1.4$--$2.7$\,pt once an $8.6$\,in panel was squeezed into a $2.83$\,in cell, are not reused. The ply thicknesses and conductivities shown by the band edges are the TPS preset tabulated in Chapter~3.
+The two step-2200 trees at $52.07$\,km and $3101$\,m/s are directly comparable: the $25$\,$\mu$m Kapton back-face node is $300.8$\,K, the lower box plots cover all $3648$ elements, $q_{peak}=q_{SG}=193154.22$\,W/m\textsuperscript{2} ($19.315$\,W/cm\textsuperscript{2}, against $30$\,W/cm\textsuperscript{2} for Nextel BF20) is the TPS-run correlation rather than the $15.36$\,W/cm\textsuperscript{2} baseline at $51.8$\,km and $3378$\,m/s, mean surface temperatures are $801.35$ and $830.03$\,K with a shared $1430.25$\,K peak, $2064$ and $2160$ elements exceed $523.15$\,K, $912$ and $960$ carry zero flux, the back face is pinned at $300$\,K, and the print-size checks report $6.8$--$8$\,pt text (ticks $6.78$, labels $7.48$, titles $7.98$) from the run records with summary assertions before plotting, while the earlier $8.6$\,in panel, whose source type was $4.6$--$9$\,pt, printed at $1.4$--$2.7$\,pt in a $2.83$\,in cell and is not reused.
 
 The vertical flux entering each surface element is then divided at the
 surface itself, between what the wall re-radiates and what the stack conducts.
@@ -457,7 +458,7 @@ comparable line for line.
     \label{fig:tps_balance}
 \end{figure}
 
-Surface energy balance of the reference (left column) and of the optimized topology (right column), the same four diagnostics stacked as rows so each row compares the two trees directly. Panel~(a) plots the re-radiated share $q_{rad}/(q_{cond}+q_{rad})$ of each element against its surface temperature with the population mean dashed; panel~(b) reduces that population to the mean split; panel~(c) tests the conduction path against the imposed flux on logarithmic axes, where the dashed line is $q_{cond} = q_{conv}$ and the second colour is the lateral exchange with neighbouring elements; panel~(d) is the closure itself. The mean radiative fraction is $0.8660$ for the reference against $0.8693$ for the optimized body, that is $13.40$ against $13.07$ per cent of the surface throughput conducted into the stack, over $2971$ against $3017$ elements that carry more than $1$\,W/m\textsuperscript{2} of throughput. The lateral term stays small, between $-6.30$ and $+6.90$\,W/m\textsuperscript{2} for the reference ($1632$ elements shedding heat to their neighbours against $2016$ gaining) and between $-7.43$ and $+6.74$\,W/m\textsuperscript{2} for the optimized body ($1536$ against $2112$). The run records a worst relative closure of $1.78\times10^{-4}$ and $1.99\times10^{-4}$, the residual divided by the surface throughput, a factor of $5.6$ and $5.0$ below the $10^{-3}$ at which the program refuses to plot a split at all, so the balance the figure shows is the solver's own and not an imposed one.
+The mean radiative fractions are $0.8660$ and $0.8693$ ($13.40$ and $13.07\,\%$ conducted) over $2971$ and $3017$ elements above $1$\,W/m\textsuperscript{2}, lateral exchange ranges from $-6.30$ to $+6.90$\,W/m\textsuperscript{2} for the reference ($1632$ losing, $2016$ gaining) and $-7.43$ to $+6.74$\,W/m\textsuperscript{2} for the optimized body ($1536$ and $2112$), and worst relative closure residuals are $1.78\times10^{-4}$ and $1.99\times10^{-4}$, respectively $5.6$ and $5.0$ below the $10^{-3}$ plotting refusal threshold.
 
 
 The thermal cost of the topological change is small: the optimized body raises the mean surface temperature below $30$\,K and leaves the peak unchanged, while the heat flux distribution and energy balance remain essentially the same. What the topology profits is the drag reward reported above, not a thermal penalty.
@@ -476,7 +477,7 @@ The figures presented are snapshots of a converged state, a mesh, geometry, and 
 \label{fig:flight_history}
 \end{figure}
 
-Integrated flight history of the reference and of the optimized topology, reused from \texttt{results/00\_reference/plots/} (left) and \texttt{results/validation\_optimized\_round2/plots/} (right). Rows are (a)~drag coefficient, (b)~total drag force, (c)~total heat load and (d)~deceleration load. These are the histories behind Table~\ref{tab:validation} and the gate totals: the reference drag force falls from $62.5$\,kN to about $45$\,kN against a final value of $45{,}613$\,N in Table~\ref{tab:validation}, the peak deceleration is $22.5$ against $22.72$\,g, and the accumulated heat load is flat at $165.7$\,J/cm\textsuperscript{2} against $165.716$ for the reference and $117.5$ against $117.526$ for the gate-passing topology. The drag coefficient plotted here is the instantaneous DSMC value on the body reference area; it is deliberately not the surrogate cost-model value quoted in the optimization section, nor the IRVE-3 flight value of Table~\ref{tab:validation}, which uses the flight reference area.
+The histories are reused from \texttt{results/00\_reference/plots} and \texttt{results/validation\_optimized\_round2/plots}: reference drag falls from $62.5$ to about $45$\,kN against the tabulated $45613$\,N final value, peak deceleration is $22.5$ against $22.72$\,$g$, and accumulated heat load is flat at $165.7$ against $165.716$\,J/cm\textsuperscript{2} for the reference and $117.5$ against $117.526$\,J/cm\textsuperscript{2} for the gate-passing topology; the plotted drag coefficient is the instantaneous body-area DSMC value, not the surrogate or flight-reference-area value.
 
 
 \begin{figure}[H]
@@ -488,7 +489,7 @@ Integrated flight history of the reference and of the optimized topology, reused
 \label{fig:heatflux_x}
 \end{figure}
 
-Surface heat flux (red, left axis, W/cm\textsuperscript{2}) and surface temperature (blue dashed, right axis, K) against axial position at steps 100, 1000 and 2200, reused from \texttt{\seqsplit{results/00\_reference/plots/vtu\_heatflux\_vs\_x\_step\{100,1000,2200\}}.png}. The shoulder carries the maximum and the aft face the minimum, which is why the ply stack of Figure~\ref{fig:tps_reuse} is graded rather than uniform, and no station reaches the red dotted silicon-carbide limit of $1673$\,K. No curve is rescaled or edited.
+Reused without rescaling from \texttt{results/00\_reference/plots/vtu\_heatflux\_vs\_x\_step\{100,1000,2200\}.png}, the shoulder carries the maximum and the aft face the minimum, and no station reaches the $1673$\,K silicon-carbide limit.
 
 
 \begin{figure}[H]
@@ -500,7 +501,7 @@ Surface heat flux (red, left axis, W/cm\textsuperscript{2}) and surface temperat
 \label{fig:field_development}
 \end{figure}
 
-Sampling development of the reference case: cells holding at least ten particles, reused from \texttt{\seqsplit{results/99\_shared/cfd\_fields/grid\_mesh\_map\_smooth\_00\_reference\_step\_\{0,500,1500,2200\}}.png}. The results tree archives 149 such steps at intervals of one hundred; the four shown here bracket the sampling. The computational mesh and the two body outlines are identical in all four panels; the annotated number is the count of cells holding at least ten DSMC particles, 18879, 18036, 16585 and 16349, so the panels document the sampling filling the domain rather than a change of flow state. Step 2200 is the statistically steady state from which every field panel of this chapter is taken.
+The archive holds 149 sampled steps at intervals of one hundred, and the four shown panels use the identical mesh and body outlines while the count of cells holding at least ten particles changes from 18879 to 18036 to 16585 to 16349, documenting sampling fill rather than a flow-state change; step~2200 is the steady state used for the field panels.
 
 
 \begin{figure}[H]
@@ -512,7 +513,7 @@ Sampling development of the reference case: cells holding at least ten particles
 \label{fig:geometry_3d_reference}
 \end{figure}
 
-Reference geometry in four azimuth views, reused from \texttt{results/99\_shared/geometry/}. The printed cost metric belongs to the round-one run that produced this view and is not the composite cost of the optimization section.
+The printed cost metric belongs to the round-one run that produced this view, not to the composite cost reported in the optimization section.
 
 
 \begin{figure}[H]
@@ -524,7 +525,7 @@ Reference geometry in four azimuth views, reused from \texttt{results/99\_shared
 \label{fig:geometry_3d}
 \end{figure}
 
-Optimized topology in four azimuth views, reused from \texttt{results/99\_shared/geometry/} and directly comparable with Figure~\ref{fig:geometry_3d_reference}. Together these are the only three-dimensional views of the bodies in the thesis; Figure~\ref{fig:topology_comparison} gives the meridional section and envelope difference.
+These are the only three-dimensional body views in the thesis; Figure~\ref{fig:topology_comparison} supplies the meridional section and envelope difference.
 
 
 \begin{figure}[H]
@@ -536,7 +537,7 @@ Optimized topology in four azimuth views, reused from \texttt{results/99\_shared
 \label{fig:survivability}
 \end{figure}
 
-Survivability assessment and surface-temperature history of the reference body, reused from \texttt{\seqsplit{results/00\_reference/plots/\{survivability\_assessment,T\_surface\_vs\_step\}}.png}. These panels exist only for the reference tree: no equivalent temperature history was written for the gate-passing topology, whose thermal evidence is therefore the per-ply flux populations of Figure~\ref{fig:tps_reuse} rather than a time series.
+No equivalent temperature history was written for the gate-passing topology, whose thermal evidence is the per-ply flux population of Figure~\ref{fig:tps_reuse} rather than a time series.
 
 
 Central composite design and its sensitivity map, reused from \texttt{\seqsplit{results/99\_shared/\{ga\_ccd\_design,ga\_ccd\_sensitivity\}}.png}. The design fixes which of the three variables --- nose diameter $X_1$, torus radius $X_2$ and half-cone angle $X_3$ --- the search is allowed to move, and the sensitivity map shows that the drag reward dominates the heat-load penalty over most of the box, which is the behavior the converged path of Figure~\ref{fig:ga_trajectory} exhibits.
@@ -555,7 +556,7 @@ Central composite design and its sensitivity map, reused from \texttt{\seqsplit{
 \label{fig:grid_independence}
 \end{figure}
 
-Grid independence of the surface quantities across five refinement levels (L1 $70\times70$, L2 $100\times100$, L3 $139\times139$, L4 $200\times200$, L5 $250\times250$; 4\,900, 10\,000, 19\,321, 40\,000 and 62\,500 cells). The stagnation-point peak heat flux falls from $2.059$ to $1.946$ to $1.797$ to $1.536$\,MW\,m$^{-2}$ and then rises to $1.580$ at L5, a level-to-level change of $-5.49$, $-7.66$, $-14.53$ and $+2.85\,\%$; it is therefore \emph{not} grid-converged, and the sign reversal at the finest level means the sequence does not bracket a limit. The integrated drag force falls from $48.012$ to $45.918$ to $45.697$ to $44.064$\,kN and rises to $44.107$ at L5 ($-4.36$, $-0.48$, $-3.57$ and $+0.10\,\%$): the apparent plateau at $139\times139$ was not a limit and the $-0.48\,\%$ step did not survive the next refinement, although the L4--L5 drag step is only a tenth of a per cent. Neither series admits a Richardson extrapolation, because in both cases the successive differences \emph{grow} with refinement and then change sign ($0.113 \to 0.149 \to 0.261 \to -0.044$\,MW\,m$^{-2}$ and $2.095 \to 0.221 \to 1.633 \to -0.043$\,kN); they are non-monotone in the sense of Roache, so no extrapolated value is reported for either. The three-level drag estimate implied by the first three levels ($p = 6.24$, $45.665$\,kN, GCI $6.4\,\%$ of the limit) is superseded by the fourth and fifth levels and is not claimed. Every value is read from the per-level \texttt{case.json} record of the run, and the annotations are level-to-level changes in the sense of Roache~\cite{roache1998verification} and Celik et al.~\cite{celik2008procedure}.
+Across L1--L5 ($70\times70$, $100\times100$, $139\times139$, $200\times200$, $250\times250$; 4900, 10000, 19321, 40000 and 62500 cells), peak flux falls $2.059\to1.946\to1.797\to1.536$ then rises to $1.580$\,MW\,m$^{-2}$ ($-5.49$, $-7.66$, $-14.53$, $+2.85\,\%$) and drag falls $48.012\to45.918\to45.697\to44.064$ then rises to $44.107$\,kN ($-4.36$, $-0.48$, $-3.57$, $+0.10\,\%$), so neither series is grid-converged or suitable for Richardson extrapolation because successive differences grow and change sign ($0.113\to0.149\to0.261\to-0.044$\,MW\,m$^{-2}$ and $2.095\to0.221\to1.633\to-0.043$\,kN), superseding the three-level estimate $p=6.24$, $45.665$\,kN and GCI $6.4\,\%$.
 
 
 The two-per-cent criterion, the migrating peak and the particles-per-cell diagnostic are recorded in Appendix~\ref{app:grid_band} rather than repeated beside the figure; the measured series and the non-convergence verdict remain with the figure above.
@@ -570,7 +571,7 @@ The two-per-cent criterion, the migrating peak and the particles-per-cell diagno
 \label{fig:surface_pressure}
 \end{figure}
 
-Axial surface-pressure distribution of the reference body at step~2200. The pressures are the solver's \emph{own} per-surface pressure, written by the SPARTA \texttt{press} keyword requested on the \texttt{compute surfF} card and dumped as the trailing column \texttt{f\_surfavg[4]}; no pressure is derived from a force and no term is neglected. The run is the reference geometry ($D = 3.0$\,m, nose radius $0.55$\,m, toroid radius $0.135$\,m, half-cone $60^{\circ}$, six toroids, scalloped skin) on the production grid ($n_{\mathrm{grid}} = 139$, grid factor~$0.7$), giving 76 surface bands. The peak is $5.23$\,kPa at $x = 0.0055$\,m, and the adjacent band at $0.0104$\,m is $5.08$\,kPa, so the two are within $3\,\%$ of one another and the peak station is not resolved beyond that band width. The toroid stack produces the alternating high and low bands along the windward face, with the pressure falling to $1.29$\,kPa at the deepest of those dips ($x = 0.920$\,m) and rising to $4.92$\,kPa at the highest ($x = 0.529$\,m); the deepest trough overall is $1.04$\,kPa at $x = 0.262$\,m, and beyond $x \approx 1.1$\,m the base sits below $0.44$\,kPa. The axial force components of those same 76 bands sum to $45.410$\,kN, which reproduces the run's integrated drag at that step to within the dump's rounding, so the profile and the force balance are read from one dump and agree.
+The step-2200 scalloped reference run ($D=3.0$\,m, $R_n=0.55$\,m, $r_{tor}=0.135$\,m, $60^\circ$, six toroids, $n_{grid}=139$, grid factor~0.7) has 76 pressure bands from the solver-owned \texttt{f\_surfavg[4]} field: peak $5.23$\,kPa at $x=0.0055$\,m and $5.08$\,kPa at $0.0104$\,m are within $3\,\%$, windward bands oscillate from $1.29$\,kPa at $x=0.920$\,m to $4.92$\,kPa at $0.529$\,m, the deepest trough is $1.04$\,kPa at $0.262$\,m, the base stays below $0.44$\,kPa beyond $x\approx1.1$\,m, and the 76 axial-force components sum to $45.410$\,kN in agreement with the integrated drag.
 
 
 \section{Comparative Analysis with Prior Work}

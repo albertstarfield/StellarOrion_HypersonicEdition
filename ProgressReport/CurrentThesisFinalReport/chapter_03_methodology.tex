@@ -74,7 +74,7 @@ Figure~\ref{fig:governing_equations} illustrates the complete derivation process
     \label{fig:governing_equations}
 \end{figure}
 
-Governing equations derivation chain: from the Boltzmann transport equation through DSMC discretization, Navier--Stokes continuum limit, Sutton--Graves engineering correlation to GA-based survivability optimization. Each layer is anchored by the theory anchors defined in Table~\ref{tab:theory_anchors}.
+Each layer is anchored by the theory anchors in Table~\ref{tab:theory_anchors}.
 
 
 \subsection{Software Pipeline}
@@ -90,7 +90,7 @@ The StellarOrion engine orchestrates the multi-solver pipeline shown in Figure~\
     \label{fig:software_pipeline}
 \end{figure}
 
-StellarOrion engine software pipeline: input geometry and flight conditions $\rightarrow$ SPARTA DSMC solver and the 1-D layered thermal solver $\rightarrow$ Genetic Algorithm optimizer $\rightarrow$ ParaView visualization. The thermal chain is solved by the dedicated thermal solver, not in a continuum CFD package. The feedback loop from the GA to the core engine closes the optimization loop: the GA writes the next geometry back to the engine until the best cost stagnates.
+The dedicated 1-D layered thermal solver handles the thermal chain, and the GA writes each next geometry back to the engine until the best cost stagnates.
 
 
 \subsection{Default Optimization Parameters}
@@ -179,7 +179,7 @@ The outer mold line (OML) is constructed using the 6-toroid stack configuration 
     \label{fig:irve3_layout}
 \end{figure}
 
-Internal structural layout of the HIAD vehicle showing the toroid stack that creates the scalloped surface, reproduced from NASA Langley IRVE-3 material~\cite{dillman2015irve3}. The six primary bladders T1--T6 are stacked along the vehicle axis with the smaller shoulder torus T7 at the aft end. Note that the source illustration is cropped at both left and right edges, which truncates two of its own callout labels (the flexible TPS callout and the T7 marker); the reproduction is faithful to the available source, which exists in no higher resolution elsewhere in the repository.
+The NASA Langley IRVE-3 source illustration~\cite{dillman2015irve3} is cropped at both edges, truncating its flexible-TPS and T7 callouts; no higher-resolution copy exists in the repository.
 
 
 The specific geometric parameters for the numerical model are detailed in Table \ref{tab:geom_params}.
@@ -464,7 +464,7 @@ The optimization process employs a genetic algorithm (GA) with an initial popula
     \label{fig:optimization_flowchart}
 \end{figure}
 
-Optimization pipeline flowchart: the twelve stages of the validation run, the analytic geometry search (closed-form cost, no solver call), one generation of the genetic algorithm with its four operators and stopping rule, and the ten seeded analytic GA runs reduced to the single best winner. DSMC is drawn only after that selection, one leg for the selected design, and the bounded correction factor is applied to the heat-load term with no second search. Stages 9 and 10 are pass/fail gates rather than branch points of the drawn flow, so they are tinted process boxes; their pass/fail consequence is not drawn as a separate edge.
+The twelve validation stages precede the analytic search, DSMC runs once after selection, the bounded correction adds no second search, and Stages~9--10 are pass/fail gates drawn as process boxes rather than branch edges.
 
 
 \subsection{Design Space and Parameters}
@@ -507,7 +507,7 @@ The LHS is the only seeding the GA uses. There are no factorial points, no axial
     \label{fig:lhs_initial_population}
 \end{figure}
 
-Latin-hypercube initial population of fifty individuals, regenerated from the engine's seeding loop at seed $42$ and plotted against the design bounds. The two panels show representative coordinate pairs; a check over all four continuous coordinates confirms exactly one individual in each of the fifty strata of every marginal, which is the stratification the text claims. The grid lines are a visual aid at one tenth of each range and are not the fifty sampling strata.
+A check over all four continuous coordinates confirms one individual in each of the fifty strata per marginal; the grid lines are visual aids at one tenth of each range.
 
 
 \subsection{Cost Function}
@@ -560,7 +560,7 @@ The cost itself is
 
 All terms are dimensionless and non-negative, so $J(\mathbf{x}) \ge 0$ by construction, and the cost is analytic: its evaluation requires no solver call. The high-fidelity DSMC solution enters only through the validation of the closed-form correlations, not through the optimization loop.
 
-\noindent Deceleration is computed but not priced. For every candidate the analytic model returns the snapshot load $n(\mathbf{x}) = \bar{q}\,C_d(\mathbf{x})\,A(\mathbf{x})/(m\,g_0)$, and that value is reported beside $J$ rather than folded into it, because a structural limit is a decision rather than a tradeable currency. Each design is therefore screened after scoring against the $25\,g$ limit: the pass-1 candidate reaches $32.34\,g$ and is non-survivable on that criterion, while the pass-2 candidate reaches $8.36\,g$ and the flight reference $22.72\,g$, both inside the limit. Folding the same quantity into $J$ as a quadratic penalty is deliberately avoided: with $\Lambda_{pen}=100$ the term reaches $5.4\times10^{3}$ at the pass-1 state against an objective of $4.18$, which would swamp every physical term and convert a trade-off into a constraint-satisfaction search. The decision is exposed to the driver as a separate query, so a candidate can be rejected without altering its cost.
+\noindent Deceleration is computed but not priced. For every candidate the analytic model returns the snapshot load $n(\mathbf{x}) = \bar{q}\,C_d(\mathbf{x})\,A(\mathbf{x})/(m\,g_0)$, and that value is reported beside $J$ rather than folded into it, because a structural limit is a decision rather than a tradeable currency. At the baseline geometry the Ada/SPARK evaluation gives $14.24\,g$; the DSMC reference run gives $22.72\,g$, and the IRVE-3 flight peak is $19.7\,g$. Each design is therefore screened after scoring against the $25\,g$ limit: the pass-1 candidate reaches $32.34\,g$ and is non-survivable on that criterion, while the pass-2 candidate reaches $8.36\,g$ and the DSMC reference $22.72\,g$, both inside the limit. Folding the same quantity into $J$ as a quadratic penalty is deliberately avoided: with $\Lambda_{pen}=100$ the term reaches $5.4\times10^{3}$ at the pass-1 state against an objective of $4.18$, which would swamp every physical term and convert a trade-off into a constraint-satisfaction search. The decision is exposed to the driver as a separate query, so a candidate can be rejected without altering its cost.
 
 \subsection{Genetic Algorithm}
 \label{sec:ga_operators}
