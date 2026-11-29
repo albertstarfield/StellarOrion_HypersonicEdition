@@ -629,89 +629,8 @@ The theoretical foundation of this analysis rests upon the Continuum Hypothesis.
     \item Conservation of Energy (First Law of Thermodynamics)
 \end{itemize}
 
-\subsection{The Navier-Stokes Equations (Conservation of Momentum)}
-
-The conservation of momentum is grounded in Newton's Second Law of Motion, asserting that the rate of change of momentum of a fluid particle equals the sum of all forces acting upon it.
-\par
-The forces associated with an infinitesimal fluid element, denoted as $dV = dx dy dz$, are classified into two distinct categories.
-\begin{itemize}
-    \item \textbf{Surface Forces:} forces acting on the boundary of an element, comprising pressure ($p$) and viscous stresses ($\tau$).
-
-    \item \textbf{Body Forces:} forces acting on the entire mass of an element, for example gravity, and are denoted by the source term $S_M$.
-\end{itemize}
-
-\subsubsection*{1. The Momentum Balance}
-Consider the $x$-component of momentum. The net force due to surface stresses in the $x$-direction is the sum of the gradients of the normal stress ($\sigma_{xx}$) and shear stresses ($\tau_{yx}, \tau_{zx}$). The general differential form for the conservation of momentum in the $i$-direction (where $i=x,y,z$) is given by \cite{versteeg2007cfd}:
-
-\begin{equation}
-    \frac{\partial (\rho u_i)}{\partial t} + \nabla \cdot (\rho u_i \mathbf{u}) = \nabla \cdot \sigma_{ij} + S_{M,i}
-\end{equation}
-
-The terms $\sigma_{ij}$ and $\tau_{ij}$represent the thermodynamic pressure and viscous stress tensors, respectively, within the formulation where the rate of change of momentum (transient plus convective) is equated to the forces.
-
-\begin{equation}
-    \sigma_{ij} = -p \delta_{ij} + \tau_{ij}
-\end{equation}
-
-\subsubsection*{2. Constitutive Relations (Newtonian Fluid)}
-To establish the system of equations, the viscous stresses must be linked to velocity gradients (strain rates). For \textbf{Newtonian fluid}, the viscous stress is proportional to the rate of deformation. This relationship is defined by:
-
-\begin{equation}
-    \tau_{ij} = \mu \left( \frac{\partial u_i}{\partial x_j} + \frac{\partial u_j}{\partial x_i} \right) + \lambda \delta_{ij} (\nabla \cdot \mathbf{u})
-\end{equation}
-
-Here, $\mu$ represents the dynamic viscosity, and $\lambda$ denotes the second coefficient of viscosity. According to Stokes' theory for monatomic gases, the value of $\lambda = -\frac{2}{3}\mu$is assumed. This results in the final form of the viscous stress tensor for a compressible flow.
-
-\begin{equation}
-    \tau_{ij} = \mu \left[ \left( \frac{\partial u_i}{\partial x_j} + \frac{\partial u_j}{\partial x_i} \right) - \frac{2}{3} (\nabla \cdot \mathbf{u}) \delta_{ij} \right]
-\end{equation}
-
-\subsubsection*{3. The Complete Navier-Stokes Equation}
-The constitutive relation employed in the momentum equation results in the formulation of the compressible Navier-Stokes equation. In vector notation, this relationship is expressed as:
-
-\begin{equation}
-    \frac{\partial (\rho \mathbf{u})}{\partial t} + \nabla \cdot (\rho \mathbf{u} \otimes \mathbf{u}) = -\nabla p + \nabla \cdot \left[ \mu \left( \nabla \mathbf{u} + (\nabla \mathbf{u})^T - \frac{2}{3} (\nabla \cdot \mathbf{u}) \mathbf{I} \right) \right] + \mathbf{S}_M
-\end{equation}
-
-The equation describes the evolution of velocity fields under the influence of pressure gradients, viscous diffusion, and external forces. For hypersonic flows, the compressibility term $(\nabla \cdot \mathbf{u})$ is non-zero and significant, coupling the momentum equation with the energy equation.
-
-\subsection{Conservation of Mass and Energy Equations}
-
-In addition to momentum, the numerical solution must adhere to the fundamental principles of mass conservation and the First Law of Thermodynamics.
-
-\subsubsection*{1. Conservation of Mass (Continuity Equation)}
-The continuity equation describes mass balance within a control volume. It states that the rate of increase of mass inside the fluid element equals the net rate of mass flow across its boundaries.
-\par
-In a compressible fluid with density $\rho$ as a variable, the differential form is expressed as \cite{versteeg2007cfd}.
-
-\begin{equation}
-    \frac{\partial \rho}{\partial t} + \nabla \cdot (\rho \mathbf{u}) = 0
-\end{equation}
-
-The terms $\frac{\partial \rho}{\partial t}$ and $\nabla \cdot (\rho \mathbf{u})$ denote the rate of density change and convective mass flux, respectively, with zero for steady flow conditions.
-
-\subsubsection*{2. Conservation of Energy}
-In hypersonic flows, the energy equation serves as the pivotal element of the governing system, synergistically linking fluid velocity to thermodynamic state variables like temperature. Derived from the First Law of Thermodynamics, the energy balance quantifies the incremental change in a fluid's energy as the sum of heat input and work output.
-
-The total energy value denoted as $E$ is computed by summing the internal energy ($i$) and kinetic energy components.
-\begin{equation}
-    E = i + \frac{1}{2} |\mathbf{u}|^2
-\end{equation}
-
-The conservative form of the energy equation is written as \cite{versteeg2007cfd}:
-
-\begin{equation}
-    \frac{\partial (\rho E)}{\partial t} + \nabla \cdot (\rho E \mathbf{u}) = \nabla \cdot (k \nabla T) + \nabla \cdot (\tau_{ij} \cdot \mathbf{u}) + S_E
-\end{equation}
-
-The terms on the right-hand side represent the specific mechanisms of energy transfer.
-\begin{itemize}
-    \item Heat Conduction: $\nabla \cdot (k \nabla T)$ represents thermal diffusion governed by Fourier's Law.
-
-    \item Viscous Dissipation: The designation $\nabla \cdot (\tau_{ij} \cdot \mathbf{u})$ refers to the work performed by viscous stresses. This term is typically insignificant in low-speed flows but serves as the principal contributor to aerodynamic heating in hypersonic boundary layers, converting kinetic energy directly into heat.
-
-    \item Source terms such as $S_E$ encompass other sources like chemical reactions releasing heat or radiation.
-\end{itemize}
+\subsection{Conservation Laws Used in This Study}
+The continuum momentum, mass and energy balances, the Newtonian and Stokes closures and their hypersonic viscous-heating interpretation are derived step by step in Appendix~\ref{app:governing_derivations} and are not repeated here. The continuum-validity condition stated above remains the criterion for using them, and the source terms in those balances are retained in the numerical model.
 
 \section{Thermodynamic Gas Models}
 
@@ -744,24 +663,7 @@ Modeling the behavior of an Inflatable Aerodynamic Decelerator (IAD) accurately 
 \subsection{Gas Model Selection for the Present Study}
 
 \par
-The equation of state relates pressure ($p$), density ($\rho$), and temperature ($T$). The selection of a gas model determines which physical effects are retained: a calorically perfect gas fixes both the composition and the specific heats, a thermally perfect gas allows $C_p(T)$ at fixed composition, and a reacting gas model allows the composition itself to change with temperature. The following discussion sets out these options and then states the one adopted here.
-
-\begin{equation}
-    p = \rho R T
-    \label{eq:ideal_gas_eos}
-\end{equation}
-
-Where $R$ is the specific gas constant ($R = 287$ J/kg$\cdot$K for air). This relation assumes that intermolecular forces are negligible and the volume of the molecules themselves is zero \cite{AndersonHypersonic}. In its general form the same relation is written $p = \rho Z R_{mix} T$, where the compressibility factor $Z$ accounts for dense-gas effects and the mixture constant $R_{mix}$ accounts for changing composition; setting $Z=1$ and constant $R$ recovers the ideal-gas limit, and allowing $R_{mix}$ to vary with composition gives the reacting-gas description.
-
-The term "Real Gas Effects" is frequently employed to characterize deviations from conventional air dynamics during hypersonic entry. Nevertheless, it is crucial to differentiate between two distinct categories of such deviations.
-
-\begin{enumerate}
-    \item \textbf{Dense Gas Effects (Intermolecular Forces):} At extremely high pressures (e.g., deep atmospheric entry on Gas Giants), gas molecules are packed so tightly that intermolecular forces become significant. In this regime, the Ideal Gas Law is invalid, and a compressibility factor $Z$ is introduced ($p = \rho Z R T$). For Earth re-entry at high altitudes (low density), these effects are typically negligible, and the Ideal Gas EOS ($p = \rho R T$) remains valid.
-
-    \item \textbf{High-Temperature Effects (Chemistry):} the real-gas effect in which rising temperature changes the chemical composition of the air, leading to dissociation. While $p = \rho R_{mix} T$ remains valid, the gas constant $R_{mix}$ is no longer constant due to changes in the molecular weight of the mixture, which is influenced by $N_2$ and $O_2$.
-\end{enumerate}
-
-A comparison of these modeling assumptions is presented in Table \ref{tab:gas_models}.
+The equation of state relates pressure, density and temperature; the perfect, thermally perfect and reacting-gas options are compared in Table~\ref{tab:gas_models}. The general form with a compressibility factor and a composition-dependent mixture constant, and the Earth-entry reason for neglecting the dense-gas correction, are developed in Appendix~\ref{app:governing_derivations}. The five-species choice actually used is stated below.
 
 \begin{table}[H]
     \centering
@@ -780,78 +682,10 @@ A comparison of these modeling assumptions is presented in Table \ref{tab:gas_mo
 
 \noindent The model selected for this study is the reacting, five-species air model in SPARTA: \texttt{air.species N2 O2 NO N O} with Variable Soft Sphere (VSS) collisions. This is a simplified atmospheric re-entry air model rather than a complete chemistry description: it retains the dissociation channels of nitrogen and oxygen, which is the high-temperature effect relevant at the present trajectory point, while omitting ionization and the dense-gas compressibility corrections discussed above. The choice is made at the kinetic level of the DSMC solver, so the gas behaviour follows from molecular collisions and composition rather than from a closed-form continuum equation of state; the perfect- and real-gas comparison in Table~\ref{tab:gas_models} therefore serves to position the assumption, not to prescribe an equation solved in the simulations.
 
-In summary, the hierarchy of gas models is defined by what is allowed to vary: the calorically perfect gas fixes both composition and specific heats, the thermally perfect gas lets $C_p$ depend on temperature, and the reacting gas lets composition itself change. At the low-density, high-enthalpy condition of this study the dense-gas correction is negligible and the high-temperature chemical effect is the relevant one, which is why the five-species reacting model is selected for the DSMC simulations. The next subsection develops the $C_p$ distinction in detail.
+In summary, the hierarchy of gas models is defined by what is allowed to vary: the calorically perfect gas fixes both composition and specific heats, the thermally perfect gas lets $C_p$ depend on temperature, and the reacting gas lets composition itself change. At the low-density, high-enthalpy condition of this study the dense-gas correction is negligible and the high-temperature chemical effect is the relevant one, which is why the five-species reacting model is selected for the DSMC simulations. The $C_p$ distinction is developed in the appendix.
 
-\subsection{Calorically Perfect vs. Thermally Perfect Gas (Variable \texorpdfstring{$C_p$}{C-p})}
-
-\par
-In summary, the difference between a calorically perfect and a thermally perfect gas is characterized by the behavior of the specific heat capacities denoted as$C_p$ and $C_v$, with the fluid's temperature varying as it increases.
-
-\subsubsection*{1. Calorically Perfect Gas (CPG)}
-At low temperatures (typically $T < 800$ K), the vibrational energy modes of nitrogen and oxygen molecules are frozen. The gas's internal energy comprises only translational and rotational kinetic energy, which are fully excited at room temperature. Consequently, the specific heat at constant pressure ($C_p$) remains constant, and the internal energy ($e$) varies linearly with temperature.
-\begin{equation}
-    e = C_v T \quad \text{and} \quad h = C_p T
-\end{equation}
-This assumption holds valid for subsonic and low-supersonic flows but results in significant errors in the hypersonic regime.
-\par
-\subsubsection*{2. Thermally Perfect Gas (TPG)}
-As the gas temperature increases across a strong bow shock ($T > 800$), the collisions between molecules become energetic enough to activate the vibrational modes of the diatomic molecules ($N_2$ and $O_2$). These vibrational modes absorb some of the flow's kinetic energy, acting as an additional heat sink.
-\par
-Mathematically, this means that the specific heats become functions of temperature:
-\begin{equation}
-    C_p = f(T) \quad \text{and} \quad C_v = f(T)
-\end{equation}
-The gas adheres to the thermal equation of state $p = \rho R T$, which assumes no chemical dissociation. A gas meeting $p=\rho R T$ criteria but exhibiting variable specific heats is classified as a Thermally Perfect Gas.
-\par
-In CFD simulations for hypersonic re-entry, $C_p(T)$ is typically modeled using a polynomial curve fit, such as the NASA 7-coefficient or 9-coefficient polynomials:
-\begin{equation}
-    \frac{C_p(T)}{R} = a_1 + a_2 T + a_3 T^2 + a_4 T^3 + a_5 T^4
-\end{equation}
-The use of the Thermally Perfect Gas model is essential for the HIAD analysis, as it allows for the absorption of energy into vibrational modes, which results in a lower peak shock layer temperature compared to a Calorically Perfect prediction. This leads to more accurate density and heat flux calculations, including \cite{AndersonHypersonic}.
-
-\begin{figure}[htbp]
-    \centering
-    \BeginAccSupp{method=escape,ActualText={Plot of the specific heat capacity of air against temperature, comparing the constant calorically-perfect-gas value with the NASA polynomial fit for a thermally perfect gas; vibrational excitation begins near 800 kelvin.}}%
-\includegraphics[width=0.85\textwidth]{figures/cp_temperature_nasa.png}%
-\EndAccSupp{}%
-    \caption{Specific heat capacity $C_p(T)$ for air as a function of temperature.}
-    \label{fig:cp_nasa_polynomial}
-\end{figure}
-
-Specific heat capacity $C_p(T)$ for air as a function of temperature. The horizontal line represents the calorically perfect gas (CPG) assumption ($C_p = \text{const.}$), while the curve shows the NASA polynomial fit for the thermally perfect gas (TPG) model. The vibrational excitation onset near 800~K marks the transition where the CPG assumption becomes invalid for hypersonic flow calculations.
-
-
-\subsection{Temperature-Dependent Viscosity (Sutherland’s Law)}
-
-In classical low-speed aerodynamics, fluid viscosity is often considered a constant property. However, in the hypersonic regime, where temperature variations within the shock layer can span thousands of degrees, the gas viscosity changes significantly. Unlike liquids, where viscosity decreases with heat, the gas viscosity of \textit{increases} increases due to increased molecular agitation and momentum exchange between fluid layers.
-\par
-To accurately model the viscous stresses and heat transfer in the boundary layer, the dynamic viscosity ($\mu$) must be coupled to the local static temperature ($T$). The standard model used in compressible flow CFD is Sutherland's Law (1893), which is derived from the kinetic theory of gases using an idealized intermolecular potential \cite{AndersonHypersonic}.
-
-\begin{equation}
-    \mu(T) = \mu_{ref} \left( \frac{T}{T_{ref}} \right)^{3/2} \frac{T_{ref} + S}{T + S}
-    \label{eq:sutherland}
-\end{equation}
-
-Where:
-\begin{itemize}
-    \item $\mu$ is the dynamic viscosity at temperature $T$.
-
-    \item $\mu_{ref}$ is the reference viscosity at reference temperature $T_{ref}$.
-
-    \item The$S$ symbol represents the Sutherland constant, serving as the effective temperature, which accommodates intermolecular forces.
-\end{itemize}
-
-For standard air, the coefficients used in this study are:
-\begin{itemize}
-    \item $\mu_{ref} = 1.716 \times 10^{-5}$ kg/(m$\cdot$s)
-
-    \item $T_{ref} = 273.15$ K
-
-    \item $S = 110.4$ K
-\end{itemize}
-
-Employing Sutherland's Law is essential for thermal analysis in the context of an IAD. As the aerodynamic heating is directly proportional to the square root of the viscosity product ($q_w \propto \sqrt{\rho \mu}$), ignoring the temperature dependence of $\mu$ could lead to a gross underestimation of surface heat flux.
-
+\subsection{Gas-Model Algebra (Relocated)}
+The calorically and thermally perfect gas relations, the temperature-dependent specific-heat fit and the viscosity law with their reference constants are given in Appendix~\ref{app:governing_derivations}; the five-space-species reacting model selected above is the one used in the simulations, so none of those continuum relations is solved in this work.
 
 %% ============================================================
 %% NEW SECTIONS: Kinetic Theory, DSMC, and Machine Learning
