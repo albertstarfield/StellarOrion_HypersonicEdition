@@ -28,18 +28,19 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import contextlib
 import csv
 import hashlib
 import json
 import os
 import sys
 import time
-from typing import Any, Callable
+from typing import Any
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from ada_pinn_wrapper import analytic_to_physical, estimate_cd  # noqa: E402
-from hiad_optimizer import (  # noqa: E402
+from ada_pinn_wrapper import estimate_cd
+from hiad_optimizer import (
     _GATE_DSMC_TIMEOUT_S,
     _GATE_PIPE_ITERATIONS,
     _GATE_PIPE_TARGET_STEP,
@@ -47,9 +48,8 @@ from hiad_optimizer import (  # noqa: E402
     _correction_factor,
     _gate_geometry_qa,
     _gate_preconditions,
-    _load_validation_refs,
-    _load_hybrid_flux,
     _load_hybrid_q,
+    _load_validation_refs,
     _make_corrected_cost,
     _run_logged,
     hiad_cost_components,
@@ -107,8 +107,12 @@ def run_analytic_runs(
     closed-form screening model (chapter_03_methodology.tex:506,623).
     """
     runs: list[dict[str, Any]] = []
-    log_fh = open(log_path, "w", encoding="utf-8") if log_path else None
-    try:
+    with contextlib.ExitStack() as stack:
+        log_fh = (
+            stack.enter_context(open(log_path, "w", encoding="utf-8"))
+            if log_path
+            else None
+        )
         for i, seed in enumerate(GA_SEEDS, start=1):
             t0 = time.monotonic()
             result = run_sbo_ga(
@@ -146,18 +150,25 @@ def run_analytic_runs(
             if log_fh:
                 log_fh.write(line + "\n")
                 log_fh.flush()
-    finally:
-        if log_fh:
-            log_fh.close()
     if len(runs) != 10 or [r["seed"] for r in runs] != list(GA_SEEDS):
         raise RuntimeError("the ten seeded GA passes did not all complete")
     return runs
 
 
+def _elite_rank_key(row: dict[str, Any]) -> tuple[float, int]:
+    """Deterministic elite ordering: lowest cost first, then lowest seed.
+
+    A named, annotated key function instead of a bare lambda: pyrefly's
+    strict preset reports an unannotated lambda parameter as
+    implicit-any-lambda, which is an error under this project's config.
+    """
+    return (float(row["analytic_cost_J"]), int(row["seed"]))
+
+
 def select_elites(runs: list[dict[str, Any]],
                   count: int = ELITE_COUNT) -> list[dict[str, Any]]:
     """Apply the documented elite rule to the ten analytic winners."""
-    ranked = sorted(runs, key=lambda r: (r["analytic_cost_J"], r["seed"]))
+    ranked = sorted(runs, key=_elite_rank_key)
     elites: list[dict[str, Any]] = []
     for row in ranked:
         if _distinct(tuple(row["x_opt"]), elites):
@@ -451,7 +462,7 @@ def main(argv: list[str] | None = None) -> int:
     }
     do_dsmc = bool(args.dsmc and not args.ga_only)
     if do_dsmc:
-        ok, paths = _gate_preconditions(root)
+        ok, _paths = _gate_preconditions(root)
         if not ok:
             print("ERROR: DSMC preconditions failed; no verdict fabricated",
                   file=sys.stderr)

@@ -1,4 +1,4 @@
-## DSMC→PINN In-Place Seamless Switch
+## DSMC→PINN_AUX In-Place Seamless Switch
 
 ### Overview
 

@@ -24,6 +24,7 @@ The trees produced BEFORE the 2026-10-20 relabel keep the historical 'DSMC→PIN
 ## 01_smooth/
 - (root level): 48 artefacts (directly in results/01_smooth/plots/)
 - `derived/`: 6 artefacts (under results/01_smooth/plots/derived/)
+- `dsmc_frames/`: 0 artefacts (under results/01_smooth/plots/dsmc_frames/)
 - `rapisarda/`: 12 artefacts (under results/01_smooth/plots/rapisarda/)
 - `short_window/`: 18 artefacts (under results/01_smooth/plots/short_window/)
 - `vtu_snapshots/`: 24 artefacts (under results/01_smooth/plots/vtu_snapshots/)
@@ -52,21 +53,24 @@ The trees produced BEFORE the 2026-10-20 relabel keep the historical 'DSMC→PIN
 - Total under validation_smooth: **18**
 
 ## validation_optimized/
-- (root level): 49 artefacts (directly in results/validation_optimized/plots/)
-- Total under validation_optimized: **49**
+- (root level): 79 artefacts (directly in results/validation_optimized/plots/)
+- `dsmc_frames/`: 0 artefacts (under results/validation_optimized/plots/dsmc_frames/)
+- Total under validation_optimized: **79**
 
 ## validation_optimized_round2/
-- (root level): 49 artefacts (directly in results/validation_optimized_round2/plots/)
-- Total under validation_optimized_round2: **49**
+- (root level): 79 artefacts (directly in results/validation_optimized_round2/plots/)
+- `dsmc_frames/`: 0 artefacts (under results/validation_optimized_round2/plots/dsmc_frames/)
+- Total under validation_optimized_round2: **79**
 
 ## validation_optimized_smooth/
-- (root level): 32 artefacts (directly in results/validation_optimized_smooth/plots/)
+- (root level): 62 artefacts (directly in results/validation_optimized_smooth/plots/)
 - `dsmc_frames/`: 0 artefacts (under results/validation_optimized_smooth/plots/dsmc_frames/)
-- Total under validation_optimized_smooth: **32**
+- Total under validation_optimized_smooth: **62**
 
 ## reference_surface_pressure/
-- (root level): 32 artefacts (directly in results/reference_surface_pressure/plots/)
-- Total under reference_surface_pressure: **32**
+- (root level): 62 artefacts (directly in results/reference_surface_pressure/plots/)
+- `dsmc_frames/`: 0 artefacts (under results/reference_surface_pressure/plots/dsmc_frames/)
+- Total under reference_surface_pressure: **62**
 
 ## OptimizedTopology/
 - (root level): 1 artefacts (directly in results/OptimizedTopology/plots/)
@@ -86,11 +90,12 @@ The surface-pressure figure (thesis Fig. 4.25) is per-run, so it lives in each r
 
 ## Other trees under results/ (shared, campaign and field-map trees)
 
-- `99_shared/`: 184 PNG/MP4 artefacts, 5 CSV files
+- `99_shared/`: 274 PNG/MP4 artefacts, 5 CSV files
 - `calibration/`: 0 PNG/MP4 artefacts, 1 CSV files
 - `calibration_aborted_oldcentre_20261021/`: 0 PNG/MP4 artefacts, 1 CSV files
 - `grid_independence/`: 2 PNG/MP4 artefacts, 3 CSV files
 - `plots/`: 12 PNG/MP4 artefacts, 0 CSV files
+- `test_sample/`: 0 PNG/MP4 artefacts, 2 CSV files
 - `tps_conduction/`: 0 PNG/MP4 artefacts, 6 CSV files
 - `trajectory_stations/`: 161 PNG/MP4 artefacts, 16 CSV files
 - `validation_lhs_optimum/`: 10 PNG/MP4 artefacts, 5 CSV files
