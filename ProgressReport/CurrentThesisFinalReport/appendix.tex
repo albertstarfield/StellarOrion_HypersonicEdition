@@ -1201,6 +1201,105 @@ For standard air, the coefficients used in this study are:
 Employing Sutherland's Law is essential for thermal analysis in the context of an IAD. As the aerodynamic heating is directly proportional to the square root of the viscosity product ($q_w \propto \sqrt{\rho \mu}$), ignoring the temperature dependence of $\mu$ could lead to a gross underestimation of surface heat flux.
 
 
+\subsection{Rankine--Hugoniot Relations (Relocated)}
+\label{app:relocated_shock_relations}
+
+The thermodynamic behavior of an ideal gas varies across a normal shock wave, adhering to the conservation principles of mass, momentum, and energy. These principles are termed the Rankine-Hugoniot relations, which describe the relationship between the upstream and downstream properties for a calorically perfect gas. The downstream properties, denoted as subscript 2, are expressed in terms of the upstream properties, subscript 1, and are dependent on the Mach number ($M_n$).
+\par
+\begin{equation}
+    \frac{p_2}{p_1} = 1 + \frac{2\gamma}{\gamma + 1} (M_n^2 - 1)
+\end{equation}
+
+\begin{equation}
+    \frac{T_2}{T_1} = \left[1 + \frac{2\gamma}{\gamma + 1} (M_n^2 - 1)\right] \left[ \frac{2 + (\gamma - 1)M_n^2}{(\gamma + 1)M_n^2} \right]
+\end{equation}
+
+\subsection{Viscous-Interaction Displacement Scaling (Relocated)}
+\label{app:relocated_boundary_layer}
+
+\subsubsection*{Viscous Interaction}
+The fundamental assumption in classical Prandtl boundary layer theory is that the pressure gradient is imparted to the boundary layer through the outer flow, specifically denoted as $\partial p / \partial y \approx 0$. In hypersonic flow, the substantial conversion of kinetic energy into heat leads to significant temperature rise within the boundary layer. Because pressure remains constant across the layer, density decreases inversely with temperature ($\rho \propto 1/T$), resulting in rapid growth of the boundary layer displacement thickness ($\delta^*$).
+
+\begin{equation}
+    \delta^* \propto \frac{M_{\infty}^2}{\sqrt{Re_x}}
+\end{equation}
+
+\subsection{Bow-Shock Stand-Off Relations (Relocated)}
+\label{app:relocated_standoff}
+
+The magnitude of this stand-off distance is critically dependent on the density ratio across the shock. As derived in classical hypersonic theory \cite{AndersonHypersonic}, the conservation of mass requires that the mass flow entering the shock must exit through the annular area between the shock and the body. Because the post-shock density ($\rho_2$) is significantly higher than the freestream density ($\rho_{\infty}$), the required flow area is small, resulting in a thin shock layer.
+
+For a spherical nose with radius $R$, the stand-off distance can be approximated by the correlation:
+
+\begin{equation}
+    \frac{\Delta}{R} \approx \frac{\rho_{\infty}}{\rho_2}
+\end{equation}
+
+The precise empirical correlations, including those derived by Billig's approximation for a sphere, underscore the underlying relationship between these parameters.
+
+\begin{equation}
+    \frac{\Delta}{R} = 0.143 \exp\left(\frac{3.24}{M_{\infty}^2}\right)
+\end{equation}
+
+\label{app:relocated_liouville}
+\subsection{The Liouville Theorem and Phase Space}
+
+The gas state is characterized by the $N$-particle distribution function $f_N(\mathbf{r}_1,\allowbreak \mathbf{v}_1,\allowbreak t;\ldots;\allowbreak \mathbf{r}_N,\allowbreak \mathbf{v}_N,\allowbreak t)$, which specifies the probability of finding particle 1 at position $\mathbf{r}_1$ with velocity $\mathbf{v}_1$and particle 2 at $(\mathbf{r}_2, \mathbf{v}_2)$and beyond. The time evolution of $f_N$ is governed by Liouville's theorem.
+
+\begin{equation}
+    \frac{\partial f_N}{\partial t} + \sum_{i=1}^{N} \left( \mathbf{v}_i \cdot \nabla_{\mathbf{r}_i} f_N + \frac{\mathbf{F}_i}{m} \cdot \nabla_{\mathbf{v}_i} f_N \right) = 0
+    \label{eq:liouville}
+\end{equation}
+
+\noindent where $\mathbf{F}_i$ is the external force on particle $i$ and $m$ is the molecular mass. This equation is exact but intractable for $N \sim 10^{23}$ particles.
+
+
+\label{app:relocated_boltzmann}
+\subsection{The Boltzmann Transport Equation}
+
+The $N-1$ particle degrees of freedom are utilized across the Liouville equation, with the \textit{molecular chaos} assumption (Stosszahlansatz) introduced to address the uncorrelated pre-collision velocities of colliding pairs, yielding the \textit{Boltzmann transport equation} distribution function. This results in the distribution functions $f(\mathbf{r}, \mathbf{v}, t)$ and \cite{bird1994molecular}.
+
+\begin{equation}
+    \frac{\partial f}{\partial t} + \mathbf{v} \cdot \nabla_{\mathbf{r}} f + \frac{\mathbf{F}}{m} \cdot \nabla_{\mathbf{v}} f = \left( \frac{\partial f}{\partial t} \right)_{\text{coll}}
+    \label{eq:boltzmann}
+\end{equation}
+
+\noindent The right-hand side is the \textit{collision integral}, which accounts for binary molecular collisions:
+
+\begin{equation}
+    \left( \frac{\partial f}{\partial t} \right)_{\text{coll}} = \int \int \left( f' f'_1 - f f_1 \right) g \, \sigma(g, \Omega) \, d\Omega \, d\mathbf{v}_1
+    \label{eq:collision_integral}
+\end{equation}
+
+\noindent where $g = |\mathbf{v} - \mathbf{v}_1|$ is the relative speed, $\sigma(g, \Omega)$ is the differential scattering cross-section, and primed quantities denote post-collision values.
+
+\label{app:relocated_chapman_enskog}
+\subsection{Chapman--Enskog Expansion: From Boltzmann to Navier--Stokes}
+
+The Chapman-Enskog expansion offers a systematic approach to deriving the Navier-Stokes equations as an initial approximation within the Boltzmann equation, specifically for the case of $Kn \to 0$ and \cite{bird1994molecular}. The distribution function is expanded as follows:
+
+\begin{equation}
+    f = f_{\text{eq}} \left( 1 + \Phi^{(1)} + \Phi^{(2)} + \cdots \right)
+    \label{eq:chapman_enskog}
+\end{equation}
+
+\noindent where $\Phi^{(1)}$ is the first-order perturbation proportional to $Kn$. Substituting into the Boltzmann equation and collecting terms at each order yields:
+
+\begin{itemize}
+    \item \textbf{Zeroth order} ($Kn^0$): Euler equations (inviscid, compressible flow).
+
+    \item \textbf{First order} ($Kn^1$): Navier--Stokes equations with transport coefficients.
+\end{itemize}
+
+The initial-order correction $\Phi^{(1)}$ represents a linear combination of Sonine polynomials, resulting in the second-order correction \textit{transport coefficients}.
+
+\begin{align}
+    \mu &= \frac{5}{16} \frac{\sqrt{\pi m k_B T}}{\pi d^2 \Omega_\mu^{(1,1)*}} \label{eq:chapman_viscosity} \\
+    \kappa &= \frac{25}{32} \frac{\sqrt{\pi m k_B T}}{\pi d^2 \Omega_\kappa^{(1,1)*}} \, c_v \label{eq:chapman_conductivity}
+\end{align}
+
+\noindent where $\Omega^{(l,s)*}$ are the reduced collision integrals. This expansion confirms that the Navier--Stokes equations are the \textit{continuum limit} of the Boltzmann equation, valid when $Kn \ll 1$.
+
 \section{Grid-Study Band and Peak Migration}
 \label{app:grid_band}
 
