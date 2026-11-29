@@ -429,6 +429,11 @@ def main(argv: list[str] | None = None) -> int:
     root = os.path.abspath(os.path.join(
         os.path.dirname(os.path.abspath(__file__)), os.pardir, os.pardir))
     out_path = args.out if os.path.isabs(args.out) else os.path.join(root, args.out)
+    if args.ga_only and os.path.basename(out_path) == "campaign.json":
+        print("ERROR: --ga-only cannot write campaign.json; "
+              "use a GA-only filename such as ga_only.json, or add --dsmc "
+              "for the full three-elite campaign", file=sys.stderr)
+        return 2
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     log_dir = os.path.dirname(out_path)
     refs = _load_validation_refs()
@@ -458,6 +463,11 @@ def main(argv: list[str] | None = None) -> int:
         "ga_runs": runs,
         "elites": elites,
         "dsmc": [],
+        "complete": False,
+        "complete_rule": (
+            "true iff --dsmc ran and every selected elite has a DSMC "
+            "verdict; a --ga-only artifact always has complete=false"
+        ),
         "correction": {"triggered": False, "rows": []},
     }
     do_dsmc = bool(args.dsmc and not args.ga_only)
@@ -477,6 +487,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  q_DSMC={result['q_dsmc_Jcm2']:.6f} J/cm2 "
                   f"accepted={result['accepted']}")
         payload["correction"] = apply_correction(elites, payload["dsmc"])
+        payload["complete"] = bool(
+            len(payload["dsmc"]) == len(elites)
+            and all("accepted" in row for row in payload["dsmc"])
+        )
     payload["artifact_sha256"] = _digest(
         runs, elites, payload["dsmc"], payload["correction"])
     with open(out_path, "w", encoding="utf-8") as fh:
