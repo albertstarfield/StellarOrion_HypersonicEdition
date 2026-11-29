@@ -5,40 +5,6 @@
 
 %use triangle diagram Branching focusing graphical framework (Diagram tree) Research Gap 
 
-\section{Review of Related Research}
-
-The baseline for expected thermal outcomes was established through a review of key flight tests and numerical studies. Table \ref{tab:research_comparison} summarizes the landmarks in HIAD research that support the triangulation of results in this study.
-
-\begin{longtable}{|>{\RaggedRight\arraybackslash}p{0.19\textwidth}|>{\RaggedRight\arraybackslash}p{0.21\textwidth}|>{\RaggedRight\arraybackslash}p{0.28\textwidth}|>{\RaggedRight\arraybackslash}p{0.18\textwidth}|}
-\caption{Comparison of Landmark HIAD Aerothermal Research and Flight Tests} \label{tab:research_comparison} \\
-\hline
-\textbf{Research / Project} & \textbf{Key Geometry} & \textbf{Major Aerothermal Findings} & \textbf{Relevance to Outcome} \\ \hline
-\endfirsthead
-\multicolumn{4}{c}%
-{{\bfseries \tablename\ \thetable{} -- continued from previous page}} \\
-\hline
-\textbf{Research / Project} & \textbf{Key Geometry} & \textbf{Major Aerothermal Findings} & \textbf{Relevance to Outcome} \\ \hline
-\endhead
-\hline \multicolumn{4}{|r|}{{Continued on next page}} \\ \hline
-\endfoot
-\hline
-\endlastfoot
-
-\textbf{NASA IRVE-3} (Lau et al., 2013) & 3-meter stacked-toroid HIAD. & Confirmed that "scalloping" (surface deflection) increases local heating compared to smooth surfaces. & Primary validation for the scalloped model. \\ \hline
-
-\textbf{NASA LOFTID} (Cassell et al., 2022) & 6-meter large-scale HIAD with Gen-2 FTPS. & Demonstrated thermal survival during Earth reentry; identified transition onset on the flank. & Validates FTPS effectiveness at high enthalpy. \\ \hline
-
-\textbf{Licho\-dzie\-jew\-ski et al. (2012)} & Deformed Outer Mold Line (OML) Analysis. & Proved that surface irregularities between tori significantly augment local heat flux. & Justifies the Config B (Smooth) comparison. \\ \hline
-
-\textbf{HEART Project} (Cassell et al., 2014) & Optimized Nose-IAD Junction Geometry. & Found that the juncture between the nose and the IAD creates a secondary heat flux peak. & Predicts the location of local hot spots. \\ \hline
-
-\textbf{Menter (1994)} & $k$-$\omega$ SST Turbulence Model. & Superior performance in predicting separation in adverse pressure gradients. & Continuum reference for recirculation; not used here (DSMC resolves it directly). \\ \hline
-\end{longtable}
-\subsection{Triangulation of Expected Outcomes}
-The findings from the \textit{Lau et al. (2013)} and \textit{Lichodziejewski et al. (2012)}analyses suggest that the scalloped geometry observed in the study will produce localized heat flux peaks on the toroidal crests.
-
-The continuum literature resolves the stable recirculation cells within the toroidal valleys with the \textit{SST $k-\omega$} model of \textit{Menter (1994)}; this work does not implement that model, because the DSMC solver resolves the same cells directly from molecular collisions and therefore needs no turbulence closure. Finally, the use of a \textit{Thermally Perfect Gas} model reflects the high-enthalpy conditions observed in the \textit{LOFTID} mission, ensuring that the predicted shock physics align with real-gas observations rather than simplified ideal-gas assumptions.
-
 \section{Fundamentals of Hypersonic Aerodynamics}
 
 For the fundamental concepts developed in this section, the flow is assumed to lie in the continuum regime; the figures discussed here are framed under that assumption.
@@ -278,9 +244,11 @@ The separation is critical for thermal management. In an ideal scenario, a stabl
 \begin{figure}[htbp]
     \centering
     \BeginAccSupp{method=escape,ActualText={Schematic of hypersonic flow over a periodic scalloped surface, showing the bow shock forming over each crest and the separated recirculating flow in each valley between crests.}}%
-\includegraphics[width=0.85\textwidth]{figures/scalloped_wall_flow.png}%
+\includegraphics[width=\textwidth]{figures/scalloped_wall_flow.png}%
 \EndAccSupp{}%
     \caption{Schematic of hypersonic flow over a periodic wavy (scalloped) wall surface.}
+
+Read plainly: the flow crosses successive crests and valleys; each crest carries a small shock and a local heating maximum, while each valley holds a recirculating cell separated from the outer stream by a shear layer.
     \label{fig:scalloped_wall_flow}
 \end{figure}
 
@@ -750,11 +718,11 @@ Rapisarda \cite{rapisarda2023mdao} developed a multidisciplinary design analysis
     \BeginAccSupp{method=escape,ActualText={Meridional half-section of the HIAD bladder layout, generated from the validated geometry model. The orange curve is the nose-sphere shell arc above the symmetry axis. Six toroidal bladders T1 to T6 are drawn at their computed centres along the 60-degree cone generator, shown as a dashed line. The annotation box gives R N = 0.55 m, r tor = 0.135 m, theta c = 60 degrees, N t = 6, nominal R max = 1.90 m (1.8802 m in the meshed reference) and L body = 1.2694 m. The aerodynamic skin aft of the nose tangent is omitted so that the bladder stack remains visible; there is no T7 shoulder torus.}}%
 \includegraphics[width=0.85\textwidth]{figures/hiad_parametric_cross_section.png}%
 \EndAccSupp{}%
-    \caption{Meridional half-section of the six-torus HIAD bladder stack, generated from the validated geometry model used by.}
+    \caption{Meridional half-section of the six-torus HIAD bladder stack, generated from the validated geometry model.}
     \label{fig:hiad_parametric_cross_section}
 \end{figure}
 
-Meridional half-section of the six-torus HIAD bladder stack, generated from the validated geometry model used by the DSMC solver. The nose-sphere shell arc ($R_N = 0.55$~m) is shown together with the toroidal bladders ($r_{\text{tor}} = 0.135$~m) at their computed centres along the $\theta_c = 60^\circ$ cone ($N_t = 6$), giving a nominal outer radius $R_{\max} = 1.90$~m (1.8802~m in the meshed reference geometry of Chapter~4) and a body length $L_{\text{body}} = 1.2694$~m. The aerodynamic skin aft of the nose tangent is omitted so that the bladder stack remains visible.
+Meridional half-section of the six-torus HIAD bladder stack, generated from the validated geometry model used by the DSMC solver. The nose-sphere shell arc ($R_N = 0.55$~m) is shown together with the toroidal bladders ($r_{\text{tor}} = 0.135$~m) at their computed centres along the $\theta_c = 60^\circ$ cone ($N_t = 6$), giving a nominal outer radius $R_{\max} = 1.90$~m (1.8802~m in the meshed reference geometry of Chapter~4) and a body length $L_{\text{body}} = 1.2694$~m. The first, nose-adjacent toroid T1 is the \emph{shoulder toroid}; it sets the shoulder radius and the nose-to-shoulder transition, and the remaining five continue the cone to the aft stack. The aerodynamic skin aft of the nose tangent is omitted so that the bladder stack remains visible.
 
 
 
@@ -928,3 +896,38 @@ The literature review establishes the theoretical foundations across six pillars
 \end{enumerate}
 
 \noindent These foundations justify the methodology adopted in Chapter~3: a parametric HIAD geometry engine based on Rapisarda's modified IRVE-3 configuration, DSMC-based simulation (SPARTA) for the primary flow-field computation, and genetic algorithm optimization for survivability maximization.
+
+\section{Review of Related Research}
+
+The baseline for expected thermal outcomes was established through a review of key flight tests and numerical studies. Table \ref{tab:research_comparison} summarizes the landmarks in HIAD research that support the triangulation of results in this study.
+
+\begin{longtable}{|>{\RaggedRight\arraybackslash}p{0.19\textwidth}|>{\RaggedRight\arraybackslash}p{0.21\textwidth}|>{\RaggedRight\arraybackslash}p{0.28\textwidth}|>{\RaggedRight\arraybackslash}p{0.18\textwidth}|}
+\caption{Comparison of Landmark HIAD Aerothermal Research and Flight Tests} \label{tab:research_comparison} \\
+\hline
+\textbf{Research / Project} & \textbf{Key Geometry} & \textbf{Major Aerothermal Findings} & \textbf{Relevance to Outcome} \\ \hline
+\endfirsthead
+\multicolumn{4}{c}%
+{{\bfseries \tablename\ \thetable{} -- continued from previous page}} \\
+\hline
+\textbf{Research / Project} & \textbf{Key Geometry} & \textbf{Major Aerothermal Findings} & \textbf{Relevance to Outcome} \\ \hline
+\endhead
+\hline \multicolumn{4}{|r|}{{Continued on next page}} \\ \hline
+\endfoot
+\hline
+\endlastfoot
+
+\textbf{NASA IRVE-3} (Lau et al., 2013) & 3-meter stacked-toroid HIAD. & Confirmed that "scalloping" (surface deflection) increases local heating compared to smooth surfaces. & Primary validation for the scalloped model. \\ \hline
+
+\textbf{NASA LOFTID} (Cassell et al., 2022) & 6-meter large-scale HIAD with Gen-2 FTPS. & Demonstrated thermal survival during Earth reentry; identified transition onset on the flank. & Validates FTPS effectiveness at high enthalpy. \\ \hline
+
+\textbf{Licho\-dzie\-jew\-ski et al. (2012)} & Deformed Outer Mold Line (OML) Analysis. & Proved that surface irregularities between tori significantly augment local heat flux. & Justifies the Config B (Smooth) comparison. \\ \hline
+
+\textbf{HEART Project} (Cassell et al., 2014) & Optimized Nose-IAD Junction Geometry. & Found that the juncture between the nose and the IAD creates a secondary heat flux peak. & Predicts the location of local hot spots. \\ \hline
+
+\textbf{Menter (1994)} & $k$-$\omega$ SST Turbulence Model. & Superior performance in predicting separation in adverse pressure gradients. & Continuum reference for recirculation; not used here (DSMC resolves it directly). \\ \hline
+\end{longtable}
+\subsection{Triangulation of Expected Outcomes}
+The findings from the \textit{Lau et al. (2013)} and \textit{Lichodziejewski et al. (2012)}analyses suggest that the scalloped geometry observed in the study will produce localized heat flux peaks on the toroidal crests.
+
+The continuum literature resolves the stable recirculation cells within the toroidal valleys with the \textit{SST $k-\omega$} model of \textit{Menter (1994)}; this work does not implement that model, because the DSMC solver resolves the same cells directly from molecular collisions and therefore needs no turbulence closure. Finally, the use of a \textit{Thermally Perfect Gas} model reflects the high-enthalpy conditions observed in the \textit{LOFTID} mission, ensuring that the predicted shock physics align with real-gas observations rather than simplified ideal-gas assumptions.
+
