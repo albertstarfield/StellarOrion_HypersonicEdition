@@ -30,51 +30,9 @@ TA6 & DSMC converges to Boltzmann equation as $N \to \infty$ & Statistical conve
 \end{tabularx}
 \end{table}
 
-\subsection{Derivation Chain}
-The methodology is constructed by sequentially applying theory anchors through a series of mathematical derivations. Each step involves the use of specific equations or methods implemented in the software pipeline.
+The governing equations and the derivation chain from kinetic theory to optimisation are presented in Chapter~2, Sec.~\ref{sec:derivation_chain} and Figure~\ref{fig:governing_equations}.
+This chapter applies them and does not repeat them.
 
-\paragraph{Step 1: Boltzmann Equation (TA1, TA2, TA4).}
-The starting point is the Boltzmann transport equation for the molecular velocity distribution function, stated and derived in Chapter~2 and Appendix~E (Eq.~\eqref{eq:boltzmann}). This chapter does not restate it: the procedure below applies it through the DSMC solver.
-\paragraph{Step 2: DSMC Method (TA6).}
-Bird's Direct Simulation Monte Carlo method~\cite{bird1994molecular} provides a stochastic solution to the Boltzmann equation of Chapter~2. As the number of simulated particles $N \to \infty$, the DSMC solution converges to the exact Boltzmann solution (anchor TA6). The DSMC algorithm proceeds in three steps per time step:
-\begin{enumerate}
-    \item \textbf{Advection:} Particles are moved ballistically for $\Delta t$.
-
-    \item \textbf{Collisions:} pairs are configured using the VSS collision model within each cell.
-
-    \item \textbf{Sampling:} Macroscopic properties (density, temperature, velocity) are accumulated in each cell.
-\end{enumerate}
-
-\paragraph{Step 3: Navier--Stokes Limit (A3).}
-In the continuum limit ($Kn \to 0$), the Boltzmann equation reduces to the compressible Navier--Stokes equations via the Chapman--Enskog expansion~\cite{chapman1970kinetic}.
-
-\paragraph{Step 4: Sutton--Graves Correlation (A5).}
-For rapid engineering estimates, the stagnation-point heat flux uses the Sutton--Graves correlation stated in Chapter~2 (Eq.~\eqref{eq:sutton_graves_lit})~\cite{sutton1971gravesh}; the procedure evaluates it at the design-box nose radius, and the formula is not repeated here. This correlation is used both for initial thermal loading estimates and as a validation benchmark against DSMC results.
-
-% PINN NOTE (2026-11-26): PINN is not part of the reported pipeline; it is recorded only as future work in the conclusion.
-% to produce the optimized body, so all PINN material is removed from this
-% thesis deliberately. Do not reintroduce it.
-% NOTE (2026-10-21): this sub-iteration is implemented. The main pipeline
-% is analytical (closed-form Sutton-Graves heat flux, not a solver-resolved
-% field) and the default optimizer is now a simple genetic algorithm; the
-% Bayesian-optimization material has been removed from this thesis.
-
-\paragraph{Step 5: Genetic-Algorithm Optimization.}
-The closed-form cost for Eq.~\eqref{eq:ga_cost} is optimized using a simple genetic algorithm: a population of fifty designs is selected through tournament selection, crossover, Gaussian mutation, and elitism, aiming to find the optimal solution. Since the cost is analytical, evaluations are conducted without a solver call, allowing the search to explore thousands of candidate geometries rather than a limited number of DSMC cases. The initial population consists of a Latin hypercube sample of the design box, ensuring stratification in every coordinate. No factorial screening or fitted response surface analysis is employed.
-
-
-Figure~\ref{fig:governing_equations} illustrates the complete derivation process from kinetic theory to optimization, presenting the governing equation at each stage and the underlying theory anchor.
-
-\begin{figure}[H]
-    \centering
-    \BeginAccSupp{method=escape,ActualText={Panel of the governing equations used in the study, listing the continuity, momentum and energy equations together with the state and transport relations.}}%
-\includegraphics[width=\textwidth]{figures/governing_equations.png}%
-\EndAccSupp{}%
-    \caption{Governing equations derivation chain: from the Boltzmann transport equation through DSMC discretization,.}
-    \label{fig:governing_equations}
-\end{figure}
-
-Each layer is anchored by the theory anchors in Table~\ref{tab:theory_anchors}.
 
 
 \subsection{Software Pipeline}
@@ -441,7 +399,7 @@ Statistical convergence and spatial convergence are different requirements, and 
 \section{Survivability Optimization}
 \label{sec:ga_opt}
 
-The optimization process employs a genetic algorithm (GA) with an initial population that is a Latin hypercube sample of the design box. It excludes central composite screens, response surface data, Gaussian-process surrogates, and Bayesian acquisition methods. Each individual, including the initial population, is evaluated using the closed-form cost function defined by~\eqref{eq:ga_cost}. The high-fidelity DSMC solver is not integrated into the search loop; it is employed only for validating the baseline reference and the single design selected in Sec.~\ref{sec:double_pass_ga}. The entire search from the design box to the accepted geometry is outlined in Figure~\ref{fig:optimization_flowchart}.
+The optimization process employs a genetic algorithm (GA) with an initial population that is a Latin hypercube sample of the design box. It excludes central composite screens, response surface data, Gaussian-process surrogates, and Bayesian acquisition methods. Each individual, including the initial population, is evaluated using the closed-form cost function defined by~\eqref{eq:ga_cost}. The high-fidelity DSMC solver is not integrated into the search loop; it is employed only for validating the baseline reference and the three lowest-cost distinct elites selected in Sec.~\ref{sec:double_pass_ga}. The entire search from the design box to the accepted geometry is outlined in Figure~\ref{fig:optimization_flowchart}.
 
 \begin{figure}[htbp]
     \centering
