@@ -414,11 +414,11 @@ def main() -> int:
     # cost J(x) with NO solver call. DSMC is NOT part of this loop -- the
     # post-search validation gate is drawn in the bottom band (Rev item 516).
     # ------------------------------------------------------------------
-    loop_head = ax.text(0.5, 0.504, "Geometry optimization loop",
+    loop_head = ax.text(0.5, 0.504, "Ten-seed GA loop (10x, analytic only)",
                         ha="center", va="top", fontsize=LABEL_FS, weight="bold")
     fits_canvas.append((loop_head, WIDTH_IN, "loop heading"))
     loop_sub = ax.text(0.5, 0.478,
-                       "(closed-form cost only, no solver call; DSMC is post-search)",
+                       "(10 predetermined seeds; closed-form cost only; DSMC outside the loops)",
                        ha="center", va="top", fontsize=LABEL_FS, style="italic")
     fits_canvas.append((loop_sub, WIDTH_IN, "loop subheading"))
     loop = ["Design space\n(Latin hypercube)",
@@ -454,9 +454,21 @@ def main() -> int:
     ax.annotate("", xy=(x_first, ly + 0.006), xytext=(x_first, fb_y),
                 arrowprops=dict(arrowstyle="-|>", color=C_CHECK, linewidth=1.4,
                                 mutation_scale=11), zorder=5)
-    reject = ax.text((x_first + x_last) / 2, fb_y - 0.004, "reject and resample",
-                     fontsize=LABEL_FS, ha="center", va="top", color=C_CHECK)
+    reject = ax.text((x_first + x_last) / 2, fb_y - 0.004,
+                     "next seed: repeat GA loop 10x (seeds 42..51)",
+                     fontsize=LABEL_FS, ha="center", va="top", weight="bold",
+                     color=C_CHECK)
     fits_canvas.append((reject, WIDTH_IN, "feedback label"))
+    # Visual 10x marker ON the loop arrow, not only in the bottom prose box.
+    # Park it near the right end of the rail, clear of the centred label above
+    # which it used to occlude; the rail still runs straight through the badge.
+    marker = ax.text(x_last - 0.16, fb_y + 0.012, "10x",
+                     fontsize=11, ha="center", va="center", fontweight="bold",
+                     color="white",
+                     bbox=dict(boxstyle="circle,pad=0.22", fc=C_CHECK,
+                               ec="white", lw=0.8),
+                     zorder=6)
+    fits_canvas.append((marker, 0.9, "loop 10x marker"))
 
     # ------------------------------------------------------------------
     # Band 3: one generation of the genetic algorithm. The five boxes are
@@ -536,7 +548,7 @@ def main() -> int:
     # artist extents, so the saved height is not the figsize height; measuring the
     # crop once and rescaling by the reciprocal converges, and the result is
     # asserted rather than assumed.
-    from PIL import Image
+    from PIL import Image, ImageChops
 
     target_px = PRINT_H_IN * 300
     for _ in range(4):
@@ -558,6 +570,23 @@ def main() -> int:
             f"effective label size {effective_pt:.2f} pt below 8 pt "
             f"(scale {scale:.3f}; saved aspect {px[0] / px[1]:.3f} exceeds the "
             f"height-capped limit {PRINT_W_IN / PRINT_H_IN:.3f})")
+
+    # The chapter includes *_cropped.png, not the full render. Derive it from
+    # THIS render in the same run so the two can never drift: ink bbox against
+    # a white canvas, plus the 20 px halo used by the previous manual crop.
+    im = Image.open(OUT).convert("RGB")
+    ink = ImageChops.difference(im, Image.new("RGB", im.size, "white")).getbbox()
+    if ink is None:
+        raise SystemExit("crop failed: rendered figure has no ink")
+    pad = 20
+    crop_box = (max(0, ink[0] - pad), max(0, ink[1] - pad),
+                min(im.width, ink[2] + pad), min(im.height, ink[3] + pad))
+    crop_out = OUT.with_name("fignew_pipeline_cropped.png")
+    im.crop(crop_box).save(crop_out)
+    print(f"wrote {crop_out.name} "
+          f"{crop_box[2] - crop_box[0]}x{crop_box[3] - crop_box[1]}px "
+          f"(ink bbox {ink}, pad {pad})")
+
     plt.close(fig)
     return 0
 
