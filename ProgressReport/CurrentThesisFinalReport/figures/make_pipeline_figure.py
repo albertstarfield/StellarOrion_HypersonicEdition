@@ -517,8 +517,8 @@ def main() -> int:
                         ha="center", va="top", fontsize=LABEL_FS, weight="bold")
     fits_canvas.append((band_head, WIDTH_IN, "band 4 heading"))
     pass_lines = [
-        "seeds 42..51 -> analytic GA, no solver -> 10 winners -> select the SINGLE best J(x)",
-        "post-search DSMC on that one selected design -> compare q_hybrid with IRVE-3 reference",
+        "seeds 42..51 -> analytic GA, no solver -> 10 winners -> select 3 lowest distinct J(x)",
+        "post-search DSMC on each of the 3 elites -> compare q_hybrid with IRVE-3 reference",
         "c = clamp(q_DSMC / q_SG, 0.5, 2.0) applied to heat-load term; no second GA search",
     ]
     py = 0.106
