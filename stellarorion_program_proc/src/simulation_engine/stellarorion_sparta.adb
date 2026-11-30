@@ -524,7 +524,45 @@ package body StellarOrion_Sparta is
 
     end System_Return;
 
-   -- ==================================================================
+   --  Return the number of SPARTA steps still to execute for a restart name.
+   --  Fresh start (empty Restart_File) returns Steps.  A restart filename may
+   --  be "restart.900" or "restart.900.sparta"; both parse as 900 because we
+   --  scan the trailing decimal digits, avoiding the old first-dot parser
+   --  that fell back to a full rerun for multi-dot names.
+    function Steps_Remaining_From_Restart
+      (Steps : Positive; Restart_File : String) return Positive
+      with Refined_Post => True
+    is
+    begin
+       if Restart_File'Length = 0 then
+          return Steps;
+       end if;
+       declare
+          I : Integer := Restart_File'Last;
+          Start : Integer := Restart_File'Last + 1;
+          N : Natural := 0;
+          Found : Boolean := False;
+       begin
+          while I >= Restart_File'First and then
+                Restart_File (I) in '0' .. '9' loop
+             I := I - 1;
+          end loop;
+          Start := I + 1;
+          if Start <= Restart_File'Last then
+             N := Natural'Value (Restart_File (Start .. Restart_File'Last));
+             Found := True;
+          end if;
+          if Found and then N < Steps then
+             return Steps - N;
+          else
+             return 1;
+          end if;
+       exception
+          when others => return Steps;
+       end;
+    end Steps_Remaining_From_Restart;
+
+   -- ====================================================================
    --  Generate_Sparta_Script
    -- ==================================================================
    --  Verification evidence: gnatprove --level=4 clean (scripts/prove.sh);
@@ -575,7 +613,8 @@ package body StellarOrion_Sparta is
       Avg_Nfreq, Avg_Nrepeat : Natural;
       Is_Restart  : Boolean := False;
       Restart_Bname : Unbounded_String := Null_Unbounded_String;
-       Steps_Rem   : Positive := Steps;
+       Steps_Rem   : constant Positive :=
+         Steps_Remaining_From_Restart (Steps, Restart_File);
        Mixture_Name, Collide_File, React_File : Unbounded_String;
 
        --  AXIOMS: SPARTA input scripts are deterministic text files
@@ -649,29 +688,6 @@ package body StellarOrion_Sparta is
                exit;
             end if;
          end loop;
-         -- Extract elapsed steps for remaining count
-         declare
-            Bname : constant String := To_String (Restart_Bname);
-            Dot1  : Natural := 0;
-         begin
-            --  Loop invariant: left-to-right scan over Bname'Range with
-            --  early exit at the first '.'; I always indexes Bname.
-            for I in Bname'Range loop
-               pragma Loop_Invariant (True);
-               --  Invariant: iteration count is bounded and state
-               --  variables remain within their declared ranges.
-               if Bname (I) = '.' then Dot1 := I; exit; end if;
-            end loop;
-            if Dot1 > 0 and Dot1 < Bname'Last then
-               declare
-                  Num : constant String := Bname (Dot1 + 1 .. Bname'Last);
-               begin
-                  Steps_Rem := Positive'Max (1, Steps - Natural'Value (Num));
-               exception
-                  when others => null;
-               end;
-            end if;
-         end;
       end if;
 
       -- Compute grid resolution from Grid_Factor
@@ -703,6 +719,15 @@ package body StellarOrion_Sparta is
       if Is_Restart then
          Put_Line (File, "read_restart    results_reference/" &
                    To_String (Restart_Bname));
+         --  SPARTA restart files restore particles and surface elements but do
+         --  not retain the surface-collision assignment issued in the fresh
+         --  script.  Reapply the same diffuse wall model before run; without
+         --  this SPARTA aborts with "surface elements not assigned to a
+         --  collision model".  This is a resume-only replay of the unchanged
+         --  fresh-start wall condition (T_Wall=1000 K, accommodation=1.0).
+         Put_Line (File, "surf_collide    1 diffuse " &
+                   Img (T_Wall) & " 1.0");
+         Put_Line (File, "surf_modify     all collide 1");
       else
          Put_Line (File, "create_box      " & Img (Xmin) & " " &
                    Img (Xmax) & " 0.0000 " & Img (Ymax) & " -0.5 0.5");

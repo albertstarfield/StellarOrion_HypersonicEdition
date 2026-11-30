@@ -1369,7 +1369,8 @@ package body StellarOrion_Test_Modes with SPARK_Mode => Off is
          --  fewer dumps than the deck's cadence demands. Without this the
          --  only completeness test was `Count > 0`, which graded a
          --  truncated run as a success (measured on run8).
-         Expected_Dumps => Expected_Dump_Count (Steps),
+         Expected_Dumps => Expected_Dump_Count
+           (Steps_Remaining_From_Restart (Steps, Restart_File)),
          Success    => DOK);
       New_Line;
 

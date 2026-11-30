@@ -85,6 +85,16 @@ package StellarOrion_Sparta is
    --  self-test registry: Register_Routine ("Generate_Sparta_Script")
    --  (integration path exercised via --test sample smoke run; no direct
    --  Run_Self_Test call).
+   --  Number of steps remaining after an optional restart checkpoint.
+   --  Empty Restart_File means fresh start; restart.900 and restart.900.sparta
+   --  both parse as 900 elapsed steps.
+    function Steps_Remaining_From_Restart
+      (Steps : Positive; Restart_File : String) return Positive
+      with Post => True;
+
+   -- -----------------------------------------------------------------
+   --  Script Generation
+   -- -----------------------------------------------------------------
     procedure Generate_Sparta_Script
    --  Contract: pre  => True (no input constraints beyond declared subtypes);
    --           post => returns the unit-specified result; no side effects.
