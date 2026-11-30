@@ -88,3 +88,13 @@ Still to do:
 ## Stop state
 Campaign, `bin/main`, `hiad-runner`, Colima, and the warden monitor will be stopped after this file is written.
 No results are deleted. The `.sparta` restarts are gitignored and remain on disk.
+
+
+## Update — 2026-11-30 08:40 UTC (simulation still running)
+- Docker context fixed: `docker context use colima` (default was unix:///var/run/docker.sock); `docker info` rc=0 after fix.
+- Campaign driver PID 59328 is running; elite3_seed48 DSMC reached step 1700/2200 at 08:38 UTC.
+- Warden watcher PID 34605 writes `SIM_STATE_20261130.json` every 60 s.
+- Elite2_seed46 DSMC completed (step 2200) and validation pipeline completed (unified_comparison_data.json present).
+- Elite3_seed48 must complete, then the campaign driver writes `results/seeded_ga_campaign/campaign.json`.
+- No restart from zero is needed. Elite2's restart.900 is preserved; elite3 has restarts to 1700.
+- Chapter 4 revisions remain blocked on campaign completion for item 522.
