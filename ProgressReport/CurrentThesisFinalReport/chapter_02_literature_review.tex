@@ -31,6 +31,14 @@ Inflatable Aerodynamic Decelerators (IADs) require a comprehensive understanding
 
 \subsection{Mach Number and the Hypersonic Regime (\texorpdfstring{Ma $> 5$}{Ma > 5})}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_mach_regime.png}%
+    \caption{Illustrative schematic for Mach Number and the Hypersonic Regime}
+    \label{fig:ch2_mach_regime}
+\end{figure}
+
+
 The transition from supersonic to hypersonic flow is generally defined by the rule of thumb $Ma > 5$. Unlike the transition from subsonic to supersonic flow ($Ma = 1$), which is marked by a distinct physical discontinuity (the formation of shock waves), the boundary for hypersonic flow is not physically discrete. Instead, $Ma \approx 5$ represents the threshold where certain physical approximations used in linear supersonic theory lose accuracy, and high-temperature gas dynamics become significant \cite{AndersonHypersonic}.
 \par
 The defining feature of this regime is the dominance of kinetic energy over internal energy: at hypersonic speed the term $\frac{1}{2}V_{\infty}^2$ dwarfs the static enthalpy $h_{\infty}$, so deceleration at a blunt nose converts kinetic energy almost entirely into heat. The steady-flow total-enthalpy relation $h_0 = h_{\infty} + \frac{1}{2}V_{\infty}^2$ is derived once in Sec.~\ref{sec:aero_heating} on aerodynamic heating and is not repeated here.
@@ -38,6 +46,14 @@ The defining feature of this regime is the dominance of kinetic energy over inte
 The energy conversion scales with the square of the Mach number, so stagnation temperature rises sharply with flight speed; the calorically perfect relation $T_0/T_{\infty} = 1 + (\gamma-1)M_{\infty}^2/2$ is stated and used once in the peak-heating development of Section~\ref{sec:aero_heating}, giving a sixfold rise at $Ma=5$ and twentyfold at $Ma=10$ in standard air. This rise forces a coupling of thermodynamics with aerodynamics: constant $C_p$ fails once vibrational excitation and dissociation set in.
 
 \subsection{Shock Wave Formation and Properties}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_shock_wave.png}%
+    \caption{Illustrative schematic for Shock Wave Formation and Properties}
+    \label{fig:ch2_shock_wave}
+\end{figure}
+
 
 In the hypersonic regime, vehicles traverse the atmosphere at velocities exceeding the speed of sound, effectively preventing pressure disturbances from propagating upstream. As a result, these disturbances coalesce ahead of the vehicle to form a strong shock wave, a thin region of abrupt discontinuity in fluid properties denoted by \cite{AndersonHypersonic}.
 \par
@@ -115,6 +131,14 @@ Adapted from Anderson~\cite{AndersonHypersonic}.
 
 
 \subsection{Mechanisms of Aerodynamic Heating (Kinetic to Thermal energy conversion)}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_aero_heating.png}%
+    \caption{Illustrative schematic for Mechanisms of Aerodynamic Heating}
+    \label{fig:ch2_aero_heating}
+\end{figure}
+
 \label{sec:aero_heating}
 
 Aerodynamic heating in hypersonic flight originates from the substantial kinetic energy of the surrounding airflow. As the vehicle encounters this flow, the kinetic energy is harnessed and transformed into thermal energy. This process is facilitated by two distinct physical mechanisms within the shock layer \cite{AndersonHypersonic}.
@@ -146,6 +170,14 @@ In hypersonic aerothermodynamics, the heat flux can be expressed in terms of the
 The edge density and velocity values denoted as $\rho_e$ and $u_e$ represent the edge length and velocity, respectively, and $C_H$ represents the Stanton number, which is the heat transfer coefficient. This relationship indicates that heating is most severe where the boundary layer thickness is minimal (high gradients) and where the local flow energy is highest.
 
 \subsection{Bow Shock Stand-off/detachment Distance}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_standoff.png}%
+    \caption{Illustrative schematic for Bow Shock Stand-off}
+    \label{fig:ch2_standoff}
+\end{figure}
+
 
 \par
 The distinguishing feature of blunt-body aerodynamics in the hypersonic regime is the detachment of shock waves from the vehicle's nose. In contrast to sharp-edged bodies where shock waves may attach to the leading edge, the large radius of curvature of an inflatable aerodynamic decelerator (IAD) forces the formation of a strong, curved normal shock ahead of the stagnation point. The physical separation between the shock wave and the body along the stagnation streamline is defined as the shock stand-off distance ($\Delta$).
@@ -316,6 +348,14 @@ This flow-topology schematic carries no solver data.
 
 
 \subsection{Localized Peak Heating Effects}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_localized_heating.png}%
+    \caption{Illustrative schematic for Localized Peak Heating Effects}
+    \label{fig:ch2_localized_heating}
+\end{figure}
+
 %\textit{Link with Hypersonic and High Temperature Gas Book (3 Book Linkage) (derivation on the mathematics of stagnation point of Mach number)}
 Valleys may mitigate thermal loads through recirculation, yet the protruding crests of toroidal rings experience intensified localized heating. This effect is driven by the dynamics of the stagnation point flow, where the local geometry creates conditions substantially exceeding the average heating profile over the vehicle.
 
@@ -350,6 +390,14 @@ The heat flux equation yields the critical proportionality, which holds true und
 The derivation highlights the critical vulnerability of scalloped IAD geometries. While the \textit{overall} effective radius of the vehicle is large (low global heating), the \textit{local} radius of an individual toroid tube ($R_{tube}$) is small. Consequently, the crest of each toroid acts as a local stagnation point with a small radius, leading to "peak heating" spikes that can be significantly higher than the heating on a smooth sphere-cone of the same size.
 
 \subsection{Stagnation Point Heating: The Sutton--Graves Correlation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_sutton_graves.png}%
+    \caption{Illustrative schematic for Stagnation Point Heating}
+    \label{fig:ch2_sutton_graves}
+\end{figure}
+
 The Fay--Riddell equation, while physically complete, necessitates a thorough understanding of the post-shock velocity gradient and boundary-layer edge properties. For engineering design and rapid parametric studies, the \textit{Sutton--Graves} correlation offers a closed-form approximation of the stagnation-point convective heat flux \cite{sutton1971gravesh}.
 
 \begin{equation}
@@ -363,6 +411,14 @@ Parametric evaluation of the Sutton--Graves stagnation heat flux correlation (Eq
 
 
 \subsection{Flight Performance Metrics}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_flight_metrics.png}%
+    \caption{Illustrative schematic for Flight Performance Metrics}
+    \label{fig:ch2_flight_metrics}
+\end{figure}
+
 To translate the surface force and heat flux data from a DSMC simulation into engineering performance metrics, a set of derived parameters is developed. These parameters serve as the optimization objective for the Survivability-Based Optimization (SBO) framework presented in Chapter~3.
 
 \subsubsection*{Mass Density from Number Density}
@@ -406,6 +462,14 @@ The deceleration experienced by the vehicle, expressed in multiples of Earth's s
 \noindent The peak g-load is a critical structural and payload constraint; for the IRVE-3 mission, the recorded peak was approximately $19.7\,g$ \cite{old2013irve3postflight}.
 
 \subsection{Thermal Protection System Thermal Response}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_tps_response.png}%
+    \caption{Illustrative schematic for Thermal Protection System Thermal Response}
+    \label{fig:ch2_tps_response}
+\end{figure}
+
 The thermal protection system (TPS) must be transformed into temperature forecasts for the aerodynamic loads on the HIAD. Two models are utilized for this purpose.
 
 \subsubsection*{Radiative Equilibrium Surface Temperature}
@@ -480,6 +544,14 @@ Modeling the behavior of an Inflatable Aerodynamic Decelerator (IAD) accurately 
 
 \subsection{Gas Model Selection for the Present Study}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_gas_selection.png}%
+    \caption{Illustrative schematic for Gas Model Selection}
+    \label{fig:ch2_gas_selection}
+\end{figure}
+
+
 \par
 The equation of state relates pressure, density and temperature; the perfect, thermally perfect and reacting-gas options are compared in Table~\ref{tab:gas_models}. The general form with a compressibility factor and a composition-dependent mixture constant, and the Earth-entry reason for neglecting the dense-gas correction, are developed in Appendix~\ref{app:governing_derivations}. The five-species choice actually used is stated below.
 
@@ -503,6 +575,14 @@ The equation of state relates pressure, density and temperature; the perfect, th
 In summary, the hierarchy of gas models is defined by what is allowed to vary: the calorically perfect gas fixes both composition and specific heats, the thermally perfect gas lets $C_p$ depend on temperature, and the reacting gas lets composition itself change. At the low-density, high-enthalpy condition of this study the dense-gas correction is negligible and the high-temperature chemical effect is the relevant one, which is why the five-species reacting model is selected for the DSMC simulations. The $C_p$ distinction is developed in the appendix.
 
 \subsection{Gas-Model Algebra (Relocated)}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_gas_algebra.png}%
+    \caption{Illustrative schematic for Gas-Model Algebra}
+    \label{fig:ch2_gas_algebra}
+\end{figure}
+
 The calorically and thermally perfect gas relations, the temperature-dependent specific-heat fit and the viscosity law with their reference constants are given in Appendix~\ref{app:governing_derivations}; the five-space-species reacting model selected above is the one used in the simulations, so none of those continuum relations is solved in this work.
 
 %% ============================================================
@@ -515,16 +595,48 @@ The Navier--Stokes equations presented in Section~\ref{sec:cfd_framework} are de
 
 \subsection{The Liouville Theorem and Phase Space}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_liouville.png}%
+    \caption{Illustrative schematic for The Liouville Theorem}
+    \label{fig:ch2_liouville}
+\end{figure}
+
+
 The $N$-particle phase-space description and Liouville's theorem are developed verbatim in Appendix~\ref{app:relocated_liouville}; the main text retains only the continuum-breakdown consequence stated above.
 \subsection{The Boltzmann Transport Equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_boltzmann.png}%
+    \caption{Illustrative schematic for The Boltzmann Transport Equation}
+    \label{fig:ch2_boltzmann}
+\end{figure}
+
 
 The molecular-chaos closure, the Boltzmann transport equation and its collision integral are stated verbatim in Appendix~\ref{app:relocated_boltzmann}, together with the Liouville starting point; the thesis uses them only through the consequences recalled below.
 
 \subsection{The H-Theorem and Equilibrium Distribution}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_h_theorem.png}%
+    \caption{Illustrative schematic for The H-Theorem}
+    \label{fig:ch2_h_theorem}
+\end{figure}
+
+
 The Boltzmann $H$-theorem makes the collision term a relaxation process: $H(t)=\int f\ln f\,d\mathbf{v}$ never increases, and reaches its minimum at the Maxwell--Boltzmann equilibrium distribution. Macroscopic density, momentum and temperature are the first three moments of $f$. The full distribution, its moments and the Chapman--Enskog expansion that recovers the Navier--Stokes limit are derived in Appendix~E (the moment operation, Maxwellian distribution and Chapman--Enskog expansion)); Chapter~2 retains only these consequences and does not repeat the derivation.
 
 \subsection{Chapman--Enskog Expansion: From Boltzmann to Navier--Stokes}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_chapman_enskog.png}%
+    \caption{Illustrative schematic for Chapman--Enskog Expansion}
+    \label{fig:ch2_chapman_enskog}
+\end{figure}
+
 
 The Chapman--Enskog expansion and its transport coefficients are stated verbatim in Appendix~\ref{app:relocated_chapman_enskog}; the Navier--Stokes limit and its validity condition are the only conclusions used here.
 
@@ -533,6 +645,14 @@ The Chapman--Enskog expansion and its transport coefficients are stated verbatim
 In $Kn > 0.01$, the Navier-Stokes equations fail to maintain accuracy, necessitating the use of the full Boltzmann equation for solution. The Direct Simulation Monte Carlo (DSMC) method, introduced by Bird \cite{bird1994molecular}, offers a stochastic numerical approach to solving the Boltzmann equation.
 
 \subsection{Physical Basis}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_physical_basis.png}%
+    \caption{Illustrative schematic for Physical Basis}
+    \label{fig:ch2_physical_basis}
+\end{figure}
+
 
 DSMC models the gas as a system composed of discrete-time particles, where each particle represents a substantial number of real molecules ($\sim 10^{10}$--$10^{15}$). The algorithm proceeds through discrete time steps $\Delta t$, alternating between two distinct phases.
 
@@ -577,6 +697,14 @@ The NTC alternates particle movement and collision pairing, with macroscopic pro
 
 \subsection{Statistical Accuracy}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_statistical_accuracy.png}%
+    \caption{Illustrative schematic for Statistical Accuracy}
+    \label{fig:ch2_statistical_accuracy}
+\end{figure}
+
+
 DSMC utilizes a Monte Carlo technique, where statistical noise scales with the sequence of $1/\sqrt{N_{\text{samples}}}$. To mitigate noise, properties are accumulated across multiple time steps. The standard deviation of the sampled temperature is:
 
 \begin{equation}
@@ -588,6 +716,14 @@ DSMC utilizes a Monte Carlo technique, where statistical noise scales with the s
 
 \subsection{Molecular Interaction Model: The Variable Soft Sphere (VSS)}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_vss.png}%
+    \caption{Illustrative schematic for Molecular Interaction Model}
+    \label{fig:ch2_vss}
+\end{figure}
+
+
 The accuracy of the DSMC is critically dependent on the molecular interaction model employed to determine post-collision velocities. The Variable Soft Sphere (VSS) model, introduced by Koura and Matsumoto \cite{bird1994molecular}, permits the collision cross-section to vary with the relative speed of colliding molecules.
 
 \begin{equation}
@@ -598,6 +734,14 @@ The accuracy of the DSMC is critically dependent on the molecular interaction mo
 \noindent where $d_{\text{ref}}$ is the reference molecular diameter at reference speed $g_{\text{ref}}$, $g = |\mathbf{v}_1 - \mathbf{v}_2|$ is the relative speed of the colliding pair, and $\omega$ is the viscosity index (a gas-specific parameter that characterizes the intermolecular potential). For a hard-sphere model, $\omega = 0.5$ and the cross-section is constant; for the VSS model, $\omega > 0.5$ produces a velocity-dependent cross-section that accurately reproduces the temperature-dependent viscosity of real gases \cite{bird1994molecular}.
 
 \subsection{Mean Free Path}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_mean_free_path.png}%
+    \caption{Illustrative schematic for Mean Free Path}
+    \label{fig:ch2_mean_free_path}
+\end{figure}
+
 
 Mean free path $\lambda$, the average distance a molecule travels between successive collisions, is a fundamental quantity that determines the appropriate simulation method. For a gas composed of hard spheres with a molecular diameter of $d$ and a number density of $n$:
 
@@ -639,6 +783,14 @@ The aerodynamic performance of a HIAD is governed by its inflated outer mold lin
 
 \subsection{Design Variables and Constraints}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_design_variables.png}%
+    \caption{Illustrative schematic for Design Variables and Constraints}
+    \label{fig:ch2_design_variables}
+\end{figure}
+
+
 The HIAD OML is parameterized by five primary design variables:
 
 \begin{equation}
@@ -663,6 +815,14 @@ The HIAD OML is parameterized by five primary design variables:
 
 \subsection{Structural Integration Constraint (Rapisarda Eq.\ 3.4)}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_structural_constraint.png}%
+    \caption{Illustrative schematic for Structural Integration Constraint}
+    \label{fig:ch2_structural_constraint}
+\end{figure}
+
+
 The nose sphere radius is not a free parameter in the Rapisarda formulation, as it is strictly determined by the payload adapter geometry and the cone angle through the structural integration constraint \cite{rapisarda2023mdao}.
 
 \begin{equation}
@@ -674,6 +834,14 @@ The nose sphere radius is not a free parameter in the Rapisarda formulation, as 
 
 \subsection{Toroid Radius Derivation (Rapisarda Eq.\ 3.3)}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_toroid_radius.png}%
+    \caption{Illustrative schematic for Toroid Radius Derivation}
+    \label{fig:ch2_toroid_radius}
+\end{figure}
+
+
 In a given target inflated diameter with parameters $D$ and a fixed number of toroid parameters $N_t$, the individual minor radius $r_{\text{tor}}$ must be calculated to ensure that the outermost toroid centerline intersects the target exactly. Rapisarda \cite{rapisarda2023mdao} achieves this by enforcing geometric closure along the conical stack.
 
 \begin{equation}
@@ -684,6 +852,14 @@ In a given target inflated diameter with parameters $D$ and a fixed number of to
 \noindent where $r_{\text{target}} = D/2$ is the target inflated radius, $R_{\text{pay}}$ is the payload radius (which equals the tangency point radius $R_{\text{tang}}$), and $r_{\text{sh}}$ is the shoulder torus radius at the aft end of the stack. This equation accounts for the geometric contribution of the shoulder torus, which provides the transition between the inflatable structure and the payload adapter.
 
 \subsection{Scalloped Skin Geometry}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_scalloped_skin.png}%
+    \caption{Illustrative schematic for Scalloped Skin Geometry}
+    \label{fig:ch2_scalloped_skin}
+\end{figure}
+
 
 The flexible TPS skin is not a smooth conical surface. Due to the discrete toroidal bladder structure, the skin deflects inward between adjacent toroids, creating a scalloped profile. The local skin deflection at the midpoint between toroid $i$ and toroid $i+1$ is approximated by:
 
@@ -735,6 +911,14 @@ The study of HIAD involves multiple competing objectives: maximizing deceleratio
 
 \subsection{Multidisciplinary Design Optimization (MDO)}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_mdo.png}%
+    \caption{Illustrative schematic for Multidisciplinary Design Optimization}
+    \label{fig:ch2_mdo}
+\end{figure}
+
+
 MDO is a methodology for the design of complex engineering systems that are governed by mutually interacting physical phenomena and analyzed by separate disciplinary codes \cite{Kroo2005}. For the HIAD problem, the disciplines include:
 
 \begin{enumerate}
@@ -761,17 +945,41 @@ MDO is a methodology for the design of complex engineering systems that are gove
 
 \subsection{Design of Experiments (DOE)}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_doe.png}%
+    \caption{Illustrative schematic for Design of Experiments}
+    \label{fig:ch2_doe}
+\end{figure}
+
+
 Before a population search is launched, the initial population has to be placed in the design box. The choice made in this work is a Latin hypercube sample (LHS)~\cite{mckay1979lhs}: each coordinate is divided into $P$ equal strata, the stratum assignment is a random permutation for every coordinate, and exactly one individual is placed inside each stratum. The design is therefore stratified in every one-dimensional marginal---no stratum is empty and no stratum receives two individuals---which is the coverage property a uniform random draw lacks. For a population of $P=50$ this costs nothing beyond the cost evaluations the first generation needs anyway, and it removes the clustering that leaves whole regions of the box unvisited at start-up.
 
 The LHS is the sole method employed by the optimizer. There is no central composite design, factorial corner, axial point, response surface, or any central composite design: the same fifty individuals serve as the initial samples and the first generation; and each individual is evaluated using the closed-form aerodynamic model of Sec.~\ref{sec:ga_opt}. A designed experiment would address a factor ranking question that the GA already addresses, while a second sampling scheme would add bookkeeping without additional information.
 
 \subsection{Analytic Costs and Surrogate-Free Optimization}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_analytic_costs.png}%
+    \caption{Illustrative schematic for Analytic Costs}
+    \label{fig:ch2_analytic_costs}
+\end{figure}
+
+
 Much of the optimization literature for expensive simulations relies on surrogate-based optimization: a Gaussian process or neural network is trained on a small number of solver evaluations, and an acquisition function such as Expected Improvement decides where to evaluate next~\cite{rasmussen2003}. That machinery exists to amortize a very expensive objective. It does not improve a cheap one.
 
 The objective of this work is analytical. The flux arises from the Sutton-Graves correlation at the physical nose radius, with the effective heating time considered to determine the total heat load. The ballistic and drag coefficients are derived from geometry; the complete set of equations is presented in Sec.~\ref{sec:ga_opt}. The DSMC solution is utilized for validation, not within the loop. A Gaussian-process surrogate model is employed to represent a closed-form function, and its acquisition step selects a formula that can be evaluated everywhere. The information gain is zero, and the added complexity is real, which is why the optimizer described in this thesis uses no posterior, no acquisition function, and no fitted response-surface penalty. Each individual is scored based on its own analytic objective.
 
 \subsection{Genetic Algorithm Optimization}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_ga.png}%
+    \caption{Illustrative schematic for Genetic Algorithm Optimization}
+    \label{fig:ch2_ga}
+\end{figure}
+
 
 The Genetic Algorithm (GA) employs a population-based approach to optimize designs, drawing inspiration from natural selection principles, where~\cite{Goldberg1989}serves as one example of such candidate designs. It systematically enhances the set by employing selection, recombination, and mutation to improve the designs rather than relying on gradient-based methods. For scenarios with non-differentiable, multi-modal cost functions and a limited number of design variables, this method offers robustness, as it does not require derivative information, functions naturally handle bounded variables, and explores multiple regions of the search space simultaneously.
 
@@ -803,6 +1011,14 @@ The optimal individuals are replicated across successive generations, leading to
 \noindent where $\phi_j(g_j) = 0$ if $g_j \leq 0$ (feasible) and $\phi_j(g_j) = g_j^2$ otherwise (infeasible). A penalty rather than a hard filter lets the population pass through an infeasible region on its way to a feasible one, which matters when the feasible set is narrow.
 
 \subsection{Cost Function and Optimization Objective}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_cost_function.png}%
+    \caption{Illustrative schematic for Cost Function and Optimization Objective}
+    \label{fig:ch2_cost_function}
+\end{figure}
+
 
 The optimization objective is a scalar cost that folds the competing physical requirements into one number. Each requirement is normalized by a reference value, weighted, and summed, and the constraint penalties of Eq.~\eqref{eq:penalty_lit} are added:
 \begin{equation}
@@ -845,6 +1061,14 @@ The preceding sections review the physical ingredients of the problem separately
 
 \subsection{Sequence of Model Layers}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_model_layers.png}%
+    \caption{Illustrative schematic for Sequence of Model Layers}
+    \label{fig:ch2_model_layers}
+\end{figure}
+
+
 The chain begins with the Boltzmann transport equation for the molecular velocity distribution $f(\mathbf{x},\mathbf{v},t)$, which is the fundamental description of a gas outside strict continuum conditions~\cite{bird1994molecular}. Conservation of mass, momentum and energy, molecular chaos (Stosszahlansatz) and the Maxwell--Boltzmann equilibrium distribution together supply the closure of its collision term; these are anchors TA1, TA2 and TA4 in Table~\ref{tab:theory_anchors}. The second layer is Bird's DSMC method~\cite{bird1994molecular}: particles are advanced ballistically, collided with the Variable Soft Sphere model and sampled in cells, so that as the simulated particle count increases the solution converges to the Boltzmann solution (TA6). What this layer delivers to the rest of the framework is a resolved surface heat flux and pressure distribution on the inflated outer mold line.
 
 The third layer is the continuum reduction. Chapman--Enskog expansion of the Boltzmann equation recovers the compressible Navier--Stokes equations as the $Kn \to 0$ limit (TA3)~\cite{chapman1970kinetic}, which provides the conservation-law benchmark against which the particle solution is interpreted. Because the optimiser must evaluate thousands of candidate shapes, the fourth layer replaces the resolved flux with the Sutton--Graves stagnation-point correlation (TA5)~\cite{sutton1971gravesh}, $\dot{q}_s \propto \sqrt{\rho_\infty/R_n}\,V_\infty^3$, with the gas-dependent coefficient fixed at $1.7415\times10^{-4}$ in SI units for the five-species air model used here. This is the closure that makes the search tractable: the correlation supplies a closed-form heat-load estimate at each physical nose radius without a solver call. The fifth layer couples that cost to the five-variable HIAD geometry of Rapisarda's modified IRVE-3 configuration~\cite{rapisarda2023mdao,dillman2015irve3}, where the structural-integration and toroid-radius relations constrain the design box, and ten seeded analytic GA runs (seeds 42--51) search it for survivability before selection of the single best design. The complete chain, with the governing equation and theory anchor of every layer, is shown in Figure~\ref{fig:governing_equations}. In the implementation the split is explicit: the low-fidelity analytic model scores every LHS and GA individual across the design space, while the high-fidelity SPARTA DSMC chain is reserved for final checking and in-depth analysis of the reference and optimized geometries.
@@ -852,6 +1076,14 @@ The third layer is the continuum reduction. Chapman--Enskog expansion of the Bol
 
 
 \subsection{Anchor-to-Layer Mapping}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_anchor_map.png}%
+    \caption{Illustrative schematic for Anchor-to-Layer Mapping}
+    \label{fig:ch2_anchor_map}
+\end{figure}
+
 
 Table~\ref{tab:framework_layer_map} records the mapping in compact form. The mapping is the argument for treating the layers as one framework rather than as two unrelated studies: every approximation is traceable to an anchor, and every anchor is stated in the methodology chapter before it is used.
 
@@ -872,6 +1104,14 @@ Ten seeded analytic GA runs + best-of-ten selection & TA1, TA5 with MDO geometry
 \end{table}
 
 \subsection{Closure Decisions and Hand-off}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_closure.png}%
+    \caption{Illustrative schematic for Closure Decisions and Hand-off}
+    \label{fig:ch2_closure}
+\end{figure}
+
 
 Two decisions define the boundary of the framework and are worth stating before the methodology begins. First, the optimisation loop is analytic: the Sutton--Graves cost is evaluated directly, and the DSMC solution is reserved for validation of the resolved heating rather than embedded in every individual evaluation. This keeps the particle method as the physical reference without making the search cost scale with solver runtime. Second, the vehicle is treated as a deployed, rigid outer mold line with a frozen geometry, so the framework isolates the effect of surface topology on the flow field and does not attempt a fluid--structure coupling. The one-dimensional layered thermal solver that converts the surface flux into a backface temperature is therefore a downstream post-processing layer of the same chain, not an additional flow solver.
 
@@ -926,6 +1166,14 @@ The baseline for expected thermal outcomes was established through a review of k
 \textbf{Menter (1994)} & $k$-$\omega$ SST Turbulence Model. & Superior performance in predicting separation in adverse pressure gradients. & Continuum reference for recirculation; not used here (DSMC resolves it directly). \\ \hline
 \end{longtable}
 \subsection{Triangulation of Expected Outcomes}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/ch2_triangulation.png}%
+    \caption{Illustrative schematic for Triangulation of Expected Outcomes}
+    \label{fig:ch2_triangulation}
+\end{figure}
+
 The findings from the \textit{Lau et al. (2013)} and \textit{Lichodziejewski et al. (2012)}analyses suggest that the scalloped geometry observed in the study will produce localized heat flux peaks on the toroidal crests.
 
 The continuum literature resolves the stable recirculation cells within the toroidal valleys with the \textit{SST $k-\omega$} model of \textit{Menter (1994)}; this work does not implement that model, because the DSMC solver resolves the same cells directly from molecular collisions and therefore needs no turbulence closure. Finally, the use of a \textit{Thermally Perfect Gas} model reflects the high-enthalpy conditions observed in the \textit{LOFTID} mission, ensuring that the predicted shock physics align with real-gas observations rather than simplified ideal-gas assumptions.
