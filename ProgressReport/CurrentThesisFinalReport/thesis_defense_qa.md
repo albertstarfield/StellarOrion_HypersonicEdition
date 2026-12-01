@@ -1,7 +1,7 @@
 # Thesis Defense Q&A (generated audit)
 
 ## Q1. What is the IRVE-3 flight peak heat flux and how does the DSMC result compare?
-A. Flight peak 14.36 W/cm² (Lau 2013). This work's Sutton–Graves correlation at the DSMC run condition gives 15.36 W/cm² (+6.9%). The solver-resolved DSMC surface data give 192.0 W/cm² max single-cell and 55.2 W/cm² per-element average, but these are noisy and not used as the headline. Source: Ch. IV §4.1, Table 4.1.
+A. Flight peak 14.36 W/cm² (Lau 2013). This work's Sutton-Graves correlation at the DSMC run condition gives 15.36 W/cm² (+6.9%). The solver-resolved DSMC surface data give 192.0 W/cm² max single-cell and 55.2 W/cm² per-element average, but these are noisy and not used as the headline. Source: Ch. IV §4.1, Table 4.1.
 
 ## Q2. Why are the field panels at Mach 7.53 / V≈2472 m/s while the scalar validation uses V=3378 m/s?
 A. The panels are renders of the step-2200 grid dump of the reference run (results/00_reference/grid.2200.out), whose recorded condition is M∞=7.534, T∞=267.85 K. The scalar metrics use the 3378 m/s trajectory point. The thesis states this explicitly and treats the panels as qualitative only. Source: Ch. IV §4.1 provenance paragraph.

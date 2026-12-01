@@ -310,8 +310,8 @@ def main() -> int:
                     ha="center", va="top", fontsize=LABEL_FS, weight="bold")
     fits_canvas.append((title, WIDTH_IN, "title"))
     sub = ax.text(0.5, 0.972,
-                  "Twelve stages, ten seeded analytic GA runs, elite selection, "
-                  "post-search DSMC",
+                  "Twelve stages, ten seeded analytic GA runs, single best design, "
+                  "one post-search DSMC leg",
                   ha="center", va="top", fontsize=LABEL_FS, style="italic")
     fits_canvas.append((sub, WIDTH_IN, "subtitle"))
 
@@ -514,9 +514,9 @@ def main() -> int:
 
     # ------------------------------------------------------------------
     # Band 4: the ten-run seeded search. Ten predetermined seeds (42..51)
-    # each run the analytic GA with NO solver call; the three lowest-cost
-    # distinct winners are the elites. DSMC runs only AFTER elite selection,
-    # once per elite, and is compared with the IRVE-3 reference. The bounded
+    # each run the analytic GA with NO solver call; the single lowest-cost
+    # winner is selected. DSMC runs only AFTER that selection, once on that
+    # one design, and is compared with the IRVE-3 reference. The bounded
     # correction c = clamp(q_DSMC/q_SG, 0.5, 2.0) is applied to the heat-load
     # term alone after the comparison (Rev_Nov27_2026.md:513-523).
     # ------------------------------------------------------------------
@@ -529,8 +529,8 @@ def main() -> int:
                         ha="center", va="top", fontsize=LABEL_FS, weight="bold")
     fits_canvas.append((band_head, WIDTH_IN, "band 4 heading"))
     pass_lines = [
-        "seeds 42..51 -> analytic GA, no solver -> 10 winners -> select 3 lowest distinct J(x)",
-        "post-search DSMC on each of the 3 elites -> compare q_hybrid with IRVE-3 reference",
+        "seeds 42..51 -> analytic GA, no solver -> 10 winners -> select 1 lowest J(x)",
+        "post-search DSMC on that single design -> compare q_hybrid with IRVE-3 reference",
         "c = clamp(q_DSMC / q_SG, 0.5, 2.0) applied to heat-load term; no second GA search",
     ]
     py = 0.106

@@ -22,7 +22,7 @@ The foundational propositions of this research are derived from physical theory 
 TA1 & Conservation of mass, momentum, and energy & Continuum mechanics & Batchelor (1967), Anderson (1995) \\
 TA2 & Molecular chaos (Stosszahlansatz) & Statistical mechanics & Boltzmann (1872), Bird (1994) \\
 TA3 & Continuum hypothesis valid for $Kn < 0.01$ & Kinetic theory & Cercignani (1988), Bird (1994) \\
-TA4 & Equilibrium distribution follows Maxwell--Boltzmann & Statistical thermodynamics & Chapman \& Cowling (1970) \\
+TA4 & Equilibrium distribution follows Maxwell-Boltzmann & Statistical thermodynamics & Chapman \& Cowling (1970) \\
 TA5 & Stagnation heating follows $q \propto \sqrt{\rho/R_n} \cdot V^3$ & Blunt body aerothermodynamics & Sutton \& Graves (1971) \\
 TA6 & DSMC converges to Boltzmann equation as $N \to \infty$ & Statistical convergence & Bird (1994), Wagner (1992) \\
 % PINN NOTE (2026-11-26): PINN is not part of the reported pipeline; it is recorded only as future work in the conclusion.
@@ -119,26 +119,7 @@ Size scaling between deployable inflatable and rigid HIAD concepts: the 15\,m in
 
 
 \subsection{Internal Architecture and Scallop Definition}
-The outer mold line (OML) is constructed using the 6-toroid stack configuration from the Rapisarda (2023) MDAO baseline. The internal layout, encompassing the stacked toroid arrangement, is depicted in Figure \ref{fig:irve3_layout}~\cite{rapisarda2023mdao}.
-
-\begin{figure}[H]
-    \centering
-    % Spec0.png is a 642x444 px reproduction of a cutaway engineering
-    % illustration. The reproduction is cropped at both left and right edges,
-    % so two of its own callout labels are truncated in the source ("...le
-    % ...cture" and the T7 marker). No higher-resolution or uncropped copy
-    % exists anywhere in the repository, so the crop cannot be repaired here;
-    % the alt text and caption below therefore describe only what is legible,
-    % and the caption records the truncation explicitly.
-    \BeginAccSupp{method=escape,ActualText={Cutaway cross-section of the deployed HIAD, 3 metres or 118 inches in diameter, showing the vehicle's internal subsystems. A central cylindrical equipment stack sits above the nose; callout arrows from the right label, from top to bottom, the cameras mounted on the upper struts, the attitude control system abbreviated ACS, the telemetry and power system, the centre-of-gravity offset system, and the inflation system. Below the stack a row of seven orange toroidal bladders runs the length of the vehicle, labelled T1 through T6 along the right-hand side with a seventh, smaller shoulder torus T7 at the far right end. The bladders rest against a pink flexible thermal protection layer, and the payload is carried in the central cavity. Two callout labels on the left-hand side are cut off by the edge of the source image and are only partially legible.}}%
-\includegraphics[width=0.6\textwidth]{figures/Spec0.png}%
-\EndAccSupp{}%
-    \caption{Internal structural layout of the HIAD vehicle showing the toroid stack that creates the scalloped surface,.}
-    \label{fig:irve3_layout}
-\end{figure}
-
-The NASA Langley IRVE-3 source illustration~\cite{dillman2015irve3} is cropped at both edges, truncating its flexible-TPS and T7 callouts; no higher-resolution copy exists in the repository.
-
+The outer mold line (OML) is constructed using the 6-toroid stack configuration from the Rapisarda (2023) MDAO baseline. The internal layout, encompassing the stacked toroid arrangement, is depicted in Figure~\ref{fig:hiad_parametric_cross_section} of Chapter~\ref{chap:literature}~\cite{rapisarda2023mdao} and is not repeated here.
 
 The specific geometric parameters for the numerical model are detailed in Table \ref{tab:geom_params}.
 
@@ -159,14 +140,14 @@ The specific geometric parameters for the numerical model are detailed in Table 
 \end{table}
 
 \subsection{Configuration Definitions}
-The two configurations established for this study -- \textbf{Configuration A (Scalloped)} and \textbf{Configuration B (Smooth)} -- are constrained by the stowed and deployed envelopes of the reference design~\cite{dillman2015irve3}.
+The two configurations established for this study - \textbf{Configuration A (Scalloped)} and \textbf{Configuration B (Smooth)} - are constrained by the stowed and deployed envelopes of the reference design~\cite{dillman2015irve3}.
 
 
 Launch configuration of the HIAD system, showing the stowed constraint. Reproduced from NASA Langley IRVE-3 material~\cite{dillman2015irve3}.
 
 
 \begin{enumerate}
-    \item \textbf{Configuration A (Scalloped):} This model utilizes the 6-toroid profile (T1--T6) shown in Figure \ref{fig:irve3_layout}. The valleys between toroids are the primary focus for analyzing heating augmentation and flow separation in the scalloped troughs.
+    \item \textbf{Configuration A (Scalloped):} This model utilizes the 6-toroid profile (T1-T6) shown in Figure~\ref{fig:hiad_parametric_cross_section} of Chapter~\ref{chap:literature}. The valleys between toroids are the primary focus for analyzing heating augmentation and flow separation in the scalloped troughs.
 
     \item \textbf{Configuration B (Smooth Baseline):} This tangent-cone model represents the ``Equivalent Rigid OML,'' allowing for the isolation of heating augmentation caused specifically by the toroidal troughs.
 \end{enumerate}
@@ -174,7 +155,7 @@ Launch configuration of the HIAD system, showing the stowed constraint. Reproduc
 \section{DSMC Simulation Framework}
 
 \subsection{Solver Basis: DSMC}
-Unlike continuum CFD methods that solve the Reynolds-Averaged Navier--Stokes (RANS) equations, this study employs the Direct Simulation Monte Carlo (DSMC) method, which solves the Boltzmann equation for rarefied gas dynamics~\cite{bird1994molecular}. The governing equation, its collision integral and the molecular-kinetic assumptions are stated in Chapter~2 and derived in Appendix~E (Eq.~\eqref{eq:boltzmann}); they are not repeated here. This section gives only the solver procedure: DSMC treats the equation stochastically by tracking particles in advection, collision and sampling steps.
+Unlike continuum CFD methods that solve the Reynolds-Averaged Navier-Stokes (RANS) equations, this study employs the Direct Simulation Monte Carlo (DSMC) method, which solves the Boltzmann equation for rarefied gas dynamics~\cite{bird1994molecular}. The governing equation, its collision integral and the molecular-kinetic assumptions are stated in Chapter~2 and derived in Appendix~E (Eq.~\eqref{eq:boltzmann}); they are not repeated here. This section gives only the solver procedure: DSMC treats the equation stochastically by tracking particles in advection, collision and sampling steps.
 
 \subsection{Knudsen Number and Flow Regime}
 The Knudsen number compares the mean free path with a characteristic length; the defining relations are given in Chapter~\ref{chap:literature} and derived in Appendix~\ref{app:governing_derivations}, and are not repeated here. In those relations $d$ is the molecular diameter and $n$ is the number density. At the $51.8$\,km condition used throughout this thesis, $\rho_\infty = 7.851\times10^{-4}$\,kg\,m$^{-3}$ gives $n = \rho_\infty/m_{\mathrm{air}} = 1.632\times10^{22}$\,m$^{-3}$, so with $d = 3.7\times10^{-10}$\,m Eq.~\eqref{eq:app_mfp} gives $\lambda = 1.007\times10^{-4}$\,m and, for the $3.0$\,m aeroshell diameter, $Kn = 3.36\times10^{-5}$. That is three orders of magnitude below the $0.01$ threshold, so the $51.8$\,km run condition is a continuum condition; for this vehicle the transitional band $0.01 < Kn < 1$ is reached only near $90$\,km, where the density has fallen to about $2.6\times10^{-6}$\,kg\,m$^{-3}$. The DSMC runs of this thesis are used as the high-fidelity reference for the surface flux and the shock-layer structure rather than because the continuum description fails at the run condition, and it is in the rarefied band that DSMC becomes unavoidable~\cite{bird1994molecular,tsien1946}. Appendix~\ref{app:governing_derivations} derives both relations from the Boltzmann equation.
@@ -192,15 +173,13 @@ The freestream conditions are prescribed to match the target trajectory point fo
 
     \item \textbf{Freestream Temperature ($T_{\infty}$):} 268.41\,K (atmospheric model, code baseline)
 
-    \item \textbf{Particle Weighting Factor ($f_{num}$):} $1.5 \times 10^{20}$ (configurable via \texttt{--fnum})
+    \item \textbf{Particle Weighting Factor ($f_{num}$):} $1.5 \times 10^{20}$ (configurable via \texttt{-fnum})
 \end{itemize}
 
 \subsubsection*{Gas Model}
 The specified variables include N$_2$,$_2$, NO, N, and O within the 5-species air model. The collision dynamics apply the Variable Soft Sphere (VSS) model, where the cross-section depends on relative velocity.
 
-\begin{equation}
-    \sigma = \pi d_{ref}^2 \left( \frac{g_{ref}}{g} \right)^{2(\omega - 0.5)}
-\end{equation}
+The VSS collision cross-section is given by Eq.~\eqref{eq:vss_cross_section} in Chapter~\ref{chap:literature} and is not repeated here.
 
 The $g$ and $\omega$ values represent the relative velocity and viscosity index, respectively, for colliding molecules and gas species. The VSS model accounts for molecular-level interactions, including vibrational energy exchange and dissociation reactions, under hypersonic entry conditions. The wall interaction is fully diffuse, with an accommodation coefficient of $1.0$ (\texttt{surf\_collide 1 diffuse 1.0} in the solver input), ensuring that all incident molecular energy is transferred to the surface at the wall temperature. This is the standard fully-accommodated (thermal equilibrium) assumption for a cold wall.
 
@@ -248,49 +227,35 @@ SPARTA accumulates surface force and energy data using the \texttt{dump surf} co
 
 \subsection{Ballistic Coefficient (\texorpdfstring{$\beta$}{beta})}
 \label{sec:ballistic}
-The ballistic coefficient is a measure of the vehicle's ability to maintain its speed during reentry~\cite{AndersonHypersonic}:
+The ballistic coefficient is a measure of the vehicle's ability to maintain its speed during reentry~\cite{AndersonHypersonic}.
 
-\begin{equation}
-    \beta = \frac{m}{C_D A}
-\end{equation}
+The drag-form definition of the ballistic coefficient is stated in Chapter~\ref{chap:literature}, Eq.~\eqref{eq:ballistic_drag_form}.
 
-Since $F_{drag} = C_D A q$, where $q$ is dynamic pressure:
-
-\begin{equation}
-    \beta = \frac{m \cdot q}{F_{drag}}
-\end{equation}
+With $F_{drag} = C_D A q$, where $q$ is dynamic pressure, the equivalent force-form definition is Eq.~\eqref{eq:ballistic_coefficient} in Chapter~\ref{chap:literature}.
 
 The mass density is derived from number density:
 
-\begin{equation}
-    \rho = n \cdot \frac{M_{air}}{N_A}
-\end{equation}
+The mass-density relation is Eq.~\eqref{eq:mass_density} in Chapter~\ref{chap:literature}.
 
-The dynamic pressure is defined by the formula P = ($M_{air} \approx 28.97$\,g/mol) / ($N_A$).
+The dynamic pressure is defined from the freestream density and velocity.
 
-\begin{equation}
-    q = \frac{1}{2} \rho v_{\infty}^2
-\end{equation}
+The dynamic pressure is Eq.~\eqref{eq:dynamic_pressure} in Chapter~\ref{chap:literature}.
 
 \subsection{Instantaneous Deceleration (\texorpdfstring{$n$}{n})}
 The deceleration load felt by the vehicle in Earth-gravity units ($g_0$):
 
-\begin{equation}
-    n = \frac{F_{drag}}{m \cdot g_0}
-\end{equation}
+The g-load definition is Eq.~\eqref{eq:gload} in Chapter~\ref{chap:literature}.
 
 \section{Aerothermodynamic Analysis}
 
-\subsection{Stagnation Heat Flux -- Sutton-Graves Correlation}
-The Sutton-Graves (1971) stagnation-point convective heating correlation is used for all absolute thermal calculations~\cite{sutton1971gravesh}. This is the standard reference formula for Earth entry and has been validated against IRVE-3 flight data by Rapisarda (2023)~\cite{rapisarda2023mdao}:
+\subsection{Stagnation Heat Flux - Sutton-Graves Correlation}
+The Sutton-Graves (1971) stagnation-point convective heating correlation is used for all absolute thermal calculations~\cite{sutton1971gravesh}. This is the standard reference formula for Earth entry and has been validated against IRVE-3 flight data by Rapisarda (2023)~\cite{rapisarda2023mdao}.
 
-\begin{equation}
-    \boxed{\dot{q}_{stag} = C_{SG} \sqrt{\frac{\rho_{\infty}}{R_N}} \cdot V_{\infty}^3}
-\end{equation}
+The stagnation-point correlation is Eq.~\eqref{eq:sutton_graves_lit} in Chapter~\ref{chap:literature}.
 
-where:
+The symbols are:
 \begin{itemize}
-    \item $C_{SG} = 1.7415 \times 10^{-4}$ (Sutton--Graves constant for Earth air)
+    \item $C_{SG} = 1.7415 \times 10^{-4}$ (Sutton-Graves constant for Earth air)
 
     \item $\rho_{\infty}$: Freestream density (kg/m$^3$)
 
@@ -300,34 +265,24 @@ where:
 \end{itemize}
 
 \subsubsection*{IRVE-3 Validation}
-For the IRVE-3 baseline configuration the correlation is evaluated at the SPARTA DSMC run condition --- $h = 51.8$\,km under ISA, which yields $\rho_{\infty} = 7.851 \times 10^{-4}$\,kg/m$^3$ --- using the IRVE-3 sphere--cone nose radius $R_N = 1.5$\,m (a 3\,m aeroshell diameter) and the run velocity $V_{\infty} = 3{,}378$\,m/s:
+For the IRVE-3 baseline configuration the correlation is evaluated at the SPARTA DSMC run condition ($h = 51.8$\,km under ISA, which yields $\rho_{\infty} = 7.851 \times 10^{-4}$\,kg/m$^3$), using the IRVE-3 sphere-cone nose radius $R_N = 1.5$\,m (a 3\,m aeroshell diameter) and the run velocity $V_{\infty} = 3{,}378$\,m/s:
 
-\begin{equation}
-    \dot{q}_{stag} = 1.7415 \times 10^{-4} \sqrt{\frac{7.851 \times 10^{-4}}{1.5}} \times 3378^3 \approx 1.536 \times 10^{5} \ \text{W/m}^2 = 15.36 \ \text{W/cm}^2
-\end{equation}
+The evaluated value at this run condition is Eq.~\eqref{eq:sg_flight_evaluation} in Chapter~\ref{chap:literature}.
 
-The correlation constant is the value implemented in the thermal model, $C_{SG} = 1.7415 \times 10^{-4}$; an earlier revision of this work used $1.83 \times 10^{-4}$, which raises the computed flux by about $5\,\%$ and produced the $16.14$\,W/cm$^2$ quoted in that revision. The evaluation above uses the $1.5$\,m body radius as the nose radius, which is the convention of the validation comparison. The optimizer evaluates the same correlation at the physical nose radius $R_n=\kappa X_1$ of Eq.~\eqref{eq:nose_ratio} ($0.55$\,m at the baseline), which is why its screening flux is $25.36$\,W/cm$^2$ at the baseline. The $12.20$\,W/cm$^2$ value in the validation export is a third, legacy evaluation at a hardcoded $V_{\infty} = 2700$\,m/s and $\rho_{\infty} = 6.9674 \times 10^{-4}$\,kg/m$^3$; it is not the run condition and is not used here. Rapisarda (2023) reports a trajectory-integrated Sutton-Graves peak of 15.26\,W/cm$^2$ (+6.26\% above the 14.36\,W/cm$^2$ flight measurement) and a Fay--Riddell CFD prediction of 13.83\,W/cm$^2$ (-3.69\% below flight)~\cite{rapisarda2023mdao}. The Fay--Riddell correlation is more physically accurate for HIAD geometries because it accounts for the actual shock layer structure.
+The correlation constant is the value implemented in the thermal model, $C_{SG} = 1.7415 \times 10^{-4}$; an earlier revision of this work used $1.83 \times 10^{-4}$, which raises the computed flux by about $5\,\%$ and produced the $16.14$\,W/cm$^2$ quoted in that revision. The evaluation above uses the $1.5$\,m body radius as the nose radius, which is the convention of the validation comparison. The optimizer evaluates the same correlation at the physical nose radius $R_n=\kappa X_1$ of Eq.~\eqref{eq:nose_ratio} ($0.55$\,m at the baseline), which is why its screening flux is $25.36$\,W/cm$^2$ at the baseline. The $12.20$\,W/cm$^2$ value in the validation export is a third, legacy evaluation at a hardcoded $V_{\infty} = 2700$\,m/s and $\rho_{\infty} = 6.9674 \times 10^{-4}$\,kg/m$^3$; it is not the run condition and is not used here. Rapisarda (2023) reports a trajectory-integrated Sutton-Graves peak of 15.26\,W/cm$^2$ (+6.26\% above the 14.36\,W/cm$^2$ flight measurement) and a Fay-Riddell CFD prediction of 13.83\,W/cm$^2$ (-3.69\% below flight)~\cite{rapisarda2023mdao}. The Fay-Riddell correlation is more physically accurate for HIAD geometries because it accounts for the actual shock layer structure.
 
 \subsubsection*{Note on SPARTA Surface Energy}
 The raw SPARTA DSMC kinetic energy ($ke$) surface computation cannot be used directly as an absolute heat flux in W/m$^2$. SPARTA's \texttt{fix ave/surf} outputs kinetic energy per simulated particle per timestep per face element, which is a simulation-internal unit that depends on $f_{num}$, timestep $dt$, and face area in a non-trivially-normalized way. It is retained only as a \textbf{relative shape-ranking signal} for the optimizer, as it compares geometries against each other. For all absolute thermal calculations, the Sutton-Graves correlation is used.
 
-\subsection{Surface Temperature -- Radiative Equilibrium}
-At the TPS outer surface, radiative cooling balances the convective heat flux at steady state. Assuming the same gray body radiation:
+\subsection{Surface Temperature - Radiative Equilibrium}
+At the TPS outer surface, radiative cooling balances the convective heat flux at steady state. Assuming the same gray body radiation.
 
-\begin{equation}
-    T_{surface} = \left(\frac{\dot{q}_{stag}}{\epsilon \sigma}\right)^{1/4}
-\end{equation}
+The radiative-equilibrium surface temperature is Eq.~\eqref{eq:radiative_equilibrium} in Chapter~\ref{chap:literature}, where $\epsilon = 0.80$ is the emissivity of the IRVE-3 flexible TPS coating carried by the thermal runs of Chapter~\ref{ch:results} (the Nicalon SiC preset in the same material table carries $\epsilon = 0.75$) and $\sigma = 5.67 \times 10^{-8}$\,W/m$^2$K$^4$ is the Stefan-Boltzmann constant. The two values are distinguishable by their own energy closure: at the reference element the radiated and conducted fluxes sum to the imposed $1.93154\times10^5$\,W/m$^2$ to $+0.19\%$ with $\epsilon = 0.80$, but miss by $-5.95\%$ with $0.75$ and by $+6.33\%$ with $0.85$.
 
-where $\epsilon = 0.80$ is the emissivity of the IRVE-3 flexible TPS coating carried by the thermal runs of Chapter~\ref{ch:results} (the Nicalon SiC preset in the same material table carries $\epsilon = 0.75$) and $\sigma = 5.67 \times 10^{-8}$\,W/m$^2$K$^4$ is the Stefan-Boltzmann constant. The two values are distinguishable by their own energy closure: at the reference element the radiated and conducted fluxes sum to the imposed $1.93154\times10^5$\,W/m$^2$ to $+0.19\%$ with $\epsilon = 0.80$, but miss by $-5.95\%$ with $0.75$ and by $+6.33\%$ with $0.85$.
-
-\subsection{Backface Temperature -- 1D Transient Model}
+\subsection{Backface Temperature - 1D Transient Model}
 The 1D transient backface temperature model is employed to estimate thermal penetration through the FTPS insulation stack.
 
-\begin{equation}
-    T_{back} = T_{init} + \frac{\dot{q} \cdot \Delta t \cdot \eta_{lag}}{\rho_{TPS} \cdot C_{p,TPS} \cdot \delta_{TPS}}
-\end{equation}
-
-where $\eta_{lag} = 0.15$ is the thermal lag factor, $\rho_{TPS} = 1468$\,kg/m$^3$ (Nicalon SiC density), $C_{p,TPS} = 1100$\,J/kg$\cdot$K, and $\delta_{TPS}$ is the TPS thickness.
+The one-dimensional backface model is Eq.~\eqref{eq:backface_temperature} in Chapter~\ref{chap:literature}, where $\eta_{lag} = 0.15$ is the thermal lag factor, $\rho_{TPS} = 1468$\,kg/m$^3$ (Nicalon SiC density), $C_{p,TPS} = 1100$\,J/kg$\cdot$K, and $\delta_{TPS}$ is the TPS thickness.
 
 The framework supports multiple TPS material presets as summarized in Table~\ref{tab:tps_materials}.
 
@@ -341,7 +296,7 @@ The framework supports multiple TPS material presets as summarized in Table~\ref
         Nicalon SiC & 1468 & 1100 & 0.75 & Gen-2 HIAD TPS \\ \hline
         Pyrogel XTE & 200 & 1000 & 0.85 & FTPS blanket insulation \\ \hline
         Kapton & 1420 & 1090 & 0.70 & Polyimide film layers \\ \hline
-        Multi-layer (stack) & -- & -- & -- & Combined FTPS stack \\ \hline
+        Multi-layer (stack) & - & - & - & Combined FTPS stack \\ \hline
     \end{tabularx}
 \end{table}
 
@@ -353,32 +308,13 @@ The framework supports multiple TPS material presets as summarized in Table~\ref
 The two outlined models represent the thermal interface, consisting of a radiative equilibrium surface temperature and a single-sided backface temperature. This framework encompasses the complete propagation chain for each surface element, structured as a multi-dimensional solver: convective loads traverse the outer ply, pass through the laminate, emit radiation from the hot face, and establish an in-plane coupling term.
 
 The boundary conditions balance the two outward paths, conduction through the layup resistance $R=\sum_i \delta_i/k_i$ and radiation to the freestream.
-\begin{equation}
-    \dot{q}_{wall} = \frac{T_{surf}-T_{back}}{R} + \epsilon\sigma\left(T_{surf}^{4}-T_{\infty}^{4}\right),
-    \label{eq:thermal_balance}
-\end{equation}
-where $\epsilon$ and $\sigma$ are as above and $T_{back}$ is supplied by the transient model of this section. The left-hand side is monotone in $T_{surf}$, so the equation has a unique root, which the solver finds by bisection and Newton iteration; the solver is registered in the unit-test suite, so the root exists and is unique for every element.
+The surface-node balance is stated as Eq.~\eqref{eq:thermal_balance} in Chapter~\ref{chap:literature}, where $\epsilon$ and $\sigma$ are as above and $T_{back}$ is supplied by the transient model of this section. The left-hand side is monotone in $T_{surf}$, so the equation has a unique root, which the solver finds by bisection and Newton iteration; the solver is registered in the unit-test suite, so the root exists and is unique for every element.
 
 Equation~\eqref{eq:thermal_balance} is the surface-node balance: it is the only node that radiates to the freestream, through the term $\epsilon\sigma(T_{surf}^4-T_\infty^4)$. The plies stacked underneath are opaque to one another and exchange energy only by conduction between adjacent layers; there is no internal radiation path between them, so the radiative term is taken as zero for every interior node. For ply $i$ below the surface the transient balance is therefore
-\begin{equation}
-    \rho_i c_{p,i}\,\delta_i\,\frac{\partial T_i}{\partial t}
-    \;=\;
-    \frac{T_{i-1}-T_i}{R_{i-1,i}}
-    \;+\;
-    \frac{T_{i+1}-T_i}{R_{i,i+1}}
-    \;+\;
-    \underbrace{0}_{\text{radiation between plies}},
-    \qquad i = 2,\dots,N-1,
-    \label{eq:ply_balance}
-\end{equation}
-where $R_{i-1,i}=\delta_i/(2k_i)+\delta_{i-1}/(2k_{i-1})$ is the half-ply resistance of the two neighbouring layers and $\rho_i c_{p,i}\delta_i$ is the areal heat capacity of ply $i$. The zero term is the modelling assumption being stated explicitly: reradiation exists at the exposed hot face only, not at the interfaces inside the layup. The backface value returned by this chain is the $T_{back}$ inserted into Eq.~\eqref{eq:thermal_balance}, which is how the surface and interior balances close on one another.
+the interior-ply balance is stated as Eq.~\eqref{eq:ply_balance} in Chapter~\ref{chap:literature}, where $R_{i-1,i}=\delta_i/(2k_i)+\delta_{i-1}/(2k_{i-1})$ is the half-ply resistance of the two neighbouring layers and $\rho_i c_{p,i}\delta_i$ is the areal heat capacity of ply $i$. The zero term is the modelling assumption being stated explicitly: reradiation exists at the exposed hot face only, not at the interfaces inside the layup. The backface value returned by this chain is the $T_{back}$ inserted into Eq.~\eqref{eq:thermal_balance}, which is how the surface and interior balances close on one another.
 
-The lateral term is applied to \emph{after}, the one-dimensional solution, and is not a two-dimensional PDE: each element exchanges heat with its neighbors via a lumped conductance $G_{lat}$.
-\begin{equation}
-    \dot{q}_{lateral} = G_{lat}\left(T_{surf}-T_{surf}^{neighbours}\right),
-    \label{eq:lateral}
-\end{equation}
-and the resulting source is added to the element's energy balance. The measured magnitude is negligible for this geometry: for the reference run the first element carries $\dot{q}_{conv}=143{,}760$\,W/m$^2$, $\dot{q}_{cond}=3{,}362$\,W/m$^2$, $\dot{q}_{rad}=140{,}399$\,W/m$^2$ and $\dot{q}_{lateral}=0.0083$\,W/m$^2$, i.e.\ about $6\times10^{-8}$ of the convective load, with $T_{surf}=1327.2$\,K, $T_{back}=300$\,K and $R=0.3056$\,m$^2$K/W across the 3\,648 surface elements and the five-ply layup.
+The lateral term is applied \emph{after} the one-dimensional solution, and is not a two-dimensional PDE: each element exchanges heat with its neighbors via a lumped conductance $G_{lat}$.
+The lumped lateral coupling is stated as Eq.~\eqref{eq:lateral} in Chapter~\ref{chap:literature}, and the resulting source is added to the element's energy balance. The measured magnitude is negligible for this geometry: for the reference run the first element carries $\dot{q}_{conv}=143{,}760$\,W/m$^2$, $\dot{q}_{cond}=3{,}362$\,W/m$^2$, $\dot{q}_{rad}=140{,}399$\,W/m$^2$ and $\dot{q}_{lateral}=0.0083$\,W/m$^2$, i.e.\ about $6\times10^{-8}$ of the convective load, with $T_{surf}=1327.2$\,K, $T_{back}=300$\,K and $R=0.3056$\,m$^2$K/W across the 3\,648 surface elements and the five-ply layup.
 
 The per-element results are exported to the run's \texttt{results/tps\_conduction} tree (element table, per-ply table, through-thickness profiles, and a summary), and Chapter~\ref{ch:results} reports them.
 
@@ -386,7 +322,7 @@ The per-element results are exported to the run's \texttt{results/tps\_conductio
 \subsection{Statistical Convergence Monitoring}
 As a Monte Carlo method, DSMC produces statistical noise that scales as $1/\sqrt{N_{\text{samples}}}$, where $N_{\text{samples}}$ is the number of independent particle-time samples accumulated. Convergence is monitored by tracking the running mean and variance of each sampled quantity until its confidence interval stops shrinking.
 
-Statistical convergence and spatial convergence are different requirements, and neither is optional. DSMC solves the Boltzmann equation by simulating molecular behaviour directly rather than discretising a partial differential equation, so the familiar CFD hierarchy of order-of-accuracy tests does not transfer unchanged~\cite{chen2019dsmc}. Its computational error has three sources: decomposition error from finite cell size, time step and particle population; statistical error from stochastic sampling; and round-off error~\cite{chen2019dsmc}. Refining the grid reduces decomposition error but does not remove statistical uncertainty, because a cell with too few representative molecules cannot sample collisions accurately~\cite{ntrs2012dsmc}. The NASA DSMC requirements make this concrete: the time step must be shorter than the local mean collision time, the collision cell smaller than the local mean free path, and each cell must hold enough representative molecules for an accurate statistical representation~\cite{ntrs2012dsmc}. A direct numerical simulation of the Navier--Stokes equations differs in kind: it discretises a deterministic PDE, so truncation error falls with mesh spacing once the physical scales are resolved and grid convergence is the principal verification instrument. The corresponding DSMC claim is convergence to the Boltzmann solution as the particle population grows and the cell size and time step shrink, reported with a statistical band on each sampled quantity. The $2\,\%$ test applied in Chapter~\ref{ch:results} therefore fails at every pair not because DSMC is exempt from convergence, but because a migrating peak location and a falling particle count per cell turn the sampled maximum into a moving target; the quoted grid band is the combined decomposition and sampling uncertainty.
+Statistical convergence and spatial convergence are different requirements, and neither is optional. DSMC solves the Boltzmann equation by simulating molecular behaviour directly rather than discretising a partial differential equation, so the familiar CFD hierarchy of order-of-accuracy tests does not transfer unchanged~\cite{chen2019dsmc}. Its computational error has three sources: decomposition error from finite cell size, time step and particle population; statistical error from stochastic sampling; and round-off error~\cite{chen2019dsmc}. Refining the grid reduces decomposition error but does not remove statistical uncertainty, because a cell with too few representative molecules cannot sample collisions accurately~\cite{ntrs2012dsmc}. The NASA DSMC requirements make this concrete: the time step must be shorter than the local mean collision time, the collision cell smaller than the local mean free path, and each cell must hold enough representative molecules for an accurate statistical representation~\cite{ntrs2012dsmc}. A direct numerical simulation of the Navier-Stokes equations differs in kind: it discretises a deterministic PDE, so truncation error falls with mesh spacing once the physical scales are resolved and grid convergence is the principal verification instrument. The corresponding DSMC claim is convergence to the Boltzmann solution as the particle population grows and the cell size and time step shrink, reported with a statistical band on each sampled quantity. The $2\,\%$ test applied in Chapter~\ref{ch:results} therefore fails at every pair not because DSMC is exempt from convergence, but because a migrating peak location and a falling particle count per cell turn the sampled maximum into a moving target; the quoted grid band is the combined decomposition and sampling uncertainty.
 
 % PINN NOTE (2026-11-26): PINN is not part of the reported pipeline; it is recorded only as future work in the conclusion.
 % to produce the optimized body, so all PINN material is removed from this
@@ -399,7 +335,7 @@ Statistical convergence and spatial convergence are different requirements, and 
 \section{Survivability Optimization}
 \label{sec:ga_opt}
 
-The optimization process employs a genetic algorithm (GA) with an initial population that is a Latin hypercube sample of the design box. It excludes central composite screens, response surface data, Gaussian-process surrogates, and Bayesian acquisition methods. Each individual, including the initial population, is evaluated using the closed-form cost function defined by~\eqref{eq:ga_cost}. The high-fidelity DSMC solver is not integrated into the search loop; it is employed only for validating the baseline reference and the three lowest-cost distinct elites selected in Sec.~\ref{sec:double_pass_ga}. The entire search from the design box to the accepted geometry is outlined in Figure~\ref{fig:optimization_flowchart}.
+The optimization process employs a genetic algorithm (GA) with an initial population that is a Latin hypercube sample of the design box. It excludes central composite screens, response surface data, Gaussian-process surrogates, and Bayesian acquisition methods. Each individual, including the initial population, is evaluated using the closed-form cost function defined by~\eqref{eq:ga_cost}. The high-fidelity DSMC solver is not integrated into the search loop; it is employed only for validating the baseline reference and the single lowest-cost design selected in Sec.~\ref{sec:double_pass_ga}. The entire search from the design box to the accepted geometry is outlined in Figure~\ref{fig:optimization_flowchart}.
 
 \begin{figure}[htbp]
     \centering
@@ -415,22 +351,19 @@ The optimization process employs a genetic algorithm (GA) with an initial popula
     % bands were added below the loop: one generation of the genetic algorithm
     % with its four operators and its stopping rule, and the ten-run seeded
     % analytic GA band with post-search DSMC and the clamped correction factor.
-    \BeginAccSupp{method=escape,ActualText={Flowchart of the optimization pipeline in four bands read from top to bottom. Band one: the validation pipeline in twelve numbered stages arranged in two columns, 1 flight parameters, 2 geometry quality assurance, 3 generate HIAD surface, 4 write solver input script, 5 build solver container, 6 run DSMC simulation, then 7 parse surface dumps, 8 compute flight metrics, 9 survivability check, 10 sanity checks, 11 compare with IRVE-3 flight, 12 export fields and plots, with Start and Stop terminals and a connector labelled continues. Band two: the ten-seed GA loop, headed Ten-seed GA loop (10x, analytic only), with five boxes reading design space with Latin hypercube, genetic algorithm, closed-form cost function J of x, elite selection and stop on convergence or 200 generations; the subtitle states ten predetermined seeds, closed-form cost only, DSMC outside the loops; the rose feedback arrow carries a circular 10x badge and the label next seed, repeat GA loop 10x (seeds 42 to 51). Band three: inside the genetic algorithm, one generation, five boxes reading evaluate J of x in closed form, tournament selection with k equals 3, uniform crossover 0.7, Gaussian mutation 0.1 and elitism with best two kept, with a magenta next generation path and stopping rule of 200 generations or no gain of 1e-6 over 20. Band four: ten seeded analytic GA runs with DSMC outside the loops, where seeds 42 through 51 each run the analytic GA with no solver to give ten winners, the three lowest distinct costs are selected and DSMC runs on each of the three designs before comparison with the IRVE-3 reference, and the correction factor c clamped between 0.5 and 2.0 is applied to the heat-load term with no second GA search.}}%
+    \BeginAccSupp{method=escape,ActualText={Flowchart of the optimization pipeline in four bands read from top to bottom. Band one: the validation pipeline in twelve numbered stages arranged in two columns, 1 flight parameters, 2 geometry quality assurance, 3 generate HIAD surface, 4 write solver input script, 5 build solver container, 6 run DSMC simulation, then 7 parse surface dumps, 8 compute flight metrics, 9 survivability check, 10 sanity checks, 11 compare with IRVE-3 flight, 12 export fields and plots, with Start and Stop terminals and a connector labelled continues. Band two: the ten-seed GA loop, headed Ten-seed GA loop (10x, analytic only), with five boxes reading design space with Latin hypercube, genetic algorithm, closed-form cost function J of x, elite selection and stop on convergence or 200 generations; the subtitle states ten predetermined seeds, closed-form cost only, DSMC outside the loops; the rose feedback arrow carries a circular 10x badge and the label next seed, repeat GA loop 10x (seeds 42 to 51). Band three: inside the genetic algorithm, one generation, five boxes reading evaluate J of x in closed form, tournament selection with k equals 3, uniform crossover 0.7, Gaussian mutation 0.1 and elitism with best two kept, with a magenta next generation path and stopping rule of 200 generations or no gain of 1e-6 over 20. Band four: ten seeded analytic GA runs with DSMC outside the loops, where seeds 42 through 51 each run the analytic GA with no solver to give ten winners, the single lowest-cost winner is selected and DSMC runs once on that one design before comparison with the IRVE-3 reference, and the correction factor c clamped between 0.5 and 2.0 is applied to the heat-load term with no second GA search.}}%
 \includegraphics[height=0.82\textheight, keepaspectratio]{figures/fignew_pipeline_cropped.png}%
 \EndAccSupp{}
     \caption{Optimization pipeline: twelve validation stages, analytic search, ten-run protocol.}
     \label{fig:optimization_flowchart}
 \end{figure}
 
-The twelve validation stages precede the analytic search, DSMC runs once after selection, the bounded correction adds no second search, and Stages~9--10 are pass/fail gates drawn as process boxes rather than branch edges.
+The twelve validation stages precede the analytic search, DSMC runs once after selection, the bounded correction adds no second search, and Stages~9-10 are pass/fail gates drawn as process boxes rather than branch edges.
 
 
 \subsection{Design Space and Parameters}
-The search operation utilizes the vector $\mathbf{x}=(X_1,X_2,X_3,N_t,m)$, the body radius $X_1=D/2$, the minor radius $X_2=r_{tor}$, the half-cone angle $X_3=\theta_c$, the toroid count $N_t$, and the vehicle mass $m$. The bounds are established by the defaults of the production runner (Table~\ref{tab:design_variables}). The mass affects the ballistic coefficient ratio and does not alter the geometry, as it influences the vehicle and deceleration load, and the toroid count remains fixed at six during the campaign. The nose bluntness used by the Sutton--Graves correlation is not a separate coordinate; it is derived from the body radius.
-\begin{equation}
-    R_n = \kappa X_1, \qquad \kappa = 0.3667,
-    \label{eq:nose_ratio}
-\end{equation}
+The search operation utilizes the vector $\mathbf{x}=(X_1,X_2,X_3,N_t,m)$, the body radius $X_1=D/2$, the minor radius $X_2=r_{tor}$, the half-cone angle $X_3=\theta_c$, the toroid count $N_t$, and the vehicle mass $m$. The bounds are established by the defaults of the production runner (Table~\ref{tab:design_variables}). The mass affects the ballistic coefficient ratio and does not alter the geometry, as it influences the vehicle and deceleration load, and the toroid count remains fixed at six during the campaign. The nose bluntness used by the Sutton-Graves correlation is not a separate coordinate; it is derived from the body radius.
+The nose-radius mapping is stated as Eq.~\eqref{eq:nose_ratio} in Chapter~\ref{chap:literature}.
 The $1.5$\,m reference body radius is mapped to the $0.55$\,m nose of the reference DSMC run.
 
 \begin{table}[H]
@@ -443,7 +376,7 @@ The $1.5$\,m reference body radius is mapped to the $0.55$\,m nose of the refere
         Body radius ($D/2$) & $X_1$ & $[0.5, 3.0]$ & m \\ \hline
         Torus minor radius & $X_2$ & $[0.05, 0.5]$ & m \\ \hline
         Half-cone angle & $X_3$ & $[40, 80]$ & deg \\ \hline
-        Toroid count & $N_t$ & 6 (fixed) & -- \\ \hline
+        Toroid count & $N_t$ & 6 (fixed) & - \\ \hline
         Vehicle mass & $m$ & $[10, 1000]$ & kg \\ \hline
     \end{tabularx}
 \end{table}
@@ -470,51 +403,16 @@ A check over all four continuous coordinates confirms one individual in each of 
 
 \subsection{Cost Function}
 The cost is computed as the sum of four normalized physical terms, weighted by a constraint penalty, with all evaluations conducted through closed-form methods derived from geometry and validated flight conditions. The frontal geometry is defined as the outermost edge of the toroid stack.
-\begin{equation}
-    R_{\max} = X_1\cos\gamma + (2N_t-1)X_2\cos\gamma + X_2,
-    \qquad \gamma = \frac{\pi}{2} - X_3,
-    \label{eq:rmax}
-\end{equation}
+The maximum-body-radius relation is stated as Eq.~\eqref{eq:rmax} in Chapter~\ref{chap:literature}.
 The reference area is $A=\pi R_{\max}^2$. The stagnation heat flux is the Sutton-Graves correlation evaluated at the physical nose radius of Eq.~\eqref{eq:nose_ratio}.
-\begin{equation}
-    \dot{q}_{SG} = C_{SG}\sqrt{\frac{\rho_\infty}{R_n}}\,V_\infty^3,
-    \qquad C_{SG}=1.7415\times10^{-4},
-    \label{eq:sutton_graves}
-\end{equation}
-with $\rho_\infty=7.851\times10^{-4}$\,kg/m\textsuperscript{3} and $V_\infty=3{,}378$\,m/s at the validated snapshot. The heat load is the flux held over the effective heating time,
-\begin{equation}
-    Q = \dot{q}_{SG}\,\tau, \qquad \tau = 13.582459\,\text{s}.
-    \label{eq:heat_load}
-\end{equation}
+The design-box instantiation of the correlation is Eq.~\eqref{eq:sutton_graves} in Chapter~\ref{chap:literature}, with $\rho_\infty=7.851\times10^{-4}$\,kg/m\textsuperscript{3} and $V_\infty=3{,}378$\,m/s at the validated snapshot. The heat load is the flux held over the effective heating time. The heat-load relation is Eq.~\eqref{eq:heat_load} in Chapter~\ref{chap:literature}.
 The ballistic coefficient is determined by the ratio of the mass to the cross-sectional area.
-\begin{equation}
-    \frac{\beta}{\beta_{ref}} = \frac{C_{d,ref}\,A_{ref}}{C_d\,A},
-    \label{eq:beta_ratio}
-\end{equation}
+The ballistic-coefficient ratio is Eq.~\eqref{eq:beta_ratio} in Chapter~\ref{chap:literature}.
 The drag coefficient is determined by applying the geometric law to the model.
-\begin{equation}
-    C_d = C_{d,0}\left(\frac{R_{\max}}{R_{ref}}\right)^{0.15}
-          \left[1+0.05\left(\frac{R_{ref}}{X_1}-1\right)\right],
-    \label{eq:cd_law}
-\end{equation}
-with $C_{d,0}=1.47$ and $R_{ref}=1.5$\,m. Equations~\eqref{eq:rmax}--\eqref{eq:cd_law} are the complete analytic model used to score every LHS and GA individual; no solver call is made inside the loop.
+The drag law is Eq.~\eqref{eq:cd_law} in Chapter~\ref{chap:literature}, with $C_{d,0}=1.47$ and $R_{ref}=1.5$\,m. Equations~\eqref{eq:rmax}-\eqref{eq:cd_law} are the complete analytic model used to score every LHS and GA individual; no solver call is made inside the loop.
 
-The cost itself is
-\begin{equation}
-\begin{aligned}
-    J(\mathbf{x}) = {} & W_{HL}\frac{Q(\mathbf{x})}{Q_{target}} + W_{q}\frac{\dot{q}_{SG}(\mathbf{x})}{\dot{q}_{ref}} + W_{\beta}\left(\frac{\beta(\mathbf{x})}{\beta_{ref}} - 1\right)^{2} \\
-    & + W_{Cd}\max\!\left(0, \frac{C_{d,goal} - C_d(\mathbf{x})}{C_{d,goal}}\right) + \Lambda_{pen}\,\Phi(\mathbf{x}),
-\end{aligned}
-    \label{eq:ga_cost}
-\end{equation}
-
-\noindent where $Q(\mathbf{x})$ is the heat load of Eq.~\eqref{eq:heat_load}, $\dot{q}_{SG}(\mathbf{x})$ is the stagnation flux of Eq.~\eqref{eq:sutton_graves}, $\beta(\mathbf{x})$ is the ballistic coefficient of Eq.~\eqref{eq:beta_ratio}, and $C_d(\mathbf{x})$ is the drag coefficient of Eq.~\eqref{eq:cd_law}. The reference values $\beta_{ref}$ and $C_{d,ref}$ are the validated IRVE-3-adapted baseline, and $\Phi(\mathbf{x})$ collects the envelope and payload penalties:
-\begin{equation}
-    \Phi(\mathbf{x}) = \max(0, R_{\max}(\mathbf{x}) - 3.0)^{2} + \max(0, 1.0 - X_1)^{2} + \max(0, R_{N,payload} - X_1)^{2},
-    \label{eq:penalty}
-\end{equation}
-
-\noindent with $R_{N,payload}=\sqrt{r_{pay}^2+(h_{pay}/2)^2}+s = 1.0434$\,m the body radius required to house the cylindrical payload ($r_{pay}=0.275$\,m, $h_{pay}=1.7$\,m, standoff $s=0.15$\,m) inside the nose cap. The weights are fixed at $W_{HL} = 1.0$, $W_{q} = 0.5$, $W_{\beta} = 0.5$, $W_{Cd} = 30$ and $\Lambda_{pen} = 100$. The heat-load term carries the largest physical weight, but the drag term is a normalized deficit and is deliberately weighted high: with $C_{d,goal} = 1.70$, above the largest drag reachable inside the penalty-free envelope, every attainable increase in drag is rewarded. The chosen weight therefore selects the drag regime of the heat-load/drag Pareto front, a trade-off that is reported explicitly in Chapter~\ref{ch:results} rather than hidden inside the objective.
+The weighted cost function is stated as Eq.~\eqref{eq:ga_cost} in Chapter~\ref{chap:literature}, where $Q(\mathbf{x})$ is the heat load of Eq.~\eqref{eq:heat_load}, $\dot{q}_{SG}(\mathbf{x})$ is the stagnation flux of Eq.~\eqref{eq:sutton_graves}, $\beta(\mathbf{x})$ is the ballistic coefficient of Eq.~\eqref{eq:beta_ratio}, and $C_d(\mathbf{x})$ is the drag coefficient of Eq.~\eqref{eq:cd_law}. The reference values $\beta_{ref}$ and $C_{d,ref}$ are the validated IRVE-3-adapted baseline, and $\Phi(\mathbf{x})$ collects the envelope and payload penalties:
+The constraint penalty is stated as Eq.~\eqref{eq:penalty} in Chapter~\ref{chap:literature}, with $R_{N,payload}=\sqrt{r_{pay}^2+(h_{pay}/2)^2}+s = 1.0434$\,m the body radius required to house the cylindrical payload ($r_{pay}=0.275$\,m, $h_{pay}=1.7$\,m, standoff $s=0.15$\,m) inside the nose cap. The weights are fixed at $W_{HL} = 1.0$, $W_{q} = 0.5$, $W_{\beta} = 0.5$, $W_{Cd} = 30$ and $\Lambda_{pen} = 100$. The heat-load term carries the largest physical weight, but the drag term is a normalized deficit and is deliberately weighted high: with $C_{d,goal} = 1.70$, above the largest drag reachable inside the penalty-free envelope, every attainable increase in drag is rewarded. The chosen weight therefore selects the drag regime of the heat-load/drag Pareto front, a trade-off that is reported explicitly in Chapter~\ref{ch:results} rather than hidden inside the objective.
 
 All terms are dimensionless and non-negative, so $J(\mathbf{x}) \ge 0$ by construction, and the cost is analytic: its evaluation requires no solver call. The high-fidelity DSMC solution enters only through the validation of the closed-form correlations, not through the optimization loop.
 
@@ -546,8 +444,8 @@ The search terminates when the generation cap is reached or when the best cost h
 The search is separated from the check. A low-fidelity closed-form cost is
 evaluated for every candidate and every one of ten predetermined seeds, so no
 solver call occurs inside the search. The high-fidelity SPARTA DSMC chain is
-applied only after the selection, one leg for each of the three selected elites,
-to the reference and the optimized geometry. This is the two-fidelity strategy stated in Chapter~1: the
+applied only after the selection, with one leg on the single selected design,
+alongside the reference geometry. This is the two-fidelity strategy stated in Chapter~1: the
 analytic model searches the whole design space; DSMC checks the finalists.
 
 \textbf{Seed scheme and analytic runs.} The search uses ten predetermined
@@ -559,28 +457,25 @@ winners $\mathbf{x}^{(1)},\ldots,\mathbf{x}^{(10)}$; each seed is a repeatable
 draw, so distinct seeds explore distinct basins rather than repeating one
 trajectory.
 
-\textbf{Selection of the three elite designs.} The ten winners are re-scored with
-the Ada FFI cost, and the three with the lowest distinct $J(\mathbf{x})$ are
-selected, with ties broken by ascending seed and designs agreeing within
+\textbf{Selection of the single best design.} The ten winners are re-scored with
+the Ada FFI cost, and the one with the lowest $J(\mathbf{x})$ is selected,
+with ties broken by ascending seed and designs agreeing within
 $10^{-6}$ in every coordinate counted once. Comparing the ten runs happens only
-here, and it yields exactly three distinct designs, not a single winner.
+here, and it yields exactly one design, not three.
 
-\textbf{Post-search DSMC of the three elite designs.} Each selected design is
+\textbf{Post-search DSMC of the selected design.} The selected design is
 converted to a vehicle with Eq.~\eqref{eq:nose_ratio} and re-simulated once with
-the full DSMC chain at 2200 steps. Those legs run \emph{after} the search, never
-inside it. Each returns the measured heat load $q_{\mathrm{hybrid}}$, which is
+the full DSMC chain at 2200 steps. That leg runs \emph{after} the search, never
+inside it. It returns the measured heat load $q_{\mathrm{hybrid}}$, which is
 compared with the IRVE-3 reference as a diagnostic, not a solver-in-the-loop
 gate.
 
 \textbf{The correction factor.} The factor is a fidelity ratio between the
 high-fidelity solver and the correlation it is supposed to reproduce, bounded
-before use,
-\begin{equation}
-    c = \operatorname{clamp}\Bigl(\frac{q^{\mathrm{DSMC}}_{\mathrm{flux}}}{q^{\mathrm{SG}}_{\mathrm{flux}}},\;\allowbreak 0.5,\;\allowbreak 2.0\Bigr),
-    \label{eq:correction_factor}
-\end{equation}
+before use.
+The bounded correction factor is stated as Eq.~\eqref{eq:correction_factor} in Chapter~\ref{chap:literature}.
 The numerator is the peak surface convection flux measured by the DSMC run and
-the denominator is the Sutton--Graves prediction for the \emph{same} flown nose
+the denominator is the Sutton-Graves prediction for the \emph{same} flown nose
 radius at the \emph{same} flight state, both sourced from the same run. The
 ratio is taken within one run, not between the run and the screening model:
 the screening model evaluates its flux at the peak-heating snapshot while the
@@ -589,15 +484,10 @@ ratio would measure the difference between two flight states rather than the
 fidelity of the correlation. The factor is applied to the heat-load term alone;
 the drag and ballistic-coefficient terms of Eq.~\eqref{eq:ga_cost} are geometric
 integrals with no thermal-model bias. Because $|c-1|\leq 1$, the correction can
-at most halve or double the heat-load weight. The corrected objective is
-\begin{equation}
-    J^{(c)}(\mathbf{x}) = J(\mathbf{x}) + (c-1)\,\frac{Q(\mathbf{x})}{Q_{target}},
-    \label{eq:corrected_cost}
-\end{equation}
-applied after the selection to score each measured elite design, with no second GA
-search. The ten-seed campaign JSON is pending completion; Chapter~4 therefore
-reports the recorded 2026-10-21 campaign from its own artifact, not as output of
-the ten-seed protocol.
+at most halve or double the heat-load weight. The corrected objective is stated as Eq.~\eqref{eq:corrected_cost} in Chapter~\ref{chap:literature} and is applied after the selection to the single DSMC-measured design, with no second GA
+search. The ten-seed campaign JSON is complete; Chapter~4 reports that campaign
+as the current record and retains the 2026-10-21 two-pass results only as a
+historical artifact.
 
 \section{Multi-Solver Architecture}
 
@@ -658,9 +548,9 @@ The SPARTA grid dumps present field maps of macroscopic quantities derived from 
     \begin{tabularx}{\textwidth}{|>{\RaggedRight\arraybackslash}p{0.13\textwidth}|>{\RaggedRight\arraybackslash}X|>{\RaggedRight\arraybackslash}p{0.07\textwidth}|}
         \hline
         \textbf{Column} & \textbf{Physical Variable} & \textbf{Unit} \\ \hline
-        1--4 & Cell bounds ($x_{lo}, y_{lo}, x_{hi}, y_{hi}$) & m \\ \hline
+        1-4 & Cell bounds ($x_{lo}, y_{lo}, x_{hi}, y_{hi}$) & m \\ \hline
         5 & Number Density ($n$) & m$^{-3}$ \\ \hline
-        6--8 & Velocity Components ($u, v, w$) & m/s \\ \hline
+        6-8 & Velocity Components ($u, v, w$) & m/s \\ \hline
         9 & Translational Temperature ($T$) & K \\ \hline
         10 & Pressure ($p$) & Pa \\ \hline
     \end{tabularx}
@@ -669,9 +559,7 @@ The SPARTA grid dumps present field maps of macroscopic quantities derived from 
 \subsection{Knudsen Number Field}
 The local Knudsen number is computed from the SPARTA grid data:
 
-\begin{equation}
-    Kn_{local} = \frac{\lambda_{local}}{L} = \frac{1}{\sqrt{2} \pi d^2 n_{local} L}
-\end{equation}
+The local Knudsen number is given by Eq.~\eqref{eq:kn_local} in Chapter~\ref{chap:literature}.
 
 The identification of continuum ($Kn < 0.001$), slip-flow ($0.001 < Kn < 0.01$), transitional ($0.01 < Kn < 1$), and, where applicable, free-molecular ($Kn > 1$) regions within the flow field follows the regime classification of Chapter~\ref{chap:literature}.
 
@@ -680,7 +568,7 @@ The numerical model is validated against IRVE-3 flight data~\cite{old2013irve3po
 
 Two distinct tolerance statements apply to this table. First, the MDAO reference model reproduces the flight heat flux and heat load to within $-3.7\%$ and $+0.06\%$ respectively, comfortably inside the $\pm 10\%$ margin normally required of a calibrated reconstruction; this confirms that the IRVE-3 flight data adopted here are internally consistent and suitable as a validation target. Second, the geometry-sensitive quantities computed by this work satisfy that same margin: the ballistic coefficient deviates by $+3.0\%$ and the drag coefficient is 1.4625.
 
-The single-trajectory-point evaluation of the DSMC solution does \emph{not} satisfy the $\pm 10\%$ margin, but the deviations fall in opposite directions on the two classes of quantity and have different causes. The two \emph{integrated} quantities are under-predicted for the heat load and over-predicted for the deceleration: total heat load by $-15.0\%$ and peak deceleration by $+15.3\%$. The flight reconstruction and the MDAO model integrate the heating and deceleration history across the complete reentry, whereas the DSMC run samples a single trajectory point ($h = 51.8$\,km, Mach 10.29, $V = 3{,}378$\,m/s) under ISA conditions; integrating over the full trajectory raises the accumulated heat load towards the measured value, while the deceleration peak occurs in the early transient at the high-dynamic-pressure condition, which is a different instant from the flight peak. The \emph{pointwise} stagnation heat flux behaves oppositely, over-predicting by $+6.9\%$, because the Sutton--Graves figure is a continuum correlation built on a spherical nose cap: it carries neither the heat-shielding effect of the scalloped torus nor the rarefied-flow departure that the DSMC solver resolves, and it therefore acts as a conservative upper bound on the stagnation flux at this condition. The ballistic coefficient closes the argument from the other side, agreeing to $+3.0\%$ and confirming that the scalloped geometry is reproduced correctly. The numerical framework is consequently judged sound on the strength of the geometry-sensitive agreement, with the trajectory-integration gap and the correlation-versus-solver gap carried forward separately and explicitly as stated limitations rather than absorbed into a tolerance claim.
+The single-trajectory-point evaluation of the DSMC solution does \emph{not} satisfy the $\pm 10\%$ margin, but the deviations fall in opposite directions on the two classes of quantity and have different causes. The two \emph{integrated} quantities are under-predicted for the heat load and over-predicted for the deceleration: total heat load by $-15.0\%$ and peak deceleration by $+15.3\%$. The flight reconstruction and the MDAO model integrate the heating and deceleration history across the complete reentry, whereas the DSMC run samples a single trajectory point ($h = 51.8$\,km, Mach 10.29, $V = 3{,}378$\,m/s) under ISA conditions; integrating over the full trajectory raises the accumulated heat load towards the measured value, while the deceleration peak occurs in the early transient at the high-dynamic-pressure condition, which is a different instant from the flight peak. The \emph{pointwise} stagnation heat flux behaves oppositely, over-predicting by $+6.9\%$, because the Sutton-Graves figure is a continuum correlation built on a spherical nose cap: it carries neither the heat-shielding effect of the scalloped torus nor the rarefied-flow departure that the DSMC solver resolves, and it therefore acts as a conservative upper bound on the stagnation flux at this condition. The ballistic coefficient closes the argument from the other side, agreeing to $+3.0\%$ and confirming that the scalloped geometry is reproduced correctly. The numerical framework is consequently judged sound on the strength of the geometry-sensitive agreement, with the trajectory-integration gap and the correlation-versus-solver gap carried forward separately and explicitly as stated limitations rather than absorbed into a tolerance claim.
 
 \section{Computational Infrastructure}
 
@@ -702,7 +590,7 @@ The Python optimization environment runs on the native OS; the analytic cost of 
 This section outlines the criteria that ensure the optimization campaign's reproducibility and auditability. The framework lacks a trained machine learning surrogate within its core workflow: the cost is assessed through analytical methods, and the search process relies on a genetic algorithm, meaning the questionable aspects pertain to the numerical optimization campaign rather than the model training pipeline.
 
 \subsection{Evaluation Pipeline}
-The design is transformed into geometry, and the cost of Eq.~\eqref{eq:ga_cost} is evaluated in closed form using Eqs.~\eqref{eq:rmax}--\eqref{eq:cd_law}. The Sutton-Graves correlation is utilized to determine the stagnation heat flux at the physical nose radius, while the flux is calculated over the effective heating time to obtain the total heat load. Ballistic and drag coefficients are derived from the geometry. No internal solver is invoked within the optimization loop. The DSMC solution validates the closed-form correlations against flight data (Chapter~\ref{ch:results}) rather than evaluating individual parameters, allowing for the evaluation of a population of 50 for hundreds of generations at negligible cost.
+The design is transformed into geometry, and the cost of Eq.~\eqref{eq:ga_cost} is evaluated in closed form using Eqs.~\eqref{eq:rmax}-\eqref{eq:cd_law}. The Sutton-Graves correlation is utilized to determine the stagnation heat flux at the physical nose radius, while the flux is calculated over the effective heating time to obtain the total heat load. Ballistic and drag coefficients are derived from the geometry. No internal solver is invoked within the optimization loop. The DSMC solution validates the closed-form correlations against flight data (Chapter~\ref{ch:results}) rather than evaluating individual parameters, allowing for the evaluation of a population of 50 for hundreds of generations at negligible cost.
 
 \subsection{Optimization Configuration}
 The configuration listed in Table~\ref{tab:default_params} represents the setup for the campaign. Each entry consists of a default value within the optimization package, allowing for reproducible execution without the need for modifications.
