@@ -1,4 +1,4 @@
-# Overnight goal record — 2026-11-27 (WIB)
+# Overnight goal record, 2026-11-27 (WIB)
 
 Repo: `/Users/albertstarfield/Documents/NeoSchool14/for_someone/StellarOrion_HypersonicEdition`
 Thesis root: `<repo>/ProgressReport/CurrentThesisFinalReport`
@@ -10,12 +10,12 @@ Run log: `<thesis root>/overnight_20261127.log`
 - **191 unchecked, 0 checked** (total 191). Sections:
   - Figures with long descriptions: 44
   - Required revisions (reviewer notes): 12
-  - Ch2 scope — keep: 7; move to appendix: 4
+  - Ch2 scope, keep: 7; move to appendix: 4
   - Algorithm flowchart replacement (re-run pipeline): 5
-  - Page budget Ch1–5 ≤ 100 pp: 41
+  - Page budget Ch1-5 ≤ 100 pp: 41
   - Content removal / compaction: 49
   - Simulation babysitting: 3
-  - Ada/SPARK statement (Ch1–5): 3
+  - Ada/SPARK statement (Ch1-5): 3
   - DSMC vs reference tolerance: 12
   - Analytic-vs-flight validation table: 6
   - Two-fidelity strategy: 5
@@ -24,11 +24,11 @@ Run log: `<thesis root>/overnight_20261127.log`
 
 ## Phases
 
-1. **Inventory + goal record** — this file; counts and phases above.
-2. **Backups + background jobs** — tarball/zipped snapshot of thesis `.tex`/bib/figures before edits; start (a) optimizer/GA run, (b) plot regeneration, (c) SPARTA gate only if Docker runtime is available. Record job/session ids, log paths and exit states in `overnight_20261127.log`.
-3. **Low-risk LaTeX items** — after-caption restatement pruning with numeric exceptions preserved; duplicate figures/tables with `\\ref` repair; Ada/SPARK role statement; two-fidelity statement; analytic-vs-flight validation table; explicit tolerance language. Keep `.bak_overnight` copies, scoped line-level edits only.
-4. **Rebuild + page measurement** — run `build_thesis.sh` (force a real pass), parse `main.log` (errors/undefined/overfull/underfull) and `main.toc` for printed Ch1–5 spans; write actual counts and remaining gap into `overnight_20261127.log`.
-5. **Checklist update + re-audit** — tick only items with an evidence log reference in `Rev_Nov27_2026.md`; re-count checked/unchecked; list remaining groups explicitly.
+1. **Inventory + goal record**: this file; counts and phases above.
+2. **Backups + background jobs**: tarball/zipped snapshot of thesis `.tex`/bib/figures before edits; start (a) optimizer/GA run, (b) plot regeneration, (c) SPARTA gate only if Docker runtime is available. Record job/session ids, log paths and exit states in `overnight_20261127.log`.
+3. **Low-risk LaTeX items**: after-caption restatement pruning with numeric exceptions preserved; duplicate figures/tables with `\\ref` repair; Ada/SPARK role statement; two-fidelity statement; analytic-vs-flight validation table; explicit tolerance language. Keep `.bak_overnight` copies, scoped line-level edits only.
+4. **Rebuild + page measurement**: run `build_thesis.sh` (force a real pass), parse `main.log` (errors/undefined/overfull/underfull) and `main.toc` for printed Ch1-5 spans; write actual counts and remaining gap into `overnight_20261127.log`.
+5. **Checklist update + re-audit**: tick only items with an evidence log reference in `Rev_Nov27_2026.md`; re-count checked/unchecked; list remaining groups explicitly.
 
 ## Rules
 

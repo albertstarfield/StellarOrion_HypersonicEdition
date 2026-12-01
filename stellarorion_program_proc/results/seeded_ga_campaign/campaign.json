@@ -1,5 +1,5 @@
 {
-  "protocol": "10 seeded analytic GA runs -> elite selection -> DSMC elites only -> IRVE-3 comparison -> correction",
+  "protocol": "10 seeded analytic GA runs -> select the single best design -> DSMC on that one design only -> IRVE-3 comparison -> correction",
   "seed_scheme": {
     "choice": "10 predetermined distinct seeds",
     "seeds": [
@@ -16,8 +16,8 @@
     ],
     "ada_core_modified": false
   },
-  "elite_rule": "Elites are the 3 designs with the lowest re-evaluated analytic cost J(x) among the 10 seeded winners; ties are broken by ascending seed; winners whose analytic triple agrees within 1e-6 in every coordinate count as one design.",
-  "accept_rule": "An elite is ACCEPTED iff its fresh DSMC+PINN_AUX total heat load q_hybrid <= q_target (165.716 J/cm2, gate criterion A4); otherwise REJECTED. Peak flux and peak g are compared with IRVE-3 flight as diagnostics, not as like-for-like pass criteria.",
+  "elite_rule": "The selected design is the ONE winner with the lowest re-evaluated analytic cost J(x) among the 10 seeded winners; ties are broken by ascending seed. Only that single design is sent to DSMC.",
+  "accept_rule": "The selected design is ACCEPTED iff its fresh DSMC+PINN_AUX total heat load q_hybrid <= q_target (165.716 J/cm2, gate criterion A4); otherwise REJECTED. Peak flux and peak g are compared with IRVE-3 flight as diagnostics, not as like-for-like pass criteria.",
   "refs": {
     "q_target_jcm2": 165.715973,
     "flux_ref_wcm2": 14.361,
@@ -303,58 +303,6 @@
       "elapsed_s": 0.137952,
       "winner_sha256": "e69f398bbc6e7a3a4be8cf719a45b751608b91621d896874e972b883efa00c74",
       "elite_rank": 1
-    },
-    {
-      "run_index": 5,
-      "seed": 46,
-      "x_opt": [
-        2.21277737617493,
-        0.114114418625832,
-        56.5071907043457
-      ],
-      "analytic_cost_J": 4.117595195770264,
-      "runner_fitness": 4.17954015731812,
-      "analytic_Q_Jcm2": 283.507080078125,
-      "Cd": 1.6053024530410767,
-      "physical_geometry": {
-        "diameter_m": 4.42555475234985,
-        "nose_radius_m": 0.811351716518402,
-        "toroid_radius_m": 0.114114418625832,
-        "angle_deg": 56.5071907043457,
-        "toroid_count": 6.0
-      },
-      "n_evals": 2000,
-      "n_generations": 39,
-      "converged": true,
-      "elapsed_s": 0.087797,
-      "winner_sha256": "e4b2d4a6a3e788172053d585581b8421d9dc1adbbef64797a92e70e7b66251a2",
-      "elite_rank": 2
-    },
-    {
-      "run_index": 7,
-      "seed": 48,
-      "x_opt": [
-        2.10752272605896,
-        0.135635942220688,
-        52.8952522277832
-      ],
-      "analytic_cost_J": 4.129130840301514,
-      "runner_fitness": 4.17733097076416,
-      "analytic_Q_Jcm2": 290.5003356933594,
-      "Cd": 1.6080702543258667,
-      "physical_geometry": {
-        "diameter_m": 4.21504545211792,
-        "nose_radius_m": 0.772758364677429,
-        "toroid_radius_m": 0.135635942220688,
-        "angle_deg": 52.8952522277832,
-        "toroid_count": 6.0
-      },
-      "n_evals": 10050,
-      "n_generations": 200,
-      "converged": false,
-      "elapsed_s": 0.217489,
-      "winner_sha256": "e03b66d576838e4692fb46c073fc9d9c4099982e79e05e40d2d4141d14b61c37",
-      "elite_rank": 3
     }
   ],
   "dsmc": [
@@ -398,126 +346,13 @@
         "peak_flux_ratio_vs_flight": 35.666597033632755,
         "like_for_like": false,
         "accepted": true,
-        "rule": "An elite is ACCEPTED iff its fresh DSMC+PINN_AUX total heat load q_hybrid <= q_target (165.716 J/cm2, gate criterion A4); otherwise REJECTED. Peak flux and peak g are compared with IRVE-3 flight as diagnostics, not as like-for-like pass criteria."
-      },
-      "accepted": true
-    },
-    {
-      "elite_id": "elite2_seed46",
-      "seed": 46,
-      "results_dir": "results/seeded_ga_campaign/elite2_seed46",
-      "geometry": [
-        2.21277737617493,
-        0.114114418625832,
-        56.5071907043457
-      ],
-      "physical_geometry": {
-        "diameter_m": 4.42555475234985,
-        "nose_radius_m": 0.811351716518402,
-        "toroid_radius_m": 0.114114418625832,
-        "angle_deg": 56.5071907043457,
-        "toroid_count": 6.0
-      },
-      "steps": 2200,
-      "skin": "scalloped",
-      "q_dsmc_Jcm2": 136.560318,
-      "cd_dsmc": 3.0,
-      "resumed": true,
-      "unified_json": "results/seeded_ga_campaign/elite2_seed46/validation_pipeline_output/unified_comparison_data.json",
-      "dsmc_peak_flux_Wcm2": 913.228,
-      "sg_flux_same_row_Wm2": 100559.875,
-      "peak_flux_step": 2200.0,
-      "correction_factor": 2.0,
-      "q_analytic_Jcm2": 283.507080078125,
-      "q_analytic_relative_error_pct": -51.83177860589282,
-      "irve3_comparison": {
-        "reference_artifact": "results/00_reference/validation_pipeline_output/unified_comparison_data.json",
-        "q_flight_irve3_Jcm2": 195.0577,
-        "q_target_Jcm2": 165.715973,
-        "q_dsmc_Jcm2": 136.560318,
-        "q_dsmc_minus_flight_pct": -29.989783535846065,
-        "q_dsmc_minus_target_pct": -17.593750603630706,
-        "peak_flux_dsmc_Wcm2": 913.228,
-        "peak_flux_flight_Wcm2": 14.361,
-        "peak_flux_ratio_vs_flight": 63.590836292737265,
-        "like_for_like": false,
-        "accepted": true,
-        "rule": "An elite is ACCEPTED iff its fresh DSMC+PINN_AUX total heat load q_hybrid <= q_target (165.716 J/cm2, gate criterion A4); otherwise REJECTED. Peak flux and peak g are compared with IRVE-3 flight as diagnostics, not as like-for-like pass criteria."
-      },
-      "accepted": true
-    },
-    {
-      "elite_id": "elite3_seed48",
-      "seed": 48,
-      "results_dir": "results/seeded_ga_campaign/elite3_seed48",
-      "geometry": [
-        2.10752272605896,
-        0.135635942220688,
-        52.8952522277832
-      ],
-      "physical_geometry": {
-        "diameter_m": 4.21504545211792,
-        "nose_radius_m": 0.772758364677429,
-        "toroid_radius_m": 0.135635942220688,
-        "angle_deg": 52.8952522277832,
-        "toroid_count": 6.0
-      },
-      "steps": 2200,
-      "skin": "scalloped",
-      "qa_rc": 0,
-      "dsmc_command": [
-        "/Users/albertstarfield/Documents/NeoSchool14/for_someone/StellarOrion_HypersonicEdition/stellarorion_program_proc/bin/main",
-        "--validate",
-        "--headless",
-        "--diameter",
-        "4.215045",
-        "--nose",
-        "0.772758",
-        "--tradius",
-        "0.135636",
-        "--angle",
-        "52.895252",
-        "--skin",
-        "scalloped",
-        "--steps",
-        "2200",
-        "--results-dir",
-        "results/seeded_ga_campaign/elite3_seed48"
-      ],
-      "dsmc_log": "results/seeded_ga_campaign/elite3_seed48/dsmc.log",
-      "dsmc_rc": 0,
-      "dsmc_seconds": 5558.378,
-      "pipeline_log": "results/seeded_ga_campaign/elite3_seed48/pipeline.log",
-      "pipeline_rc": 0,
-      "pipeline_seconds": 887.829,
-      "q_dsmc_Jcm2": 139.902802,
-      "cd_dsmc": 3.0,
-      "unified_json": "results/seeded_ga_campaign/elite3_seed48/validation_pipeline_output/unified_comparison_data.json",
-      "dsmc_peak_flux_Wcm2": 471.872,
-      "sg_flux_same_row_Wm2": 103021.210938,
-      "peak_flux_step": 100.0,
-      "correction_factor": 2.0,
-      "q_analytic_Jcm2": 290.5003356933594,
-      "q_analytic_relative_error_pct": -51.84074343112779,
-      "irve3_comparison": {
-        "reference_artifact": "results/00_reference/validation_pipeline_output/unified_comparison_data.json",
-        "q_flight_irve3_Jcm2": 195.0577,
-        "q_target_Jcm2": 165.715973,
-        "q_dsmc_Jcm2": 139.902802,
-        "q_dsmc_minus_flight_pct": -28.27619622296377,
-        "q_dsmc_minus_target_pct": -15.576754933575405,
-        "peak_flux_dsmc_Wcm2": 471.872,
-        "peak_flux_flight_Wcm2": 14.361,
-        "peak_flux_ratio_vs_flight": 32.85787897778706,
-        "like_for_like": false,
-        "accepted": true,
-        "rule": "An elite is ACCEPTED iff its fresh DSMC+PINN_AUX total heat load q_hybrid <= q_target (165.716 J/cm2, gate criterion A4); otherwise REJECTED. Peak flux and peak g are compared with IRVE-3 flight as diagnostics, not as like-for-like pass criteria."
+        "rule": "The selected design is ACCEPTED iff its fresh DSMC+PINN_AUX total heat load q_hybrid <= q_target (165.716 J/cm2, gate criterion A4); otherwise REJECTED. Peak flux and peak g are compared with IRVE-3 flight as diagnostics, not as like-for-like pass criteria."
       },
       "accepted": true
     }
   ],
   "complete": true,
-  "complete_rule": "true iff --dsmc ran and every selected elite has a DSMC verdict; a --ga-only artifact always has complete=false",
+  "complete_rule": "true iff every selected design has a DSMC verdict",
   "correction": {
     "triggered": true,
     "trigger_pct": 2.0,
@@ -531,26 +366,8 @@
         "analytic_J": 4.116847515106201,
         "corrected_J": 5.825046539306641,
         "ga_rerun_performed": false
-      },
-      {
-        "seed": 46,
-        "elite_id": "elite2_seed46",
-        "trigger": "analytic/DSMC discrepancy > 2 %",
-        "correction_factor": 2.0,
-        "analytic_J": 4.117595195770264,
-        "corrected_J": 5.828396320343018,
-        "ga_rerun_performed": false
-      },
-      {
-        "seed": 48,
-        "elite_id": "elite3_seed48",
-        "trigger": "analytic/DSMC discrepancy > 2 %",
-        "correction_factor": 2.0,
-        "analytic_J": 4.129130840301514,
-        "corrected_J": 5.882132291793823,
-        "ga_rerun_performed": false
       }
     ]
   },
-  "artifact_sha256": "6c2437f13aa661d54a34094862e24fbb5f13a4b6ad9975ec691f7d46df086279"
+  "artifact_sha256": "431309397e75ecb1d7302b888560b1eb755432ce523cb145453576fe110ff8fc"
 }

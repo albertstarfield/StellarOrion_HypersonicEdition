@@ -9,10 +9,10 @@ PROTOCOL (Rev_Nov27_2026.md:511-523)
   1. Use ten PREDETERMINED DISTINCT seeds: 42, 43, ..., 51.
   2. Run the analytic GA once per seed (no DSMC inside any GA loop).
   3. Collect the ten winners; re-score each with the Ada FFI J(x).
-  4. Select the elites: the three lowest J(x) winners, ties by ascending
-     seed, keeping designs distinct to 1e-6 in any analytic coordinate.
-  5. Run DSMC+PINN_AUX ONLY on those elites (one high-fidelity leg each).
-  6. Compare each elite against the IRVE-3 reference and accept/reject.
+  4. Select the single best winner: the ONE lowest J(x) design, ties by
+     ascending seed.
+  5. Run DSMC+PINN_AUX ONLY on that one design (one high-fidelity leg).
+  6. Compare that design against the IRVE-3 reference and accept/reject.
   7. If required (rejection or >2 % analytic/DSMC heat-load discrepancy),
      record a bounded same-state fidelity correction c = clamp(q_DSMC/q_SG,
      0.5, 2.0) and its corrected J; do NOT run a second GA search.
@@ -60,20 +60,19 @@ from hiad_optimizer import (
 
 # --- The seed scheme (exact values; mirrored in chapter_03_methodology.tex) ---
 GA_SEEDS: tuple[int, ...] = tuple(range(42, 52))  # (42,43,44,45,46,47,48,49,50,51)
-ELITE_COUNT = 3
+ELITE_COUNT = 1
 DISTINCT_TOL = 1.0e-6
 CORRECTION_TRIGGER_PCT = 2.0
 DEFAULT_POPULATION = 50
 DEFAULT_GENERATIONS = 200
 ELITE_RULE = (
-    "Elites are the 3 designs with the lowest re-evaluated analytic cost "
-    "J(x) among the 10 seeded winners; ties are broken by ascending seed; "
-    "winners whose analytic triple agrees within 1e-6 in every coordinate "
-    "count as one design."
+    "The selected design is the ONE winner with the lowest re-evaluated "
+    "analytic cost J(x) among the 10 seeded winners; ties are broken by "
+    "ascending seed. Only that single design is sent to DSMC."
 )
 ACCEPT_RULE = (
-    "An elite is ACCEPTED iff its fresh DSMC+PINN_AUX total heat load "
-    "q_hybrid <= q_target (165.716 J/cm2, gate criterion A4); otherwise "
+    "The selected design is ACCEPTED iff its fresh DSMC+PINN_AUX total heat "
+    "load q_hybrid <= q_target (165.716 J/cm2, gate criterion A4); otherwise "
     "REJECTED. Peak flux and peak g are compared with IRVE-3 flight as "
     "diagnostics, not as like-for-like pass criteria."
 )
@@ -432,7 +431,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.ga_only and os.path.basename(out_path) == "campaign.json":
         print("ERROR: --ga-only cannot write campaign.json; "
               "use a GA-only filename such as ga_only.json, or add --dsmc "
-              "for the full three-elite campaign", file=sys.stderr)
+              "for the full single-design campaign", file=sys.stderr)
         return 2
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     log_dir = os.path.dirname(out_path)
@@ -450,8 +449,9 @@ def main(argv: list[str] | None = None) -> int:
         f"seed {e['seed']} J={e['analytic_cost_J']:.9f}" for e in elites))
 
     payload: dict[str, Any] = {
-        "protocol": "10 seeded analytic GA runs -> elite selection -> "
-                    "DSMC elites only -> IRVE-3 comparison -> correction",
+        "protocol": "10 seeded analytic GA runs -> select the single best "
+                    "design -> DSMC on that one design only -> IRVE-3 "
+                    "comparison -> correction",
         "seed_scheme": {
             "choice": "10 predetermined distinct seeds",
             "seeds": list(GA_SEEDS),

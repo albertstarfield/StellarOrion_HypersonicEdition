@@ -18,17 +18,17 @@ Table~\ref{tab:constants} lists the physical constants as defined in \texttt{\se
 \hline
 \textbf{Constant} & \textbf{Symbol} & \textbf{Value} & \textbf{Unit} \\
 \hline
-Stefan--Boltzmann & $\sigma_B$ & $5.670374419 \times 10^{-8}$ & W\,m$^{-2}$\,K$^{-4}$ \\
+Stefan-Boltzmann & $\sigma_B$ & $5.670374419 \times 10^{-8}$ & W\,m$^{-2}$\,K$^{-4}$ \\
 Boltzmann & $k_B$ & $1.380649 \times 10^{-23}$ & J\,K$^{-1}$ \\
 Avogadro & $N_A$ & $6.02214076 \times 10^{23}$ & mol$^{-1}$ \\
 Standard gravity & $g_0$ & $9.80665$ & m\,s$^{-2}$ \\
 Molar mass of air & $M_{\text{air}}$ & $28.97 \times 10^{-3}$ & kg\,mol$^{-1}$ \\
 Specific gas constant (air) & $R_{\text{air}}$ & $287.058$ & J\,kg$^{-1}$\,K$^{-1}$ \\
-Specific heat ratio (air) & $\gamma_{\text{air}}$ & $1.4$ & --- \\
+Specific heat ratio (air) & $\gamma_{\text{air}}$ & $1.4$ & n/a \\
 Molecular diameter (air) & $d$ & $3.7 \times 10^{-10}$ & m \\
-Prandtl number (air) & $\text{Pr}$ & $0.71$ & --- \\
+Prandtl number (air) & $\text{Pr}$ & $0.71$ & n/a \\
 Sutherland constant & $S$ & $110.4$ & K \\
-Sutton--Graves coefficient & $C_{SG}$ & $1.7415 \times 10^{-4}$ & W\,m$^{-2}$\,(kg\,m$^{-3}$)$^{-1/2}$\,(m\,s$^{-1}$)$^{-3}$ \\
+Sutton-Graves coefficient & $C_{SG}$ & $1.7415 \times 10^{-4}$ & W\,m$^{-2}$\,(kg\,m$^{-3}$)$^{-1/2}$\,(m\,s$^{-1}$)$^{-3}$ \\
 Reference viscosity (air) & $\mu_{\text{ref}}$ & $1.716 \times 10^{-5}$ & Pa\,s \\
 Sutherland reference temperature & $T_{\text{ref}}$ & $273.15$ & K \\
 Specific heat (air, const.\ pressure) & $c_p$ & $1004.0$ & J\,kg$^{-1}$\,K$^{-1}$ \\
@@ -78,8 +78,8 @@ Outer toroid radius & $r_{\text{out}}$ & 0.1016\,m \\
 Vehicle mass & $m$ & 281\,kg \\
 Payload height & $h_{\text{pay}}$ & 1.70\,m \\
 Slice angle & $\phi$ & 360\textdegree \\
-Nose profile & --- & Smooth \\
-Skin type & --- & Smooth \\
+Nose profile & n/a & Smooth \\
+Skin type & n/a & Smooth \\
 Scallop points & $N_{\text{sc}}$ & 8 \\
 Scallop amplitude & $\delta_{\text{sc}}$ & 0.030\,m \\
 \hline
@@ -180,18 +180,18 @@ PyANSYS & CFD (Mechanical) & Structural finite element analysis interface \\
 The StellarOrion simulation engine is implemented in Ada/SPARK and organized into the following key packages:
 
 \begin{itemize}
-    \item \texttt{\seqsplit{stellarorion\_types.ads}} -- Physical constants, type definitions, vehicle and flight parameter records
-    \item \texttt{\seqsplit{stellarorion\_physics.ads/adb}} -- Aerothermodynamic calculations (mean free path, Knudsen number, Sutton--Graves heat flux, Fay--Riddell correlation, radiative equilibrium, ballistic coefficient, g-load, trajectory profiling)
-    \item \texttt{\seqsplit{stellarorion\_geometry.ads/adb}} -- Parametric CadQuery geometry generation (HIAD, Orion capsule)
-    \item \texttt{\seqsplit{stellarorion\_simulation.ads/adb}} -- SPARTA DSMC simulation driver and Docker integration
-    \item \texttt{\seqsplit{stellarorion\_optimization.ads/adb}} -- Genetic Algorithm optimizer with Latin-hypercube seeding
+    \item \texttt{\seqsplit{stellarorion\_types.ads}} - Physical constants, type definitions, vehicle and flight parameter records
+    \item \texttt{\seqsplit{stellarorion\_physics.ads/adb}} - Aerothermodynamic calculations (mean free path, Knudsen number, Sutton-Graves heat flux, Fay-Riddell correlation, radiative equilibrium, ballistic coefficient, g-load, trajectory profiling)
+    \item \texttt{\seqsplit{stellarorion\_geometry.ads/adb}} - Parametric CadQuery geometry generation (HIAD, Orion capsule)
+    \item \texttt{\seqsplit{stellarorion\_simulation.ads/adb}} - SPARTA DSMC simulation driver and Docker integration
+    \item \texttt{\seqsplit{stellarorion\_optimization.ads/adb}} - Genetic Algorithm optimizer with Latin-hypercube seeding
 % PINN NOTE (2026-11-26): PINN is not part of the reported pipeline. It is recorded only as future work in the conclusion; do not move it into the method.
-    \item \texttt{\seqsplit{stellarorion\_calibration.ads/adb}} -- Automated calibration against IRVE-3 flight data
+    \item \texttt{\seqsplit{stellarorion\_calibration.ads/adb}} - Automated calibration against IRVE-3 flight data
 \end{itemize}
 
 \section{CLI Modes}
 
-The compiled binary supports 21 command-line interface modes including: \texttt{--self-test}, \texttt{--test sample}, \texttt{\seqsplit{--compareCalibrate}}, \texttt{--optimize}, \texttt{--trajectory}, and others. Refer to the StellarOrion README for complete CLI documentation.
+The compiled binary supports 21 command-line interface modes including: \texttt{-self-test}, \texttt{-test sample}, \texttt{\seqsplit{-compareCalibrate}}, \texttt{-optimize}, \texttt{-trajectory}, and others. Refer to the StellarOrion README for complete CLI documentation.
 
 \section{Formal Verification Status}
 \label{app:formal_verification}
@@ -199,7 +199,7 @@ The compiled binary supports 21 command-line interface modes including: \texttt{
 \subsection{Methodology}
 The analytical correlations, geometry construction, flight-metric computation, and optimization objective functions of Chapters 2 and 3 are implemented in Ada/SPARK~\cite{spark2014language} and discharged with GNATprove~\cite{sparktools2024gnatprove} at proof level~4.\allowbreak{} The proof gate is a single reproducible command:
 \begin{verbatim}
-cd stellarorion_program_proc && ./scripts/prove.sh 4 --report=all
+cd stellarorion_program_proc && ./scripts/prove.sh 4 -report=all
 \end{verbatim}
 which regenerates the data-representation information, deduplicates the representation JSON artifacts, and then runs \texttt{gnatprove -{}-level=4 -j0}. Running the gate requires no manual intervention and produces a machine-readable summary at \texttt{obj/gnatprove/gnatprove.out}.
 
@@ -227,11 +227,11 @@ The verified run analyzes 747 checks: 687 are discharged by the prover (92\,\% o
 \end{table}
 
 \subsection{Interpretation and Limitations}
-No check is left unproved in this run. The residual post-processing obligations that the earlier 2026-09-27 run left open --- floating-point overflow and array-index checks in \texttt{\seqsplit{stellarorion\_postprocessing.adb}} --- are now discharged as well, so the gate reports no proof failure anywhere in the analyzed units.
+No check is left unproved in this run. The residual post-processing obligations that the earlier 2026-09-27 run left open, floating-point overflow and array-index checks in \texttt{\seqsplit{stellarorion\_postprocessing.adb}}, are now discharged as well, so the gate reports no proof failure anywhere in the analyzed units.
 
-It is equally important to state what the gate does \emph{not} cover. GNATprove analyzes the Ada/SPARK engine; the multi-objective cost function $J(\mathbf{x})$ that generated the 1,900 evaluations of the first optimization pass reported in Figure~\ref{fig:ga_convergence} is implemented in the Python sidecar (\texttt{\seqsplit{hiad\_optimizer.py}}), and is therefore outside the scope of the proof gate. The verification claim established here is accordingly bounded: the contract and proof obligations on the Ada/SPARK analytical, geometry, and flight-metric path are discharged, while both the post-processing analytics layer and the optimization driver in the Python sidecar remain formally open. What the gate contributes to the results in this chapter is a verified guarantee that the geometry construction, aerothermodynamic correlations, and flight-metric evaluation obey their stated contracts --- not a guarantee that the optimizer's search decisions are formally proven.
+It is equally important to state what the gate does \emph{not} cover. GNATprove analyzes the Ada/SPARK engine; the multi-objective cost function $J(\mathbf{x})$ that generated the 1,900 evaluations of the first optimization pass reported in Figure~\ref{fig:ga_convergence} is implemented in the Python sidecar (\texttt{\seqsplit{hiad\_optimizer.py}}), and is therefore outside the scope of the proof gate. The verification claim established here is accordingly bounded: the contract and proof obligations on the Ada/SPARK analytical, geometry, and flight-metric path are discharged, while both the post-processing analytics layer and the optimization driver in the Python sidecar remain formally open. What the gate contributes to the results in this chapter is a verified guarantee that the geometry construction, aerothermodynamic correlations, and flight-metric evaluation obey their stated contracts, not a guarantee that the optimizer's search decisions are formally proven.
 
-This distinction is stated explicitly rather than absorbed into a single headline number, because a verification claim is only meaningful relative to what was actually discharged. The defensible statement is the one in Table~\ref{tab:proof_summary}: every check in the analyzed Ada/SPARK units is discharged, and the residual risk is not a proof failure but the scope boundary --- the Python optimization driver remains outside GNATprove.
+This distinction is stated explicitly rather than absorbed into a single headline number, because a verification claim is only meaningful relative to what was actually discharged. The defensible statement is the one in Table~\ref{tab:proof_summary}: every check in the analyzed Ada/SPARK units is discharged, and the residual risk is not a proof failure but the scope boundary: the Python optimization driver remains outside GNATprove.
 
 \chapter{IRVE-3 Validation Data Summary}
 \label{app:validation_data}
@@ -247,20 +247,20 @@ Table~\ref{tab:validation_full} provides the complete validation comparison betw
 \small
 \begin{tabularx}{\textwidth}{|>{\RaggedRight\arraybackslash}p{0.13\textwidth}|>{\RaggedRight\arraybackslash}X|>{\RaggedRight\arraybackslash}p{0.16\textwidth}|>{\RaggedRight\arraybackslash}p{0.16\textwidth}|>{\RaggedRight\arraybackslash}p{0.16\textwidth}|}
 \hline
-\textbf{Parameter} & \textbf{IRVE-3 Flight} & \textbf{MDAO (Fay--Riddell)} & \textbf{Stellar\-Orion (This Work)} & \textbf{SO Error (\%)} \\
+\textbf{Parameter} & \textbf{IRVE-3 Flight} & \textbf{MDAO (Fay-Riddell)} & \textbf{Stellar\-Orion (This Work)} & \textbf{SO Error (\%)} \\
 \hline
 Peak heat flux ($\dot{q}$) & 14.36~W/cm\textsuperscript{2} & 13.83~W/cm\textsuperscript{2} & 15.36~W/cm\textsuperscript{2} & $+6.9$ \\
 Total heat load ($Q$) & 195.06~J/cm\textsuperscript{2} & 195.17~J/cm\textsuperscript{2} & 165.72~J/cm\textsuperscript{2} & $-15.0$ \\
-Peak deceleration & 19.7\,$g$ & -- & 22.72\,$g$ & $+15.3$ \\
-Ballistic coefficient ($\beta$) & 26.9~kg/m\textsuperscript{2} & -- & 27.70~kg/m\textsuperscript{2} & $+3.0$ \\
-Drag coefficient ($C_d$) & -- & -- & 1.4625 & -- \\
+Peak deceleration & 19.7\,$g$ & - & 22.72\,$g$ & $+15.3$ \\
+Ballistic coefficient ($\beta$) & 26.9~kg/m\textsuperscript{2} & - & 27.70~kg/m\textsuperscript{2} & $+3.0$ \\
+Drag coefficient ($C_d$) & - & - & 1.4625 & - \\
 Aeroshell diameter & 3.0\,m & 3.0\,m & 3.0\,m & 0 \\
 Toroid count & 6 & 6 & 6 & 0 \\
 Toroid radius & 0.135\,m & 0.135\,m & 0.135\,m & 0 \\
 \hline
 \end{tabularx}
 \normalsize
-\caption*{Flight data from NASA TP-2013-4012 and Rapisarda (2023) Table 4.10; MDAO values are the Fay--Riddell reconstruction; StellarOrion values are from the SPARTA DSMC simulation at grid-factor 0.7 (single trajectory point, step 2200). The MDAO column is a reference model, not a result of this work. The StellarOrion heat load and deceleration, being solver-resolved, fall below the trajectory-integrated flight values, whereas the StellarOrion heat flux is a Sutton--Graves correlation value evaluated at the run condition and therefore rises above the flight value.}
+\caption*{Flight data from NASA TP-2013-4012 and Rapisarda (2023) Table 4.10; MDAO values are the Fay-Riddell reconstruction; StellarOrion values are from the SPARTA DSMC simulation at grid-factor 0.7 (single trajectory point, step 2200). The MDAO column is a reference model, not a result of this work. The StellarOrion heat load and deceleration, being solver-resolved, fall below the trajectory-integrated flight values, whereas the StellarOrion heat flux is a Sutton-Graves correlation value evaluated at the run condition and therefore rises above the flight value.}
 \end{table}
 
 \section{Grid Independence Study Results}
@@ -269,9 +269,9 @@ The refinement campaign is kept in one place: Chapter~\ref{ch:results}, Section~
 \chapter{Mathematical Derivation Details}
 \label{app:derivations}
 
-\section{Sutton--Graves Heat Flux Derivation}
+\section{Sutton-Graves Heat Flux Derivation}
 
-The Sutton--Graves stagnation-point convective heat flux correlation~\cite{sutton1971gravesh} is given by:
+The Sutton-Graves stagnation-point convective heat flux correlation~\cite{sutton1971gravesh} is given by:
 \begin{equation}
     \dot{q} = C_{SG} \sqrt{\frac{\rho_\infty}{R_N}} \, V_\infty^3
     \label{eq:sg_derivation}
@@ -308,22 +308,22 @@ The mean free path for a gas of hard-sphere molecules is~\cite{bird1994molecular
 
 \noindent where $L$ is the characteristic length (aeroshell diameter, $D = 3.0$\,m).
 
-\section{Fay--Riddell Stagnation-Point Heat Transfer}
+\section{Fay-Riddell Stagnation-Point Heat Transfer}
 
-The Fay--Riddell equation~\cite{fay1958stagnation} provides the theoretically rigorous stagnation-point heat flux for a reacting, dissociated boundary layer:
+The Fay-Riddell equation~\cite{fay1958stagnation} provides the theoretically rigorous stagnation-point heat flux for a reacting, dissociated boundary layer:
 \begin{equation}
     \dot{q}_s = 0.763 \, \text{Pr}^{-0.6} \, (\rho_e \mu_e)^{0.4} \, (\rho_w \mu_w)^{0.1} \, \sqrt{\left(\frac{du_e}{dx}\right)_s} \, (h_s - h_w)
     \label{eq:fay_riddell}
 \end{equation}
 
-\noindent Unlike the Sutton--Graves correlation, the Fay--Riddell formulation accounts for the actual shock layer structure, chemical non-equilibrium, and catalytic wall effects, making it more physically accurate for HIAD geometries.
+\noindent Unlike the Sutton-Graves correlation, the Fay-Riddell formulation accounts for the actual shock layer structure, chemical non-equilibrium, and catalytic wall effects, making it more physically accurate for HIAD geometries.
 
 \section{Verified Fundamental Identities (LEAN / Rocq)}
 
 The following identities are the closed-form results that the thesis quotes. Each was
 verified numerically in LEAN and, where a symbolic proof is possible, in Rocq.
 
-\subsection{Sutton--Graves stagnation heat flux}
+\subsection{Sutton-Graves stagnation heat flux}
 \begin{equation}
     \begin{split}
     \dot{q}_{\text{SG}} &= C_{SG}\sqrt{\frac{\rho_\infty}{R_N}}\,V_\infty^3 \\
@@ -367,12 +367,12 @@ Table~\ref{tab:app_chain} is the map. The left column is the level of descriptio
 1 & Kinetic & integration over $N-1$ molecules, molecular chaos & Boltzmann equation, Eq.~\eqref{eq:boltzmann} \\
 2 & Moments & multiply by $m$, $m\mathbf{v}$, $\tfrac12 m v^2$ and integrate & exact conservation laws \\
 3 & Continuum & Reynolds transport theorem, Cauchy's stress theorem & Cauchy momentum and energy equations \\
-4 & Closure & Newtonian and Fourier constitutive laws & compressible Navier--Stokes system \\
+4 & Closure & Newtonian and Fourier constitutive laws & compressible Navier-Stokes system \\
 5 & Scaling & nondimensionalisation & Knudsen number, Eq.~\eqref{eq:knudsen_definition} \\
-6 & Perturbation & Chapman--Enskog expansion in $Kn$ & transport coefficients $\mu$, $\kappa$ \\
+6 & Perturbation & Chapman-Enskog expansion in $Kn$ & transport coefficients $\mu$, $\kappa$ \\
 7 & Stochastic & operator splitting, no-time-counter sampling & DSMC algorithm over the Boltzmann equation \\
-8 & Surface & Planck integration, Fourier conduction & Eqs.~\eqref{eq:thermal_balance}--\eqref{eq:lateral} \\
-9 & Correlation & boundary-layer similarity, cold-wall limit & Sutton--Graves, Eq.~\eqref{eq:sutton_graves} \\
+8 & Surface & Planck integration, Fourier conduction & Eqs.~\eqref{eq:thermal_balance}-\eqref{eq:lateral} \\
+9 & Correlation & boundary-layer similarity, cold-wall limit & Sutton-Graves, Eq.~\eqref{eq:sutton_graves} \\
 10 & Flight & Newton's second law on the vehicle & $\beta$ and $n$, Eq.~\eqref{eq:beta_ratio} \\
 11 & Objective & normalisation of the physical responses & cost $J$, Eq.~\eqref{eq:ga_cost} \\
 \bottomrule
@@ -385,11 +385,11 @@ Table~\ref{tab:app_chain} is the map. The left column is the level of descriptio
 The derivation rests on five statements. The first two are the molecular hypothesis, the third is the statistical assumption that makes the kinetic description tractable, and the last two are the thermodynamic and continuum statements that are shown, rather than assumed, at Levels 3 and 6.
 
 \begin{description}
-    \item[P1 --- Discreteness.] A gas is a collection of $N$ identical molecules of mass $m$, each with a position $\mathbf{x}_i$ and a velocity $\mathbf{v}_i$. The number of molecules in a cubic metre is the number density $n$, and the mass density is $\rho = mn$.
-    \item[P2 --- Short-ranged pair interaction.] The potential energy of the gas is a sum of pair potentials $\phi(r)$ that decay faster than $r^{-2}$, so that a molecule interacts with at most one other molecule at a time (a binary collision), and the collision is elastic: mass, momentum and kinetic energy are conserved in it.
-    \item[P3 --- Molecular chaos (Stosszahlansatz).] The two-molecule distribution function factorises into the product of one-molecule functions for molecules that are about to collide. The assumption is not a consequence of P1 and P2; it is the statistical premise of the kinetic level, and it is the premise that the H-theorem spends~\cite{chapman1970kinetic}.
-    \item[P4 --- Local thermodynamic equilibrium.] The distribution function relaxes, on a length scale of a few mean free paths, to the Maxwellian of the local macroscopic velocity and temperature. This premise is what allows a single temperature field $T(\mathbf{x},t)$ to be spoken of at all.
-    \item[P5 --- Continuum.] The macroscopic fields are differentiable, which requires the mean free path to be small compared with the scale over which the fields change. This premise is a theorem about the limit $Kn \to 0$ rather than an assumption, and Sec.~\ref{app:kn} derives the condition under which it holds.
+    \item[P1: Discreteness.] A gas is a collection of $N$ identical molecules of mass $m$, each with a position $\mathbf{x}_i$ and a velocity $\mathbf{v}_i$. The number of molecules in a cubic metre is the number density $n$, and the mass density is $\rho = mn$.
+    \item[P2: Short-ranged pair interaction.] The potential energy of the gas is a sum of pair potentials $\phi(r)$ that decay faster than $r^{-2}$, so that a molecule interacts with at most one other molecule at a time (a binary collision), and the collision is elastic: mass, momentum and kinetic energy are conserved in it.
+    \item[P3: Molecular chaos (Stosszahlansatz).] The two-molecule distribution function factorises into the product of one-molecule functions for molecules that are about to collide. The assumption is not a consequence of P1 and P2; it is the statistical premise of the kinetic level, and it is the premise that the H-theorem spends~\cite{chapman1970kinetic}.
+    \item[P4: Local thermodynamic equilibrium.] The distribution function relaxes, on a length scale of a few mean free paths, to the Maxwellian of the local macroscopic velocity and temperature. This premise is what allows a single temperature field $T(\mathbf{x},t)$ to be spoken of at all.
+    \item[P5: Continuum.] The macroscopic fields are differentiable, which requires the mean free path to be small compared with the scale over which the fields change. This premise is a theorem about the limit $Kn \to 0$ rather than an assumption, and Sec.~\ref{app:kn} derives the condition under which it holds.
 \end{description}
 
 \section{Level 1: From Liouville to Boltzmann}
@@ -450,7 +450,7 @@ with $H = \int f\ln f\,\mathrm{d}^3\mathbf{v}$, because $(a-b)(\ln a - \ln b) \g
     f = n\left(\frac{m}{2\pi kT}\right)^{3/2}\exp\!\left(-\frac{m|\mathbf{v}-\mathbf{u}|^2}{2kT}\right) ,
     \label{eq:app_maxwellian}
 \end{equation}
-where the five constants are fixed by $\rho$, $\rho\mathbf{u}$ and the internal energy. Equation~\eqref{eq:app_maxwellian} is the Maxwell--Boltzmann distribution, and premise P4 asserts that \eqref{eq:app_maxwellian} is reached locally, with $n$, $\mathbf{u}$ and $T$ promoted to fields.
+where the five constants are fixed by $\rho$, $\rho\mathbf{u}$ and the internal energy. Equation~\eqref{eq:app_maxwellian} is the Maxwell-Boltzmann distribution, and premise P4 asserts that \eqref{eq:app_maxwellian} is reached locally, with $n$, $\mathbf{u}$ and $T$ promoted to fields.
 
 \section{Level 2: Exact Conservation Laws as Moments}
 \label{app:moments}
@@ -577,10 +577,10 @@ Apply \eqref{eq:app_rtt} and \eqref{eq:app_cauchy} to mass, momentum and energy 
 \end{align}
 Substituting $\sigma_{ij} = -p\delta_{ij} + \tau_{ij}$ into \eqref{eq:app_cauchy_momentum} reproduces \eqref{eq:app_momentum} exactly, and \eqref{eq:app_cauchy_energy} reproduces \eqref{eq:app_total_energy}. The kinetic-theory route and the continuum route agree identically, which is the statement that the macroscopic fields of Level 2 \emph{are} the continuum fields of Level 3.
 
-\section{Level 4: Constitutive Closure and the Navier--Stokes System}
+\section{Level 4: Constitutive Closure and the Navier-Stokes System}
 \label{app:closure}
 
-Equations~\eqref{eq:app_cauchy_mass}--\eqref{eq:app_cauchy_energy} become a solvable system only when $\sigma$ and $\mathbf{q}$ are expressed in terms of the primitive fields. Two postulates do this, and both are statements about the deviation from local equilibrium: they are the first-order terms of an expansion in the gradients of the fields, which is why they are the natural companions of the $Kn \to 0$ limit derived in Sec.~\ref{app:kn}.
+Equations~\eqref{eq:app_cauchy_mass}-\eqref{eq:app_cauchy_energy} become a solvable system only when $\sigma$ and $\mathbf{q}$ are expressed in terms of the primitive fields. Two postulates do this, and both are statements about the deviation from local equilibrium: they are the first-order terms of an expansion in the gradients of the fields, which is why they are the natural companions of the $Kn \to 0$ limit derived in Sec.~\ref{app:kn}.
 
 \subsection{Newtonian stress and the Stokes hypothesis}
 
@@ -591,7 +591,7 @@ Assume that the viscous stress is linear in the velocity gradient, that it vanis
     \dot{e}_{ij} = \frac{1}{2}\left(\frac{\partial u_i}{\partial x_j} + \frac{\partial u_j}{\partial x_i}\right) ,
     \label{eq:app_newtonian}
 \end{equation}
-with $\mu$ the dynamic viscosity and $\lambda$ the second viscosity. The trace of \eqref{eq:app_newtonian} is the viscous contribution to the mean normal stress, and the Stokes hypothesis sets it to zero, $\lambda = -\tfrac23\mu$, on the argument that a purely dilational motion of a monatomic gas at low density generates no dissipative normal stress to first order in the Knudsen number. Substituting \eqref{eq:app_newtonian} into \eqref{eq:app_momentum} gives the compressible Navier--Stokes equations,
+with $\mu$ the dynamic viscosity and $\lambda$ the second viscosity. The trace of \eqref{eq:app_newtonian} is the viscous contribution to the mean normal stress, and the Stokes hypothesis sets it to zero, $\lambda = -\tfrac23\mu$, on the argument that a purely dilational motion of a monatomic gas at low density generates no dissipative normal stress to first order in the Knudsen number. Substituting \eqref{eq:app_newtonian} into \eqref{eq:app_momentum} gives the compressible Navier-Stokes equations,
 \begin{equation}
     \rho\frac{\mathrm{D}\mathbf{u}}{\mathrm{D}t} = -\nabla p + \nabla\cdot\left[\mu\left(\nabla\mathbf{u} + (\nabla\mathbf{u})^{\mathsf T}\right)\right] - \frac{2}{3}\nabla(\mu\,\nabla\cdot\mathbf{u}) + \rho\mathbf{g} .
     \label{eq:app_ns}
@@ -671,15 +671,15 @@ The $\sqrt2$ is worth isolating: it is the factor by which the mean relative spe
 Three limits of \eqref{eq:app_kn_dimensionless} follow:
 \begin{itemize}
     \item $Kn \to 0$ with the collision term dominant: the distribution is the local Maxwellian \eqref{eq:app_maxwellian} to zeroth order, and the five moment equations of Sec.~\ref{app:moments} close with $\tau = 0$ and $\mathbf{q} = 0$. This is the Euler system.
-    \item $Kn \ll 1$ with the first correction retained: the distribution departs from the Maxwellian by a term of order $Kn$, $\tau$ and $\mathbf{q}$ become the gradient expressions \eqref{eq:app_newtonian} and \eqref{eq:app_fourier}, and the result is the Navier--Stokes system of Sec.~\ref{app:closure}. Sec.~\ref{app:ce} carries out the expansion and supplies $\mu$ and $\kappa$.
+    \item $Kn \ll 1$ with the first correction retained: the distribution departs from the Maxwellian by a term of order $Kn$, $\tau$ and $\mathbf{q}$ become the gradient expressions \eqref{eq:app_newtonian} and \eqref{eq:app_fourier}, and the result is the Navier-Stokes system of Sec.~\ref{app:closure}. Sec.~\ref{app:ce} carries out the expansion and supplies $\mu$ and $\kappa$.
     \item $Kn \gtrsim 0.1$: no truncation of the expansion is defensible, the continuum closure fails, and the distribution function itself must be solved for. This is the regime of the DSMC method of Sec.~\ref{app:dsmc}.
 \end{itemize}
-The threshold used in this thesis, $Kn < 0.01$ for the acceptance of a continuum description, is the standard engineering bound~\cite{tsien1946,bird1994molecular} and sits an order of magnitude below the value at which the first-order correction stops being small. At the trajectory condition of this study $Kn = 3.36\times10^{-5}$, three orders of magnitude below the threshold, so the Euler and Navier--Stokes limits are both available; the DSMC solutions are used not because the continuum fails, but because the thesis requires the shock-layer structure and the surface flux at a fidelity that the correlations do not provide.
+The threshold used in this thesis, $Kn < 0.01$ for the acceptance of a continuum description, is the standard engineering bound~\cite{tsien1946,bird1994molecular} and sits an order of magnitude below the value at which the first-order correction stops being small. At the trajectory condition of this study $Kn = 3.36\times10^{-5}$, three orders of magnitude below the threshold, so the Euler and Navier-Stokes limits are both available; the DSMC solutions are used not because the continuum fails, but because the thesis requires the shock-layer structure and the surface flux at a fidelity that the correlations do not provide.
 
-\section{Level 6: The Chapman--Enskog Expansion}
+\section{Level 6: The Chapman-Enskog Expansion}
 \label{app:ce}
 
-Level 5 asserted that the $\tau$ and $\mathbf{q}$ of the Navier--Stokes system are the first-order terms of an expansion in $Kn$. This section derives them, because the derivation is what fixes the temperature dependence of $\mu$ and $\kappa$, and that temperature dependence is an input to the DSMC collision model of Sec.~\ref{app:vss}.
+Level 5 asserted that the $\tau$ and $\mathbf{q}$ of the Navier-Stokes system are the first-order terms of an expansion in $Kn$. This section derives them, because the derivation is what fixes the temperature dependence of $\mu$ and $\kappa$, and that temperature dependence is an input to the DSMC collision model of Sec.~\ref{app:vss}.
 
 \subsection{The expansion and its solvability condition}
 
@@ -707,7 +707,7 @@ for a hard-sphere gas of diameter $d$, where $\Omega^{(1,1)*}$ is the reduced co
 \end{equation}
 using $c_p = \tfrac52 R$ for a monatomic gas and $Rm = k$. For polyatomic gases the Eucken correction replaces \eqref{eq:app_prandtl} by a value near $0.7$; the $\tfrac23$ is the kinetic-theory value and it is the one implied by the hard-sphere collision model.
 
-Two consequences of \eqref{eq:app_mu_kappa} are used downstream. First, $\mu \propto \sqrt{T}$ for hard spheres, and the empirical power law $\mu \propto T^{\omega}$ with $\omega \approx 0.74$--$0.77$ for air is the generalisation used by the variable-soft-sphere model. Second, the coefficients are properties of the collision model alone: once $\mu(T)$ is specified, $\kappa$ and $Pr$ follow, and the DSMC simulation and the continuum solver are using the same gas.
+Two consequences of \eqref{eq:app_mu_kappa} are used downstream. First, $\mu \propto \sqrt{T}$ for hard spheres, and the empirical power law $\mu \propto T^{\omega}$ with $\omega \approx 0.74$-$0.77$ for air is the generalisation used by the variable-soft-sphere model. Second, the coefficients are properties of the collision model alone: once $\mu(T)$ is specified, $\kappa$ and $Pr$ follow, and the DSMC simulation and the continuum solver are using the same gas.
 
 \section{Level 7: DSMC as a Solution of the Boltzmann Equation}
 \label{app:dsmc}
@@ -763,7 +763,7 @@ so the rejection sampling is exact in expectation and the only bias it introduce
 
 The levels so far describe the gas. The thermal model of Chapter~\ref{ch:methodology} couples that gas to a solid, and the coupling consists of two statements: what the surface radiates, and what it conducts.
 
-\subsection{Planck's law and the Stefan--Boltzmann constant}
+\subsection{Planck's law and the Stefan-Boltzmann constant}
 
 A black surface at temperature $T$ emits, per unit area into the hemisphere, the flux obtained by integrating Planck's spectral radiance against the cosine of the emission angle:
 \begin{equation}
@@ -847,7 +847,7 @@ which is Eq.~\eqref{eq:lateral}, and it is applied after the radiative solve on 
 
 \subsection{The stagnation-point boundary layer}
 
-The Fay--Riddell solution of the reacting laminar boundary layer at a stagnation point~\cite{fay1958stagnation} gives the convective flux in terms of the edge properties of the flow and the wall enthalpy:
+The Fay-Riddell solution of the reacting laminar boundary layer at a stagnation point~\cite{fay1958stagnation} gives the convective flux in terms of the edge properties of the flow and the wall enthalpy:
 \begin{equation}
     \dot{q}_s = 0.763\,Pr^{-0.6}\left(\rho_e\mu_e\right)^{0.4}\left(\rho_w\mu_w\right)^{0.1}\sqrt{\beta}\,\left(h_s - h_w\right) ,
     \label{eq:app_fr}
@@ -859,7 +859,7 @@ with $\beta = \left.\mathrm{d}u_e/\mathrm{d}x\right|_{s}$ the velocity gradient 
 \end{equation}
 the second form holding when the wall pressure is negligible against the post-shock pressure, which is the case at the conditions of this study.
 
-\subsection{Reduction to the Sutton--Graves form}
+\subsection{Reduction to the Sutton-Graves form}
 
 Substituting \eqref{eq:app_beta_s} into \eqref{eq:app_fr} and collecting the dependence on the three variables that distinguish one trajectory point from another gives
 \begin{equation}
@@ -873,9 +873,9 @@ Three assumptions now reduce \eqref{eq:app_fr_scaled} to a form in the freestrea
     \dot{q}_s = C_{SG}\sqrt{\frac{\rho_\infty}{R_N}}\,V_\infty^{3} ,
     \label{eq:app_sg_reduction}
 \end{equation}
-where the last step uses $\mu_e \propto T_e^{\omega}$ with $T_e \propto V_\infty^2$, so that $\mu_e^{0.4} \propto V_\infty^{0.8\omega} \approx V_\infty^{0.6}$ for $\omega = 0.75$, which combines with the explicit $V_\infty^2$ of the cold-wall enthalpy to give the cubic. Equation~\eqref{eq:app_sg_reduction} is the Sutton--Graves correlation~\cite{sutton1971gravesh}, Eq.~\eqref{eq:sutton_graves} of Chapter~\ref{ch:methodology}, and the exponents $1/2$, $-1/2$ and $3$ are its derivable content.
+where the last step uses $\mu_e \propto T_e^{\omega}$ with $T_e \propto V_\infty^2$, so that $\mu_e^{0.4} \propto V_\infty^{0.8\omega} \approx V_\infty^{0.6}$ for $\omega = 0.75$, which combines with the explicit $V_\infty^2$ of the cold-wall enthalpy to give the cubic. Equation~\eqref{eq:app_sg_reduction} is the Sutton-Graves correlation~\cite{sutton1971gravesh}, Eq.~\eqref{eq:sutton_graves} of Chapter~\ref{ch:methodology}, and the exponents $1/2$, $-1/2$ and $3$ are its derivable content.
 
-The constant $C_{SG}$ is not derivable in closed form: it absorbs the similarity coefficient $0.763$, the numerical factors of $\beta$, the density ratio and the viscosity law, and it is obtained by fitting \eqref{eq:app_sg_reduction} to the Fay--Riddell or equilibrium-air solutions over the flight envelope. For Earth air the fitted value is $C_{SG} = 1.7415\times10^{-4}$ in SI units, and it is dimensional,
+The constant $C_{SG}$ is not derivable in closed form: it absorbs the similarity coefficient $0.763$, the numerical factors of $\beta$, the density ratio and the viscosity law, and it is obtained by fitting \eqref{eq:app_sg_reduction} to the Fay-Riddell or equilibrium-air solutions over the flight envelope. For Earth air the fitted value is $C_{SG} = 1.7415\times10^{-4}$ in SI units, and it is dimensional,
 \begin{equation}
     \left[C_{SG}\right] = \mathrm{kg}^{1/2}\,\mathrm{m}^{-1} :
     \qquad
@@ -894,7 +894,7 @@ At the $51.8$\,km IRVE-3 condition, $\rho_\infty = 7.851\times10^{-4}$\,kg\,m$^{
 \end{aligned}
     \label{eq:app_sg_number}
 \end{equation}
-which is the value quoted in Chapter~\ref{ch:methodology} and is consistent with the trajectory-integrated Sutton--Graves peak reported for IRVE-3~\cite{rapisarda2023mdao}. The same correlation evaluated at the physical nose radius of the optimised geometry, $R_n = \kappa X_1$ of Eq.~\eqref{eq:nose_ratio}, gives the screening flux of $25.36$\,W\,cm$^{-2}$; the difference between the two is the nose radius alone, and it is the reason the thesis distinguishes the validation flux from the screening flux.
+which is the value quoted in Chapter~\ref{ch:methodology} and is consistent with the trajectory-integrated Sutton-Graves peak reported for IRVE-3~\cite{rapisarda2023mdao}. The same correlation evaluated at the physical nose radius of the optimised geometry, $R_n = \kappa X_1$ of Eq.~\eqref{eq:nose_ratio}, gives the screening flux of $25.36$\,W\,cm$^{-2}$; the difference between the two is the nose radius alone, and it is the reason the thesis distinguishes the validation flux from the screening flux.
 
 \section{Level 10: Flight Metrics}
 \label{app:flight}
@@ -983,15 +983,15 @@ Table~\ref{tab:app_results} lists every equation derived above against the equat
 Continuity, Eq.~\eqref{eq:app_continuity} & zeroth moment of Boltzmann & Eq.~\eqref{eq:boltzmann} \\
 Momentum, Eq.~\eqref{eq:app_momentum} & first moment & Eq.~\eqref{eq:boltzmann} \\
 Internal energy, Eq.~\eqref{eq:app_internal_energy} & second moment minus mechanical energy & thermal chain \\
-Navier--Stokes, Eq.~\eqref{eq:app_ns} & Cauchy plus Newtonian closure & continuum solvers \\
-Transport coefficients, Eq.~\eqref{eq:app_mu_kappa} & Chapman--Enskog first order & DSMC gas model \\
+Navier-Stokes, Eq.~\eqref{eq:app_ns} & Cauchy plus Newtonian closure & continuum solvers \\
+Transport coefficients, Eq.~\eqref{eq:app_mu_kappa} & Chapman-Enskog first order & DSMC gas model \\
 Knudsen number, Eq.~\eqref{eq:app_kn_dimensionless} & dimensionless Boltzmann equation & Eq.~\eqref{eq:knudsen_definition} \\
 VSS cross-section, Eq.~\eqref{eq:app_vss} & $\mu\propto T^{\omega}$ & DSMC collisions \\
 No-time-counter identity, Eq.~\eqref{eq:app_ntc_identity} & rejection sampling in expectation & DSMC collisions \\
-Stefan--Boltzmann, Eq.~\eqref{eq:app_stefan} & Planck integration & Eq.~\eqref{eq:thermal_balance} \\
+Stefan-Boltzmann, Eq.~\eqref{eq:app_stefan} & Planck integration & Eq.~\eqref{eq:thermal_balance} \\
 Surface temperature, Eq.~\eqref{eq:app_tsurf} & radiative balance & Eq.~\eqref{eq:thermal_balance} \\
 Backface temperature, Eq.~\eqref{eq:app_lag} & lumped capacitance with lag & Eq.~\eqref{eq:thermal_balance} \\
-Sutton--Graves, Eq.~\eqref{eq:app_sg_reduction} & Fay--Riddell, cold wall, constant density ratio & Eq.~\eqref{eq:sutton_graves} \\
+Sutton-Graves, Eq.~\eqref{eq:app_sg_reduction} & Fay-Riddell, cold wall, constant density ratio & Eq.~\eqref{eq:sutton_graves} \\
 Ballistic coefficient, Eq.~\eqref{eq:app_beta} & drag area & Eq.~\eqref{eq:beta_ratio} \\
 Deceleration, Eq.~\eqref{eq:app_gl} & Newton's second law & screening metric \\
 Cost, Eq.~\eqref{eq:app_cost} & normalised responses and weights & Eq.~\eqref{eq:ga_cost} \\
@@ -1002,7 +1002,7 @@ Cost, Eq.~\eqref{eq:app_cost} & normalised responses and weights & Eq.~\eqref{eq
 \section{Machine-Checked Identities}
 \label{app:machine}
 
-The algebraic steps that are most easily got wrong are checked mechanically rather than by inspection. Three identities are proved in both Lean~4 and Rocq: the exponent arithmetic of the Sutton--Graves units, Eq.~\eqref{eq:app_sg_units}; the equivalence of the two forms of the deceleration, Eq.~\eqref{eq:app_gl}; and the non-negativity of the cost, Eq.~\eqref{eq:app_cost_nonneg}. The proofs are listed below with the file and theorem name, and both provers report no unproved goals and no warnings.
+The algebraic steps that are most easily got wrong are checked mechanically rather than by inspection. Three identities are proved in both Lean~4 and Rocq: the exponent arithmetic of the Sutton-Graves units, Eq.~\eqref{eq:app_sg_units}; the equivalence of the two forms of the deceleration, Eq.~\eqref{eq:app_gl}; and the non-negativity of the cost, Eq.~\eqref{eq:app_cost_nonneg}. The proofs are listed below with the file and theorem name, and both provers report no unproved goals and no warnings.
 
 \begin{table}[H]
 \centering
@@ -1201,7 +1201,7 @@ For standard air, the coefficients used in this study are:
 Employing Sutherland's Law is essential for thermal analysis in the context of an IAD. As the aerodynamic heating is directly proportional to the square root of the viscosity product ($q_w \propto \sqrt{\rho \mu}$), ignoring the temperature dependence of $\mu$ could lead to a gross underestimation of surface heat flux.
 
 
-\subsection{Rankine--Hugoniot Relations (Relocated)}
+\subsection{Rankine-Hugoniot Relations (Relocated)}
 \label{app:relocated_shock_relations}
 
 The thermodynamic behavior of an ideal gas varies across a normal shock wave, adhering to the conservation principles of mass, momentum, and energy. These principles are termed the Rankine-Hugoniot relations, which describe the relationship between the upstream and downstream properties for a calorically perfect gas. The downstream properties, denoted as subscript 2, are expressed in terms of the upstream properties, subscript 1, and are dependent on the Mach number ($M_n$).
@@ -1274,7 +1274,7 @@ The $N-1$ particle degrees of freedom are utilized across the Liouville equation
 \noindent where $g = |\mathbf{v} - \mathbf{v}_1|$ is the relative speed, $\sigma(g, \Omega)$ is the differential scattering cross-section, and primed quantities denote post-collision values.
 
 \label{app:relocated_chapman_enskog}
-\subsection{Chapman--Enskog Expansion: From Boltzmann to Navier--Stokes}
+\subsection{Chapman-Enskog Expansion: From Boltzmann to Navier-Stokes}
 
 The Chapman-Enskog expansion offers a systematic approach to deriving the Navier-Stokes equations as an initial approximation within the Boltzmann equation, specifically for the case of $Kn \to 0$ and \cite{bird1994molecular}. The distribution function is expanded as follows:
 
@@ -1288,7 +1288,7 @@ The Chapman-Enskog expansion offers a systematic approach to deriving the Navier
 \begin{itemize}
     \item \textbf{Zeroth order} ($Kn^0$): Euler equations (inviscid, compressible flow).
 
-    \item \textbf{First order} ($Kn^1$): Navier--Stokes equations with transport coefficients.
+    \item \textbf{First order} ($Kn^1$): Navier-Stokes equations with transport coefficients.
 \end{itemize}
 
 The initial-order correction $\Phi^{(1)}$ represents a linear combination of Sonine polynomials, resulting in the second-order correction \textit{transport coefficients}.
@@ -1298,7 +1298,7 @@ The initial-order correction $\Phi^{(1)}$ represents a linear combination of Son
     \kappa &= \frac{25}{32} \frac{\sqrt{\pi m k_B T}}{\pi d^2 \Omega_\kappa^{(1,1)*}} \, c_v \label{eq:chapman_conductivity}
 \end{align}
 
-\noindent where $\Omega^{(l,s)*}$ are the reduced collision integrals. This expansion confirms that the Navier--Stokes equations are the \textit{continuum limit} of the Boltzmann equation, valid when $Kn \ll 1$.
+\noindent where $\Omega^{(l,s)*}$ are the reduced collision integrals. This expansion confirms that the Navier-Stokes equations are the \textit{continuum limit} of the Boltzmann equation, valid when $Kn \ll 1$.
 
 \section{Grid-Study Band and Peak Migration}
 \label{app:grid_band}

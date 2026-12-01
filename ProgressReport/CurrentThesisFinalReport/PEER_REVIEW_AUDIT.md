@@ -1,6 +1,6 @@
 # Peer Review Audit Report
 
-## StellarOrion Hypersonic Edition — Thesis Code Verification
+## StellarOrion Hypersonic Edition, Thesis Code Verification
 
 **Audit Type:** Code-to-Thesis Traceability & Consistency Audit  
 **Audit Date:** 2026-09-01 (updated from 2026-08-09)  
@@ -16,7 +16,7 @@
 3. [Architecture Traceability](#3-architecture-traceability)
 4. [Chapter-by-Chapter Findings](#4-chapter-by-chapter-findings)
 5. [Equation Verification Matrix](#5-equation-verification-matrix)
-6. [Parameter & Constant Verification](#6-parameter--constant-verification)
+6. [Parameter & Constant Verification](#6-parameter-constant-verification)
 7. [Discrepancies Found](#7-discrepancies-found)
 8. [Missing Content](#8-missing-content)
 9. [Strengths](#9-strengths)
@@ -45,9 +45,9 @@ The thesis demonstrates strong technical work with well-documented methodology. 
 
 ### Critical Findings
 
-1. **Grid-factor default mismatch** — Code uses 1.5, thesis claims 0.7 (Ch3 L144)
-2. **Number density typo** — Thesis Ch3 L115 says 1.67×10²¹ m⁻³, correct value is 3.47×10²¹ m⁻³
-3. **DoE default undocumented** — Code defaults to CCD (25 samples), thesis only describes LHS
+1. **Grid-factor default mismatch**: Code uses 1.5, thesis claims 0.7 (Ch3 L144)
+2. **Number density typo**: Thesis Ch3 L115 says 1.67×10²¹ m⁻³, correct value is 3.47×10²¹ m⁻³
+3. **DoE default undocumented**: Code defaults to CCD (25 samples), thesis only describes LHS
 
 ---
 
@@ -105,7 +105,7 @@ StellarOrionEngineMach5Up.py
 
 ## 4. Chapter-by-Chapter Findings
 
-### Chapter 1: Introduction (126 lines) — **PASS**
+### Chapter 1: Introduction (126 lines), **PASS**
 
 | Section | Content | Code Match | Status |
 |---------|---------|------------|--------|
@@ -119,7 +119,7 @@ StellarOrionEngineMach5Up.py
 
 **Issues:** None
 
-### Chapter 2: Literature Review (1,190 lines) — **MINOR ISSUES**
+### Chapter 2: Literature Review (1,190 lines), **MINOR ISSUES**
 
 | Section | Content | Status |
 |---------|---------|--------|
@@ -128,9 +128,9 @@ StellarOrionEngineMach5Up.py
 | 2.9-2.14 | Kinetic theory, Boltzmann, DSMC, flow regimes, ML/PINN in CFD | ✅ |
 
 **Issues Found:**
-- ⚠️ **Ch2 L48**: Contains "(Citation Needed)" — incomplete reference. Must be resolved before submission.
+- ⚠️ **Ch2 L48**: Contains "(Citation Needed)", incomplete reference. Must be resolved before submission.
 
-### Chapter 3: Methodology (823 lines) — **3 CRITICAL ISSUES**
+### Chapter 3: Methodology (823 lines), **3 CRITICAL ISSUES**
 
 #### §3.1 Research Design (Lines 1-45)
 | Content | Code Match | Status |
@@ -343,7 +343,7 @@ StellarOrionEngineMach5Up.py
 | §3.10 Validation table | 13.8 vs 14.36, 188 vs 195.06, 19.7 vs 20.2, Cd≈1.47 | ✅ |
 | §3.11 Computational infrastructure | Docker + native OS, GPU vendors | ✅ |
 
-### Chapter 4: Results (186 lines) — **2 ISSUES**
+### Chapter 4: Results (186 lines), **2 ISSUES**
 
 #### §4.1 Baseline Configuration
 | Parameter | Thesis | Code | Match |
@@ -383,7 +383,7 @@ StellarOrionEngineMach5Up.py
 **Issues in §4:**
 - ⚠️ Grid-factor default inconsistency (same as Critical #3)
 
-### Chapter 5: Conclusion (56 lines) — **PASS**
+### Chapter 5: Conclusion (56 lines), **PASS**
 
 | Content | Thesis | Code | Match |
 |---------|--------|------|-------|
@@ -501,7 +501,7 @@ StellarOrionEngineMach5Up.py
   ```
   n = ρ × N_A / M_air = 1.67×10⁻⁴ × 6.022×10²³ / 0.02897 ≈ 3.47×10²¹ m⁻³
   ```
-- **Code uses**: 3.47×10²¹ (main.py L1068) — **code is correct**
+- **Code uses**: 3.47×10²¹ (main.py L1068), **code is correct**
 - **Impact**: Fundamental freestream condition is stated incorrectly in thesis
 - **Fix**: Change `1.67 × 10²¹` to `3.47 × 10²¹` in Ch3 L115
 
@@ -512,7 +512,7 @@ StellarOrionEngineMach5Up.py
 - **README claims**: 0.7 is the default
 - **Impact**: Users running `python main.py` without `--grid-factor` get 1.5, not the thesis-validated 0.7
 - **Fix options**:
-  - (A) Change code default from 1.5 to 0.7 (recommended — matches thesis)
+  - (A) Change code default from 1.5 to 0.7 (recommended, matches thesis)
   - (B) Change thesis to say "validated at 0.7, code default is 1.5 for broader exploration"
 
 #### C3: CCD vs LHS Default
@@ -538,7 +538,7 @@ StellarOrionEngineMach5Up.py
 - **Location**: Ch3 §3.6.2 Eqs. (3.13-3.15) vs pinn_accelerator.py L95-151
 - **Thesis**: Presents `μ∇²u` (scalar Laplacian form)
 - **Code**: Full axisymmetric viscous terms with (4/3) factors, cross-derivatives, 1/y terms
-- **Impact**: Minor — simplified presentation is standard, but thesis should note the full form is implemented
+- **Impact**: Minor, simplified presentation is standard, but thesis should note the full form is implemented
 - **Fix**: Add a sentence: "The full axisymmetric viscous terms, including (4/3)μ factors and 1/y corrections, are implemented in the code following Ref. [X]."
 
 #### M3: Number Density Derivation Chain
@@ -550,7 +550,7 @@ StellarOrionEngineMach5Up.py
 
 #### M4: Missing Citation in Ch2
 - **Location**: Ch2 L48
-- **Content**: "(Citation Needed)" — incomplete reference
+- **Content**: "(Citation Needed)", incomplete reference
 - **Impact**: Unacceptable in final submission
 - **Fix**: Add the appropriate citation
 
@@ -580,13 +580,13 @@ StellarOrionEngineMach5Up.py
 - **Thesis**: Never mentions payload
 - **Fix**: Add a brief note in Ch3 §3.2 about payload considerations
 
-#### m4: --compareNoses Mode Not in Thesis
+#### m4: -compareNoses Mode Not in Thesis
 - **Location**: main.py `--compareNoses`
 - **Code**: Smooth vs Pointy nose comparison study
 - **Thesis**: Not mentioned
 - **Fix**: Add results in Ch4 or note as future work
 
-#### m5: --validationUnsteady Not in Thesis
+#### m5: -validationUnsteady Not in Thesis
 - **Location**: main.py `--validationUnsteady`
 - **Code**: 10,000 steps unsteady validation for toroid valley recirculation
 - **Thesis**: Not mentioned
@@ -615,11 +615,11 @@ StellarOrionEngineMach5Up.py
 | CCD default DoE | main.py L583 | Not mentioned | HIGH |
 | Trajectory duration 19.2s | main.py L1190 | Not mentioned | HIGH |
 | TPS material presets (4 types) | main.py L631-639 | Only SiC mentioned | MEDIUM |
-| Payload modeling | main.py --payload | Not mentioned | LOW |
-| Smooth vs Pointy comparison | main.py --compareNoses | Not mentioned | LOW |
-| Unsteady validation | main.py --validationUnsteady | Not mentioned | LOW |
-| Paraview visualization | main.py --paraview | Not mentioned | LOW |
-| Manim demo generation | main.py --demo | Not relevant | N/A |
+| Payload modeling | main.py -payload | Not mentioned | LOW |
+| Smooth vs Pointy comparison | main.py -compareNoses | Not mentioned | LOW |
+| Unsteady validation | main.py -validationUnsteady | Not mentioned | LOW |
+| Paraview visualization | main.py -paraview | Not mentioned | LOW |
+| Manim demo generation | main.py -demo | Not relevant | N/A |
 | Lock file management | main.py L1376-1429 | Infrastructure | N/A |
 | Colima/Docker auto-start | main.py ensure_venv() | Infrastructure | N/A |
 | Self-diagnostic system | main.py L114-157 | Infrastructure | N/A |
@@ -685,8 +685,8 @@ StellarOrionEngineMach5Up.py
 
 | Suggestion | Rationale |
 |------------|-----------|
-| Add unsteady validation results | --validationUnsteady produces data not in thesis |
-| Add nose shape comparison | --compareNoses produces comparative data |
+| Add unsteady validation results | -validationUnsteady produces data not in thesis |
+| Add nose shape comparison | -compareNoses produces comparative data |
 | Document payload modeling | Extends thesis applicability |
 | Add Paraview visualization methodology | Enhances reproducibility |
 
@@ -698,16 +698,16 @@ StellarOrionEngineMach5Up.py
 
 | main.py Line | Content | Thesis Reference |
 |-------------|---------|------------------|
-| L576 | --grid-factor default=1.5 | Ch3 L144 (says 0.7) ❌ |
-| L583 | --doe default="ccd" | Ch3 §3.7.2 (only LHS) ❌ |
-| L603 | --fnum default=1.5e20 | Ch3 L117 ✅ |
-| L608 | --diameter range [0.5,15.0] | Ch3 Table ✅ |
-| L609 | --angle range [40,80] | Ch3 Table ✅ |
-| L610 | --nose range [0.1,2.0] | Ch3 Table ✅ |
-| L611 | --toroids range [1,12] | Ch3 Table ✅ |
-| L612 | --tradius range [0.05,0.3] | Ch3 Table ✅ |
-| L613 | --mass range [50,500] | Ch3 Table ✅ |
-| L614 | --tps-thickness range [0.005,0.05] | Ch3 Table ✅ |
+| L576 | -grid-factor default=1.5 | Ch3 L144 (says 0.7) ❌ |
+| L583 | -doe default="ccd" | Ch3 §3.7.2 (only LHS) ❌ |
+| L603 | -fnum default=1.5e20 | Ch3 L117 ✅ |
+| L608 | -diameter range [0.5,15.0] | Ch3 Table ✅ |
+| L609 | -angle range [40,80] | Ch3 Table ✅ |
+| L610 | -nose range [0.1,2.0] | Ch3 Table ✅ |
+| L611 | -toroids range [1,12] | Ch3 Table ✅ |
+| L612 | -tradius range [0.05,0.3] | Ch3 Table ✅ |
+| L613 | -mass range [50,500] | Ch3 Table ✅ |
+| L614 | -tps-thickness range [0.005,0.05] | Ch3 Table ✅ |
 | L622 | diameter=3.0 | Ch3 Table, Ch4 ✅ |
 | L623 | angle=60.0 | Ch3 Table, Ch4 ✅ |
 | L624 | nose=0.55 | Ch3 Table, Ch4 ✅ |
@@ -769,8 +769,8 @@ StellarOrionEngineMach5Up.py
 
 ### For Code Author
 
-- [ ] Consider changing --grid-factor default from 1.5 to 0.7
-- [ ] Consider adding --doe default to "lhs" if thesis should be authoritative
+- [ ] Consider changing -grid-factor default from 1.5 to 0.7
+- [ ] Consider adding -doe default to "lhs" if thesis should be authoritative
 - [ ] Add comment justifying traj_duration = 19.2
 - [ ] Add docstring for get_environment_from_mach_alt()
 
@@ -782,7 +782,7 @@ StellarOrionEngineMach5Up.py
 
 ---
 
-## Appendix C: September 1, 2026 Update — Additional Fixes Applied
+## Appendix C: September 1, 2026 Update, Additional Fixes Applied
 
 ### Critical Fixes Applied (September 1, 2026)
 

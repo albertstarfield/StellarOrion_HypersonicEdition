@@ -2,7 +2,7 @@
 
 
 This appendix collects the derivations of the fundamental and governing equations
-quoted in Chapters~2--4. Each derivation is given from its physical first
+quoted in Chapters~2-4. Each derivation is given from its physical first
 principle; the numerical values used are those of the IRVE-3 baseline of
 Table~\ref{tab:geometry} and Table~\ref{tab:flight}.
 
@@ -17,13 +17,13 @@ form
 \frac{\partial\rho}{\partial t}+\nabla\cdot(\rho\mathbf u)=0.
 \]
 
-### Conservation of Momentum (Navier--Stokes)
+### Conservation of Momentum (Navier-Stokes)
 Newton's second law for a fluid element: the rate of change of momentum equals
 surface forces (pressure $p$ and viscous stress $\tau_{ij}$) plus body forces
 $\mathbf S_M$. With the Newtonian constitutive relation
 $\tau_{ij}=\mu(\partial u_i/\partial x_j+\partial u_j/\partial x_i)
 -\frac{2}{3}\mu(\nabla\cdot\mathbf u)\delta_{ij}$ (Stokes hypothesis), the
-compressible Navier--Stokes equation is
+compressible Navier-Stokes equation is
 \[
 \frac{\partial(\rho\mathbf u)}{\partial t}+\nabla\cdot(\rho\mathbf u\otimes\mathbf u)
 =-\nabla p+\nabla\cdot\left[\mu\left(\nabla\mathbf u+(\nabla\mathbf u)^T
@@ -54,18 +54,18 @@ with collision integral
 \left(\frac{\partial f}{\partial t}\right)_{\mathrm{coll}}
 =\int\!\int (f'f'_1-ff_1)\,g\,\sigma(g,\Omega)\,d\Omega\,d\mathbf v_1.
 \]
-The equilibrium solution is the Maxwell--Boltzmann distribution
+The equilibrium solution is the Maxwell-Boltzmann distribution
 $f_{\mathrm{eq}}=n(m/2\pi k_BT)^{3/2}\exp(-m|\mathbf v-\mathbf u|^2/2k_BT)$.
 
-### Chapman--Enskog: Boltzmann $\to$ Navier--Stokes
+### Chapman-Enskog: Boltzmann $\to$ Navier-Stokes
 Expanding $f=f_{\mathrm{eq}}(1+\Phi^{(1)}+\cdots)$ in $Kn$:
 \begin{itemize}
   \item zeroth order ($Kn^0$): Euler equations (inviscid);
-  \item first order ($Kn^1$): Navier--Stokes with transport coefficients
+  \item first order ($Kn^1$): Navier-Stokes with transport coefficients
   $\mu=\frac{5}{16}\frac{\sqrt{\pi mk_BT}}{\pi d^2\Omega_\mu^{(1,1)*}}$,
   $\kappa=\frac{25}{32}\frac{\sqrt{\pi mk_BT}}{\pi d^2\Omega_\kappa^{(1,1)*}}c_v$.
 \end{itemize}
-Thus the Navier--Stokes equations are the continuum limit ($Kn\ll1$) of the
+Thus the Navier-Stokes equations are the continuum limit ($Kn\ll1$) of the
 Boltzmann equation; DSMC is required when $Kn>0.01$.
 
 ### DSMC: No-Time-Counter Collision Count
@@ -134,7 +134,7 @@ $\Lambda_{\mathrm{pen}}=100$, $C_{d,\mathrm{goal}}=1.70$, and
 $\Phi$ the envelope/payload penalty. All terms are dimensionless and
 non-negative, so $J(\mathbf x)\ge0$; evaluation requires no solver call.
 
-### Sutton--Graves Stagnation Heat Flux
+### Sutton-Graves Stagnation Heat Flux
 \[
 \dot q_s=C_{SG}\sqrt{\frac{\rho_\infty}{R_N}}\,V_\infty^3,\qquad
 C_{SG}=1.7415\times10^{-4}.
@@ -142,7 +142,7 @@ C_{SG}=1.7415\times10^{-4}.
 At $\rho_\infty=7.851\times10^{-4}$~kg/m$^3$, $R_N=1.5$~m,
 $V_\infty=3378$~m/s: $\dot q_s\approx1.536\times10^5$~W/m$^2=15.36$~W/cm$^2$.
 
-### Fay--Riddell Stagnation-Point Heat Transfer
+### Fay-Riddell Stagnation-Point Heat Transfer
 \[
 \dot q_s=0.763\,\mathrm{Pr}^{-0.6}\,(\rho_e\mu_e)^{0.4}\,(\rho_w\mu_w)^{0.1}\,
 \sqrt{\left(\frac{du_e}{dx}\right)_s}\,(h_s-h_w).
@@ -155,9 +155,9 @@ $V_\infty=3378$~m/s: $\dot q_s\approx1.536\times10^5$~W/m$^2=15.36$~W/cm$^2$.
 \]
 
 
-### Sutton--Graves Heat Flux Derivation
+### Sutton-Graves Heat Flux Derivation
 
-The Sutton--Graves stagnation-point convective heat flux correlation is given by:
+The Sutton-Graves stagnation-point convective heat flux correlation is given by:
 
 \dot{q} = C_{SG} \sqrt{\frac{\rho_\infty}{R_N}} \, V_\infty^3
 
