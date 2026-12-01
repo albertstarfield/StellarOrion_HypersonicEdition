@@ -1,10 +1,6 @@
-# rev_dec_1 — Chapter 2 figure re-audit (December 1, 2026)
+# rev_dec_1 — Chapter 2 figures rejected as unreadable garbage (December 1, 2026)
 
-Scope: every `figure` environment compiled from `chapter_02_literature_review.tex`, which `main.tex:19` includes. Source inventory: `ProgressReport/CurrentThesisFinalReport/chapter_02_literature_review.tex` lines 34–1224. All boxes are intentionally unchecked.
-
-Task ID: `3cfce3ec-b126-4a82-aa88-0ef5f4fb65a3`.
-
-User's instruction (verbatim intent): "chapter 2 is figure is full of bullshit unreadable piece of garbage. list all checklist figure into that markdown" and "an Unchecked checklist into that markdown". This records the user's report; it does not claim the defect has been verified or fixed.
+User verdict: every Chapter 2 figure is unacceptable as rendered — unreadable text, microscopic labels, and crude/illustratively empty content. Every box below is UNCHECKED until that specific figure is replaced and verified on a PDF-to-JPEG page render.
 
 Acceptance criteria: rasterise the built PDF page by page to JPEG; read each figure at printed size; confirm text is normal-sized, not microscopic; confirm the drawing is illustrative rather than a crude three-block sketch; regenerate at final included width; update caption/AltText where the picture changes; rebuild with zero warnings; only then tick the individual box with a `file:line` or log evidence handle.
 
