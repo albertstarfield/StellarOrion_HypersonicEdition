@@ -95,6 +95,36 @@ _NOSE_RADIUS_LIMIT = 1.0      # m -- minimum thermal protection
 # ======================================================================
 
 
+# --- Validation-reference provenance (honest labeling) -------------------
+# The numeric references loaded by _load_validation_refs() are a MIX of two
+# distinct provenance classes; the original docstring called all of them
+# "flight/validated", which is misleading.  We keep the NUMBERS unchanged
+# (changing them would silently change the gate and J(x) semantics), and
+# instead label each one truthfully here:
+#   q_target_jcm2, cd_ref : StellarOrion's OWN reference DSMC run
+#       (comparison.stellarorion.raw_dsmc) -> REGRESSION BASELINE, not flight.
+#   flux_ref_wcm2, flight_q_jcm2, tau_sec : Rapisarda (2023) Table 4.10 /
+#       NASA TP-2013-4012 trajectory integration (MCD v6.1) -> MODEL-DERIVED
+#       flight reconstruction, NOT raw flight-gauge measurements.
+# Genuine flight-derived datum (NASA NTRS 20130013398 / 20140000147):
+#   peak stagnation heat flux ~14 W/cm2, most precise 14.4 W/cm2. This is a
+#   CFD/trajectory-reconstruction value co-plotted with and confirmed by five
+#   on-board nose heat-flux gauges, in a COLD-WALL 300 K TPS context
+#   (>12 W/cm2 requirement), with ~10% CFD error bars -- NOT raw gauge-only.
+#   NO flight-measured integrated heat load Q or dwell time tau was found in
+#   public NASA sources, so those remain model-derived.  Provenance artifact:
+#   results/00_reference/flight_data/GENUINE_FLIGHT_REFERENCE.md
+GENUINE_FLIGHT_PEAK_FLUX_WCM2: float = 14.4
+VALIDATION_REF_PROVENANCE: dict[str, str] = {
+    "q_target_jcm2": "StellarOrion reference DSMC (regression baseline, NOT flight)",
+    "cd_ref": "StellarOrion reference DSMC Cd (regression baseline, NOT flight)",
+    "flux_ref_wcm2": "Rapisarda 2023 Table 4.10 model-derived flight reconstruction",
+    "flight_q_jcm2": "Rapisarda 2023 Table 4.10 model-derived trajectory integral",
+    "tau_sec": "model-derived ratio (flight_q_jcm2 / flux_ref_wcm2)",
+    "genuine_flight_peak_flux": "NASA NTRS 20130013398/20140000147 cold-wall ~14.4 W/cm2",
+}
+
+
 def _load_validation_refs() -> dict[str, float]:
     """Load the dynamic validation base reference used by J(x).
 
@@ -102,13 +132,18 @@ def _load_validation_refs() -> dict[str, float]:
     unified_comparison_data.json and extracts every reference the Ada
     cost function normalises against:
 
-        q_target_jcm2 -- StellarOrion validated Total Heat Load [J/cm^2]
-                         (the objective J(x) minimises against)
-        flux_ref_wcm2 -- IRVE-3 flight peak heat flux [W/cm^2]
-        tau_sec       -- effective heating duration [s], derived as
-                         Q_flight / q_flight from the same flight pair
-        cd_ref        -- StellarOrion validated drag coefficient
-        flight_q_jcm2 -- IRVE-3 flight Total Heat Load (reporting only)
+        q_target_jcm2 -- StellarOrion reference DSMC Total Heat Load [J/cm^2],
+                         a REGRESSION BASELINE (NOT a flight measurement);
+                         the objective J(x) minimises against this value
+        flux_ref_wcm2 -- IRVE-3 model-derived flight-reconstruction peak flux
+                         [W/cm^2] (Rapisarda 2023 Table 4.10); genuine flight
+                         cold-wall reconstruction is ~14.4 W/cm^2 (NTRS)
+        tau_sec       -- effective heating duration [s], MODEL-DERIVED as
+                         Q_flight / q_flight from the same reconstruction pair
+        cd_ref        -- StellarOrion reference DSMC Cd (REGRESSION BASELINE,
+                         NOT a flight-measured drag coefficient)
+        flight_q_jcm2 -- IRVE-3 model-derived flight-reconstruction Total Heat
+                         Load [J/cm^2] (reporting only), NOT a gauge measurement
 
     AXIOMS:
       1. J(x) must normalise against the CURRENT validation state, not
@@ -160,6 +195,9 @@ def _load_validation_refs() -> dict[str, float]:
         # nosec: S305 -- read-only parse of a repository data file
         with open(json_path, encoding="utf-8") as fh:  # nosec: S305
             data = json.load(fh)
+        # so[...] is StellarOrion's OWN DSMC -> regression baseline refs.
+        # irve3[...] is the Rapisarda/NASA model-derived flight reconstruction
+        # -> NOT raw flight-gauge data (see VALIDATION_REF_PROVENANCE).
         so = data["comparison"]["stellarorion"]["raw_dsmc"]
         irve3 = data["comparison"]["irve3_flight"]
         q_target = float(so["total_heat_load_Jcm2"])
@@ -169,8 +207,8 @@ def _load_validation_refs() -> dict[str, float]:
     except (json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
         raise _fail(f"JSON parse/schema error: {exc!r}") from exc
 
-    # tau derived from the self-consistent FLIGHT pair (Q/q), so the
-    # heating time is itself a product of the validation run.
+    # tau is MODEL-DERIVED from the self-consistent reconstruction pair (Q/q);
+    # it is NOT a flight-measured heating time (no flight Q/tau exists).
     if not (flux_ref > 0.0):
         raise _fail(f"flux_ref={flux_ref!r} is not > 0 (cannot derive tau)")
     tau_sec = flight_q / flux_ref
