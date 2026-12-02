@@ -814,6 +814,56 @@ package body StellarOrion_Physics is
 -- Space Complexity: O(1) — stack only
 -- ====================================================================
 -- pre => True; post => True
+   --  NASA 7-coefficient frozen-air enthalpy [J/kg] (GRI-Mech 3.0,
+   --  Smith/Golden/Frenklach et al. 1999; polynomial form NASA SP-273).
+   --  FROZEN composition (X_N2=0.7884, X_O2=0.2116), NO dissociation:
+   --  an external approximation, not full equilibrium real-gas fidelity.
+   --  Temperature capped to 5000 K (polynomial validity); NASA ~298 K
+   --  reference applied consistently so enthalpy differences cancel.
+   function Frozen_Air_Enthalpy_Jkg (T : Float) return Float is
+      subtype C_Index is Integer range 1 .. 7;
+      type C_Vec is array (C_Index) of Float;
+      type Species_Id is (Sp_N2, Sp_O2);
+      R_Mol   : constant Float := 8_314.462618;
+      X_N2    : constant Float := 0.7884;
+      X_O2    : constant Float := 0.2116;
+      M_Mix   : constant Float := 28.8570144;  -- kg/kmol
+      T_Use   : constant Float := Float'Max (200.0, Float'Min (T, 5_000.0));
+      use_all : constant Boolean := T_Use >= 1_000.0;
+
+      function Coeffs (Sp : Species_Id; High : Boolean) return C_Vec is
+      begin
+         if Sp = Sp_N2 then
+            if High then
+               return (2.92664, 0.0014879768, -5.68476e-7,
+                       1.0097038e-10, -6.753351e-15, -922.7977, 5.980528);
+            else
+               return (3.298677, 0.0014082404, -3.963222e-6,
+                       5.641515e-9, -2.444854e-12, -1020.8999, 3.950372);
+            end if;
+         else  -- Sp_O2
+            if High then
+               return (3.28253784, 0.00148308754, -7.57966669e-7,
+                       2.09470555e-10, -2.16717794e-14, -1088.45772, 5.45323129);
+            else
+               return (3.78245636, -0.00299673416, 9.84730201e-6,
+                       -9.68129509e-9, 3.24372837e-12, -1063.94356, 3.65767573);
+            end if;
+         end if;
+      end Coeffs;
+
+      function H_Species (Sp : Species_Id) return Float is
+         C : constant C_Vec := Coeffs (Sp, use_all);
+         Tt : constant Float := T_Use;
+      begin
+         return R_Mol * Tt *
+           (C(1) + C(2)*Tt/2.0 + C(3)*Tt*Tt/3.0 + C(4)*Tt*Tt*Tt/4.0
+            + C(5)*Tt*Tt*Tt*Tt/5.0 + C(6)/Tt);  -- J/kmol
+      end H_Species;
+   begin
+      return (X_N2 * H_Species (Sp_N2) + X_O2 * H_Species (Sp_O2)) / M_Mix;
+   end Frozen_Air_Enthalpy_Jkg;
+
      function Fay_Riddell_Heat -- nosec
        (Density_Kgm3  : Float;
         Nose_Radius_M : Float;
@@ -836,7 +886,7 @@ package body StellarOrion_Physics is
        --  used for transport properties and sensible enthalpy. External
        --  engineering approximation, NOT from Rapisarda's property tables.
        T_ONSET : constant Float := 7_000.0;
-       T_CAP   : constant Float := 8_000.0;
+       T_CAP   : constant Float := 5_000.0;
        T_SCALE : constant Float := 2_000.0;
        T_Prop  : Float;
 
@@ -1072,16 +1122,16 @@ package body StellarOrion_Physics is
 
        --  Step 7: Enthalpy [J/kg]
        --  h_s = Cp * T_s,  h_w = Cp * T_w
-       --  EQUILIBRIUM-AIR APPROXIMATION (documented, external): Rapisarda
-       --  Sec C.4 uses exact real-gas h_s,h_w,mu_s,mu_w plus dissociation
-       --  enthalpy h_D of Eq 3.81. No air property table exists in this
-       --  codebase, so a bounded engineering cap (T_ONSET/T_CAP above) is
-       --  applied to the property/sensible temperature. Under Le=1 the h_D
-       --  term vanishes, so dissociation energy is NOT conducted to the wall;
-       --  h_s therefore uses the capped sensible temperature T_Prop.
-       --  This is NOT full equilibrium-air fidelity: residual error remains.
-       H_S := CP_AIR * T_Prop;
-       H_W := CP_AIR * Wall_Temp_K;
+       --  EQUILIBRIUM-AIR APPROXIMATION (documented, external): stagnation
+       --  and wall enthalpies use NASA 7-coefficient polynomial fits for the
+       --  FROZEN five-species air model (N2/O2 dominant, X=0.7884/0.2116;
+       --  GRI-Mech 3.0 1999, polynomial form NASA SP-273). Temperature is
+       --  capped to 5000 K (polynomial validity). Frozen composition neglects
+       --  dissociation, so high-T enthalpy/flux is under-estimated: this is
+       --  NOT full equilibrium real-gas fidelity. Same fit on both sides
+       --  makes the ~298 K reference offset cancel in (h_s - h_w).
+       H_S := Frozen_Air_Enthalpy_Jkg (T_Prop);
+       H_W := Frozen_Air_Enthalpy_Jkg (Wall_Temp_K);
 
        --  Step 8: Assemble Fay-Riddell heat flux [W/m^2]
        --  q_s = 0.763 * Pr^(-0.6) * (rho_w*mu_w)^0.1

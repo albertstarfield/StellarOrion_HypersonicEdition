@@ -1,0 +1,4084 @@
+               Roop N. Gupta,
+               Kam-Pui Lee,
+              . _mpson,
+                   Jerrold M. Yos
+
+
+
+
+                                                                 N92-I12_5
+(NASA-RP-1260)     CALCULATIONS   AN0 CURVE     FITS
+OF THERMODYNAMIC    AND TRANSPORT    pROPERTIE]
+FOR EQUILI3RItJM   AIR TO 30000   K   (NASA)      16 p           Unclas
+                                           CSCL200
+                                                         HI/34   0003606
+
+
+
+
+                                                                             'i
+                               .=
+
+
+
+
+                                        /
+
+
+
+
+                                    %
+
+
+
+
+....   _ 7-T   .............
+
+
+
+
+                                            1
+NASA
+Reference
+Publication
+1260
+
+
+1991
+
+
+                             Calculations    and Curve
+                             Fits of Thermodynamic        and
+                             Transport    Properties  for
+                             Equilibrium     Air to 30 000 K
+
+
+
+
+                             Roop      N. Gupta
+                             Langley       Research        Center
+                             Hampton,         Virginia
+
+
+                             Kam-Pui        Lee
+                             ViGYAN,        Inc.
+                             Hampton,         Virginia
+
+
+                             Richard       A. Thompson
+                             Langley       Research       Center
+                             Hampton,        Virginia
+
+
+                             Jerrold      M. Yos
+
+                             Textron      Defense       Systems
+                             Subsidiary        of Textron,         Inc.
+
+National Aeronautics   and   Wilmington,           Massachusetts
+Space Administration
+Office of Management
+Scientific and Technical
+Information Program
+Contents
+
+Summary                     ..................................                                                                                           1
+Introduction                     .................................                                                                                       1
+
+Symbols               and Abbreviations                          ..........................                                                              3
+
+Background                       .................................                                                                                       6
+
+Analysis                ...................................                                                                                              8
+          Curve-Fit          Temperature                 Intervals,         Averaging,                and Interpolation       Procedurcs   .....         8
+          Details of Property Computations                           and Curve Fits ................                                                  9
+            Enthalpy   .................................                                                                                              9
+            Total specific heat at constant pressure                                 ..................                                              10
+            Compressibility        factor          ..........................                                                                        10
+            Viscosity ................................                                                                                               11
+            Total thermal conductivity                      ........................                                                                 11
+            Total Prandtl number                   ..........................                                                                        13
+          Variation         of the Properties                    With Pressurc                      ..................                               13
+          Comparison    With Existing Results                             .....................                                                      13
+            Enthalpy   ................................                                                                                              13
+            Total specific heat at constant pressure                                    ..................                                           13
+            Compressibility        factor ..........................                                                                                 14
+            Viscosity ................................                                                                                               14
+            Total thermal conductivity                      ........................                                                                 14
+            Total Prandtl number                   ..........................                                                                        15
+
+Concluding                  Remarks                ............................                                                                      15
+
+Appendix A--Energy     Equation in Terms of Frozen and Total Values of Spccific Heat,
+  Thermal Conductivity,   and Prandtl Number     .................                                                                                   16
+
+Appendix B--Sample    Program To Evaluate Transport and Thermodynamic       Properties
+  for Equilibrium Air From Polynomial Curve Fit at a Given Pressure .......                                                                          18
+References                  .................................                                                                                        21
+
+Tables             ...................................                                                                                               23
+
+Figures                ..................................                                                                                            32
+
+
+
+
+                                                                                              I11
+
+
+ II   •
+
+
+
+                                                                                                                  PRECEDING      PAGE BLANK        NOT       FILMED
+Summary
+   A self-consistent             set of values have been computed                                         for enthalpy,        total specific            heat     at constant
+pressure,    compressibility factor, viscosity, total thermal conductivity,       and total Prandtl number
+of equilibrium    air from 500 to 30 000 K over a pressure range of 10-4 to 102 atm. Previous results
+for most of these properties      are limited to a temperature        of 15 000 K. The mixture values are
+cMculated from the transport        and thermodynamic      properties    of the individual  species provided
+in a recent study by the present authors.    The concentrations   of the individual    species, required
+in the mixture    relations, are obtained from a free-energy-minimization      calculation     procedure.
+Calculations   are based on an ll-species   air model (02, N2, O, N, NO, O +, N +, NO +, O ++,
+N ++, and e-).     For pressures    less than 10 -2 atm and temperatures      of about 15000 K and
+greater, the concentrations    of N ++ and O ++ become important,          and consequently    they are
+included   in the calculations   for determining   the various properties.     The differences    in the
+computed     values given herein and those obtained     by other researchers    (which are based on
+temperatures     to 15 000 K) may be attributed   to the differences in the properties   employed for
+the individual    species, mixing laws used for the mixture,    and (to a lesser degree) the number
+of chemical species considered                          in the mixture.    Finally, all the computed   properties  are curve
+fit as a function of temperature                          at a constant value of the pressure.   These curve fits reproduce
+the computed     values to within                       5 percent for the entire temperature   range considered   at specific
+pressures   and provide an efficient means for computing                                                      the flow-field properties of equilibrium
+air, provided the elemental composition   remains constant                                                    at 0.24 for oxygen and 0.76 for nitrogen
+by mass.
+
+Introduction
+
+    Equilibrium    air chemistry      calculations    can be performed     either by using the free-energy-
+minimization    procedure      (ref. 1) or by using the equilibrium           constant   method   (refs. 2 and
+3). Flow-field    calculations     based on either of these approaches          (refs. 4 and 5) can be quite
+time consuming;     however, the assumption         of chemical equilibrium     without elemental    separation
+does allow the governing         equations     to be written   in a form such that the individual         species
+concentrations   are not required explicitly.        In this format, the specific heat at constant      pressure
+Cp, the thermal    conductivity  K, and the Prandtl    number  Npr are defined as total properties
+(refs. 6, 7, and 8).      Hansen  (ref. 7) has provided   these properties  in a tabular  form for
+temperatures    up to 15000 K and pressures     from 10 -4 to 102 atm using a seven-species        air
+model (N2, 02,              N, O, N +, O +, and e-).     Peng and Pindroh (ref. 9) provide tabulated values
+of total thermal            conductivity for a nine-species  air model (N2, 0 2, N, O, NO, N +, O +, NO +,
+and e-);        however, no values                  are given for the total                               specific heat or the Prandtl  number.    The
+tabulated        values of reference                 9 are for temperatures                                up to 15 000 K and pressures    of 10 -2 to
+102 atm.          Both      reference         7 and       reference                    9 have        incorporated          a lower        order      electron            pressure
+correction  (compared with the one used in ref. 8) in the transport    properties  of ionic species to
+obtain the mixture values for equilibrium  air. The thermodynamic       properties  provided in these
+two references and in reference 101 are based on an equilibrium     air model that did not include
+N ++ and O ++ among its constituent       species. These two species are not significant at pressures
+of 10 -4 to 102 atm for temperatures    less than 15 000 K. However, for higher temperatures     (such
+as those considered in ref. 10), these two species (especially N ++) become quite significant.     (See
+fig. 1.)
+    Since      curve      fits to the various                  properties                permit        efficient     computation            for flow-field               analyses
+(ref. 11), it is desirable                  to have the curve fits in preference                                       to the tabulated              values.             Further,
+for accurate   calculations,                  it is imperative that these curve                                      fits be obtained              to values             that are
+
+  1 Vinokur      and   his colleagues       have   recently          included      doubly       ionized     atomic   species   in their   calculations          of the   thermody-
+namic   properties.      These   results,    however,         have     not      been    published.
+computed    in a self-consistent manner from the same set of data and other physical properties.
+Srinivasan    et al. (refs. 12 and 13) recently   obtained     curve fits to the tabulated   transport
+properties   of reference 9 and the thermodynamic      properties   of reference 14. No curve fits are
+readily available for tabulated   values of Hansen (ref. 7).
+
+    This report presents       accurate    curve fits for the computed      values of enthalpy,    total specific
+heat, compressibility      factor, viscosity,     and total values of thermal       conductivity    and Prandtl
+number of equilibrium        air over a more extensive        range of parameters    than had been available.
+This has been accomplished           by using both the thermodynamic            and the transport      properties
+of the individual    species (in the form of curve fits) from reference 8 along with a free-energy-
+minimization    procedure      (ref. 1) for computing     the equilibrium   composition.     Figure 1 shows the
+calculated   composition      of equilibrium     air (used in the calculations     of the properties     obtained
+herein) as a function of temperature            for pressures    of 10 -4, 100, and 102 atm.       As shown in
+figure   l(b),     the   doubly    ionized   atomic    species    are   dominant      at a pressure     of 10 -4   atm   for
+temperatures    of about 15 000 K and greater.    Their appearance     and dominance    are delayed to
+higher temperatures     at higher pressures. (See figs. l(d) and l(f).) With the individual     species
+composition   and properties    known, the mixture properties   for an ll-species  air model (N2, O2,
+NO, N, O, N +, O +, NO +, N ++, O ++, and e-) are then calculated.           These computed    mixture
+properties are curve fit for temperatures  of 500 to 30000 K and for specific pressures of 10 -4
+to 102 atm. Calculations    are limited to 25000 K at 10 -4 atm and 28 000 K at 10 -3 arm to
+avoid the necessity of including contributions   from triply                     ionized species.   Tabulated  values of
+these curve-fit coefficients are given herein and computer                        subroutines   to evaluate the various
+properties       using these coefficients are provided           in reference     15. These   values   and codes may be
+obtained       for a fee from the following:
+
+    COSMIC
+    Computer   Services Annex
+    University of Georgia
+    Athens, GA 30602
+    (404) 542-3265
+
+Request the code by the designation   LAR                14760.    This code is written       in FORTRAN       77 for use
+on computers  with a FORTRAN       compiler.
+
+    Detailed comparisons  of the curve-fit data with computed   results are presented   to demonstrate
+the accuracy of the obtained    curve fits. Further, the presently    computed    values are compared
+with existing data in the literature.     Comparisons  are also included     to show the effect of the
+number of species included in an air model on the equilibrium       properties.
+
+     The curve fits provided   herein can only be used for equilibrium       air calculations without
+ablation or with or without air injection,   that is, with constant  elemental    composition through
+the fiow field. Values of 0.24 and 0.76 for the elemental       composition    by mass of oxygen and
+nitrogen, respectively,  are employed in this work.
+
+     The properties     are obtained herein under the assumption           of charge neutrality   for the ionized
+air. Therefore,     the associated    electric field effects are neglected.      This assumption    can generally
+be made for an ionized gas mixture             in thermochemical        equilibrium.     Further,  the transport
+properties   are computed        from the approximate         formulas of references      8, 9, 16, 17, and 18
+instead of the complete kinetic theory expressions            of reference 19. These approximate         formulas,
+although   still somewhat      complicated,    are much simpler to use than the equations            given by the
+first Chapman-Enskog         approximation     (ref. 19) and give results within a few percent of those of
+reference   19 for unionized      air through    temperatures     of 8000 K (ref. 20). Since the accuracies
+of collision     integrals   _i.,1)'"   and _z.,2)'"   at high    temperatures       are   known   only to about     10 to
+                                 2              2
+20percentat best,the errorintroducedin ourcalculationsby the useofapproximateformulasin
+placeofthe completeChapman-Enskog   approximationmaybe,therefore,relativelyinsignificant.
+For more exacttreatment,however,the formulasgivenin reference8 (basedon the relations
+developedby Yos,ref. 21)maybe usedto computethe mixture properties.
+   The accuracyof the basiccalculationscarried out herein for the transport propertiesof
+partiallyionizedair is difficult to evaluatewithout reliableexperimentaldataforthe temperature
+andpressurerangesconsideredin this report. Detailedcomparisons,     however,areprovidedwith
+the existingcalculationsof Hansen(ref.7) andof PengandPindroh(ref.9). DevotoandBauder
+(ref. 22) haveobtaineddata for the thermalconductivity of equilibriumair from electricarc
+measurements  at a pressureof 1 atm andtemperaturesof 8000to 13000K. Their datasuggest
+somewhathighervaluesforthe thermalconductivitywhenappreciableionizationis present.The
+electricarc data, however,arenot consideredto be very accuratebecausethe thermodynamic
+stateof the gasmaynot be well defined,with someof the internaldegreesof freedompartially
+frozen.This lack of accuracyis reflectedin the largescatterof Devoto'sdata.
+      Finally, the effectsof Coulombcollisionsare not obtainedvery accuratelywith the first
+Chapman-Enskog           approximation.      In the limiting case of a fully ionized gas, the transport
+properties     calculated    with this approximation         differ from those obtained    with an accurate
+solution    of the Boltzmann        equation    (refs. 23 and 24) by about a factor of 2. References       23
+and 24 have also suggested          approximations      that account for effects of Coulomb collisions more
+accurately.     But a complete solution of the problem is not given for a gas with an arbitrary       degree
+of ionization.      In the present calculations,         an interpolation procedure   is used for the region
+of partial ionization and involves the approximate     formulas (used in the transport     properties
+calculations and given later) using effective Coulomb collision cross sections.  These cross sections
+are chosen (similar to ref. 17) to make the calculated     transport  properties  agree as closely as
+possible with the results of Spitzer and H/irm (ref. 23) for the fully ionized case.
+
+Symbols         and     Abbreviations
+
+                                               curve-fit    coefficients       for specific       heat   at constant
+ACp, BCp, CCp, DCp, ECp
+                                               pressure     Cp (eqs. (14a)           and    (145))
+
+Ah,    Bh, Ch, Dh, Eh                          curve-fit    coefficients        for enthalpy         h (eqs. (13a)     and
+                                               (135))
+
+AK,     BK,     CK,    DK,    EK               curve-fit    coefficients        for total    thermal      conductivity       K
+                                               (eqs. (30a)        and     (305))
+
+Apr,    Bpr,    Cpr, Dpr,         Epr,   Fpr   curve-fit coefficients           for Prandtl       number       Npr
+                                               (eq. (31a))
+
+Az,    Bz,     Cz,    Dz,    Ez                curve-fit    coefficients        for compressibility           Z (eq. (19a))
+
+A#, Bp,        C#, D#, E#, F_                  curve-fit    coefficients        for viscosity        p (eq. (22a))
+
+                                               mass fraction            of species   i, Pi/P
+
+cp                                             specific    heat    at constant        pressure,
+
+                                               cp =           + cpT = (Oh)                 , cal/g-K
+                                                                                       p
+
+Cp I                                           frozen specific heat            at constant        pressure,
+                                               NS
+                                                y_ CiCp,i, cal/g-g
+                                               i=1
+CPr
+        reactive       specific       heat     at constant            pressure,
+
+                   l
+        i=1        \ OTJp'
+
+Cp,i    specific       heat       at constant        pressure         of species      i,
+
+          Ohi) cal/g-K
+           OT/p'
+
+        binary      diffusion         coefficient,        cm2/sec
+Dij
+
+i)ij    multicomponent                diffusion       coefficient,         cm2/sec
+
+Dim     effective       binary       diffusion       coefficient         (eq. (4b)),        cm2/sec
+
+Dim     effective       binary       diffusion       coefficient         (eq. (5b)),        cm2/sec
+                                                                u 2
+H       total enthalpy              of mixture,          h + -_-, kcal/g
+                                                NS
+h       enthalpy        of mixture,             _ Cihi,         kcal/g
+                                               i=1
+
+hi      enthalpy        of species           i, kcal/g
+
+        diffusion       mass        flux of species            i, g/cm2-sec
+
+J       zero for plane             flow and one for axisymmetric                           flow
+
+K       total    thermal           conductivity,          Kf     + Kr,      cal/cm-sec-K
+
+Kf      frozen      thermal         conductivity,          cal/cm-sec-K
+
+Kint    internal       component              of frozen        thermal      conductivity,
+        cal/cm-sec-K
+
+Kr      reaction        component             of total     thermal        conductivity,
+        cal/cm-sec-K
+        thermal        conductivity            from Sutherland's                  law (eq. (33)),
+        cal/cm-sec-K
+
+Ktr     translational    component                   of frozen         thermal      conductiv-
+        ity, cal/cm-sec-K
+
+k       Boltzmann's               constant,       1.38066        x 10 -16         erg/K
+
+M       molecular         weight        of mixture,            g/g-mole
+
+        molecular         weight        of species        i, g/g-mole
+
+Mo      molecular         weight        of undissociated               air, 28.96 g/g-mole
+
+NA      Avogadro's            number,          6.0221 x 1023 molecules/g-mole
+
+Npr     total    Prandtl           number,       Cp#/K
+
+Npr,f   frozen      Prandtl         number,        CpI#/K         f
+
+n       coordinate            measured         normal       to body,        cm
+
+P       pressure,        atm
+
+        wall heat        transfer       rate,     cal/cm2-sec
+
+                              4
+RuTliv           universal         gas constant,            1.987 cal/g-mole-K
+
+7"               radius measured  from axis of symmetry                               to a point        on
+                 body surface, cm
+
+8                coordinate          measured            along     body, cm
+T                temperature,              K
+711              velocity         component             tangent     to body      surface,      cm/sec
+v                velocity         component             normal      to body      surface,     cm/see
+
+iv i             mass      rate of formation               of species      i, g/cm3-sec
+
+xi               mole      fraction        of species        i
+
+Z                compressibility               factor
+
+                 defined      by equation               (26), cm-sec
+
+                 defined      by equation               (21), cm-see
+
+0                local body          angle       measured          from body       axis
+
+                 body      curvature,           cm -1
+
+#                viscosity,        poise
+
+its              viscosity         from Sutherland's               law (eq. (32)),          poise
+
+P                density,         g/cm 3
+
+Pi               density      of species          i, g/cm 3
+
+po               density      of undissociated               air, g/era 3
+
+_!1,1)           average collision cross section (used for thermal
+  z?
+                 conductivity)   for collisions between species i and j,
+                 ]_2 (1A = 10 -8 cm)
+
+                 average          collision cross section (used for viscosity and
+                 thermal          conductivity)   for collisions between species i
+                 and j,/_2
+
+Subscripts:
+
+c                local chemical             equilibrium
+i                species      i
+
+J                species      j
+1                species      l
+
+m                mixture
+
+P                constant         pressure
+Abbreviations:
+
+NIR              total     number          of independent            reactions
+
+NS               total     number          of chemical           species
+Background
+   This sectionaddressesthe usefulnessof employingthe total propertiesin placeof the frozen
+valuesto solvethe flow-fieldequationsunder chemical-equilibriumconditions. The energy
+equationfor a chemicallyreacting multicomponentgasmixture can be written in terms of
+frozenvaluesof thermal conductivity and specific heat at constant pressure. (See ref. 4, for
+example.)      However, if the system remains          in equilibrium   and the elemental      composition     is
+constant    throughout     the flow (i.e., there is no foreign gas injection      or elemental   separation2),
+then the equation       can be written    in terms of total thermal   conductivity    and total specific heat
+at constant     pressure.     (See appendix     A.) In such a formulation,    the species production       term
+_bi, the species diffusion mass flux Ji, and species concentration                                                        C i do not appear explicitly in
+the energy equation but instead are contained     in the definitions                                                      of total specific heat and total
+thermal   conductivity.
+
+     Now the total specific                      heat      at constant         pressure           Cp is defined           as follows        (see appendix            A and
+refs. 7, 8, and 25):
+
+
+
+                                                           Cp=- p Oh)                                                                                                      (la)
+
+
+
+                                                                    = _   CiCp, i + _   hi
+                                                                                                 Ns (oci                                                                   (lb)
+                                                                      i=l           i=1    \ OT ] p
+
+                                                                    = cp/+                                                                                                 (lc)
+
+The first term of equations   (lb) and (lc) is the frozen component    of the specific heat and the
+second term represents    the contribution from chemical   reactions.  Similarly, the total thermal
+conductivity  K contains the frozen and reactive components      and may be defined as (see refs. 6,
+7, 8, 17, and             25)
+                                                                             K = K/+               Kr                                                                      (2a)
+or
+
+
+
+
+                                                            K=Kf-               (_hiJi)/OT/On)                                                                             (2b)
+                                                                                \i=1
+
+where Kf consists of the translational                                       Ktr       and internal           Kin t components,                    which     are defined
+subsequently (eqs. (24a) and (25)).
+
+       The diffusion               mass flux of species                i, Ji, in equation                 (2b) is given by (refs. 19, 26, and                        27)
+
+
+                                                                                      NS                       Oxj
+                                                                                                                                                                            (3)
+                                                                                      j=l
+
+for multicomponent                        diffusion       with pressure               and       thermal      diffusion       neglected.             For a mixture            of
+more than two species, the multicomponent                                            diffusion coefficients Dij                         depend not only on the
+properties of the individual species i and                                         j but also on the mixture                            composition and on the
+properties           of all species in the                    mixture (ref. 28).                    These multicomponent                     coefficients          can be
+calculated           with the expressions                     given in reference                    19 from the mixture                    composition            and the
+ordinary           binary       diffusion            coefficients      Dij     given in reference                  8. A simpler             form of equation                (3)
+
+     2 Elemental      separation         under   thermochemical         equilibrium         conditions     is generally    negligible     unless    there   is a foreign    gas
+injection     or   ablation     at the     surface     of a body.
+
+
+                                                                                            6
+ canbe obtainedwith the assumptionthat all the speciesin the mixture movewith the same
+ velocityor are stationary. With this assumption,equation(3) in termsof the mass-fraction
+ gradientsbecomes(refs.9, 25, and26)
+
+                                                  Ji = -pDim            OCi                                             (4a)
+                                                                         On
+
+ with
+
+                                                                                                                        (4b)
+                                                                  •=    xj/Dij
+                                                              j#i
+ or, in terms   of the mole-fraction     gradients      (refs. 29 and 30),
+
+
+                                                  Ji = -P-Dim axi                                                       (5a)
+                                                              On
+
+with
+
+                                       -Dim = (Mi/M)              [1-    (Mi/_- _ xi]                                   (5b)
+                                                         r •=91xj/Dij
+                                                              j¢i
+
+    Use of any of the above formulations      to obtain total thermal     conductivity K requires the"
+solution of equation  (2b) simultaneously   with the flow-field governing equations    for a particular
+flow problem.    Under the chemical equilibrium       condition, however, the chemical     composition
+almost comes into equilibrium      with the local temperature    (ref. 6). For such a case, therefore,
+one can write
+                                                  aC i _            aC i On
+                                                  OT-] e -          aTOn                                                 (6)
+or
+
+                                                  (oxi_             OxjOn
+                                                     OT ] _ -          aTOn                                              (7)
+
+where the subscript  e implies local chemical equilibrium.     Using equations                     (6) and (7) along   with
+equations (3), (4a), and (ba) in equation    (2b), one obtains
+
+
+                                                 p NsNs
+                              K = KI + _ _ E h_Mi_b_j                                                                  (8a)
+                                             _       i=lj=l                             _' aT ]e
+
+
+
+                                                                                                                       (8b)
+                                       K=    K f + P E Dimhi                  \ OT /e
+                                                     i=1
+or
+
+
+                                                         Ns                   (Oxih                                    (8c)
+                                       K=    Kf      + P E Dimhi              \aT   ]
+                                                         i=1                            e
+
+Evaluation   of K from either the exact equation     (8a) or the approximate     equation     (8b) or (8c)
+does not require any details of the flow-field geometry.        Obviously,   equation     (8b) or (8c) is
+considerably   simpler to use than equation   8(a) for the evaluation   of K. These equations        imply
+that the total thermal conductivity   is being computed    at a constant pressure.
+
+                                                              7
+    If the energy equation is formulated    in terms of total enthalpy instead of temperature,   then
+it can bc shown that the equation can be written in a simplified form (see appendix       A) with the
+use of one additional   total quantity, the total Prandtl   number Npr, defined as
+
+                                                          Npr = Cp#/K                                                            (9)
+
+where   the total    values      of Cp and K are obtained                 from equations      (1) and (2), respectively.
+
+     Thus, with the introduction     of total properties,   it is possible to write the energy equation     in
+terms of either temperature      or total enthalpy and the resulting equations       have the same form as
+tile corresponding  perfect-gas    equations.   Consequently,     the equations for an equilibrium reacting
+gas mixture can be solved in a manner similar to that for a perfect gas, provided the curve fits
+to the total values of Cp, K, and Npr are available for the ranges of temperatures     and pressures
+of interest. Such curve fits have been obtained in this study. As also mentioned   previously, these
+curve fits can be used only for equilibrium                    air calculations       where    the elemental     composition      is
+constant  throughout  the flow field.
+
+    No curve fits are given here for the frozen values of Cp, K, and Npr.                 This is because the
+energy equation formulated        in terms of these quantitites    (sec eqs. (A2) or (A4)) involves gradients
+of the species concentrations.        This formulation,    therefore,   requires an explicit solution for the
+species concentrations     in the flow field. Once the concentration         (and temperature)   distributions
+are available, the frozen values of Cp, K, and Npr can easily be obtained                 from the individual
+species properties.    Therefore,    there is no need to obtain curve fits for the frozen values.
+
+Analysis
+
+   Curve-Fit        Temperature           Intervals,       Averaging,         and    Interpolation       Procedures
+
+     The order of the curve-fit polynomials and the number of temperature    intervals for the curve
+fits have been selected to achieve a 5-percent  overall accuracy of the curve-fit values compared
+with the computed       values. Also, less computational     effort is needed                    in computing  the properties
+in flow-field calculations     if fewer temperature   intervals (or ranges)                      are used with a lower order
+polynomial.   The entirc temperature      range of 500 to 30 000 K is broken down to two or more
+intervals with these criteria.  Further,    to ensure a smooth variation     of the curve-fit properties
+over the complete temperature      range, values of the curve-fit coefficients     are linearly averaged
+at the temperature   interval  boundaries     over a specified overlap region.    The overlap region is
+equally spread on the two sides at the temperature          boundaries   and is 500 K for temperatures
+less than 20 000 K and 1000 K for higher temperatures.         The averaging procedure    for a coefficient
+in the overlap      region    can be written        as
+
+
+                                                    A¢ = (1-          a)A_   + aA_                                             (10a)
+
+
+where
+
+                                                         a-=       U     L
+                                                                 T/_ - T_                                                      (lOb)
+
+
+Here, T L and T U are the lower and upper temperature        limits, respectively, of the overlap region.
+Coefficient A¢ is one of the curve-fit coefficients for flow-field property ¢. The superscripts    U and
+L on A¢ denote coefficients of the curve fits from the upper and lower sides of the temperature_
+boundaries,      respectively.     With     these      definitions,       the curve-fit    coefficient   A¢ is replaced    by A¢
+from equation (10a) when the temperature   at which the property   is to be evaluated is within an
+overlap region. An example subroutine,   which evaluates  the curve fits and performs the linear
+
+                                                                      8
+averaging,is presentedin appendixB. This subroutinecanbeeasilymodifiedto suit the user's
+requirements.
+   Sincethe curve fits are obtainedfor a rangeof constantpressures(10-4 to 102atm) in
+stepsof a factor of 10, an interpolationprocedureis requiredto obtain valuesof the flow-field
+propertiesat intermediatepressures.A simplelogarithmicinterpolationprocedureis suggested
+herefor this purpose.With this procedure,a property¢* may be interpolatedat pressurep*
+(for a specified      temperature)       from the following       relation:
+
+
+                                                                                                                    (11)
+                               log ¢* = (l°g
+                                        \logp2¢2 - log
+                                                   logpl¢1 ) (log p* - log Pl) + log 4)1
+
+where ¢2 and ¢1 are the values of property ¢ evaluated        for a specified temperature     T at pressures
+P2 and Pl, respectively,    such that Pl <- P* -< P2. Other details of the interpolation      procedure    are
+given in reference 15. This reference also provides an alternate           interpolation  procedure,    which
+gives smaller interpolation     error as compared   to equation    (11).
+
+    The curve fits provided herein are in terms                  of temperature.   These may be easily converted
+to be in terms of enthalpy  by using the relation                 between temperature   and enthalpy provided by
+the curve fits in the next section.
+
+
+     Details     of Property         Computations        and   Curve     Fits
+
+
+     Enthalpy.       The specific      enthalpy     for equilibrium     air can be computed        from
+
+                                                               NS
+                                                         h=           Cihi                                           (12)
+                                                               i=1
+
+where hi is the specific enthalpy of individual species obtained         from the curve fits of reference 8
+and C i is the concentration       of individual    species obtained    from a free-energy-minimization
+calculation procedure     (ref. 1). These computed         values have been curve fit by employing       the
+following curve-fit   expression    to obtain    enthalpy    as a function   of temperature    at constant
+pressure:
+                                  h=exp(AhX           4 + BhX 3 +ChX          2 + DhX + Eh)                         (13a)
+
+or
+
+                                      lnh = AhX 4 + BhX 3 + ChX 2 + DhX + E h                                      (13b)
+
+where
+                                                       X = ln(T/10     000)                                         (13c)
+
+
+    The coefficients   Ah, Bh, C h, D h, and E h have been evaluated     from the computed      values
+with a least-squares    curve-fit technique   and are given in table I. These coefficients  are given
+for several temperature    ranges at a specified pressure.  As mentioned  previously,  the number of
+temperature  ranges is established  to obtain a smooth and accurate  curve fit to the computed
+values, and generally a larger number of ranges are needed at lower pressures.
+
+    Figure 2 shows the curve-fit and computed   values for enthalpy  at selected pressure values.
+All the computed   values are not shown in this and other figures, especially at temperatures   of
+less than 2000 K. Values from the curve-fit equation   (13a) are within 4 percent of the values
+computed         from equation       (12) for the seven specified       pressures   in the range    10 .4 to 102 atm and
+the entire     temperature       range    (500 to 30 000 K) considered           herein.
+
+                                                                 9
+     Total specific   heat at constant            pressure.         The total specific heat at constant pressure can
+ be computed     from equation  (lb).           The species         concentration   C i appearing in this equation is
+obtained      from the free-energy-minimization             calculation method of reference 1, and (OCi/OT)p    is
+evaluated      numerically   by differentiating         the data from this calculation.  The contribution  of the
+chemical reactions to the specific heat (involving                   (OCi/OT)p)        becomes    neligible    for temperatures
+less than 2000 K at pressures    around 100 atm.
+
+    The following        expression      is employed       to curve       fit the     values   of Cp computed           from     equa-
+tion (lb):
+
+
+or
+
+                                 In Cp = ACpX 4 + BCpX 3 + CCpX 2 + DC_ x + ECp                                                   (14b)
+with
+                                                       X = ln(T/10        000)                                                    (14c)
+
+The tabulated  values of coefficients  ACp , BCp , CCv , DCp , and ECp are provided in table                                        II.
+Figure 3 shows the computed     and curve-fit values. The curve-fit values are within 4 percent                                      of
+the computed  values for the entire temperature    range and pressure values considered  herein.
+
+
+    Compressibility         factor.      The density      of equilibrium         air can be obtained          from the equation
+of state:
+                                         p = (p_-[/Runivr)           x 2.4218       x 10 -2                                        (15)
+
+where   the    factor   2.4218    x 10 -2    appears      because     of the units       of thermodynamic            variables     and
+the universal gas constant employed                here     (see list of symbols          for the units)       and    the   mixture
+molecular weight M is given by
+
+
+                                                 /_-7/=               1                                                            (16)
+                                                          z
+The density      of undissociated        air Po can be computed            from
+
+                                          Po = (pMo/Runiv           T) 2.4218       x 10 -2                                       (17)
+
+The compressibility factor            Z, which is equal to the ratio of the molecular weight of undissociated
+air to the mean molecular              weight, can be obtained     from equations   (15) and (17) through     the
+relation
+                                                              Afo         Po                                                      (18)
+                                                              M            p
+The computed      values of the compressibility                factor      Z have      been    curve   fit by employing            the
+following expression    at constant pressure:
+
+                                      Z = A Z + BZX + CZX 2 + DZX 3 + EZX 4                                                      (19a)
+
+where
+                                                          X -- T/1000                                                            (195)
+
+The coefficients appearing  in equation  (19a) are given in table III. Accuracy    of the curve fit of
+equation  (19a) compared   with the computed   values from equations   (15), (17), and (18) is shown
+in figure 4. The curve-fit values are within 3 percent of the computed       values for the pressure
+range of 10 -4 to 102 atm.
+
+                                                               10
+       Viscosity.              Viscosity         has      been      computed                 from      the         following              expression            (see     refs.       8 and       17):
+
+
+                                                                                   NS         (Mi/NA)                xi
+                                                                                                                                                                                                    (20)
+                                                                           ' = Z E Ns x                              (2)
+                                                                                   i=1           j=l           J     ij
+
+                 (9_
+where          A _._.j is defined           as
+                 _3
+
+
+
+
+                                                                                                                                               ] 1/2 zr_l_
+                                 A12)=l____(X.5460xXO-20)kTrRuni/_J+Mj)                                                                                                '2)                          (21)
+
+
+                                                                                                                                                                              and     is provided
+In the         above         equation,    rr_)_.,2
+                                               )_o              is the      average           collision            cross        section         for viscosity
+                                                3
+in curve-fit            form       as a function                of temperature                  in reference                    8 for the            various         species          interaction
+pairs.
+
+      The        foliowing          expression               has     been        used         to curve              fit        the       viscosity         values            computed             from
+equation             (20):
+                                                 tt = A#        + B#X         + C_X 2 + D#X 3 + E#X 4 + FpX 5                                                                                     (22a)
+
+where
+                                                                                       X = T/IO00                                                                                                 (225)
+
+The polynomial                   coefficients             of equation    (22a) are given in table IV. The computed                                                                  and      curve-fit
+values of the                 viscosity     are           shown    in figure 5 for different  pressures. In general,                                                                the      curve-fit
+values         are    within        4 percent             of the     values           computed               from         equation             (20).       The       accuracy              improves
+with       increasing            pressure,          similar         to the       other        thermodynamic                              and   transport             properties.
+
+
+         Total        thermal            conductivity.                     The        total         thermal               conductivity                 K       for     equilibrium               air      is
+obtained             from      equations           (2).      Tile   frozen       part        in these          equations                 is obtained            from         the    translational
+and       internal           components:
+                                                                                 KI      = gtr         + Kin t                                                                                         (23)
+
+       The       translational             contribution              in the       above        equation              is computed                 from          the   relation             (see refs.       8
+and       17)
+                                                                                                15        NS
+
+                                                 Ktr      = (2.3901           x 10-8)-Tk_-_                             NS a"xXi .A(2 )                                                           (24a)
+                                                                                                          '=        _-_j=l    zj 3 ij
+
+
+where          A} 2) is given            by equation                (21)     and       aij     is    defined              as
+
+
+
+                                             aij       :1+          [1-(Mi/Mj)                      ] [0.45-2.54(Mi/Mj)                                    ]                                      (24b)
+
+                                                                                             [I+(Mi/Mj)I                             2
+
+
+         The     component               of thermal             conductivity                 resulting             from         the       internal         excitation               energy       of the
+ molecules             Kin t is calculated                   from    (refs.       8 and         17)
+
+
+                                                                                              NS       [(Cp,i/Runiv                      ) -(5/2)]x              i
+                                                                                                                                                                                                       (25)
+                                         Kin t = (2.3901                 x 10-8)k             E                       }--_NS x 'A (1)
+                                                                                              i=1                         j=l J ij
+
+                                                                                                11
+     where   A_ ) is defined    as
+
+                                                                                                       1/2
+
+                                                                                                                                       (26)
+
+
+
+ and rr_,l)rl       is the   collision     cross    section      for diffusion,      which   is provided        in curve-fit    form in
+           3
+ reference 8.
+
+    The reaction    part of the thermal    conductivity   Kr is defined in equation  (8a) or, through
+ some approximations,    in equations  (Sb) and (8c). As shown for a single reaction in references 31
+ and 32, the reaction part of equation    (Sa) is equivalent to
+
+
+                                    NIR                                      (Ahl/RunivT)        2
+                     Kr = k x 10 -4 E                                                                                               (27)
+                                             /:1    _N21       (al,i/xi)       _5=1NS (al,iX j _ al,jxi)        A{{)z3
+
+ given in references          7, 8, 9, and 17. Compared    with the definition  of Kr in equation                                  (8a),
+ equation  (27) has          been simplified with the expressions  from reference   19 to eliminate                                  the
+multicomponent     diffusion coefficient Dij from the problem.       Equation  (27), therefore, can be
+evaluated  with a greater degree of accuracy and has been used to evaluate Kr. Equation          (27) is
+equivalent  to the reaction part of equation     (8a) for those temperature   and pressure conditions
+for which only a single chemical       reaction is significant; however, there will be some error in
+this approximation  for conditions in which more than one reaction                                   is proceeding   simultaneously.
+This error has been discussed,    for example, in reference 20.
+
+    In equation    (27), NIR is the total number of independent     reactions    in the system                                 and al, i
+represents   the stoichiometric  coefficients of components A i in the/th     chemical reaction                                 written
+in the balanced form:
+                                              NS
+                                                              Z al,iAi        = 0                                                  (28)
+                                                              i=1
+and Ah I is the heat         of reaction     per gram-mole            for the/th      reaction       given by
+
+                                                           NS
+                                                                                                                                   (29)
+                                                           i=i
+
+
+    The total thermal conductivity                 K, computed             from equations    (2a), (23), (24a),      (25), and (27),
+is curve fit with tile expression
+
+
+                               K =exp        (AKX4      + BKX 3 + CKX2               + DKX       + EK)                            (30a)
+
+or
+
+
+                                 lnK     = AKX 4 + BKX 3 + CKX 2 + DKX                           + EK                             (30b)
+where
+                                                        X = In(T/10           000)                                                (30c)
+
+The coefficients appearing  in equations (30) are given in table V. Figure 6 shows the computed
+and curve-fit values. The curve-fit values are within 4 percent of the computed    values for the
+entire temperature   range and pressure values considered  herein.
+
+                                                                     12
+     Total Prandtl    number.     The total Prandtl     number for equilibrium air has been computed
+ from equation   (9), with Cp and # obtained        from equations  (1) and (20), respectively,  and K
+ calculated from equations    (2a), (23), (24a), (25), and (27). The computed     values of the Prandtl
+ number have been curve fit with the relation
+
+                             Npr = Apr + BprX            + CprX 2 + DprX 3 + EprX 4 + FprX 5                           (31a)
+
+ with
+
+                                                           X = T/1000                                                  (315)
+ The polynomial          coefficients     of equation  (31a) are provided   in table VI. Figure 7 shows                  the
+ curve-fit values      of equation      (33a) compared    with the computed   values. The curve-fit values               are
+ within    4 percent     of the     computed      values   for the   pressure   and   temperature      ranges   considered
+ herein.
+
+    Variation       of the     Properties      With      Pressure
+
+    The curve-fit  values for enthalpy,   total specific heat at constant    pressure, compressibility
+factor, viscosity, total thermal  conductivity,   and total Prandtl    number are shown in figure 8.
+This figure gives the variation    of these properties    with pressure.   For a given pressure,       the
+temperature    dependence   of the various properties     can be divided roughly into four portions
+corresponding    to the reactions    taking place.    From 500 K to the temperature            at which the
+curves begin to diverge, the mixture stays essentially     inert. Divergence      can be attributed   to the
+dissociation  of oxygen. The large change in properties       at the next temperature        portion occurs
+basically because of nitrogen dissociation.      At the third temperature        portion, single ionization
+of nitrogen   and oxygen atoms causes the change in properties.             Finally, double ionization       of
+nitrogen and oxygen is responsible      for the change in properties    at the last temperature     portion.
+These changes in the values of Cp, #, K, and Npr are reflected, generally, through maxima in
+their values. With the decrease in pressure these maxima           (except for p) increase in sharpness
+as they shift to lower temperatures.
+
+    Comparison          With      Existing     Results
+
+    A comparison        is provided in this section of the presently computed  results                with those   existing
+in the literature      and commonly     employed in various flow-field computations.
+
+
+    Enthalpy.     The computed   dimensionless enthalpy                  values are compared        with those of Hansen
+(ref. 7) in figure 9 for two pressures.   As mentioned                  in the "Introduction,"       Hansen's  values are
+available only through     a temperature  of 15 000 K for the pressure range of 10 -4 to 102 atm.
+Agreement   is good between the two results through this temperature    range. The present results
+have been obtained     with an ll-species   air model (N2, 02, N, O, NO, N +, O +, NO +, N ++,
+O ++, and e-), whereas the results of reference 7 are based on a 7-species air model (N2, O2, N,
+O, N +, O +, and e-). Obviously the small concentrations        of NO +, N ++, and O ++ (C i < 10 -3)
+do not affect the equilibrium   air enthalpy significantly through temperatures       less than 15 000 K.
+For temperatures    greater than 15 000 K and pressures      less than 10 -2 atm, however, N ++ and
+O ++ concentrations    become quite significant and the equilibrium    air calculations    need to include
+these two species, as shown in figures 10(a) and 10(b). A nine-species  air model (N2, 02, N, O,
+NO, N +, O +, NO +, and e-) gives enthalpy values similar to those obtained from a seven-species
+air model. The enthalpy values obtained     from these two models differ considerably from those
+obtained  from an 1l-species air model at temperatures   greater than 15 000 K.
+
+
+    Total specific   heat at constant    pressure.   The dimensionless  values of the total specific
+heat at constant   pressure are compared    with those of Hansen (ref. 7) in figure 11. Agreement
+
+                                                               13
+is quitegoodexceptat low pressures
+                                 andhigh temperatures,whenthe productionof N++ and
+O++ beginsto dominateoverotherspecies.Clearly the specific heat calculations are affected
+more than     the enthalpy        calculations      by the production             of these     two doubly        charged     ions.
+
+
+   Compressibility   factor. The compressibility  factors computed presently and those given by
+Hansen (ref. 7) compare quite well for the entire pressure range (10 -4 to 102 atm) through   a
+temperature  range of 15 000 K, as shown in figure 12. Similar                              to the enthalpy values, differences
+in the number of chemical species used in the two calculations                                do not affect the compressibility
+factor   to any noticeable        degree     for these    pressure       and temperature           ranges.
+
+
+     Viscosity,    The presently     computed    viscosity values are compared       with those of Hansen
+(ref. 7), Peng and Pindroh (ref. 9), and Svehla (ref. 33) in figure 13(a) for a pressure of 100 atm.
+Present    results obtained    with the l 1-species air model compare well with the calculations           of
+Peng and Pindroh        (based on a 9-species air model) through        a temperature    of about 7500 K.
+The discrepancy      between the two calculations        at higher temperatures    may be because of the
+differences in the mixing law and the cross sections used for charged-neutral         and charged-charged
+particle interactions.     Agreement     of the present values with those of Hansen is quite poor for
+almost the entire temperature         range shown in figure 13(a), except at temperatures          less than
+about 1500 K. In fact, Hansen's         values are similar to those predicted    from Sutherland's     law of
+viscosity
+
+                                              #s = 1.4584 × 10 -5              T3/2
+                                                                            T + 110.33                                                  (32)
+
+for temperatures   less than 5000 K. The agreement      of these two values in the temperature     range
+of 2000 to 5000 K is somewhat      surprising   in view of the fact that oxygen begins to dissociate
+at 2000 K and is fully dissociated     at 5000 K. Sutherland's      law of viscosity is applicable   only
+to undissociated   air. All the computed      values approach    Sutherland's   values at temperatures
+less than 2000 K, as shown in figure 13(a). Also included in this figure are the viscosity values
+computed     by Svehla (ref. 33) for unionized     air. These values compare well with the present
+values and with those predicted    by Peng and Pindroh through a temperature           of about 4000 K.
+
+    Figure    13(b)     shows    a comparison        of the    presently          computed       viscosity     values      with those     of
+Hansen (ref. 7) and those from Sutherland's                     law of viscosity (eq. (32)) at a pressure of 10 -4
+atm. The disagreement   with Hansen's  values                   is similar to that noted for a pressure of 100 atm
+(fig. 13(a)). Peng and Pindroh (ref. 9) have not provided viscosity                              values for p < 10 -2 atm and,
+therefore, their calculations are not included for comparison here.                              Similarly, Svehla (ref. 33) has
+provided     computed      values       only for 100 atm and his values               cannot      be compared           in figure    13(b).
+
+   The differences in the various results shown herein, particularly    at higher temperatures,                                        may
+be attributed  to the differences in the viscosities of the constituent   air species (resulting                                      from
+the differences in the species cross sections), mixing laws employed for the mixture calculations,
+and to a somewhat     lesser extent, the number of chemical species considered in the air model.
+
+
+    Total    thermal       conductivity.           The    present        values     of the     total   thermal      conductivity        are
+compared      with     those    given    by Hansen        (ref. 7) and       Peng     and    Pindroh         (ref. 9) in figure       14(a)
+for a pressure        of 100 atm.        Figure   14(b)    gives a comparison            with Hansen's           (ref. 7) predictions
+for a pressure   of 10 -4 atm.               As with viscosity,  the total conductivity                       values of reference   9
+are not available for pressures              less than 10 -2 atm. Further,   the present                      thermal  conductivity
+values agree better with the results of Peng and Pindroh                             than with those           of Hansen      through a
+temperature  of about 9000 K, as shown in figure 14(a).                               With increasing           ionization     at higher
+
+                                                                    14
+  temperaturesthe two resultsbeginto differ. Hansen'sresultsunderpredicthermalconductivity
+  through a temperatureof about 9000K and overpredictbeyond9500K comparedwith the
+  presentresults(aswell asthoseof PengandPindroh). Also includedin figures14(a)and14(b)
+  arethe valuesobtainedfrom Sutherland'slaw:
+
+                                                      Ks = 5.9776        x 10 -6     T3/2
+                                                                                   T + 194.4                                       (33)
+
+ All the computed    values approach the Sutherland      values as the temperature   decreases to 500 K,
+ when only the rotational     component     of the internal    energy of the molecular     species is fully
+ excited.  For temperatures   greater than 500 K, the vibrational       component  becomes excited and
+ the dissociation  of oxygen in air is initiated at approximately       2000 K. Therefore,    Sutherland's
+ law (eq. (33)) should not be applicable     for temperatures    greater than about 500 K.
+
+      The differences between the values for various                         computations     shown in figures 14(a) and 14(b)
+ exist for reasons similar to those given previously                          for the differences in viscosity values.
+
+
+      Total Prandtl       number.   The calculated total Prandtl   number values compare qualitatively
+ with those of Hansen (ref. 7) for a temperature         up to about 9000 K at a pressure of 100 atm,
+ as shown in figure 15(a). However, the values differ quantitatively           by as much as 22 percent.
+ For temperatures       greater than 9000 K, Hansen's values are much lower than the present results,
+ primarily    because of the larger value of the thermal      conductivity    computed  by Hansen.    (See
+ fig. 14(a).)    Results from the two calculations     compare much more favorably       at a pressure of
+ 10 -4 atm (as shown in fig. 15(b)) except for the temperature          range of 5500 to 10 500 K. These
+ differences are related             directly       to the differences       in the values   of thermal   conductivity   shown      in
+ figure 14(b).
+
+ Concluding             Remarks
+
+     A self-consistent    set of values have been computed      for enthalpy, total specific heat at constant
+ pressure, compressibility      factor, viscosity, total thermal conductivity,     and total Prandtl  number
+ of equilibrium     air from 500 to 30000 K over a pressure range of 10 -4 to 102 atm. Previous
+ results for most of these properties       have been limited to a temperature      of 15 000 K. The mixture
+values are calculated  from the transport and thermodynamic   properties of the individual species
+provided in a recent study. The air model considered herein consists of 11 species: O2, N2, O, N,
+NO, O +, N +, NO +, O ++, N ++, and e-. For pressures less than 10 -2 atnl and temperatures
+greater than 14 000 K, the concentrations   of N ++ and O ++ become dominant.      The differences
+in the computed    values given herein and those obtained by other researchers         may be attributed
+to the differences   in the properties   of the individual   species used (including     those due to the
+electron number    density correction    for the ionized-species    transport properties),    mixing laws
+used for the mixture,    and to a lesser extent, the number of chemical species considered.
+       The    computed          values     of the     various   properties      are curve    fit as a function    of temperature
+at constant    values of pressure        through    the use of the least-squares      curve-fit   technique.      A
+logarithmic  interpolation    relation is provided to obtain values at intermediate         pressures.   Further,
+a linear averaging    procedure     is suggested    for the various curve-fit coefficients in order to obtain
+continuous   values of the properties        across the curve-fit boundaries.    The curve fits are accurate
+to within 5 percent    of the computed     results for the pressure values and temperature    range
+considered.   These curve fits provide an efficient and fairly accurate    means of computing    the
+flow-field properties for equilibrium  air calculations.
+
+
+NASA       Langley   Research     Center
+Hampton,       VA 23665-5225
+July   10, 1991
+
+
+                                                                      15
+Appendix A
+Energy Equation in Terms of Frozen and Total Values of Specific Heat,
+Thermal Conductivity, and Prandtl Number
+  The viscous-shock-layerforma of the energyequationfor a chemicallyreactingmulticom-
+ponentgasmixture can be written in termsof the frozenvaluesof thermalconductivity and
+specificheatat constantpressureas follows(ref.4):
+
+                  pCpf   (    u   OT     OT
+                           l + ng Os + v-_n               )(    -
+                                                                       u   01o + v
+                                                                    l + nn Os      On
+
+
+                                           0        fK      OT_       (      _               jc°sO         )KfOT
+
+                                               NS
+                                          _Zji%or On +it                          N         l+n_/-Ehiivi      Ns                      (A1)
+                                               i=1                                                            i=1
+
+If the species continuity  equation  (5) of reference  4 is multiplied by hi, summed over all the
+species, and then subtracted    from equation   (A1), the following form of the energy equation is
+obtained:
+
+
+         PCPI      i + ng Os + v-_Tn            -         l + ngOs         + V_
+
+
+
+                                 0     f K aT    _hiJi)
+                              -On      _ f_n  -i=l
+
+
+
+                                                     +                            Kf                  hiJ i
+                                 +      l+n_               r+ncosO]                    _n    -.=
+
+
+
+
+                                 +/t     _nn             l+n_         -P          l+n_/=_            i--_-s +       i=1   *On
+
+
+Equation    (A2) may be further rewritten,   in terms                       of the total        thermal       conductivity      and   total
+specific heat at constant pressure, as follows:
+
+
+                           (
+                     p__CD l +u n_ OT
+                                   Os          +      OT
+                                                    run               l +u n_ Op
+                                                                              Os       +    V-_n
+
+
+
+                                          =-O-nn\           -_n ] +         1 + n_ + r-7-ncose             ] K On
+
+
+
+                                               +#        (0_n         _u
+                                                                    l+n_      )2                                                      (A3)
+
+
+where Cp is the total specific heat at constant                     pressure and K is the total thermal    conductivity
+defined in equations (1) and (2), respectively.                     The mass diffusion term Ji in equations    (A1) and
+(A2) is defined     by equations       (3), (4), or (5).
+
+  a The equations chosen for the purpose of illustration here are of the viscous-shock-layer form for the sake of simplicity.
+Similar treatment can be extended to the Navier-Stokes equations also.
+
+                                                                    16
+    Equations(A2) and (A3) do not contain the speciesproductionrate term _bi appearing
+in equation   (A1).   This is the term that is responsible       for causing stiffness and convergence
+problems in the solution of equation     (A1) when the flow is under (or near) chemical-equilibrium
+conditions.  For such cases, forms of the energy equation        given by equations   (A2) and (A3) are
+more desirable.   Unlike equation (A2), diffusion terms do not appear explicitly in equation       (A3)
+but instead are contained    in the definitions of total specific heat and total thermal conductivity
+(eqs. (1) and (2)).
+
+    Reference 4 provides            an alternate    form of the energy         equation       (A1) in terms      of total enthalpy
+for chemical-equilibrium             flow calculations:
+
+
+                                          -                           -          -- _            +                  ) q_         (a4)
+             P ( l+nt_
+                    u         OH
+                              0s + vOH"
+                                    _n] _     Op     t_u2v
+                                            v-_n+P-f+n_                   O_
+                                                                          On + ( l+n_                  jcosO
+                                                                                                     r+ncos0"
+
+where
+
+                                                            NS
+    I)   m
+                 #       OH        #    _-_h OCi-pEhiJi+#(Npr,f-1                                      )    Ou       #t_u2       (A5)
+               Npr,f     On      Npr, f Z.., i -_n            Npr,f                                        UOn      1 + nn
+                                        i=l         i=1
+
+Similar to equations (A2) and (A3), equation (A4) also does not contain                                 the species    production
+rate term wi and is a desired form for equilibrium flow calculations.
+
+    If the frozen         Prandtl  number    Npr,f  appearing             in equation         (A5)    is replaced     by the     total
+Prandtl   number          Npr, equation   (A5) becomes
+
+
+
+                                             -     Npr0nOh +pu
+                                                    #                 (Ou
+                                                                        -_n       _u
+                                                                                l+nt¢     )                                      (A6)
+
+
+where        the total   Prandtl    number   Npr is defined        as (eq. (9))
+
+                                                         Npr = Cp#/K
+
+and total values for Cp and K are defined in equations   (1) and (2), respectively. Equation                                     (A6)
+is preferred over equation (A5) because the diffusion terms do not appear explicitly.
+
+   Equations (A3) and (A4) (with • defined in equation                            (A6)) have the same form as that for
+a perfect       gas and may be solved            in a similar    manner       without the need to solve for the species
+concentrations,  provided            the curve fits to the total values           of Cp, K,          and Npr     are available      for
+the ranges of temperatures              and pressures  of interest.
+
+    There is a specific advantage    to using equation (A3) instead of equation         (A4) (with 4> given
+by equation    (A6)) for equilibrium    flow calculations    because the expensive iterative      process of
+obtaining   the temperature   (needed for computing       the thermodynamic      and transport  properties)
+from the mixture enthalpy at every point in the flow field is avoided. Another advantage             of using
+the energy equation     with temperature     as the dependent      variable is that this form can also be
+used for finite-rate chemistry  calculations. For such calculations, however, equation                                (A2), which
+separates  the frozen and reactive components     of Cp and K, is more desirable.
+
+
+
+
+                                                                 17
+Appendix B
+Sample Program To Evaluate Transport and Thermodynamic Properties for
+Equilibrium Air From Polynomial Curve Fit at a Given Pressure
+    This appendixis a sampleFORTRANsubroutinethat evaluatesthe thermodynamicproper-
+ties for equilibriumair (with 11constituentspecies)with polynomialcurvefits usedasfunctions
+of temperature.The samesubroutinecanalsobemodifiedfor evaluationof the transportprop-
+erties. Differenttemperaturerangesare usedat differentpressures.Propertiesevaluatednear
+the temperaturerangeboundariesaresmoothedby linearlyaveragingthe polynomialcoefficients
+to assurecontinuousderivatives.The subroutinemaybe easilymodifiedfor differentneeds.
+
+          SUBROUTINE         THERMO(T,H)
+
+      Computes         enthalpy     of     equilibrium                 air    by    approximating           polynomials.
+
+  C   Polynomial         coefficients               are       stored     in       arrays     A1   to   A5   and   are
+
+  C   linearly         averaged     at     the          temperature           range        boundaries.        The
+
+  C   temperature         ranges        are    for           pressure        at    0.0001      atm.
+
+  C
+
+  C   input:       T        temperature,                 K
+
+  C   output:      H        enthalpy,          kcal/g
+
+  C
+
+
+          DIMENSION        AI(6),A2(6),A3(6),A4(6),A5(6)
+
+          DIMENSION        P(5),COEF(6,5)
+
+          EQUIVALENCE         (AI,COEF)
+
+
+
+
+      Coefficients         are     input       for        six    temperature           ranges
+
+
+
+         K=5
+
+         L=6
+
+         IF(T.GT.ilO00.)             GO       TO    I0
+
+         K=4
+
+         L=5
+
+         IF(T.GT.7000.)            GO     TO       20
+
+         K=3
+
+         L=4
+
+         IF(T.GT.4500.)            GO     TO       30
+
+         K=2
+
+         L=3
+
+         IF(T.GT.2500.)            GO     TO       40
+
+         K=I
+
+
+                                                                        18
+     L=2
+
+     PA=I. 0
+
+     PB=O. 0
+
+     IF(T.LE.2000.)     GO TO 50
+
+     PB=O. 002* (T-2000.)
+
+     PA=I. O-PB
+
+     GO TO 50
+
+I0   CONTINUE
+
+     PA=O. 0
+
+     PB=I. 0
+
+     IF(T.GE.18000.)         GO TD 50
+
+     PA=I .0
+
+     PB=O. 0
+
+     IF(T.LE.17500.)         GO TO 50
+
+     PB=O. 002_ (T-17500.)
+
+     PA=I. O-PB
+
+     GO TO 50
+
+20   CONTINUE
+
+     PA=i .0
+
+     PB=O. 0
+
+     IF(T.LE.i0500.)         GO TO 50
+
+     PB=O. 002* (T-iO500.)
+
+     PA=i.   O-PB
+
+     GO TO 50
+
+30   CONTINUE
+
+     PA=I.   0
+
+     PB=O. 0
+
+     IF(T.LE.6500.)         GO TO 50
+
+     PB=O. 002* (T-6500.)
+
+     PA=I.   O-PB
+
+     GO TO 50
+
+40   CONTINUE
+
+     PA=I. 0
+
+     PB=O. 0
+
+     IF(T.LE.4000.)         GO TO 50
+
+                                        19
+         PB=O.OO2*(T-4000.)
+
+         PA=I.O-PB
+
+    5O   CONTINUE
+
+
+
+         DO 100     I=i,5
+
+    100 P(I)=PA*COEF(K,I)+PB*COEF(L,I)
+
+
+
+         TLN=ALOG(T/IO000.)
+
+         TLN2=TLN*TLN
+
+         TLN3=TLN2*TLN
+
+         TLN4=TLN3*TLN
+
+C
+
+         H=P(1)*TLN4+P(2)*TLN3+P(3)*TLN2+P(4)*TLN+P(5)
+
+         H=EXP(H)
+
+
+
+         RETURN
+
+         END
+
+
+
+
+                                                 20
+ References
+
+ 1.    Stroud,       C. W.; and Brinkley,              Kay     L.:    Chemical        Equilibrium          of Ablation         Materials        Including        Condensed              Species.
+       NASA         TN D-5391,  1969.
+
+ 2.    Huff, Vearl         N.; Gordon,      Sanford;  and Morrell,                     Virginia   E.:   General   Method    and                    Thermodynamic                 Tables for
+       Computation           of Equilibrium      Composition and                      Temperature     of Chemical    Reactions.                      NACA     Rep.             1037, 1951.
+        (Supersedes        NACA         TN      2113 by Huff and          Morrell        and NACA             TN     2161 by Huff and             Gordon.)
+
+ 3.    Prabhu,   Ramadas   K.; and Erickson, W'ayne D.:                               A Rapid          Method        for the     Computation            of Equilibrium                Chemical
+       Composition   of Air to 15000 K. NASA TP-2792,                                  I988.
+
+ 4.    Moss, James N.:                Reacting      Viscous-Shock-Layer               Solutions         With       Multicomponent              Diffusion       and      Mass      Injection.
+       NASA TR R-411,                 1974.
+
+ 5.    Nagaraj,   N.;         and     Palmer,       Grant:      Real     Gas      Flow     Computations               Using     Algebraic         Reduction.            AIAA-89-0684,
+       Jan. 1989.
+
+6.     Hirschfelder, Joseph              O.: Heat      Transfer        in Chemically            Reacting        Mixtures.        I. J. Chem.          Phys.,     vol.    26, no. 2, Feb.
+       1957, pp. 274 281.
+
+7.     Hansen, C. Frederick:                Approximations             for the      Thermodynamic                  and    Transport        Properties          of High-Temperature
+       Air. NASA TR R-50,                  1959. (Supersedes             NACA       TN 4150.)
+
+8.     Gupta,       Roop      N.; Yos, Jerrold         M.;     Thompson,          Richard         A.; and Lee, Kam-Pui:                    A Review        of Reaction           Rates        and
+       Thermodynamic     and Transport Properties for an l 1-Species                                    Air     Model for       Chemical        and     The_vnal        Nonequilibrium
+       Calculations  to 30 000 K. NASA RP-1232,     1990.
+
+9.     Peng,  T. C.;          and Pindroh,     A. L.: An Improved     Calculation                              of Gas       Properties         at High         Temperatures.                 Doe.
+       No. D2-11722,           Boeing Airplane    Co., Feb. 23, 1962.
+
+10. Liu, Yen; and Vinokur,     Marcel:   Equilibrium                            Gas      Flow Computations.                   I. Accurate        and      Efficient     Calculation              of
+    Equilibrium  Gas Properties.     AIAA-89-1736,                             June      1989.
+
+Ii.    Greene,      Francis         A.: Viscous      Equilibrium        Computations              Using       Program         LAURA.         AIAA-91-1389,              June      1991.
+
+12. Srinivasan,    S.; Tannehill, J. C.; and _,Veihnuenster,                             K. J.:    Simplified         Curve     Fits for the TheTvnodynamic                      Properties
+    of Equilibrium     Air. NASA RP-1181,       1987.
+
+13. Srinivasan,        S.; and Tannehill,             J. C.: Simplified           Curve     Fits for the Transport               Properties        of Equilibrium              Air.     NASA
+    CR-178411,          1987.
+
+14. Bailey,      Harry        E.:    Programs     .for Computing          Equilibrium             Thermodynamic               Properties       of Gases.        NASA        TN D-3921,
+    1967.
+
+
+15. Thompson,            Richard   A.; Lee, Kam-Pui;   and Gupta,   Roop N.:                                  Computer        Codes for the Evaluation                   of Thermody-
+    namic and            Transport  Properties for Equilibrium   Air to 30000                                 K. NASA         TM-104107,   1991.
+
+16. Brokaw, Richard   S.: Approximate                          Formulas  for the             Viscosity         and    Thermal         Conductivity          of Gas         Mixtures.             J.
+    Chem. Phys., vol. 29, no. 2, Aug.                        1958, pp. 391 397.
+
+17. Yos, Jerrold           M.:      Transport     Properties         of Nitrogen,        Hydrogen,         Oxygen,        and Air       to 30,O00_K.           Tech.     Memo.              RAD-
+      TM-63-7        (Contract         AF33(616)-7578),              AVCO      Corp.,      Mar.     22, 1963.
+
+18. Hirschfelder,  Joseph O.:                   Heat Conductivity            in Polyatomic             or Electronically             Excited      Gases.       II. J. Chem.             Phys.,
+    vol. 26, no. 2, Feb. 1957,                  pp. 282 285.
+
+19. Hirschfelder,     Joseph   O.; Curtiss, Charles F.; and Bird, R. Byron:   Molecular                                                     Theory        of Gases         and        Liquids,
+    Corrected     Printing   With Notes Added. John Wiley & Sons, Inc., 1967.
+
+20. Lee, Jerry S.; and Bobbitt,    Percy                     J.: Transport Properties     at High                    Temperatures          of C02-N2-O2-Ar               Gas Mixtures
+    for Planetary   Entry Applications.                        NASA TN D-5476,      1969.
+
+21. Yos,     Jerrold       M.:        Approximate        Equations          for    the     Viscosity       and       Translational          Thermal         Conductivity               of    Gas
+      Mixtures.       AVSSD-0112-67-RM       (Contract                  Nos. C404-000-Z100                    and AF33(616)-7578),                AVCO         Missiles,       Space         and
+      Electronics      Group,  Missile Systems    Div.,                 Apr. 1967.
+
+22. Devoto,   R. S.;             Bauder,   U. H.; Cailleteau,  J.; and Shires,  E.: Air                                  Transport         Coefficients        From        Electric          Arc
+    Measurements.                Phys. Fluids, vol. 21, no. 4, Apr. 1978, pp. 552 558.
+
+
+                                                                                           21
+23.Spitzer,
+         Lyman,Jr.;andH_rm,Richard:Transport
+                                          Phenomena
+                                                 in a Completely
+                                                             Ionized
+                                                                   Gas.Phys.                                                                                                           Review,
+    second       set.,     vol. 89, no. 5, Mar.                 1, 1953,     pp. 977-981.
+
+24. Spitzer,      Lyman,           Jr.:     Physics         o] Fully     Ionized      Gases,         Second     revised     ed. Interscience       Publ.,         c.1962.
+
+25. Anderson,            John      D., Jr.:           Hypersonic        and High       Temperature             Gas Dynamics.           McGraw-Hill          Book       Co.,     c.1989.
+
+26. Bird,      R. Byron;           Stewart,           Warren       E.; and Lightfoot,              Edwin      N.:   Transport        Phenomena.          John      Wiley       & Sons,     Inc.,
+    c. 1960.
+
+27. Gupta,       Roop          N.; Scott,         Carl      D.; and Moss,           James      N.:       Slip-Boundary        Equations      for   Mutticomponent                  Nonequilib-
+    rium       Airflow.         NASA            TP-2452,        1985.
+
+28. Blottner,         F. G.:       Finite        Difference        Methods         of Solution           of the Boundary-Layer             Equations.        AIAA           J., vol. 8, no. 2,
+    Feb.      1970,      pp.    193-205.
+
+29. Curtiss,          Charles         F.;       and     Hirschfelder,        Joseph         O.:       Transport         Properties      of Multicomponent                    Gas    Mixtures.
+     J. Chem.         Phys.,       vol. 17, no. 6, June                 1949, pp.      550        555.
+
+30. Lee,      Jong-Hun:            Basic         Governing          Equations         for the        Flight     Regimes       of Aeroassisted           Orbital      Transfer        Vehicles.
+     Thermal  Design               of Aeroassisted     Orbital Transfer                     Vehicles, H. F. Nelson, ed., Volume 96 of Progress                              in Astronautics
+     and Aeronautics,               American      Inst. of Aeronautics                      and Astronautics,    Inc., 1985, pp. 3-53.
+
+31. Butler,       James         N.;       and     Brokaw,        Richard      S.:     Thermal            Conductivity        of Gas     Mixtures        in Chemical            Equilibrium.
+     J. Chem.         Phys.,       vot. 26, no. 6, June                 1957, pp.      1636-1643.
+
+32. Dorrance,            William          H.:     Viscous       Hypersonic         Flow.     McGraw-Hill            Book      Co., Inc.,    c.1962.
+
+33. Svehla,       Roger         A.:       Estimated            Viscosities      and    Thermal             Conductivities        o] Gases      at High          Temperatures.             NASA
+    TR      R-132,        1962.
+
+
+
+
+                                                                                                     22
+                                                                                        Tml
+
+
+
+    b_
+                                                                                                                                C_
+     II                                                                   4-4-4-4-            4-4-4-4-              -1-4-4-
+
+     O
+                                                                                              _1   _._   _'_   O0   _'_   _-_   _1 _
+
+
+
+
+                                                                                                                                       c_
+                    I                                                 I                  I                                               I
+
+
+
+                                                                                                                                         X
+
+
+
+                                                        -i--t-4-4-_       4--t-4--i       -   -I-4--I-4-            4-4-4-              c_
+                                                                                                                                         II
+
+
+                                                                                                                                         0
+
+
+
+
+                                  t   I                                       t
+
+
+
+                                                                                                                                         0
+
+                                                                                              4-4-4-4-              -t-4-4-
+
+
+                                                                                                                                         q_
+
+                                                                                                                                         O
+
+
+
+o    _        III           I                               I         I       I          I           I     I               I     I
+
+
+
+
+                                                                          -I-4-4-4-
+
+
+
+
+              Ill           III                    tl       I     1           I                     I           I          I
+    tzl
+
+
+                                                                                                                                        LO
+
+
+
+    ,_Q
+                                                                          -I- _     -t- -t-
+     O
+
+
+
+
+                            I                 I             III               III                   II               I     I     1
+
+
+
+
+          1             I                 I
+
+
+
+
+                                              23
+                   _00_0000                    _0000_                         00_0000
+
+
+
+
+                                               68688666                       6888886                      68686666
+
+
+
+
+                   00000_000                   00_0000
+
+                   +++++++++                   +++&+-k++
+
+
+
+
+                               Itl         I                    II        1
+0_
+
+
+
+
+                                                ++++++++                                                   ++++&+++
+                   +÷++++++_
+
+
+ 0
+
+                                                                              0_0000_                      _00_0_00                    o
+
+                                                                                         II            I             I   t        I
+
+
+
+                                                                              00_0_00                      00_0_0
+                   000000000
+
+                    +++++++++                                                  +++++++                     ++++++++
+C_
+
+
+
+
+       0       C
+                                                                                                                     ]   II   I
+                                                                                         II   II                                       %
+ 0
+r..)
+
+                                                                              _00_00                       _00_00_                    _q
+                   _0_00_0                      __000
+  8)                                            ++++++++                       &++++++                     ++++++&+                   _5
+                    ++++÷++++
+                                                                                                                                          0
+
+C)
+
+
+
+                    ddddddddd                   dddddddd                       ddddddd                     ddd_dddd
+                               t111    I                 t11]             ]        I1         I        I       I    111           I
+                                                                                                                                      0
+
+                                                                                                                                      t_
+
+
+                                                                               0000_00                     _00_00_
+                    _0_0_000
+
+                    +++++++++                   ++++++÷+                       +++++++                      ++++++&+
+
+
+
+                                                                               _L__
+
+
+                                                                               00_0000                     dddddddd
+                               ]1]11       1             IIIII                           II        I                 t   ]1   I
+
+
+
+
+           G
+                                                I                                                          I
+                    I
+
+
+
+
+                                                                     24
+                         _ &&&&&&&                      o&&&&&&
+
+
+
+
+                                                        0000000
+
+
+
+
+                                    I   I                         I             I
+
+                                                                                                          "0
+
+                              0000000                   0000000
+
+
+
+
+                         ¢
+                         C_
+
+                                                        0000000                                               0
+                                    I   I     11                  III
+
+ cO
+                                                                                                              0
+
+                              0000000
+
+ 0
+r..)       "_                                                                                                 00
+                                                                                                              0
+           ,.Q
+_            0
+).....-i
+
+
+,._         o
+                                                                                                          _o
+                                                        0000000
+                                    I   I                         I             I             I
+           . ,..-i
+
+
+
+           r_
+                                                                                    000000
+
+
+                                                                                                          0
+
+                         ¢
+
+                                                        0000000
+                                    1   I11                       I         I                 I       I
+
+                                                                                                          0
+
+
+                                                        0000000
+
+                                                                                     II÷÷+÷
+
+                         ¢
+
+                              0000000                                               000000
+                                    I   II         I                    I       I                 I       P_
+
+
+                     G
+
+                              %
+
+
+                                                   25
+                            Cxl X_-- [_.- t--   _
+
+                                                                                                                   I            l
+
+
+
+
+                                                                                                       ,--_I                   T-I
+
+                                                                                                               I
+
+
+          I I   I   I   t    IIIl_                  I I   I   t    I   llllt          _ liill
+
+
+
+
+          I I   I   1        I         I    l       11    I   I        I       1 11      I       lit
+
+
+
+
+                                                                                                                   I I          I
+
+
+
+ 0
+                                                                                                                       •   •        °   _o
+. ,...4
+                                                                                             I                     I            I
+,.O
+
+
+
+
+ 0
+
+
+
+_o
+
+                                                                                                                                         0
+
+
+ O
+
+
+
+
+                                                                                                                                         R
+                                                                                                                                         C_
+
+                                                                                                                                         0
+
+114
+
+
+
+
+                                                                                                                                        L_
+
+
+
+
+                                                                                                                                         r_
+
+
+
+
+                                                                                                                                         t_
+
+
+
+
+                                                                                                                                        t_
+
+
+
+
+                                                                  26
+                                                                        t'--   Cq    b-
+
+
+
+
+                                   t'..-
+
+
+
+                  b-',_                    1".-- kO        1_     0"_   l-.-   te'_ b..      _
+
+
+                               I      I        I       I      I     I     I      l       I       I   I   I   I   I    I    I   I    I    I   I    I       t
+
+
+
+
+                                               I              I     I     I              I           I
+
+
+                    I      I   I      I     t          I      I     I     I      I       I       I   I   I   I   I    I I I         1 I           I I
+
+.<
+                                           oO              _._1         t'_    _'_   _
+
+
+
+,.m                                            ._. _ _i _                            _. _.
+°_=_
+                  c5_ o _5
+                   I I   I                  I I                           I I                    I   I   I   I   I
+
+
+          T         I I I I                 I          I      I /         I      I       I       I   I   I   I   I
+
+"_        0
+
+              8
+                                               •       . _.
+
+                               1                              I     I                    I
+
+
+                   14-1               1     I          I      I     t     I I I I                    I I I I          I    I   I    I    I   I    I       I        u_
+                  _r_
+  0       _
+
+
+° ,..-t
+                  ¢_      e,D O0   0"_
+
+
+                                           _oo                          _o_'__                                       ddd           ddd_dd                      m
+                                            I i                          I I                     I   I I I       I
+L)
+                                           c_      _       c".1C',I
+
+
+                                            14-I                    I     _ -I-I I                   I I I -I- I           1   I    I    I   t    I       I   ,_
+
+
+
+
+                                                                                                                                   ded           ed
+                                                              I I                        I                                     I
+
+
+                   l-l-I              I     I-I- I I                      I -I--
+                                                                               I I                   I -I-I -I- I --I--
+                                                                                                                     I I                 I   I    I       t   _
+
+                                                                                                                                                      m        _
+
+
+
+
+                                                                                                                                   ddd           dd            _
+                   I I                I                I                         I               I       I       I         I
+
+
+                                           I
+
+
+
+
+                                                                                             27
+            L,_ _-,_ _,_ _,_, _   _       _'
+            b- b..,- _'.-- ¢q
+
+
+
+
+            _000_0                             _000_
+            +++++++                             +++++++                           +++++++                      ++++++i
+
+
+
+
+ 0_
+ .<        dddddddl
+                 ltlll                                 11       I1                         IIII                         Itl
+
+
+
+
+            +++++++                            +++++++                           +++++++                      ++++++
+
+
+                                                                                                                                          ¢,
+
+
+
+
+                Ifllf                              II       tl                          II            I                II         I
+
+
+
+           oo_o_oo                             oooo_o_
+           +++++++                             +++++++_
+                                                                                 ++++++_++++++                                                 'e"q
+      0
+                                                                                                                                                X
+
+
+_o    ._                                                                                                                                       t"
+      '8   ddddddd                             ddddddd                           ddddddd                      dddddd                   0
+                         III              I        II       I                I         lit                             tll
+._    "u                                                                                                                                        II
+
+                                                                                                                                      ,.=
+
+
+           +++++++                             +++++++                           +++++++                      ++++++                   m
+
+
+
+
+>:                       II       I               II                 I                 Ill                I            Iill           ff
+,.Q
+
+¢
+           +++++++                             +++++++                           +++++++                      ++++++
+                                                                                                                                      r_
+                                                                                                                                      m
+
+
+
+
+                         II           I           I1                     1             11         I                           I
+
+
+                                                                                                                                      N
+
+
+
+
+                                                                 28
+         ÷++÷÷÷                        ÷++++                          + + ÷ -/-
+
+
+                                                                      _0 O0 O0        _
+                                                                      b-_      O0     _
+                                                                      _   O00_        OC
+
+         000000                        00000
+               II11                                   II               I          I
+
+
+
+         000000                        00000                         0000
+         +++++÷                        ++-F++                         ÷+       +÷
+
+                                       _      _   _,_      _'_       _,_0     _       '_
+                                                                                               0
+
+
+
+     dddddd
+                  I               I                f         I                    I
+t_
+
+
+
+
+         ++÷÷++                        ÷+÷++                         + -t- ÷ -t-                     I
+
+
+0                                                                                          , ,,,,_
+                                                                                                     X
+                                                                                               o
+
+
+
+                                                                                               0
+                                                                                               o
+                  I                                I             I                1                      II
+0
+
+
+
+     000000                           00000
+
+     ++++÷+                           ÷++++                          +++÷
+
+     _                       _i       __
+
+
+
+
+                  1111                            1                                    I
+
+                                                                                           0
+
+
+
+
+     ++++++                           +++++                          ÷ + -t- -t-
+
+
+                                                                                           r/l
+
+
+
+     dddddd                           ddd_d                          dddd
+                         I                                 II
+
+
+
+
+                                      29
+                                                                                                                                         0
+                                              l)ll)Ill                                                      IIIIIII
+
+
+
+
+                                                                                                                                        "0
+
+
+              I       I       I                   II        II                                                  )
+                                                                                                                                         m
+
+
+                                          _÷÷÷÷)I)                                                                                      .N
+
+                                                                                                                                        4_
+
+
+
+
+O"
+
+          I       I       I       I           I        II             I   1          II           II        I       I     Ill
+O
+
+
+
+                                                                                                        _÷÷÷I÷÷
+
+Z
+
+
+                                                                                                                                    ,   ._           Z
+I-4
+              I       I       I                   II        II                II              I             I I         I I             °,-_
+
+                                                                                                                                                     I1
+4.m
+
+
+
+
+0
+
+
+                                                                                                                                        2
+_b        I       I       I       I           I        I]             I            II             II                I         II
+
+
+                                                                          ÷÷÷÷÷÷÷÷
+>.
+
+
+
+
+       II             I       I       I    III              II            I I I               I             I I         I I
+                                                                                                                                        I °
+
+
+
+                  I       I       I                                                       i       I I               I         I I       _o
+
+      I                                   I                                                             i
+                                                                                                                                               r¢3
+
+
+
+
+                                                                 3O
+                                                                                P_
+
+
+
+
+                                                                             O
+     I+I      I I I I             _ I I ] IIIIII
+                                                                            N
+
+
+
+
+     Ill          II              I              III                I
+
+                                                                             O
+                                                                             e_
+                                                                            .N
+                                                                             >
+
+
+                                                                            4_
+
+
+
+                                                                             r_
+
+
+              r         I               I I                   I I       I
+
+
+    ÷+÷++÷I                    ÷++÷_                    ÷+÷         I   I
+
+
+
+
+O
+O
+    Ill           II              I              Ill                I
+>
+    ÷++++++                    +++++                    +÷++÷
+
+
+
+
+                       C-ql
+
+
+                                                                            N?
+              I         I               I   I                 II        f
+
+
+    +++÷+-_-+                 ++++-_-                   _-+++_-
+
+
+
+
+    Ill           II              I              I
+                              _        C'_ CQ   Cq
+
+    ++++÷÷+                   ÷+++                   ÷++÷++                 N_
+
+
+                              D-- D-- D-- D--
+
+                                                                            _._
+                              c_ _ c5 c5
+              ]         I
+                                                                            _        O
+
+                                                       cq
+                                                                            °i
+
+                                  3I
+                                              co
+
+                                              o
+                                               X
+
+                                              o
+
+
+
+
+                                                   it   °_
+    o              .. __              /            _ '_
+
+
+
+
+o       "T,   _,            m   "t"
+0        0    0             0    0        0
+
+
+
+
+                           32
+                                                                                                                         0
+
+
+                                                                                                                             X
+
+                                                                                                                         0
+
+
+
+
+        +
+        +
+                              I
+                              I                                                          s
+                                                                                             s
+                                                                                                 s
+                                                                                                     s
+                                                                                                         s
+                                                                                                             s
+
+
+
+
+                                                                                     S
+        0                     i                                                  s
+                                                                             s
+
+                                                                         s
+                                                                    s
+                                                                s
+                                                            s
+
+                                               ÷
+                                               0
+    +
+    ÷
+    Z
+
+
+
+
+    )
+                                      #,
+                                  I
+                              I
+                          !
+                                                                                                                                       _d
+                       I
+                                                                                                                                  b_
+                      I
+                      f
+
+                   I                                                                                                                   0
+                   I                                                                                                                   c)
+                   I
+                  I
+                                                                                                                                 I
+                                                                                                                                 CD    bO
+
+                                                                                                                                  II
+
+
+
+
+    ,           I,,,,,,                    ,                        ,,       i            liilli//               /    -'0
+
+0           0                                      0    0                                0                           0
+
+
+
+
+                                                       33
+         c_
+
+         _#_
+
+
+
+
+     v         o
+
+
+
+
+         N
+
+
+
+
+34
+lilt   t 1 1   I   t   lilt   i t   I   I   |   Itttt   I   I   1   I        ]lllll   I I   i       lllJ:L[___       o
+
+0                      0                        0                        0                      0                0
+
+
+
+
+                                                                        35
+z/
+            !
+        !
+/
+        !
+/                    v
+                         _t3
+
+
+
+
+                               o
+
+
+    0
+
+    \                    %
+                         Jl
+
+
+
+\
+
+
+
+
+                36
+                                                                                       @
+
+
+
+
+I,,,,,,_   ,   I,I,,_.,   ,    I..,,,,   ,   ,        I,.,,,_   ,    I,,,,,,   ,   ,
+o              o              c)                  o                 o
+                              sT--"               _                 'T='=
+
+
+
+
+                                                 8?
+                                                                                                                                     o
+
+                                                                                                                                     x
+
+                                                                                                                                     o
+
+
+
+
+                                                                                                            "0
+
+
+
+
+                                                                                                           _E
+                                                                                                                            m
+                                                                                                                                     oo
+
+
+
+
+                                                                                                            0
+                                                                                                                                          _   o_
+
+
+
+
+                                                                                                                            m
+                                                                                                                                     c_
+
+
+
+
+                                                                                                                                i
+
+
+
+
+                                                                                                                            m        _0
+
+
+
+
+                                     !                                   !                         I
+IIIIl          I I         I    I    IllIl            I I      I    I    Illll   I I   I   I       IIII.    l I I   I   I            0
+_CbIIOI _. _D Li_   lq_   _    _    _CI_IIOr_   _0   I¢3   _   w_   C_
+
+                                                                                               0                                _T
+o                                   o                                                          o                                0
+
+
+
+
+                                                                                 38
+                                                                                                          O
+
+                                                                                                          x
+
+                                                                                         i            0
+
+
+
+
+                                                                                                      c',,I
+
+
+
+
+                                                                                                  I
+
+
+
+
+                                                                       ,-,,i o
+                                                                       O0            m
+
+
+
+
+                                                                            0
+                                                                                                  m
+                                                                                                              o
+                                                                                                              v'-,',l
+
+
+
+
+                                                                                     I
+
+
+
+
+                                                                                              i
+
+
+
+
+                                                                                     m_
+
+
+
+
+IIII   I   I   L,I   I   I I I t I_t°__l   I            Illl   I   l    I        I
+                                                                                                      0
+
+                                                    0                                        ,]-
+                                                    0                                         0
+
+
+
+
+                                               3g
+                                                                                                  o
+                                                                                                  'r-
+
+
+                                                                                                   X
+
+
+                                                                                                  o
+
+
+
+
+                                                                            "0
+
+
+
+
+                                                                        _E
+                                                                        _    0
+
+                                                                                         n
+                                                                                                  oo
+
+
+
+
+                                                                                                             O
+
+
+
+
+                                                                                         m
+                                                                                                  c_j
+                                                                                                        _J   T_
+
+
+
+
+                                                                                         u        _O
+
+
+
+
+II   I I I I   I   I   ill   I       JJllll   I   I   I        Iltll   Lt        I   I            0
+
+                                                           0                                 "T
+o                                _                         o                                 0
+                                 _                         TF
+
+
+
+
+                                                      40
+                                                          0
+
+                                                          X
+
+
+                                                          0
+                                                          _O
+
+
+
+
+                                                          oq
+
+
+
+
+                                                                       °_
+
+                                           _E
+                                           -I o
+                                           O0             cO
+
+
+
+
+                                           I°                  Y
+                                                                   J
+
+
+
+
+                                                                   H
+                                                                        0
+
+
+
+                                                          oq
+
+
+
+
+                                                                       _0
+
+
+
+
+Jlll   ll   l   l   l
+                                                  I       0
+
+
+                                                      I
+o                       _              o              0
+
+
+
+
+                            o-_
+
+
+
+                                  41
+                                             o
+                                             ir m-
+
+
+                                              x
+
+                                             o
+
+
+
+
+                                             c_J
+
+
+
+
+                            ©
+
+
+
+
+                                                     ,.Q
+
+
+
+
+II   I   i J   I   I            J        o
+
+                                    _7
+                                    o
+
+
+
+
+                       42
+                                                             0
+
+                                                             X
+
+
+                                                             0
+
+
+
+
+                                                             c_
+
+
+
+
+                                                             oO
+
+
+
+
+                                                o
+                                                         m
+
+
+
+
+                                                             c_
+
+
+
+
+                                                    --       c,O
+
+
+
+
+ I
+ II        i    I    I     I       I   I                     0
+,r-CTJO0       T_   c_   If_   _
+
+                                                     "T
+                                                         0
+
+
+
+
+                                           43
+                                    r_
+
+
+
+
+                    ©
+
+                                    q_
+
+
+                        v   C_
+
+
+
+
+                                    O
+
+
+
+
+                                   _JO
+                                 .,..,
+
+
+
+
+cJO   _0
+
+
+           N
+
+
+
+
+               44
+                                                   0
+
+                                                   x
+                                                   0
+
+
+
+
+                                                   c_J
+
+
+
+                                io
+
+
+
+                              _E
+                               _ o
+                              C_C_
+
+                                                   GO
+                                                   _B
+
+                                                             p_
+
+
+                                               m         _   o
+
+
+
+
+                                           m       _O
+
+
+
+
+I        i       I        l        i   i           0
+0   L_       0                  L_             0
+
+
+
+
+             N
+
+
+
+
+                     45
+                                                         0
+
+                                                         x
+                                                         0
+
+
+
+
+                                   io
+
+                                   E
+                                   o
+                                   C_
+
+
+                                                w
+                                                         cO
+
+                                   0
+
+
+
+                                                               V   _   o
+                                                    p
+
+
+
+
+                                                _        c_O
+
+
+
+
+I     l    l    i   !          i        i   J
+_tw       _i_       c_J                             C_
+
+
+                    N
+
+
+
+
+                          46
+      0
+
+
+
+               _"   T   _
+
+
+
+
+I
+
+
+
+
+C_
+o,I
+
+
+
+
+          47
+                      O
+
+                      X
+
+                      0
+
+
+
+
+                  c_
+
+
+
+
+                  oO
+                  T--
+
+     o                         P_
+
+
+                          C_   0
+                               C_
+                           H
+
+
+
+
+                  c_
+
+
+
+
+!
+0
+
+
+                  0
+a3            0
+
+
+
+
+         48
+         r_
+
+         0
+
+              x
+         0
+         rt_
+
+
+
+
+          c_
+
+
+
+
+          cO
+
+
+
+
+     m
+
+
+
+
+          c_
+
+
+
+
+              O
+     0
+
+
+
+
+49
+                                                      x
+                                                     O
+                                                     t,q
+
+
+
+
+                                                     c,4
+
+
+
+
+                                                                     ,.Q
+
+                                                                      O"
+                                       o
+                                                 m
+                                                           v   _
+                                                               1
+
+
+                                                               II
+                                                     (N               o
+
+                                                                      c_
+
+
+
+
+                                                 m
+
+
+
+
+                                                                    .,=.1
+
+
+
+                                                     _D
+
+
+
+
+     lll l 1 1 I   I   ....                          O
+                                           if)
+"7
+0                                          b
+
+
+
+                              o
+
+
+
+
+                                  50
+                                                       o
+
+                                                          x
+
+
+
+
+                                             '_ 0
+                                             O0       co
+
+
+
+
+                                                  Q
+
+
+
+                                                                   o
+
+                                                              I!
+                                                      C_
+
+
+
+
+LL11_LX_I. I   I   Jill I,I I   I   I
+                                                      o
+
+"T
+o
+
+
+
+
+                                        51
+                                                                                                                                            0
+
+                                                                                                                                             x
+
+                                                                                                                                            0
+
+
+
+
+                             I
+                                                                                                                                            C'4
+
+
+
+
+                                                                                                           23 o
+                                                                                                          O0                            00
+
+
+
+
+                                                                                                                o
+
+
+
+
+                                                                                                                                mc',l
+
+
+
+
+ LI__I__LA             I     I   Jll                                                                     IIII       I   I   I
+_01_131_, ID _   _I"   I,_       _I    _. ID ii_ ,,I" _   _l   _¢II_01_   _   i_   _t   I.'I   I_I
+                                                                                                                                        0
+                                                                                                                                if)
+"T
+o
+                                 I
+                                 0
+                                                               I
+                                                               0
+                                                                                                     I
+                                                                                                     0                          6
+                                                                   v
+                                                                   d
+
+
+                                                                   o
+
+
+
+
+                                                                               52
+                  r_
+                  0
+
+                   X
+
+
+                  0
+
+
+
+
+              ©
+
+
+
+
+I
+oO
+c_
+
+
+     Z
+
+
+
+
+         53
+                       o   o
+
+
+
+
+                       v   _D
+
+
+
+
+               0
+
+
+
+
+                   0
+c_
+
+
+     37
+
+
+
+
+          S4
+                                 _     o
+
+                                 fl   L_
+
+
+
+                                      °_
+
+
+
+
+                         ©
+
+
+
+
+I       J        I   J       i
+0
+0
+
+
+
+
+    Z
+
+
+
+
+            55
+                                                                                                            o
+
+
+
+
+                                                                                                            _J
+
+
+                                                                                                      ,._   o
+
+
+
+
+                                                                                                            _J
+
+
+                                                                                                            _J
+
+
+
+
+                                                                                                            o6
+                                                                                                            QJ
+
+
+
+
+                           l   I   I   !   I   I       I                Imlm   m m   !   |        0
+    Iiin   n   n   u   l
+                                                                0                            T-
+                                                                                              i
+                                                                    0                         0
+0
+
+
+
+
+                                                   m
+
+
+                                                   0
+
+
+
+
+                                                           B6
+                                                                                                                 0
+                                                                                                                 "r-
+
+
+                                                                                                                  X
+
+                                                                                                     ..          0
+                                                                                                                 tO
+
+
+
+
+                                                                                                                 U')
+                                                                                                                 OJ
+
+
+
+                                                                                     0
+
+
+
+
+                                                                                                      ..         0
+                                                                                                                 OJ
+
+
+                                                                        0
+                                                                            0
+
+
+
+
+                                                                                                                   U3
+
+
+
+
+                                                                  Iii           Il       I   I   I
+    II   l   I   I   I   I   I   lilil   1   1   I                                                                     0
+                                                          0                                               _T
+0                                                             0                                            0
+                                                                                                           T'=
+
+
+
+
+                                                 ¥
+
+
+
+                                                     57
+                                   c_j
+                                       0
+
+                                       x
+                                       0
+
+
+
+
+                                       c_j
+
+
+
+
+                                   O
+
+
+
+
+                                              o
+
+
+
+
+                                              o
+
+
+                                             F_
+
+                                   0
+
+
+
+
+                                   Lt_
+
+
+
+
+                                   0
+O   0    O   O         O   O   0
+    L_       C_
+
+             N
+
+
+                  58
+        o
+
+
+
+
+I   I                 |    I
+                               ,         I   I   I   I
+
+
+                                   0
+                                   Ii=
+
+
+
+                 0
+                 d)
+
+
+            :L
+
+
+
+                          59
+                               0
+
+                                   x
+                               0
+
+
+
+
+                               O
+
+
+
+
+                                           8
+          o
+
+
+
+
+                           o           _       b_
+
+
+
+                                       v
+
+
+
+
+                           LO
+
+
+
+
+                           0
+v--
+
+ 0    0            0   0
+
+
+
+
+              6O
+61
+                                                                                                                                     0
+
+
+                                                                                                                                     x
+
+                                                                                                                                     L._
+                                     I
+                                     I/           %
+                                 /                 %a
+                            II
+
+                   II
+                  //
+                           //
+                                                            \        a
+                                                                     \
+                                                                         a
+     #                                                                       0
+
+                                                                                 O
+                                                                                 0
+f
+II
+                                                                                 0
+
+                                                                                   It
+                                                                                 O
+                                                                                  il
+                                                                                 0
+                                                                                  II
+                                                                                                                                           ;>
+
+
+
+                                                                                     \\
+
+
+
+     o
+
+         II
+                   0
+
+                       II                                   f
+                                                            //
+                                                                 "                      a_a,,,,,a
+
+                                                                                                     \
+                                                                                                                                           0
+
+
+
+
+                                                        I                                                0
+                                                                                                                                           0
+
+         •             0                                                                                                                   0
+
+
+
+                                                                                                    xi
+                                                                                                    B        []                            ©
+                                                                                                    ft         \
+     I_I_                                                                                           B              0          mr,_
+                                                                                                     I              I
+                                                                                                                                           _D
+
+
+
+                                                                                                                        B
+                                                                                                                         t
+     @        B o D                                                                                                     IB
+                                                                                                                          I
+                                                                                                                         S
+I             ,                           I   i    I                     i                   I                                        0
+                                                                                                                               0
+
+
+
+
+                                                  o__
+                                                   c-
+                                                   -I
+                                                  G_
+                                                  c-
+                                                   O
+
+
+
+
+                                                             (]2
+                                                                       0
+
+                                                                       k
+
+                                                                       O
+                                                                       t,Q
+
+
+
+
+                                                                                  0
+
+
+
+                                                                       u'b
+                                                                       oq
+
+
+
+
+                    I
+
+
+
+
+                                                                       O
+                                                                       o,I
+
+
+
+
+                                                                             w'
+                           \
+
+
+                           \
+                                                                                  ,_o
+
+
+
+
+                                                                                  o
+
+                                                                                  o
+
+                                                                       0
+                                                                                  ©
+
+
+
+
+II I I I I   L__I   llll   I I   I   I        Illl   I I   I   I
+
+                                                                   0
+
+o                   O                                              0
+
+
+
+                                     o
+
+
+
+
+                                         63
+                                                                          ¢D
+
+
+                                                                          x
+
+                                                                          ¢D
+
+
+
+     \   \
+
+
+
+
+                                                                          u'3
+                                                                          c,4
+
+
+
+
+                                                                          ¢D
+
+
+
+                                                                                         .-d
+
+                                                                                v   _
+                                                                                    _    o_
+                                                                                    II   c_
+
+                                                                          u_
+                                                                 m
+
+
+
+
+                                                                     w
+
+
+
+
+                                                                          C_
+
+
+
+
+I I I        I   I   I   I   I   I   111   1 1   I   I   I   I             U_
+
+
+                                                                     O
+                                                                     C_
+CD
+
+
+
+
+                                            84
+                                                                                                                                                      O
+                                                                                                                                                      ',1--'-
+
+
+                                                                                                                                                       x
+
+                                                                                                                                                      if3
+
+
+
+
+                                                                 O                                         I
+
+                                                                         \                                 /
+
+                                                                                                                                                                 O
+
+
+
+
+                                                                                                                                                                 ÷
+
+
+                                                                                                                                                                  ii
+                                              a                                                        o
+                                                                                                                                                                r_
+
+
+
+                                                                         J
+
+                       5g                                                                                                                             _D
+
+
+
+
+                       g         g
+                       c_c_
+
+
+                                                                                                                                                      r¢3
+                                                                                                                                                                 @
+
+
+
+
+                       @mo            D                                                                                       1
+
+                                                                                                                              \
+                                                                                                                                  II
+                                                      I
+    fill           i   i     I    I       i           IIII   i       I       I            I   I                Jill   I   i   1        i    I         O
+_O_OO      _   _       q3   ,t                                                                                                             CN
+                                                                                                                                                                ,,=_
+                                                                                                                                                o
+0                                                 0                                                                                             (21
+
+                                                                                 ._>
+                                                                                     r-
+
+
+                                                                                 n-
+                                                                                 0
+                                                                                     0
+
+
+
+
+                                                                                                  65
+                                 O
+
+
+                                  Z
+
+                     q
+
+                                             2,
+
+                                              ii)
+
+
+
+
+                                             o
+
+
+
+
+                    u            C',I
+                                             o
+
+
+
+
+                         m
+
+
+
+
+                    m        _               R
+
+
+                                             o
+
+
+
+
+                                             o
+
+
+                   m         _,1:)
+
+
+
+
+                                         o
+                                         e_
+
+
+
+
+                   mt¢'l                °_
+
+
+
+
+                                         o
+
+
+                                        _'_
+
+
+                                        _._
+I                            O
+    _0   qN         O
+
+         NI
+
+
+
+
+              66
+                                                                                                                       C)
+
+
+                                                                                                                       i
+
+
+
+
+                                               oj       oj              A ...._Dj
+                                                                                                                   m
+
+
+
+                            o"                      A
+                                                                                                                       04
+
+
+
+                                                                                                                                           .,"4
+                                                                                                  ..c     C_
+
+
+
+              d_           _o                                                                 - --_'_                                       0
+
+
+                                                                                                                                           _o
+              /             \                                                            _        n.._
+         []                 0                                                            ""                                                 0
+                                                                                                                                            0
+
+
+          []                        0                                                    _        c_ -_   t-                                o
+
+                  \[] \_                \ O.                                             I    o_ o_ _     oo
+                                                                                                               m       C_
+
+
+                   %\.,,                   \o                                                                                               0
+
+                                                                                                                                            0
+
+
+
+
+                                                                                                                                            o
+                           \_x.                         \o                   o                                                v   o        d_
+
+                             _                               \o               _         o_              .o                            II
+
+
+
+                                                                                                                                            r._
+                                                                                                               m       _0                   o
+                                                                                                                                            0
+
+
+
+
+                                                                                                                                            o
+
+                                                                                                                                            o
+
+                                                                             _\'x %
+                                                                                                                                            0
+
+
+                                                                                   %.\                                 r,r)
+                                                                                                                                           0
+
+
+
+
+b
+                   j            I                   ,              I                I         I                        o
+                                                                                                                   o
+    O0
+    N                       (N,J                                  _r-
+
+
+
+
+                                                              =t.'_
+                                                                        Q.
+
+
+
+
+                                                                              67
+                               I        0
+                                        0
+                                   II
+
+
+
+
+'o
+
+                           0
+     0                 0
+     rq
+
+
+          =t."6
+
+
+
+
+                  68
+                                                                                                                                                         o
+
+                                                                                                                                                         x
+
+                                                                                                                                                         I.D
+                      0                                  .fl          []                                                                     d
+
+                       I                                  I            I
+                      0                                  A            []
+                                                                       I
+                      0
+                           \
+                           0                             ,4           []
+                                                                                                                                                                         o_
+                               \
+                               0                             /1        D
+                                                                                                                                                                          o"
+                                    \
+                                     0                         b_                                                                                                        _o
+                                         \
+                                             0                 b_D                                                                           m
+
+
+                                                 \                                                                              v_
+                                                                                                                                     A
+
+
+                                                     0                         []                                                                                        o
+                                                                                                                                e V                                      00
+
+
+
+
+                                                                                                                                                                         O
+
+
+                                                                                                                                                                         "2
+                                                                                                                                             toO-            _
+                                                                                                                                                                         +
+                                                                                    _J oj
+                                                            So"                                                                                                  v   _
+                                                                                                                                                                          II
+
+
+
+                                                         do /                                                           OD.40
+
+
+
+                                                               _____
+                                                                _°_°                                       °                                 --qD                        b
+
+
+
+                                                                                                o t                                                                      O
+
+
+
+
+                                                                                              Jo j             _o
+                                                                                                                                                                         O
+
+                                                                                                                                                                         O
+
+                                                                                                                                                                         O
+
+                                                                                                           _o
+                                                                                                                                                                         O
+                                                                                                                                                                         O
+
+
+
+I11tl   I I   I   I                IIILLI                I        I        I           IIII   I 1 I    I   I        IIIII   I I      I   I
+                                                                                                                                                     O
+
+                                                                                                                O                             "T
+CD                         o                                                                                    o                                o
+
+
+
+
+                                                                                         E
+
+
+                                                                                                  6g
+                                                                                         O
+
+
+                                                                                           x
+
+                                                                                         uO
+                                                        []    0                          .,r--
+
+
+
+                                                         [] 0
+                                                          \
+                                                          [] 0
+                                                            \ \
+                                                            o 0
+                                                             \ /
+                                                             no
+                                                              //
+                                                              _D
+                                                             O0              _-_
+
+
+                                           ©                 []        "-"
+                                                                       b.    6-
+
+
+                                  o/               D/                  "-"   _-
+                          ©                                            c
+                      0                                                -1- G. _0
+                      /                I
+                      \                []
+                              °_ °         _                           o []o                     I
+                                                                                                 _
+                                                                                                     O
+                                                                                                     r..)
+
+
+
+
+                              I                !                   I
+
+
+till   l,.l   I   I   I                                                                    o
+                                                                                   "7
+0                                                                                  123
+
+
+                                                   x:
+                                                   E
+
+
+                                                   E
+
+
+                                                              70
+                                                                                                                             O
+
+
+                                                                                                                             X
+
+                                                                                                                             t.C')
+                                                                                                                o
+                                                       /D                                                      0/
+                                          /D                                                             o_                          .2
+                                                                                                         /
+                  /°/_                                                                              I°
+                                                                                                                                      O
+             []                                                                                  o
+                                                                                                 I
+      n/                                                                                        o
+      /                                                                                         I                            O,1
+     []                                                                                        o                                      _2U
+      i                                                                                        /
+                                                                                               ?                                     t'-
+
+
+           D_I3                                                                          0/0
+
+
+                   \o                                                                o/
+                        \n                                                   1o /
+                                 \                                                                                                     o
+
+
+
+                   j o.                                                                                                                :::k
+
+                    \       n\
+                        o            []                                                                                                r_
+
+
+
+                                                   D                                               r,-
+
+                                           "_"_-o.D                                                _"
+                                                "_o"-                    D                         v
+                                                                                                   e-
+                                                                                                   (1) ._--'
+                                                                                                        c
+                                                                                                                                     ,.Q
+
+
+
+                                                                    \l                             m m
+
+                                                                 I/                                -rn
+
+
+
+
+                                               o/_o"-- _                                           o []                                o
+                                                            \       \
+                                                                                                                    --re')
+
+
+
+                                                       o/a
+                                           o   '/
+                                               \
+                                               o       D
+                                                                                                                                     Q.)      .,..,
+
+
+
+
+                                                   O   []
+              ,              I                     I                I                ,                    I                  123
+cN                          O3                                  _                                        l'q          O
+
+
+
+
+                                                                Z
+
+
+
+
+                                                                                71
+                 0   I    o
+                 !
+                     II
+
+
+
+
+I
+co
+
+
+
+      13_
+     Z
+
+
+
+
+            ?2
+ S-
+
+
+
+
+.=IF
+                                                                                              Report           Documentation                            Page
+ Nalional Aerorpaulics    and
+ Space Administration
+
+
+                                                                                                                                                        3. Recipient's           Catalog         No.
+ 1. ReportNAsANO.RP_1260                                                       2. Government         Accession          No.
+
+ 4. Title      and       Subtitle                                                                                                                       5. Report        Date
+
+       Calculations                    and Curve              Fits of Thermodynamic                               and         Transport                        October            1991
+       Properties                   for Equilibrium              Air to 30 000 K                                                                        6. Performing            Organization             Code
+
+
+ 7. Author(s)
+                                                                                                                                                        8. Performing            Organization             Report         No.
+       Roop N. Gupta,                         Kam-Pui             Lee,     Richard           A. Thompson,                 and Jerrold
+                                                                                                                                                              L-16907
+       M. Yos
+                                                                                                                                                        10. Work        Unit      No.
+ 9. Performing             Organization             Name    and     Address
+
+       NASA Langley Research                                      Center                                                                                      506-40-91-01
+       Hampton, VA 23665-5225                                                                                                                           11. Contract           or Grant          No.
+
+
+
+                                                                                                                                                        13.    Type     of Report          and    Period        Covered
+ 12.   Sponsoring               Agency       Name     and   Address
+                                                                                                                                                              Reference             Publication
+       National    Aeronautics and Space                                       Administration
+       Washington,     DC 20546-0001                                                                                                                    14. Sponsoring            Agency          Code
+
+
+
+ 15, Supplementary                   Notes
+
+       Roop N. Gupta   and Richard    A. Thompson:     Langley                                                           Research          Center,             Hampton,                 Virginia.
+       Kam-Pui   Lee: ViGYAN,    Inc., Hampton,    Virginia.
+       Jerrold M. Yos: Textron Defense Systems,    Subsidiary                                                           of Textron,             Inc.,      Wilmington,                  Massachusetts.
+ 16. Abstract
+
+       A self-consistent                        set    of values           have     been       computed                 for enthalpy,              total        specific          heat           at constant
+       pressure,    compressibility  factor, viscosity,   total thermal    conductivity, and total Prandtl    number
+       of equilibrium    air from 500 to 30 000 K over a pressure       range of 10-4 to 102 atm.   Previous    results
+       for most of these properties       are limited   to a temperature      of 15 000 K. The mixture     values are
+       calculated      from the transport         and thermodynamic              properties      of the individual         species provided        in
+       a recent study by the present             authors.     The concentrations            of the individual        species, required        in the
+       mixture      relations,     are obtained      from a free-energy-minimization                   calculation        procedure.       Present
+       calculations       are based on an ll-species                air model        (02, N2, O, N, NO, O +, N +, NO +, O ++, N ++,
+       and e-).        For pressures       less than      10 -2 atm and temperatures                  of about       15000      K and greater,
+       the concentrations           of N ++ and O ++ become                important,        and consequently           they are included          in
+       the calculations         for determining        the various       properties.       The differences         in the computed           values
+       given herein and those obtained                by Hansen         and Peng and Pindroh               (both of which are based on
+       temperatures         to 15 000 K) may be attributed                  to the differences          in the properties           employed      for
+       the individual        species,   mixing     laws used for the mixture,               and (to a lesser degree)              the number       of
+       chemical      species considered        in the mixture.         Finally,    all the computed          properties       are curve fit as a
+       function     of temperature        at a constant       value of pressure.          These curve fits reproduce               the computed
+       values to within         5 percent     for the entire temperature               range considered          at specific pressures          and
+       provide    an efficient      means for computing            the flow-field       properties     of equilibrium         air, provided      the
+       elemental      composition       remains     constant      at 0.24 for oxygen and 0.76 for nitrogen                      by mass.
+
+
+
+17. Key        Words        (Suggested          by Author(s))                                                       18. Distribution             Statement
+       Equilibrium    air                                                                                                     Unclassified--Unlimited
+       Thermodynamic
+       Transport   properties
+       l 1-species air model
+       Curve fits
+                                                                                                                                                                    Subject             Category              34
+       Total       properties
+19. Security         Classif.        (of this     report)                     20. Security     Classif.      (of this    page)                      121.      No.     of Pages     122.     Price
+
+ Unclassified                                                                  Unclassified                                                         l         75                   t        A04
+NASA        FORM            1626         OCT 86                                                                                                                                                          NASA-Langley,         1991
+
+                                          For sale by the          National     Technical      Information        Service,       Springfield,       Virginia        22161-2171
+    f
+
+
+
+
+=
+
