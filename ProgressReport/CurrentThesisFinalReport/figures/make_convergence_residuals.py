@@ -74,6 +74,7 @@ matplotlib.use("Agg")  # Headless: no display on the build machine.
 import matplotlib.pyplot as plt  # noqa: E402  (must follow the backend selection)
 from matplotlib.ticker import LogLocator  # noqa: E402
 
+plt.rcParams['font.family'] = 'Times New Roman'
 # ── House style, lifted from the sibling dark-theme figures ───────────────────
 # These constants reproduce the existing figure style so the corrected panel is
 # visually indistinguishable from its neighbours (mesh_statistics_smooth.png,

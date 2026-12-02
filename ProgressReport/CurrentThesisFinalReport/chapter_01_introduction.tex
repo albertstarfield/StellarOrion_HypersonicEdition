@@ -9,10 +9,10 @@ For generations, rigid TPS have been the standard solution for Earth reentry, su
 To address this challenge, deployable entry systems termed inflatable aerodynamic decelerators (IADs) have been developed and are now recognized as non-integrated, flexible TPS~\cite{DiNonnoLOFTID}. These IADs, also known as hypersonic inflatable aerodynamic decelerators (HIADs), are lightweight structures that can be compactly packed during launch and then inflated to substantial sizes before entering the atmosphere. The substantial surface area of an IAD enables significant aerodynamic drag, facilitating the deceleration of large masses at altitudes where the air is less dense and the heating is less severe.
 \begin{figure}[H]
     \centering
-    \BeginAccSupp{method=escape,ActualText={Rendering of a fully deployed 3.0 m inflatable hypersonic aerodynamic decelerator: a stack of inflated toroidal rings forming a blunt sphere-cone aeroshell.}}%
-\includegraphics[width=0.5\textwidth]{figures/fig_hiad_deployed_fixed.png}%
+    \BeginAccSupp{method=escape,ActualText={Artist rendering of a fully deployed Hypersonic Inflatable Aerodynamic Decelerator above the Earth's limb. A blunt, pink-tan inflatable aeroshell with visible concentric toroid ribs forms the forebody, with a white spacecraft bus behind it and a blue atmospheric limb below.}}%
+\includegraphics[width=0.7\textwidth]{figures/HIADsDeployed.png}%
 \EndAccSupp{}%
-    \caption{HIADs when deployed}
+    \caption{A deployed HIAD aeroshell in flight, showing the inflated toroidal forebody and the spacecraft bus.}
     \label{fig:Hiaddeployed}
 \end{figure}
 
@@ -21,10 +21,10 @@ The development of IADs requires an approach that combines aerodynamics, structu
 
 \begin{figure}[H]
     \centering
-    \BeginAccSupp{method=escape,ActualText={Diagram of one inflatable aerodynamic decelerator layer: an inflatable toroidal ring with its gas pressure, fabric restraint layers and load-carrying tapes indicated by callout labels.}}%
-\includegraphics[width=0.25\textwidth]{figures/IADsLayer.png}%
+    \BeginAccSupp{method=escape,ActualText={The five-ply flexible TPS layup modelled in this work, from hot face to cold face: two Nicalon SiC outer plies of 0.506 mm each, two Pyrogel 3350 insulation plies of 3.047 mm each, and a 0.025 mm Kapton gas barrier back face. The hot face is treated by radiative equilibrium with emissivity 0.80 and heat penetrates the stack through a one-dimensional transient conduction chain with series resistance.}}%
+\includegraphics[width=0.85\textwidth]{figures/ch1_tps_five_ply_stack.png}%
 \EndAccSupp{}%
-    \caption{Composite layer setup of the flexible TPS: outer fabric, insulation plies and gas barrier over the inflatable toroid.}
+    \caption{Five-ply flexible TPS layup modelled in this work: two Nicalon SiC outer plies (0.506\,mm each), two Pyrogel 3350 insulation plies (3.047\,mm each) and a Kapton gas-barrier back face (0.025\,mm). The hot face is treated by radiative equilibrium ($\epsilon = 0.80$) and heat penetrates the stack through a one-dimensional transient conduction chain.}
     \label{fig:Hiadlayer}
 \end{figure}
 
@@ -99,7 +99,7 @@ The implementation is not Python-only: the StellarOrion simulation core is writt
     \label{fig:flowchart_ch1}
 \end{figure}
 
-Research methodology flowchart. The single validation decision carries a feedback loop: an invalid or out-of-range result returns to the simulation stage, and the optimization stage follows that validation gate before the post-optimization data-analysis stage. This is the overview only; the twelve-stage validation run, the DSMC-gated optimization loop and the correction-factor double pass are expanded in Figure~\ref{fig:optimization_flowchart}.
+Research methodology flowchart. The single validation decision carries a feedback loop: an invalid or out-of-range result returns to the simulation stage, and the optimization stage follows that validation gate before the post-optimization data-analysis stage. This is the overview only; the twelve-stage validation run, the ten seeded analytic GA runs with a single post-search DSMC leg are expanded in Figure~\ref{fig:optimization_flowchart}.
 
 
 \subsection*{a. Literature Study}
@@ -109,7 +109,7 @@ The initial stage involves a comprehensive literature review of hypersonic aerot
 The 3D CAD models for the HIAD are produced through the application of CadQuery, a Python-based parametric CAD scripting library. The specified geometric parameters, including the aeroshell diameter, forebody cone angle, toroid count, toroid radius, and nose radius, are defined as input parameters for automated generation, resulting in the creation of numerous design variants. These variants are then exported into STL files for SPARTA ingestion.
 
 \subsection*{c. Survivability Optimization}
-The Genetic Algorithm (GA) optimizes the HIAD geometry through two iterative passes, beginning with a Latin hypercube sample of the design box. The first generation is stratified across all coordinates without employing a factorial screen or response surface. Each candidate is assessed using a closed-form cost derived from the Sutton-Graves correlation, geometric drag law, and ballistic coefficient ratio, avoiding the need for a solver. The solution from the first pass is re-simulated using DSMC, and the measured-to-predicted peak-flux ratio sets a bounded correction factor, which is injected as an effective heat-load weight. The same GA is re-run analytically with the corrected cost, thus reserving SPARTA simulations for reference validation and the two passes for search. The cost function balances total heat load, peak heat flux, ballistic coefficient, and drag coefficient against user-defined reference values, with quadratic penalties for envelope and payload violations.
+The Genetic Algorithm (GA) optimizes the HIAD geometry, beginning with a Latin hypercube sample of the design box. The first generation is stratified across all coordinates without employing a factorial screen or response surface. Each candidate is assessed using a closed-form cost derived from the Sutton-Graves correlation, geometric drag law, and ballistic coefficient ratio, avoiding the need for a solver. Ten seeded analytic runs are compared, and the single lowest-cost design is re-simulated using DSMC. The measured-to-predicted peak-flux ratio sets a bounded correction factor, which is applied to that design after selection; the GA is not re-run. SPARTA simulations are reserved for reference validation and one post-search leg. The cost function balances total heat load, peak heat flux, ballistic coefficient, and drag coefficient against user-defined reference values, with quadratic penalties for envelope and payload violations.
 
 \subsection*{d. DSMC Simulation}
 The SPARTA solver executes the DSMC simulation within a Docker-containerized Linux environment. The simulation domain is initialized with freestream conditions matching the target trajectory point ($v = 3378$ m/s, $\rho = 7.851 \times 10^{-4}$ kg/m$^3$, $T = 268.41$ K at 51.8 km altitude, from the atmospheric model built into the solver). SPARTA tracks millions of simulated particles, modeling their advection, collisions (VSS model), and surface interactions. Surface computes accumulate force (drag, lift) and energy (heat flux) data, while grid dumps provide field maps of density, temperature, pressure, velocity, and Knudsen number.

@@ -831,16 +831,26 @@ package body StellarOrion_Physics is
        --  Source: Anderson (2006) Eq 8.11; isentropic relation
        T_S : Float;
 
+       --  Equilibrium-air approximation: at very high stagnation T the
+       --  perfect-gas T_S is unphysical (dissociation). Cap the temperature
+       --  used for transport properties and sensible enthalpy. External
+       --  engineering approximation, NOT from Rapisarda's property tables.
+       T_ONSET : constant Float := 7_000.0;
+       T_CAP   : constant Float := 8_000.0;
+       T_SCALE : constant Float := 2_000.0;
+       T_Prop  : Float;
+
        --  Step 2: Freestream static temperature [K] from ideal gas: P = rho*R*T
        --  We use ISA conditions: T_inf from altitude, but for single-point
        --  we derive from Mach and velocity: T_inf = V^2 / (M^2 * gamma * R)
        --  Source: ideal gas + Mach definition
        T_Inf : Float;
 
-       --  Step 3: Stagnation pressure [Pa]
-       --  p_s = p_inf * (1 + 0.2*M^2)^3.5  [isentropic, gamma=1.4]
-       --  Source: Anderson (2006) Eq 8.12
-       P_S : Float;
+       --  Step 3: Post-normal-shock stagnation pressure p02 [Pa]
+       --  RANKINE-HUGONIOT (Rapisarda 2023 Eq C.35), NOT isentropic.
+       --  p02/p_inf = [((g+1)M^2)/2]^(g/(g-1)) * [(g+1)/(2gM^2-(g-1))]^(1/(g-1))
+       --  Source: Rapisarda (2023) Eq C.35; Anderson (2006) normal shock
+       P_02 : Float;
 
        --  Step 4: Density at stagnation and wall [kg/m^3] via ideal gas
        --  rho_s = p_s / (R * T_s),  rho_w = p_s / (R * T_w)
@@ -919,36 +929,65 @@ package body StellarOrion_Physics is
         --  [Citation: Fay & Riddell (1958); ISO 2533:1975 atmosphere model]
         pragma Assert (T_Inf > 0.0 and then T_S > 0.0);
 
-       --  Step 3: Stagnation pressure (isentropic, gamma=1.4)
-       --  p_s = p_inf * (1 + 0.2*M^2)^3.5
-       --  p_inf = rho_inf * R * T_inf (ideal gas)
+        --  Bounded equilibrium-air property temperature (documented approx).
+        --  Below onset the validated perfect-gas result is untouched; above
+        --  it the sensible temperature saturates toward T_CAP.
+        if T_S <= T_ONSET then
+           T_Prop := T_S;
+        else
+           T_Prop := T_CAP
+                     - (T_CAP - T_ONSET) * Exp (-(T_S - T_ONSET) / T_SCALE);
+        end if;
+        pragma Assert (T_Prop > 0.0 and then T_Prop <= T_CAP);
+
+       --  Step 3: Post-normal-shock stagnation pressure p02 [Pa]
+       --  RANKINE-HUGONIOT total-pressure ratio (Rapisarda Eq C.35):
+       --    p02/p_inf = A^(g/(g-1)) * B^(-1/(g-1))
+       --    A = (g+1)M^2/2 ; B = (2gM^2-(g-1))/(g+1)
+       --  For g=1.4: A^3.5 = A^3*sqrt(A); B^-2.5 = 1/(B^2*sqrt(B)).
+       --  The old isentropic P_inf*(1+0.2M^2)^3.5 overestimates p02 by
+       --  ~377x at M=10.29 (51,300 vs 136), driving ~19x flux error.
+       --  Computed via repeated multiplication (no '**', gnatprove-safe).
        declare
-          P_Inf : constant Float :=
-            Density_Kgm3 * R_S * T_Inf;
-          --  (1 + 0.2*M^2)^3.5 — computed via repeated multiplication
-         --  to avoid '**' operator (opaque to gnatprove)
-          Tmp   : constant Float := 1.0 + 0.2 * (Mach * Mach);
-          Tmp2  : constant Float := Tmp * Tmp;     -- ^2
-          Tmp4  : constant Float := Tmp2 * Tmp2;   -- ^4
-          Tmp3  : constant Float := Tmp4 / Tmp;     -- ^3 (tmp4/tmp = tmp3)
-          Tmp35 : constant Float := Tmp3 * Sqrt (Tmp); -- ^3.5 = ^3 * ^0.5
+          P_Inf   : constant Float := Density_Kgm3 * R_S * T_Inf;
+          M2      : constant Float := Mach * Mach;
+          G_P     : constant Float := GAMMA_AIR + 1.0;
+          G_M     : constant Float := GAMMA_AIR - 1.0;
+          Tmp     : constant Float := 1.0 + 0.5 * G_M * M2;
+          Tmp2    : constant Float := Tmp * Tmp;
+          Tmp4    : constant Float := Tmp2 * Tmp2;
+          Tmp3    : constant Float := Tmp4 / Tmp;
+          Tmp35   : constant Float := Tmp3 * Sqrt (Tmp);
+          A       : constant Float := 0.5 * G_P * M2;
+          A2      : constant Float := A * A;
+          A3      : constant Float := A2 * A;
+          A35     : constant Float := A3 * Sqrt (A);
+          B       : constant Float := (2.0 * GAMMA_AIR * M2 - G_M) / G_P;
+          B2      : constant Float := B * B;
+          B_neg25 : constant Float := 1.0 / (B2 * Sqrt (B));
        begin
-           P_S := P_Inf * Tmp35;
-        end;
+          if Mach > 1.0 and then B > 0.0 then
+             --  Supersonic: post-shock total pressure (correct physics).
+             P_02 := P_Inf * A35 * B_neg25;
+          else
+             --  Subsonic / degenerate: no normal shock, isentropic limit.
+             P_02 := P_Inf * Tmp35;
+          end if;
+       end;
 
-        --  BOUND ASSERTION: P_S is finite and positive for valid inputs.
-        --  P_Inf = rho*R*T > 0 (all positive after guard); Tmp35 > 0.
-        --  [Citation: Fay & Riddell (1958); isentropic relations]
-        pragma Assert (P_S > 0.0);
+        --  BOUND ASSERTION: p02 is finite and positive for valid inputs.
+        --  P_Inf = rho*R*T > 0 (all positive after guard); A35,B_neg25,Tmp35 > 0.
+        --  [Citation: Fay & Riddell (1958); Rapisarda (2023) Eq C.35]
+        pragma Assert (P_02 > 0.0);
 
-        --  Step 4: Density at stagnation and wall (ideal gas: rho = P/(R*T))
-        --  Stagnation density: rho_s = p_s / (R * T_s)
-        --  Wall density: rho_w = p_s / (R * T_w)  [p_w = p_s for blunt body]
-        Rho_S := P_S / (R_S * T_S);
-        Rho_W := P_S / (R_S * Wall_Temp_K);
+        --  Step 4: Density at stagnation and wall (ideal gas: rho = p02/(R*T))
+        --  Rapisarda 2023 Eq C.37: rho_s = p02 / (R * T0s)
+        --                          rho_w = p02 / (R * T_w)
+        Rho_S := P_02 / (R_S * T_Prop);
+        Rho_W := P_02 / (R_S * Wall_Temp_K);
 
         --  BOUND ASSERTION: densities are positive for valid inputs.
-        --  rho_s = P_S/(R*T_S), rho_w = P_S/(R*T_w). P_S > 0, T_S > 0,
+        --  rho_s = p02/(R*T_S), rho_w = p02/(R*T_w). p02 > 0, T_S > 0,
         --  T_w > 200 => both densities > 0.
         --  [Citation: Ideal gas law; ISO 2533:1975]
         pragma Assert (Rho_S > 0.0 and then Rho_W > 0.0);
@@ -998,7 +1037,7 @@ package body StellarOrion_Physics is
           raise;
           end Sutherland_Mu;
        begin
-           Mu_S := Sutherland_Mu (T_S);
+           Mu_S := Sutherland_Mu (T_Prop);
            Mu_W := Sutherland_Mu (Wall_Temp_K);
         end;
 
@@ -1008,13 +1047,13 @@ package body StellarOrion_Physics is
         pragma Assert (Mu_S > 0.0 and then Mu_W > 0.0);
 
        --  Step 6: Velocity gradient at stagnation point [1/s]
-       --  du/dy|_s = (1/R_n) * sqrt(2*(p_s - p_inf)/rho_s)
-       --  Source: Newtonian stagnation pressure recovery
+       --  du/dy|_s = (1/R_n) * sqrt(2*(p02 - p_inf)/rho_s)  [Rapisarda C.40]
+       --  Source: Newtonian stagnation pressure recovery, POST-SHOCK p02
        --         Fay & Riddell (1958) Appendix; Rapisarda Eq C.40
        declare
           P_Inf_Grad : constant Float :=
             Density_Kgm3 * R_S * T_Inf;
-          Delta_P    : constant Float := P_S - P_Inf_Grad;
+          Delta_P    : constant Float := P_02 - P_Inf_Grad;
        begin
            if Delta_P > 0.0 and then Rho_S > 0.0 then
               Du_Dy := (1.0 / Nose_Radius_M)
@@ -1033,7 +1072,15 @@ package body StellarOrion_Physics is
 
        --  Step 7: Enthalpy [J/kg]
        --  h_s = Cp * T_s,  h_w = Cp * T_w
-       H_S := CP_AIR * T_S;
+       --  EQUILIBRIUM-AIR APPROXIMATION (documented, external): Rapisarda
+       --  Sec C.4 uses exact real-gas h_s,h_w,mu_s,mu_w plus dissociation
+       --  enthalpy h_D of Eq 3.81. No air property table exists in this
+       --  codebase, so a bounded engineering cap (T_ONSET/T_CAP above) is
+       --  applied to the property/sensible temperature. Under Le=1 the h_D
+       --  term vanishes, so dissociation energy is NOT conducted to the wall;
+       --  h_s therefore uses the capped sensible temperature T_Prop.
+       --  This is NOT full equilibrium-air fidelity: residual error remains.
+       H_S := CP_AIR * T_Prop;
        H_W := CP_AIR * Wall_Temp_K;
 
        --  Step 8: Assemble Fay-Riddell heat flux [W/m^2]

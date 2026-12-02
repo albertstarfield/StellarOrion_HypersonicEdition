@@ -94,6 +94,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402  backend must be forced first
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch  # noqa: E402
 
+plt.rcParams['font.family'] = 'Times New Roman'
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import fig_metrics as fm  # noqa: E402  sibling module, shared measurement

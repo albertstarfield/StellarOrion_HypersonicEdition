@@ -2,7 +2,7 @@
 \label{ch:results}
 
 \section{Overview}
-The presented simulation outcomes and discussion are derived from the SPARTA DSMC framework, as detailed in Chapter 3. The analysis encompasses the IRVE-3 geometry configuration, aerothermal surface distributions, flow field characteristics, and validation against flight data. Results are generated using the StellarOrion engine with the 6-toroid stacked HIAD geometry at the Rapisarda (2023) MDAO baseline parameters~\cite{rapisarda2023mdao}.
+The presented simulation outcomes and discussion are derived from the SPARTA DSMC framework, as detailed in Chapter 3. The analysis encompasses the IRVE-3 geometry configuration, aerothermal surface distributions, flow field characteristics, and validation against flight data. Results are generated using the StellarOrion engine with the six-toroid-plus-shoulder-torus stacked HIAD geometry at the Rapisarda (2023) MDAO baseline parameters~\cite{rapisarda2023mdao}.
 
 \section{Baseline Configuration and Flight Conditions}
 The baseline analysis is anchored at the IRVE-3 peak-heating condition of the reconstruction~\cite{rapisarda2023mdao} at 51.8\,km altitude, with the following freestream conditions. The atmospheric quantities are the values returned by the atmospheric model evaluated at that altitude.
@@ -26,10 +26,12 @@ The baseline analysis is anchored at the IRVE-3 peak-heating condition of the re
     \item \textbf{Grid Factor:} 0.7 (validated optimal against IRVE-3 data)
 \end{itemize}
 
-The itemized state is the reference peak-heating condition and the state at which the Sutton-Graves correlation of Sec.~\ref{sec:validation_irve3} is evaluated. It is not the state recorded by the reference DSMC run itself: that run's own time series (\texttt{results/00\_reference/validation\_timeseries.csv}) records $t = 97$\,s, altitude $52.0692$\,km, $V_{\infty} = 3101.08$\,m/s, $M_{\infty} = 9.4553$, $q_{\infty} = 3655.03$\,Pa and $T_{\infty} = 267.66$\,K, and the total heat load, drag coefficient, final drag and peak deceleration entries of Table~\ref{tab:validation} are that run's values at that recorded state. The two states are reported side by side rather than conflated, because the Sutton-Graves flux scales as $V^3$ and a comparison drawn across them would not be like-for-like.
-
-Using the total-temperature relation of Section~\ref{sec:cfd_framework}, the specified freestream condition gives $T_0 = 5952$\,K.
-However, the 5-species air model (N$_2$, O$_2$, NO, N, O) with VSS collisions captures real-gas effects including vibrational excitation above $\sim$800\,K and dissociation above $\sim$2000\,K, resulting in a lower effective translational temperature~\cite{bird1994molecular}. The wall is fully diffuse at $T_{wall}=1000$\,K with accommodation coefficient $1.0$, and the gas-phase chemistry has no catalytic surface-recombination model; that non-catalytic default is a plausible source of heating bias and is retained as an explicit limitation rather than silently treated as flight-representative.
+\begin{itemize}
+    \item The itemized state is the reference peak-heating condition at which the Sutton-Graves correlation of Sec.~\ref{sec:validation_irve3} is evaluated.
+    \item The reference DSMC run records its own state (\texttt{results/00\_reference/validation\_timeseries.csv}): $t=97$\,s, $h=52.0692$\,km, $V_{\infty}=3101.08$\,m/s, $M_{\infty}=9.4553$, $q_{\infty}=3655.03$\,Pa, $T_{\infty}=267.66$\,K. The load, $C_d$, final drag and peak deceleration of Table~\ref{tab:validation} are that run's values. The two states are kept separate because $\dot{q}_{SG}\propto V^3$; conflating them would not be like-for-like.
+    \item Total temperature (Sec.~\ref{sec:cfd_framework}): $T_0=5952$\,K. The 5-species air model (N$_2$, O$_2$, NO, N, O) with VSS collisions captures vibrational excitation above $\sim$800\,K and dissociation above $\sim$2000\,K, lowering the effective translational temperature~\cite{bird1994molecular}.
+    \item Wall: fully diffuse at $T_{wall}=1000$\,K, accommodation $1.0$, no catalytic surface recombination. This non-catalytic default is a plausible heating bias, retained as an explicit limitation.
+\end{itemize}
 
 \section{Surface Heat Flux Distribution}
 The stagnation-point heat flux is evaluated with the Sutton-Graves correlation of Eq.~\eqref{eq:sutton_graves_lit}, with the Earth-air coefficient $C_{SG} = 1.7415 \times 10^{-4}$ in SI units adopted in Section~\ref{sec:validation_irve3}.
@@ -43,11 +45,12 @@ For the baseline IRVE-3 configuration the correlation is evaluated at the SPARTA
     \end{split}
 \end{equation}
 
-An earlier revision of this work used $C_{SG} = 1.83 \times 10^{-4}$ and reported $16.14$\,W/cm$^2$ for the same condition, about $5\%$ higher. The optimizer evaluates the same correlation at the physical nose radius $R_n = \kappa R_N = 0.55$\,m (Eq.~\eqref{eq:nose_ratio}), which gives $25.36$\,W/cm$^2$ at the baseline, while the $12.20$\,W/cm$^2$ in the validation export is a legacy evaluation at a hardcoded $V_{\infty} = 2700$\,m/s and $\rho_{\infty} = 6.9674 \times 10^{-4}$\,kg/m$^3$. These are the same correlation at different $(R_n,V_{\infty})$ pairs, not three measurements.
-
-The IRVE-3 flight measurement reports a peak heat flux of 14.36~W/cm\textsuperscript{2}~\cite{lau2013irve3}. Rapisarda (2023) reports the trajectory-integrated Sutton-Graves peak as 15.26~W/cm\textsuperscript{2} (+6.26\% above flight) and the Fay-Riddell CFD prediction as 13.83~W/cm\textsuperscript{2} (-3.69\% below flight)~\cite{rapisarda2023mdao}. The Fay-Riddell correlation is more physically accurate for HIAD geometries because it accounts for the actual shock layer structure, while Sutton-Graves assumes a spherical nose cap. The single-point SG value at the body radius (15.36~W/cm\textsuperscript{2}) is $+6.9\%$ above the flight value and within $+0.7\%$ of Rapisarda's trajectory-integrated peak (15.26~W/cm\textsuperscript{2}), despite the different density profiles: Rapisarda integrates a parameterized trajectory under MCD v6.1 while this work evaluates a single ISA point.
-
-It is important to state precisely what the 15.36~W/cm\textsuperscript{2} figure represents, because it is \emph{not} a directly sampled DSMC heat flux. It is the Sutton-Graves correlation evaluated at the DSMC run condition, and it is the same class of quantity as Rapisarda's trajectory-integrated SG value. The raw DSMC surface data tell a different and noisier story. Reading the unsmoothed per-element kinetic energy flux from the \texttt{00\_reference} surface dumps yields a final per-element average of 55.2~W/cm\textsuperscript{2} and a final maximum single-cell value of 192.0~W/cm\textsuperscript{2}. The maximum is a single point-sample in a field where individual cells fluctuate by orders of magnitude, including negative values at later time steps, and is statistical scatter rather than a resolved physical peak. The per-element average is a true DSMC quantity but is inflated relative to the stagnation-point correlation because it averages over the whole scalloped surface, including the low-heating recirculation pockets, and because it is taken from an unsmoothed noisy field. For this reason the correlation-conditioned value is used as the headline heat-flux metric throughout, and the raw DSMC numbers are reported here only to document the noise characteristics of the surface data.
+\begin{itemize}
+    \item Same correlation at other $(R_n,V_{\infty})$ pairs, not separate measurements: earlier $C_{SG}=1.83\times10^{-4}$ gave $16.14$\,W/cm$^2$ ($\sim5\%$ higher); optimizer at $R_n=\kappa R_N=0.55$\,m (Eq.~\eqref{eq:nose_ratio}) gives $25.36$\,W/cm$^2$; validation-export $12.20$\,W/cm$^2$ is a legacy evaluation at $V_{\infty}=2700$\,m/s, $\rho_{\infty}=6.9674\times10^{-4}$\,kg/m$^3$.
+    \item Flight peak 14.36~W/cm$^2$~\cite{lau2013irve3}. Rapisarda (2023): trajectory-integrated SG 15.26~W/cm$^2$ ($+6.26\%$), Fay--Riddell 13.83~W/cm$^2$ ($-3.69\%$)~\cite{rapisarda2023mdao}. Fay--Riddell models the shock-layer structure; Sutton--Graves assumes a spherical nose cap.
+    \item The single-point SG value at the body radius, $15.36$\,W/cm$^2$, is $+6.9\%$ above flight and $+0.7\%$ from Rapisarda's trajectory-integrated 15.26, despite ISA-single-point vs MCD-v6.1-trajectory density profiles.
+    \item The $15.36$\,W/cm$^2$ is a correlation value at the DSMC run condition, \emph{not} a sampled DSMC flux. Raw \texttt{00\_reference} surface dumps give a per-element average of $55.2$~W/cm$^2$ and a single-cell maximum of $192.0$~W/cm$^2$; the maximum is scatter (cells fluctuate by orders of magnitude, including negative values later), and the average is inflated by including recirculation pockets in an unsmoothed field. The correlation-conditioned value is therefore the headline metric; raw values only document noise.
+\end{itemize}
 
 \subsection{Scalloping Effect on Local Heating}
 The toroidal surface topology introduces localized variations in the radius of curvature. At each toroid crest, the local radius of curvature ($r_{tor} = 0.135$\,m) is significantly smaller than the global nose radius ($R_N = 1.5$\,m). Due to the $\dot{q} \propto 1/\sqrt{R}$ term in the Sutton-Graves scaling, the correlation sets an upper bound on the geometric enhancement available at a crest.
@@ -56,7 +59,12 @@ The toroidal surface topology introduces localized variations in the radius of c
     \label{eq:crest_bound}
 \end{equation}
 
-Equation~\eqref{eq:crest_bound} is a \emph{bound} and not a prediction: it applies the $1/\sqrt{R}$ scaling to the crest radius while holding every other term of the correlation at its smooth-body value, and it neglects the concurrent increase in frontal area and the change in effective shock standoff that accompany a rippled surface. The measured augmentation is therefore substantially smaller than this bound. Comparing the scalloped and smooth DSMC solutions at the identical run condition (step 2200) gives a peak kinetic energy flux of 182.5 against 158.4~W/cm\textsuperscript{2} and a per-element average of 56.6 against 54.4~W/cm\textsuperscript{2}, i.e.\ increases of $15.2\%$ and $4.0\%$ respectively, consistent in sign and in ordering with the geometric bound, and roughly a factor of five below it. The same comparison gives a $9.5\%$ increase in $C_d$ (1.4625 against 1.3358) and a $5.5\%$ increase in $|C_l|$, while the peak $g$-load and the heat load are unchanged because both geometries are evaluated at the same trajectory point. Those scalar kinetic energy fluxes are read from the SPARTA surface compute data (\texttt{ke}); Figure~\ref{fig:thermal_map} shows the temperature field of the same meridional slice and is a qualitative rendering, not a plot of \texttt{ke}. Figure~\ref{fig:scalloped_heatflux} is the corresponding scalloped surface heat-flux map, materialised from the archived step-2200 surface VTU.
+Equation~\eqref{eq:crest_bound} is a \emph{bound}, not a prediction: it holds every other term of the correlation at its smooth-body value and neglects the increase in frontal area and the change in effective shock standoff on a rippled surface. The measured augmentation is about a factor of five below it. At the identical step-2200 run condition, scalloped versus smooth DSMC gives:
+\begin{itemize}
+    \item Peak kinetic-energy flux $182.5$ vs $158.4$~W/cm\textsuperscript{2} ($+15.2\%$); per-element average $56.6$ vs $54.4$~W/cm\textsuperscript{2} ($+4.0\%$).
+    \item $C_d$ $1.4625$ vs $1.3358$ ($+9.5\%$); $|C_l|$ $+5.5\%$; peak $g$-load and heat load unchanged, since both geometries are evaluated at the same trajectory point.
+    \item Fluxes are read from the SPARTA surface compute \texttt{ke}. Figure~\ref{fig:thermal_map} is a qualitative temperature field of the same meridional slice, not a plot of \texttt{ke}; Figure~\ref{fig:scalloped_heatflux} is the scalloped heat-flux map materialised from the archived step-2200 surface VTU.
+\end{itemize}
 
 \begin{figure}[H]
     \centering
@@ -65,8 +73,12 @@ Equation~\eqref{eq:crest_bound} is a \emph{bound} and not a prediction: it appli
     \label{fig:scalloped_heatflux}
 \end{figure}
 
-\textbf{Provenance of the field panels.}
-The field panels of this section are reference-tree renders: they are produced from the step-2200 SPARTA grid dump of the validation reference run, \texttt{results/00\_reference/grid.2200.out}, whose run condition is recorded in that run's own \texttt{in.hiad} header and \texttt{run.sparta.log}. That condition is $M_{\infty} = 7.534$, $T_{\infty} = 267.85$\,K and a derived $V_{\infty} = M_{\infty}\sqrt{\gamma R T_{\infty}} \approx 2472$\,m/s, on a Cartesian grid of 19321 child cells, run for 2200 particle-time steps with a 5-species air model and a smooth nose. The \texttt{dump 1} and \texttt{dump 2} targets recorded in that input script point at the \texttt{results/validation\_scalloped/} paths, so the same step-2200 dump is archived with the scalloped validation run and is shared by the two trees rather than being a scalloped-specific artefact. The panels are therefore smooth-nose reference renders and not optimized-geometry renders: no panel in this section shows the optimized geometry, which is shown separately in the reference, pass-1 and pass-2 DSMC comparison of Figure~\ref{fig:ref_vs_opt_dsmc}. The authoritative run condition is the one quoted here and not any condition legend printed inside a panel image, which belongs to a superseded campaign. The archived SPARTA input additionally records a freestream velocity of $V_{\infty}=2700$\,m/s in its header, distinct from the $\approx2472$\,m/s obtained by combining the quoted Mach number $M_{\infty}=7.534$ with $T_{\infty}=267.85$\,K; the per-panel captions therefore quote the derived value and the archived value is stated here. The same input records $n_{\rho}=1.448\times10^{22}$\,m$^{-3}$ and $f_{\mathrm{num}}=3.5\times10^{19}$, which imply a freestream mean free path of $\approx1.1\times10^{-4}$\,m and a freestream Knudsen number of $\approx4\times10^{-5}$ on the $L=3$\,m body, which the ISA atmosphere at 52\,km reproduces as $3.4\times10^{-5}$; the run's own density and the standard atmosphere therefore agree on a near-continuum freestream, and the transitional Knudsen numbers reported in this chapter belong to the shock layer and the near-wall gradient scales, not to the freestream. The same input sets the diffuse wall temperature to 1000\,K (\texttt{surf\_collide 1 diffuse 1000 1.0}), which is the value used in the thermal boundary condition of Sec.~3.7 (Boundary Conditions and Domain Setup).
+\textbf{Provenance of the field panels.} The panels come from a step-2200 SPARTA grid dump (\texttt{results/00\_reference/grid.2200.out}):
+\begin{itemize}
+    \item Condition: $M_\infty = 7.534$, $T_\infty = 267.85$\,K, and $V_\infty \approx 2472$\,m/s derived from $M_\infty\sqrt{\gamma R T_\infty}$ (the archived header also states $2700$\,m/s); 19321 child cells, 2200 particle-time steps, five-species air, smooth nose. The dump targets point at the validation-scalloped paths, so it is shared by two trees rather than scalloped-specific. The panels are smooth-nose reference renders, not the optimized geometry (that comparison is Figure~\ref{fig:topology_comparison}). The condition quoted here is authoritative; any legend printed in the panel image belongs to a superseded campaign.
+    \item $n_\rho = 1.448\times10^{22}$\,m$^{-3}$ and $f_{\mathrm{num}} = 3.5\times10^{19}$ give a mean free path of $\approx 1.1\times10^{-4}$\,m and a freestream $Kn \approx 4\times10^{-5}$ on $L = 3$\,m (ISA at 52 km gives $3.4\times10^{-5}$): near-continuum freestream with transitional $Kn$ in the shock layer and near the wall.
+    \item The wall is fully diffuse at 1000 K (\texttt{surf\_collide 1 diffuse 1000 1.0}), the value used in the thermal boundary condition of Sec.~3.7 (Boundary Conditions and Domain Setup).
+\end{itemize}
 
 % Field-panel provenance (2026-10-22): the field panels of this chapter are
 % renders of the step-2200 SPARTA grid dump of the validation reference run
@@ -78,7 +90,7 @@ The field panels of this section are reference-tree renders: they are produced f
     \BeginAccSupp{method=escape,ActualText={SPARTA temperature field in an axial-radial meridional slice through the smooth sphere-cone and its stacked tori, colored by temperature in kelvin on a scale from 0 to about 5400 kelvin. Heating is concentrated on the windward face of the stacked tori. The panel is rendered from the step-2200 grid dump of the validation reference run, results/00_reference/grid.2200.out, at Mach 7.53, a freestream temperature of 267.85 kelvin and a derived freestream velocity of about 2472 metres per second, on a grid of 19321 child cells.}}%
 \includegraphics[width=0.75\textwidth]{figures/thermal_map_smooth.png}%
 \EndAccSupp{}%
-    \caption{Surface temperature distribution on the smooth-skinned toroid-stack configuration from SPARTA DSMC, shown as an.}
+    \caption{Surface temperature distribution on the smooth-skinned toroid-stack configuration from SPARTA DSMC, shown as an axial-radial meridional slice.}
     \label{fig:thermal_map}
 \end{figure}
 
@@ -93,7 +105,7 @@ The axial drag force ($f_x$) and transverse force components are determined by t
     \BeginAccSupp{method=escape,ActualText={SPARTA pressure field in an axial-radial meridional slice through the smooth sphere-cone and its stacked tori, colored by pressure in pascals on a scale from 0 to about 15000 pascals. The elevated-pressure band follows the windward face where the stacked tori sit. The panel is rendered from the step-2200 grid dump of the validation reference run, results/00_reference/grid.2200.out, at Mach 7.53, a freestream temperature of 267.85 kelvin and a derived freestream velocity of about 2472 metres per second, on a grid of 19321 child cells.}}%
 \includegraphics[width=0.75\textwidth]{figures/pressure_map_smooth.png}%
 \EndAccSupp{}%
-    \caption{Surface pressure distribution on the smooth-skinned toroid-stack configuration, shown as an axial-radial.}
+    \caption{Surface pressure distribution on the smooth-skinned toroid-stack configuration, shown as an axial-radial meridional slice.}
     \label{fig:pressure_map}
 \end{figure}
 
@@ -113,7 +125,7 @@ The Mach number field, denoted as~\ref{fig:mach_map}, represents the bow shock s
     \BeginAccSupp{method=escape,ActualText={SPARTA Mach number field in an axial-radial meridional slice through the smooth sphere-cone and its stacked tori, colored by local Mach number on a scale from 0 to 16. The freestream away from the body is near the run Mach number, a low-Mach region of roughly Mach 4 wraps the forward and aft faces, and the wake behind the body is left as white speckle where no DSMC cells carry data. The panel is rendered from the step-2200 grid dump of the validation reference run, results/00_reference/grid.2200.out, at Mach 7.53, a freestream temperature of 267.85 kelvin and a derived freestream velocity of about 2472 metres per second, on a grid of 19321 child cells.}}%
 \includegraphics[width=0.75\textwidth]{figures/mach_map_smooth_M0_A0.png}%
 \EndAccSupp{}%
-    \caption{Mach number field around the smooth-skinned toroid-stack configuration, again a meridional slice of the same.}
+    \caption{Mach number field around the smooth-skinned toroid-stack configuration, again a meridional slice of the same reference body.}
     \label{fig:mach_map}
 \end{figure}
 
@@ -147,7 +159,7 @@ The Knudsen number field (Figure~\ref{fig:knudsen_map}) represents the transitio
 
 These thresholds are ordered from the wall outward, and only the first is exercised by Figure~\ref{fig:knudsen_map}: the freestream $Kn$ at the $2700$\,m/s condition of that panel is well below 1, so the panel exhibits continuum and near-continuum flow characteristics and is not considered evidence of free-molecular flow.
 
-A distribution validating the utilization of DSMC for a majority of the flow field, as the transitional regime predominates the shock layer and near-wall regions at 51.8\,km,~\cite{plimpton2014sparta}.
+The distribution is consistent with using DSMC as the high-fidelity reference for the surface flux: the freestream at 51.8\,km is near-continuum ($Kn\sim4\times10^{-5}$) and only the shock layer and near-wall regions reach transitional conditions,~\cite{plimpton2014sparta}.
 
 \begin{figure}[H]
     \centering
@@ -218,7 +230,7 @@ The simulation results are validated against the IRVE-3 post-flight aerothermal 
     \end{tabularx}
     \normalsize
 \end{table}
-\noindent The analytic model used to score the search is evaluated in Table~\ref{tab:analytic_validation} at the baseline geometry ($D=3.0$\,m, $R_n=0.55$\,m, $r_{tor}=0.135$\,m, $60^\circ$ half-cone, six toroids), not at either optimized pass. The Ada/SPARK evaluation uses $\rho_\infty=7.8510423\times10^{-4}$\,kg/m\textsuperscript{3}, $V_\infty=3{,}378$\,m/s, $C_{SG}=1.7415\times10^{-4}$, $\tau=13.5824594388$\,s, $m=281$\,kg, $R_{\max}=1.3171246$\,m and $A=5.4500895$\,m\textsuperscript{2}. The flux and load use Eqs.~\eqref{eq:sutton_graves} and~\eqref{eq:heat_load}; the drag coefficient uses Eq.~\eqref{eq:cd_law}; the ballistic coefficient and deceleration use Eqs.~\eqref{eq:beta_ratio} and the snapshot load defined in Sec.~\ref{sec:ga_opt}. The percentage is $(\text{analytic}-\text{flight})/\text{flight}$, except for the explicitly normalized $\beta/\beta_{\mathrm{ref}}$ row. All absolute analytic values and normalized ratios are read through the Ada FFI, not recomputed in Python.
+\noindent The analytic model used to score the search is evaluated in Table~\ref{tab:analytic_validation} at the baseline geometry ($D=3.0$\,m, $R_n=0.55$\,m, $r_{tor}=0.135$\,m, $60^\circ$ half-cone, six toroids), not at the selected design. The Ada/SPARK evaluation uses $\rho_\infty=7.8510423\times10^{-4}$\,kg/m\textsuperscript{3}, $V_\infty=3{,}378$\,m/s, $C_{SG}=1.7415\times10^{-4}$, $\tau=13.5824594388$\,s, $m=281$\,kg, $R_{\max}=1.3171246$\,m and $A=5.4500895$\,m\textsuperscript{2}. The flux and load use Eqs.~\eqref{eq:sutton_graves} and~\eqref{eq:heat_load}; the drag coefficient uses Eq.~\eqref{eq:cd_law}; the ballistic coefficient and deceleration use Eqs.~\eqref{eq:beta_ratio} and the snapshot load defined in Sec.~\ref{sec:ga_opt}. The percentage is $(\text{analytic}-\text{flight})/\text{flight}$, except for the explicitly normalized $\beta/\beta_{\mathrm{ref}}$ row. All absolute analytic values and normalized ratios are read through the Ada FFI, not recomputed in Python.
 
 \begin{table}[H]
     \centering
@@ -229,32 +241,63 @@ The simulation results are validated against the IRVE-3 post-flight aerothermal 
         \hline
         \textbf{Quantity} & \textbf{Analytic (baseline)} & \textbf{IRVE-3 flight} & $\Delta$ & \textbf{Like-for-like?} \\
         \hline
-        Peak heat flux $\dot{q}_{SG}$ & 25.36~W/cm\textsuperscript{2} & 14.36~W/cm\textsuperscript{2} & $+76.6\%$ & No: physical nose radius, single snapshot \\
-        Heat load $Q=\dot{q}_{SG}\tau$ & 344.34~J/cm\textsuperscript{2} & 195.06~J/cm\textsuperscript{2} & $+76.5\%$ & No: constant-flux window, not trajectory-integrated \\
-        Drag coefficient $C_d$ & 1.6073 & - & - & No flight value quoted \\
-        Ballistic coefficient $\beta$ & 32.08~kg/m\textsuperscript{2} & 26.9~kg/m\textsuperscript{2} & $+19.3\%$ & No: analytic $m/(C_dA)$, not flight reconstruction \\
-        $\beta/\beta_{\mathrm{ref}}$ & 1.0984 & 1.0000 & $+9.84\%$ & No: normalized to validated reference, not flight \\
-        Snapshot deceleration $n$ & 14.24\,$g$ & 19.7\,$g$ & $-27.7\%$ & No: analytic snapshot, flight peak is trajectory-wide \\
+        Peak heat flux $\dot{q}_{SG}$ & 25.36~W/cm\textsuperscript{2} & 14.36~W/cm\textsuperscript{2} & $+76.6\%$ & \textbf{$\times$\,No:} physical nose radius, single snapshot \\
+        Heat load $Q=\dot{q}_{SG}\tau$ & 344.34~J/cm\textsuperscript{2} & 195.06~J/cm\textsuperscript{2} & $+76.5\%$ & \textbf{$\times$\,No:} constant-flux window, not trajectory-integrated \\
+        Drag coefficient $C_d$ & 1.6073 & - & - & \textbf{$\times$\,No:} no flight value quoted \\
+        Ballistic coefficient $\beta$ & 32.08~kg/m\textsuperscript{2} & 26.9~kg/m\textsuperscript{2} & $+19.3\%$ & \textbf{$\times$\,No:} analytic $m/(C_dA)$, not flight reconstruction \\
+        $\beta/\beta_{\mathrm{ref}}$ & 1.0984 & 1.0000 & $+9.84\%$ & \textbf{$\times$\,No:} normalized to validated reference, not flight \\
+        Snapshot deceleration $n$ & 14.24\,$g$ & 19.7\,$g$ & $-27.7\%$ & \textbf{$\times$\,No:} analytic snapshot, flight peak is trajectory-wide \\
         \hline
     \end{tabularx}
     \normalsize
 \end{table}
 
-\noindent \textbf{Acceptance criterion.} The comparison target for DSMC against the IRVE-3 reference is a difference below $10\,\%$, ideally $5$-$7\,\%$, and it applies only to like-for-like quantities. Against the flight values in Table~\ref{tab:validation} the heat-flux entry is $+6.9\,\%$ but is a Sutton-Graves evaluation, not a solver-resolved peak; the total heat load is $-15.0\,\%$ and the peak deceleration $+15.3\,\%$, both outside the band, because the run samples one trajectory point and its deceleration maximum occurs at step 100 rather than at the flight peak. The ballistic-coefficient comparison is $+3.0\,\%$ (27.70 against 26.9\,kg/m\textsuperscript{2}) and lies inside the band. The criterion is therefore stated here as an acceptance target: no like-for-like integrated quantity is claimed as passed, and the single-point flux comparison is reported as a scale comparison only. The analytic screening rows are not promoted to validation either: flux is $+76.6\,\%$, heat load is $+76.5\,\%$, absolute ballistic coefficient is $+19.3\,\%$, the normalized ballistic ratio is $+9.84\,\%$, and snapshot deceleration is $-27.7\,\%$. Their deviations have different stated causes: physical-nose-radius correlation, constant-flux time window, analytic drag area and reference normalization, and snapshot-versus-trajectory-peak timing, so none is a like-for-like pass.
+\noindent \textbf{Trajectory-integrated analytic correlations at the flight reference geometry.} The screening rows of Table~\ref{tab:analytic_validation} are single-point evaluations at the physical nose radius of the analytic geometry, so their $\sim\!76\,\%$ deviations do not measure the quality of the analytic correlations themselves. A like-for-like comparison requires the flight reference configuration and an integral over the same entry history. Rapisarda~\cite{rapisarda2023mdao} reports precisely that comparison: analytic heat-flux correlations evaluated at the IRVE-3 reference geometry ($R_n=1.5$\,m) and integrated over the flight trajectory with the MCD~v6.1 atmosphere. Those literature values are reproduced in Table~\ref{tab:traj_integrated_analytic} against the flight reconstruction of Lau~\cite{lau2013irve3}.
 
-\noindent A related caveat concerns the labels carried by the validation export itself. That export's \texttt{Status} column marks its heat-flux row ($12.20$\,W/cm$^2$ against a $13.80$\,W/cm$^2$ target, $11.57\,\%$) and its heat-load row ($165.72$\,J/cm$^2$ against a $188.00$\,J/cm$^2$ target, $11.85\,\%$) as \texttt{PASS}. Both differences exceed the $10\,\%$ acceptance band stated above, and both rows are the non-like-for-like single-point quantities already described: the flux is the legacy correlation evaluation and the load is the single-trajectory-point value, not a trajectory-integrated flight peak. Those \texttt{PASS} labels are export bookkeeping and are not adopted here as validation verdicts.
+\begin{table}[H]
+    \centering
+    \caption{Trajectory-integrated analytic heat-flux correlations at the IRVE-3 flight reference geometry ($R_n=1.5$\,m), reproduced from Rapisarda~\cite{rapisarda2023mdao}, Table~4.10, against the flight reconstruction of Lau~\cite{lau2013irve3}. Every entry is a peak or a time integral over the same entry history, so unlike Table~\ref{tab:analytic_validation} the comparison is like-for-like. These are literature correlations, not DSMC results from this thesis.}
+    \label{tab:traj_integrated_analytic}
+    \small
+    \begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{0.22\textwidth} >{\RaggedRight\arraybackslash}p{0.13\textwidth} >{\RaggedRight\arraybackslash}p{0.09\textwidth} >{\RaggedRight\arraybackslash}p{0.13\textwidth} >{\RaggedRight\arraybackslash}p{0.10\textwidth} >{\RaggedRight\arraybackslash}X}
+        \hline
+        \textbf{Model} & \textbf{$\dot{q}_{\max}$ [W/cm$^2$]} & $\Delta\dot{q}_{\max}$ & \textbf{$Q$ [J/cm$^2$]} & $\Delta Q$ & $R^2$ \\
+        \hline
+        IRVE-3 flight~\cite{lau2013irve3} & 14.3610 & -- & 195.0577 & -- & -- \\
+        \textbf{$\star$\,Fay--Riddell} & \textbf{13.8313} & \textbf{-3.69\%} & \textbf{195.1673} & \textbf{+0.06\%} & 0.9979 \\
+        \textbf{$\star$\,Detra--Kemp--Riddell} & \textbf{14.0032} & \textbf{-2.49\%} & \textbf{202.4430} & \textbf{+3.79\%} & 0.9953 \\
+        \textbf{$\star$\,Chapman} & \textbf{13.9558} & \textbf{-2.82\%} & \textbf{204.8201} & \textbf{+5.00\%} & 0.9933 \\
+        Sutton--Graves & 15.2595 & +6.26\% & 223.9542 & +14.81\% & 0.9603 \\
+        Van Driest & 12.6375 & -12.00\% & 179.2793 & -8.09\% & 0.9792 \\
+        \hline
+    \end{tabularx}
+    \normalsize
+\end{table}
 
-\noindent \textbf{Scope of the remaining pipeline gates.} Two further readings from the same build are reported here and are not adopted as verdicts on the configuration. The sample validation job's Step~9b regime gate records $Kn = 3.78388\times10^{-5}$ at its recorded run point against the transitional band $0.01 < Kn < 1$ and marks it \texttt{FAIL}. The job's own mean free path of $1.13516\times10^{-4}$\,m divided by the $3.0$\,m body gives the same order, and Chapter~3 derives $Kn = 3.36\times10^{-5}$ independently at the $51.8$\,km reference state; the two values describe different recorded thermodynamic states and both are about three orders of magnitude below the band. That regime gate is the wrong instrument for the surface comparison in Table~\ref{tab:validation}: the DSMC runs of this thesis are used as the high-fidelity reference for surface flux and shock-layer structure rather than because the continuum description fails at the run condition, so a \texttt{FAIL} against a transitional-band criterion cannot be read as a failed surface validation~\cite{bird1994molecular,tsien1946}. Chapter~2 notes that the local density-gradient length scale inside the shock layer can reach the transitional band even at this altitude; the gate tests the freestream run point only, no local Kn evaluation is reported here, and that regime question therefore remains open. The residual uncertainty is the run-point state itself, which is taken from the sample job's log and is not re-derived here from the reference time series. Separately, that job's shell wrapper closes with \texttt{EXIT=0} although Step~13 failed to spawn the PINN sidecar (an \texttt{ImportError} in \texttt{scipy.stats}); the exit status is wrapper bookkeeping and is explicitly not a passing simulation. A later unmodified campaign run completed its PINN extrapolation leg and ended \texttt{rc=0} with \texttt{BUILD SUCCEEDED}, but that later success does not retroactively turn the failed sample job into a pass. No claim in this thesis depends on that job's sidecar output, and none of these three readings changes the like-for-like verdict above.
+\noindent $\star$ and bold in Table~\ref{tab:traj_integrated_analytic}: inside the $10\,\%$ acceptance band on both quantities. Sutton--Graves is inside on peak flux only and is left unmarked.
 
-The MDAO Fay-Riddell prediction of 13.83~W/cm\textsuperscript{2} is within 3.7\% of the 14.36~W/cm\textsuperscript{2} flight measurement, and its total heat load of 195.17~J/cm\textsuperscript{2} is within 0.06\% of the 195.06~J/cm\textsuperscript{2} flight value. These figures are computed by the external MDAO reference model, not by the SPARTA DSMC solver used in this work, and they establish that the IRVE-3 flight reconstruction adopted here is internally consistent.
+\noindent Fay--Riddell, Detra--Kemp--Riddell and Chapman lie inside the $10\,\%$ band on both quantities, and inside the preferred $5$--$7\,\%$ band on at least one; Sutton--Graves is inside on peak flux but its integrated load is $+14.81\,\%$, outside the band, and Van Driest is outside on both. This is the defensible sense in which the analytic formulation is close enough: the $\sim\!76\,\%$ gaps of Table~\ref{tab:analytic_validation} are a geometry-and-window effect, not a failure of the correlations. The search model uses $R_n=0.55$\,m and one constant-flux window, whereas the flight comparison uses $R_n=1.5$\,m and the full entry; a $1/\sqrt{R_n}$ correlation alone scales by $\sqrt{1.5/0.55}\approx1.65$, which accounts for most of the screening-table gap. Rapisarda's MCD~v6.1 atmosphere is about $56\,\%$ denser than ISA at $52$\,km, so part of the remaining offset is atmospheric-model choice rather than the heating law. The shipped trajectory CSVs in this repository are a separate $7{,}500$\,m/s entry at the analytic nose radius and are not the IRVE-3 flight history, so they cannot be integrated to reproduce the flight value; the comparison above uses the published flight-consistent history instead.
 
-The present work's DSMC run reports a total heat load of 165.72~J/cm\textsuperscript{2} ($-15.0\%$), a peak deceleration of 22.72\,$g$ ($+15.3\%$), a final drag force of 45{,}613~N and a body-area drag coefficient of 1.7655. The two integrated quantities err in opposite directions and have distinct causes. The heat load is low because the run samples a single trajectory point under ISA conditions whereas the flight reconstruction integrates the heating history over the complete entry. The deceleration peak is high because the run is conditioned at the high-dynamic-pressure point and its maximum occurs in the early transient (step 100), which is a different instant from the flight peak. Neither deviation is a single systematic bias, and neither is corrected here.
+\noindent \textbf{Peak deceleration.} No trajectory-integrated analytic deceleration value is published for IRVE-3 in the sources available here, so no deceleration row is added to Table~\ref{tab:traj_integrated_analytic}: the $19.7$\,$g$ flight figure is the trajectory-wide peak, while the $22.72$\,$g$ solver value and the $14.24$\,$g$ analytic snapshot are fixed-condition values taken at different instants. Presenting them as a like-for-like deceleration comparison would repeat the error identified in the flux and load rows of Table~\ref{tab:analytic_validation}, so the residual is stated rather than fitted.
 
-A matched-condition rerun at the flight peak-heating state (51.8\,km, $3{,}378$\,m/s) gives a total heat load of 122.66~J/cm\textsuperscript{2}, $37.1\%$ below the trajectory-integrated flight value of 195.06~J/cm\textsuperscript{2}. That is a single-point snapshot, not a trajectory integral, so it is reported as a matched single-point comparison and is not claimed as a like-for-like integrated pass; the reference-run value of 165.72~J/cm\textsuperscript{2} remains $15.0\%$ below for the same reason. A matched peak-deceleration attempt at 41\,km and Mach~5.24 reached step~100 with a drag sum of 137{,}679~N, about twice the reference run's 67{,}917~N at the same step, so that condition does not bring the deceleration inside the band; the 41\,km condition is not the flight peak-deceleration state, so the 22.72\,$g$ reference-run value remains the reported solver peak with its step-100 timing caveat. These residuals are stated rather than absorbed into the validation claim.
+\noindent \textbf{Ballistic coefficient.} Unlike the heating quantities, $\beta=m/(C_dA)$ is a configuration constant and cannot be improved by time integration: its $+19.3\,\%$ screening gap comes from evaluating $m/(C_dA)$ with the analytic body area $A=5.4500895$\,m$^2$ rather than the flight reference area $A_{\mathrm{ref}}=7.0686$\,m$^2$. Holding the analytic $C_d=1.6073$ but using the flight reference area gives $\beta=281/(1.6073\times7.0686)=24.73$\,kg/m$^2$, i.e.\ $-8.1\,\%$ against the $26.9$\,kg/m$^2$ flight value, inside the $10\,\%$ band; using instead the flight-trajectory $C_d\simeq1.47$ with the same reference area gives $27.03$\,kg/m$^2$, $+0.5\,\%$. Both are configuration corrections, not trajectory integrals. The normalized $\beta/\beta_{\mathrm{ref}}=1.0984$ row inherits the same analytic area convention and is a ratio to an analytic reference rather than a flight measurement, so it remains a screening diagnostic. The rows of Table~\ref{tab:analytic_validation} are retained as the record of what the optimizer actually scored; none is re-labelled as validation.
 
-The completed ten-seed campaign of Table~\ref{tab:ga_ten_seed} supplies the regenerated high-fidelity record required by the acceptance criterion. The single lowest-cost winner (seed 47) gave a DSMC+PINN\_AUX total heat load of $136.354$~J/cm\textsuperscript{2}, below the $165.716$~J/cm\textsuperscript{2} analytic gate target and therefore accepted by the documented rule. Against the trajectory-integrated flight value of $195.06$~J/cm\textsuperscript{2} this is $-30.1\%$, so it is a single-point value and is not claimed as a like-for-like integrated pass. The campaign therefore closes the regenerated-artifact requirement without inventing an integrated flight match: it replaces the old double-pass optimum with a ten-seed, single-design record, and it leaves the same single-point-versus-trajectory caveat explicit. The step-100 peak-deceleration residual remains open because the selected design is evaluated at the peak-heating state, not at the flight peak-deceleration instant.
+\noindent \textbf{Acceptance criterion.} Like-for-like only; target $<10\,\%$, ideally $5$--$7\,\%$.
+\begin{itemize}
+    \item \textbf{DSMC (Table~\ref{tab:validation}):} flux $+6.9\,\%$ but Sutton--Graves, not solver-resolved; load $-15.0\,\%$ and peak deceleration $+15.3\,\\%$ (both outside: one trajectory point, deceleration maximum at step~100, not the flight peak); $\beta$ $+3.0\,\%$ (27.70 vs 26.9\,kg/m\textsuperscript{2}), inside. No like-for-like integrated quantity passes.
+    \item \textbf{Analytic screening (Table~\ref{tab:analytic_validation}):} flux $+76.6\,\%$, load $+76.5\,\%$, $\beta$ $+19.3\,\%$, $\beta/\beta_{\mathrm{ref}}$ $+9.84\,\%$, snapshot deceleration $-27.7\,\%$; none promoted --- causes: nose radius, constant-flux window, drag area/normalization, snapshot timing.
+    \item \textbf{Trajectory-integrated analytic (Table~\ref{tab:traj_integrated_analytic}):} the genuinely like-for-like comparison (Section above).
+\end{itemize}
 
-The peak heat flux in Table~\ref{tab:validation} is a Sutton-Graves evaluation, not a quantity resolved by the solver: 15.36~W/cm\textsuperscript{2} at $R=1.5$\,m and $V_{\infty}=3{,}378$\,m/s with $C_{SG}=1.7415\times10^{-4}$. The analytic model used by the optimizer evaluates the same correlation at the physical nose radius $R_n=\kappa R_N$ of Eq.~\eqref{eq:nose_ratio} ($0.55$\,m at the baseline), which gives 25.36~W/cm\textsuperscript{2}; the $12.20$~W/cm\textsuperscript{2} in the validation export is a legacy evaluation at $V_{\infty}=2{,}700$\,m/s. The three values are the same correlation at different $(R_n,V_{\infty})$ pairs, and none of them is a stagnation-point sample of the DSMC field. The $+6.9\%$ in Table~\ref{tab:validation} is therefore a scale comparison between a single-point correlation and a trajectory-integrated flight peak, not a validated error bound.
+\noindent \textbf{Labels and gates (not verdicts).} The validation export marks $12.20$\,W/cm$^2$ ($11.57\,\%$) and $165.72$\,J/cm$^2$ ($11.85\,\%$) \texttt{PASS}; both exceed $10\,\%$ and are non-like-for-like single-point values, so these labels are bookkeeping. The Step~9b gate records $Kn=3.78388\times10^{-5}$ against $0.01<Kn<1$ $\to$ \texttt{FAIL}; it tests the freestream point only, whereas transitional scales lie inside the shock layer~\cite{bird1994molecular,tsien1946}; local $Kn$ is not evaluated, so that question is open.
+
+\noindent \textbf{Flight-model consistency and residuals.}
+\begin{itemize}
+    \item MDAO Fay--Riddell: $13.83$\,W/cm$^2$ ($-3.7\,\%$) and $195.17$\,J/cm$^2$ ($+0.06\,\%$) --- flight reconstruction internally consistent (external model, not this solver).
+    \item Present DSMC: $165.72$\,J/cm$^2$ ($-15.0\,\%$), $22.72$\,$g$ ($+15.3\,\%$), $45{,}613$\,N, $C_d=1.7655$ --- load low (one ISA point vs full entry), deceleration high (maximum at step~100, not flight peak); neither corrected.
+    \item Matched-condition rerun: $122.66$\,J/cm$^2$ ($-37.1\,\%$) at 51.8\,km/3378\,m/s; 41\,km/Mach~5.24 attempt reached $137{,}679$\,N at step~100 vs $67{,}917$\,N reference, outside the band.
+    \item Ten-seed seed~47: $136.354$\,J/cm$^2$ below the $165.716$\,J/cm$^2$ gate (accepted), $-30.1\,\%$ vs flight; single-point caveat and step-100 deceleration residual retained.
+\end{itemize}
 
 \section{Scallop Pocket Temperature Analysis}
 The temperature distribution within the toroidal pockets demonstrates that the recirculation zones between toroid crests create regions of reduced heating. Figure~\ref{fig:scallop_pocket} represents an axial trace sampled at the center of a single scallop pocket: the temperature remains at the ambient value upwind of the pocket, rises sharply through the shock at the pocket's leading edge to a peak of approximately $3.6 \times 10^3$\,K, and then decays through the recirculation region back to ambient. This confirms quantitatively that valleys act as thermal buffer zones relative to the heated crests.
@@ -314,10 +357,10 @@ The quantitative evidence for the chosen grid is the five-level grid-independenc
 
 \begin{figure}[H]
     \centering
-    \BeginAccSupp{method=escape,ActualText={Two-panel mesh figure on a dark background. Panel (a) shows the Cartesian SPARTA mesh across the whole domain from minus 5 to 9 metres axially and 0 to 3.94 metres radially, with the body filled dark, a red solid reference outline and a yellow dashed optimized outline. Panel (b) zooms on the shoulder between 0.85 and 1.35 metres axially and 1.15 and 1.95 metres radially. A text block lists grid 139 by 139 by 1, 19321 child cells, cell size 0.10072 by 0.02833 metres, cell aspect ratio 3.56, 12.6 cells along and 66.4 across the body, and 18746 outside, 430 inside and 145 overlapping the surface.}}%
+    \BeginAccSupp{method=escape,ActualText={Two-panel mesh figure on a dark background. Panel (a) shows the Cartesian SPARTA mesh across the whole domain from minus 5 to 9 metres axially and 0 to 3.94 metres radially, with the body filled dark, a red solid reference outline and a yellow dashed selected-design (seed 47) outline. Panel (b) zooms on the shoulder between 0.85 and 1.35 metres axially and 1.15 and 1.95 metres radially. A text block lists grid 139 by 139 by 1, 19321 child cells, cell size 0.10072 by 0.02833 metres, cell aspect ratio 3.56, 12.6 cells along and 66.4 across the body, and 18746 outside, 430 inside and 145 overlapping the surface.}}%
 \includegraphics[width=0.75\textwidth]{figures/mesh_statistics_smooth.png}%
 \EndAccSupp{}%
-    \caption{Computational mesh of the SPARTA domain at the validation reference condition (139$\times$139$\times$1 grid, 19321.}
+    \caption{Computational mesh of the SPARTA domain at the validation reference condition (139$\times$139$\times$1 grid, 19321 cells).}
     \label{fig:mesh_stats}
 \end{figure}
 
@@ -326,12 +369,12 @@ The $139\times139\times1$ mesh has 19321 cells, $0.10072$\,m axial by $0.02833$\
 
 \section{Discussion of the DSMC Results}
 
-The simulated scalloped toroidal geometry creates localized hot spots at the toroid crests: compared with the smooth run at the same trajectory condition, the scalloped configuration raises the peak heat flux by 15.2\% and the per-element average by only 4.0\%, while the drag coefficient increases by 9.5\% and the total heat load and peak deceleration are unchanged. This crest-localised augmentation, rather than a whole-surface shift, is the signature expected from the inverse-square-root radius scaling ($\dot{q} \propto 1/\sqrt{R}$) of the Sutton-Graves correlation~\cite{sutton1971gravesh}; the recirculation zones in the valleys provide partial thermal shielding that reduces the time-averaged heat load on the Flexible Thermal Protection System (FTPS)~\cite{hollis2018surface}. The Knudsen number field map shows that the flow around the HIAD at 51.8\,km altitude spans all three regimes, transitional in the shock layer and near-continuum at the stagnation region, confirming that DSMC rather than continuum CFD is required at these conditions~\cite{mos2006lowdensity}. The velocity vector analysis reveals stable recirculation in the toroidal valleys, qualitatively consistent with shock-boundary layer interaction (SBLI) patterns in hypersonic blunt-body flows~\cite{guo2019hypersonic}; DSMC captures these through direct molecular collision statistics without empirical turbulence closures. Finally, the 5-species air model captures vibrational excitation and dissociation that reduce the effective stagnation temperature below the calorically perfect prediction of 5952\,K, so energy partitioning into internal modes directly affects the temperature gradient driving surface heat transfer~\cite{AndersonHypersonic}.
+The simulated scalloped toroidal geometry creates localized hot spots at the toroid crests: compared with the smooth run at the same trajectory condition, the scalloped configuration raises the peak heat flux by 15.2\% and the per-element average by only 4.0\%, while the drag coefficient increases by 9.5\% and the total heat load and peak deceleration are unchanged. This crest-localised augmentation, rather than a whole-surface shift, is the signature expected from the inverse-square-root radius scaling ($\dot{q} \propto 1/\sqrt{R}$) of the Sutton-Graves correlation~\cite{sutton1971gravesh}; the recirculation zones in the valleys provide partial thermal shielding that reduces the time-averaged heat load on the Flexible Thermal Protection System (FTPS)~\cite{hollis2018surface}. The Knudsen number field map shows that the flow around the HIAD at 51.8\,km altitude spans all three regimes, transitional in the shock layer and near-continuum at the stagnation region, so DSMC is used here as the high-fidelity reference for the surface flux and shock-layer structure rather than because the continuum description fails at the run condition~\cite{mos2006lowdensity}. The velocity vector analysis reveals stable recirculation in the toroidal valleys, qualitatively consistent with shock-boundary layer interaction (SBLI) patterns in hypersonic blunt-body flows~\cite{guo2019hypersonic}; DSMC captures these through direct molecular collision statistics without empirical turbulence closures. Finally, the 5-species air model captures vibrational excitation and dissociation that reduce the effective stagnation temperature below the calorically perfect prediction of 5952\,K, so energy partitioning into internal modes directly affects the temperature gradient driving surface heat transfer~\cite{AndersonHypersonic}.
 
 \section{Optimization Results}
 \label{sec:optimization_results}
 
-The survivability optimizer for Sec.~\ref{sec:ga_opt} was applied to the validated flight conditions outlined in Table~\ref{tab:default_params}. The most recent artifact produced by the optimizer (2026-10-21) consists of a Latin-hypercube-based simple genetic algorithm featuring a population of fifty individuals, terminating after 38 recorded generations and 1900 evaluations. This historical artifact covers the initial assessment, including the DSMC verdict, correction factor, and the second-pass results reported in Sec.~\ref{sec:hybrid_gate}; the current ten-seed results are reported below. The analytical cost is evaluated in closed form, ensuring that every individual, including the initial LHS individuals, represents genuine evaluation of Eq.~\eqref{eq:ga_cost} rather than a surrogate prediction.
+The survivability optimizer of Sec.~\ref{sec:ga_opt} was applied to the validated conditions of Table~\ref{tab:default_params}. Two campaigns are distinguished: the current ten-seed protocol (authoritative) and a superseded 2026-10-21 Latin-hypercube GA (50 individuals, 38 generations, 1900 evaluations, a historical artifact). The cost of Eq.~\eqref{eq:ga_cost} is evaluated in closed form for every candidate, including initial LHS individuals, so no surrogate prediction is involved.
 
 \subsection{Campaign Summary}
 Table~\ref{tab:ga_reference} presents the reference set used to scale the cost. These values are the default package settings provided by the runner, ensuring the campaign remains reproducible without requiring recompilation.
@@ -354,7 +397,7 @@ Table~\ref{tab:ga_reference} presents the reference set used to scale the cost. 
     \end{tabular}
 \end{table}
 
-The ten-seed analytic campaign implemented by \texttt{seeded\_ga\_campaign.py} is the current protocol of Sec.~\ref{sec:double_pass_ga}. Table~\ref{tab:ga_ten_seed} records all ten deterministic runs from \texttt{results/seeded\_ga\_campaign/ga\_only.json}; the single lowest cost (seed 47) is selected and only that design goes to post-search DSMC. Seed 42 reproduces the historical 2026-10-21 winner ($J=4.1788$), which is why the older campaign below remains a valid but superseded artifact.
+The ten-seed analytic campaign implemented by \texttt{seeded\_ga\_campaign.py} is the current protocol of Sec.~\ref{sec:seeded_ga_search}. Table~\ref{tab:ga_ten_seed} records all ten deterministic runs from \texttt{results/seeded\_ga\_campaign/ga\_only.json}; the single lowest cost (seed 47) is selected and only that design goes to post-search DSMC. Seed 42 reproduces the historical 2026-10-21 winner ($J=4.1788$), which is why the older campaign below remains a valid but superseded artifact.
 
 \begin{table}[H]
     \centering
@@ -379,9 +422,14 @@ The ten-seed analytic campaign implemented by \texttt{seeded\_ga\_campaign.py} i
     \end{tabular}
 \end{table}
 
-Table~\ref{tab:ga_before_after} compares the baseline geometry with the optimized one. The baseline is the validated IRVE-3-adapted stack at $X_1 = 1.5$\,m (body diameter $3.0$\,m, physical nose radius $0.55$\,m), $X_2 = 0.135$\,m and $X_3 = 60^\circ$. The optimizer lowers the composite cost by $-9.19\,\%$, raises the drag coefficient by $+2.14\,\%$ and raises the screening heat load by $+5.96\,\%$: the drag-reward term of $J(\mathbf{x})$ dominates the heat-load term, so the first pass buys drag with heat. These are historical pass-1 figures from the superseded 2026-10-21 campaign; in the current protocol the gate of Sec.~\ref{sec:hybrid_gate} tests the single selected seed-47 design instead.
+Table~\ref{tab:ga_before_after} records the superseded 2026-10-21 baseline-to-optimum geometry change (historical artifact only); the current campaign selects seed 47 instead.
 
-What the campaign optimizes is a single scalar, the composite cost $J(\mathbf{x})$ of Eq.~\eqref{eq:ga_cost}, evaluated in closed form for every candidate design. The cost sees three geometry variables: the body radius $X_1$ (so the body diameter is $2X_1$), the torus minor radius $X_2 = r_{tor}$ and the half-cone angle $X_3 = \theta_c$; the toroid count and the vehicle mass travel in the same search vector but do not change the geometry the cost evaluates. The population of fifty individuals is seeded by a Latin hypercube, and the recorded campaign of 2026-10-21 ran 38 generations and 1900 individual evaluations. The drag-reward term of $J(\mathbf{x})$ dominates the heat-load term, so the optimum the analytic search accepted is a drag-gain vertex: it lowers the composite cost by $-9.19\,\%$ while raising the drag coefficient by $+2.14\,\%$ and the screening heat load by $+5.96\,\%$, that is, the search buys drag with heat. Only 9 of the 38 recorded generations changed the design at all, and those are the designs plotted in the trajectory of Figure~\ref{fig:ga_trajectory}. In the historical two-pass campaign the candidate that satisfied the DSMC gate was not that analytic winner but the pass-2 round-2 design, recorded in \texttt{results/validation\_optimized\_round2} and reported in Sec.~\ref{sec:hybrid_gate}; the current single-design protocol replaces that sequence.
+The optimizer minimises the single scalar cost $J(\mathbf{x})$ of Eq.~\eqref{eq:ga_cost}, which depends on three geometry variables: body radius $X_1$ (diameter $2X_1$), torus minor radius $X_2 = r_{tor}$ and half-cone angle $X_3 = \theta_c$. The toroid count and vehicle mass travel in the search vector but do not enter the cost. Two campaigns are distinguished:
+\begin{itemize}
+    \item \emph{Current (authoritative).} Ten seeded runs; the selected design (seed 47) reaches $J=4.1168$, about $-10.5\,\%$ below baseline, in 4350 evaluations and 86 generations. This single design is the one submitted to DSMC and the gate.
+    \item \emph{Superseded 2026-10-21 (historical artifact).} A Latin-hypercube population of 50 reached 38 generations and 1900 evaluations, with $J=4.1788$ ($-9.19\,\%$ cost, $+2.14\,\%$ drag, $+5.96\,\%$ heat); only 9 of 38 generations changed the design (Figure~\ref{fig:ga_trajectory}).
+\end{itemize}
+In both, the drag-reward term of $J(\mathbf{x})$ dominates the heat-load term, so the accepted optimum is a drag-gain vertex.
 
 \begin{table}[H]
     \centering
@@ -405,10 +453,10 @@ What the campaign optimizes is a single scalar, the composite cost $J(\mathbf{x}
     \end{tabular}
 \end{table}
 
-The ten-seed analytic campaign of Table~\ref{tab:ga_ten_seed} is the current protocol of Sec.~\ref{sec:double_pass_ga}. Seed 42 reproduces the historical 2026-10-21 winner ($J=4.1788$); the single lowest-cost winner (seed 47) is the design forwarded to post-search DSMC. The heat load in Table~\ref{tab:ga_before_after} represents the screening quantity of Eq.~\eqref{eq:heat_load}: the Sutton-Graves flux at the physical nose radius for $\tau$. This value does not correspond to the trajectory-integrated DSMC heat load of Table~\ref{tab:validation}, nor are they indistinguishable; only their respective ratios are used in the optimization process.
+Seed 42 reproduces the historical winner ($J=4.1788$); seed 47 is the lowest-cost design forwarded to DSMC. The heat load in Table~\ref{tab:ga_before_after} is the screening quantity of Eq.~\eqref{eq:heat_load} (Sutton-Graves flux at the physical nose radius times $\tau$), not the trajectory-integrated DSMC load of Table~\ref{tab:validation}; only their respective ratios enter the optimization.
 
 \subsection{Search Convergence}
-Figure~\ref{fig:ga_convergence} presents the best search score for the campaign over the 38 recorded generations. This best search score is the best search score for each generation; it is non-increasing over construction, as the elite designs are copied into every generation.
+Figure~\ref{fig:ga_convergence} shows the best score of the historical 2026-10-21 campaign over 38 generations; it is non-increasing by construction, since elite designs are copied into every generation.
 
 \begin{figure}[H]
     \centering
@@ -427,7 +475,7 @@ The search improves in discrete steps: the recorded best falls from $4.2142$ in 
 The plateau is a property of the elitist record, not evidence that the population stopped moving: mutation and crossover continue to generate new individuals, but none of them beats the elite. With a population of fifty the search reaches the neighbourhood of the optimum quickly and then spends its remaining budget confirming it, which is the expected behavior of a simple GA without an acquisition function driving exploration.
 
 \subsection{Design Trajectory}
-Figure~\ref{fig:ga_trajectory} represents the trajectory of the generation-best design, with color-coded lines indicating the progression. The path of accepted improvements is drawn only for those iterations where the design was genuinely improved, rather than all 38 generation records.
+Figure~\ref{fig:ga_trajectory} represents the trajectory of the generation-best design from the historical 2026-10-21 campaign, with color-coded lines indicating the progression. The path of accepted improvements is drawn only for those iterations where the design was genuinely improved, rather than all 38 generation records.
 
 \begin{figure}[H]
     \centering
@@ -441,15 +489,58 @@ Figure~\ref{fig:ga_trajectory} represents the trajectory of the generation-best 
 The torus radius stays near $0.1796$\,m (spread $2.92\times10^{-5}$\,m), only generations~0, 4, 6 and 7 are numbered because generations~8, 14, 15, 16 and 17 lie within $0.0002$\,m in this plane, and the lower panel reports half-cone $-2.32\,\%$, torus-radius $+33.04\,\%$ and body-radius $-10.94\,\%$ changes.
 
 
-The path has a clear physical reading. The optimizer reduces the body radius from $1.5$ to $1.3359$\,m, increases the torus radius from $0.135$ to $0.1796$\,m, and reduces the half-cone angle from $60^\circ$ to $58.61^\circ$. The smaller body radius shrinks the physical nose radius from $0.55$ to $0.4898$\,m, and because Sutton-Graves scales as $1/\sqrt{R_n}$ the stagnation flux rises by $+5.96\,\%$; the drag coefficient rises by $+2.14\,\%$, which is the reward the objective pays for.
+Along the path the body radius goes $1.5 \to 1.3359$\,m, torus radius $0.135 \to 0.1796$\,m and half-cone angle $60^\circ \to 58.61^\circ$; the nose radius shrinks $0.55 \to 0.4898$\,m, and Sutton-Graves $1/\sqrt{R_n}$ gives $+5.96\,\%$ flux and $+2.14\,\%$ $C_d$ -- the reward the objective pays for.
 
-\subsection{Pass-1 Outcome and the Gate}
-The pass-1 candidate does not survive the gate check: its gate heat load is $175.580$\,J/cm\textsuperscript{2} against the $165.716$\,J/cm\textsuperscript{2} target. The correction factor, the second pass and the validated outcome are reported in Sec.~\ref{sec:hybrid_gate}; Table~\ref{tab:ga_two_pass} summarizes both passes.
+\subsection{Selected Design and the Gate}
+The current ten-seed protocol selects one design (seed 47) and submits that design alone to the DSMC gate: its measured heat load is $136.354$\,J/cm\textsuperscript{2} against the $165.716$\,J/cm\textsuperscript{2} target, which is an accepted verdict. The search, selection and single verification leg are illustrated in Figure~\ref{fig:topology_comparison} and detailed in Sec.~\ref{sec:hybrid_gate}. 
+
+\subsection{Heat-Prioritized Analytic Screening Result}
+
+The objective of Eq.~\eqref{eq:ga_cost} is a weighted scalar, and its default weights place a large drag-reward term ($W_{Cd}=30$) above the base heat-load weight ($W_{Heat_Load}=1$). Because drag and heat load lie on a Pareto front, that default selects a drag-gain vertex rather than a low-heat one. To align the search with the design goal of minimum heat load and peak analytic heat flux ($\dot{q}_{SG}$), the screening campaign was re-run with the effective heat-load weight raised to $30$ at run time (the \texttt{--heat-load-weight} option of the analytic GA runner; no change to the Ada/SPARK cost implementation). All ten seeded runs ($42$--$51$) then converged to the same design,
+\begin{equation}
+    \mathbf{x} = [3.0,\;0.050,\;40.0],
+    \label{eq:heat_priority_design}
+\end{equation}
+i.e.\ a body diameter of $6.0$\,m, a physical nose radius of $1.10$\,m, a torus minor radius of $0.050$\,m, a $40^\circ$ half-cone angle and six toroids. Its analytic screening heat load is $Q=243.48$\,J/cm\textsuperscript{2}, about $14\,\%$ below the earlier seed-47 screening value of $283.08$\,J/cm\textsuperscript{2}, but still above the $165.716$\,J/cm\textsuperscript{2} gate target; the corresponding drag coefficient is $C_d=1.53$, below the $1.6073$ baseline. Sutton--Graves heat load depends on the body radius $X_1$ and torus radius $X_2$ but not on the cone angle $X_3$, so the converged cone angle does not affect $Q$. The saved campaign artifact is \texttt{results/seeded_ga_campaign/ga\_only\_heatweight30.json} (elite seed $43$).
+
+This design is reported strictly as an \emph{analytic screening result}; it has not been submitted to DSMC and is not presented as validated. The $136.354$\,J/cm\textsuperscript{2} DSMC heat load quoted in Sec.~\ref{sec:hybrid_gate} and Figure~\ref{fig:topology_comparison} belongs only to the earlier seed-47 design under the original objective, and no gate verdict is claimed for the heat-prioritized design of Eq.~\eqref{eq:heat_priority_design}.
+
+\subsection{Sensitivity to the Stagnation Correlation: Fay--Riddell}
+\label{sec:fr_screening}
+% ---- Flight-data provenance note (non-rendering comment; added from the
+% ---- genuine IRVE-3 source documents downloaded into paperRef/):
+% Genuine IRVE-3 flight/reconstruction peak heat flux ~14 W/cm^2 (most
+% precise 14.4 W/cm^2); peak deceleration 20-20.2 g; entry Mach ~10;
+% apogee 469 km (NASA NTRS 20130013398, 20140000147, 20130013167,
+% 20140005464). CRITICAL CAVEAT: the ~14 W/cm^2 peak is a CFD /
+% trajectory-reconstruction value co-plotted with and confirmed by five
+% on-board nose heat-flux gauges ('closely matched reconstruction'), in a
+% cold-wall 300 K TPS context (>12 W/cm^2 requirement), with ~10% CFD
+% error bars -- NOT a raw gauge-only measurement. NO flight-measured
+% integrated heat load Q (J/cm^2) or dwell time tau was found in public
+% NASA sources: the 195.0577 J/cm^2 and 14.361 W/cm^2 in local refs come
+% from Rapisarda (2023) Table 4.10 / NASA TP-2013-4012 trajectory
+% integration (model-derived, MCD v6.1); tau = 195.0577/14.361 =
+% 13.5825 s is likewise model-derived; the audit's alleged genuine pair
+% 188.00/13.80 ~ 13.62 s is NOT confirmed by these documents. The
+% 'Integrated Heat Load 11.74 kJ/cm^2' in NTRS 20130013167 is an arc-jet
+% ground-facility plot, NOT flight, and is excluded. Implication: the
+% self-referential-reference discrepancy is only PARTIALLY fixable, for
+% peak flux (~14.4 W/cm^2 cold-wall); integrated Q and tau remain
+% model-derived. Provenance artifact:
+% stellarorion_program_proc/results/00_reference/flight_data/GENUINE_FLIGHT_REFERENCE.md
+% (also copied into ProgressReport/paperRef/).
+
+Section~\ref{sec:fay_riddell_lit} established that the Fay--Riddell relation is more accurate than Sutton--Graves at the IRVE-3 \emph{flight} reference geometry ($-3.69\,\%$ peak flux, $+0.06\,\%$ integrated load, $R^2=0.9979$; Table~\ref{tab:traj_integrated_analytic}). To make the comparison executable, the analytic cost of Eq.~\eqref{eq:ga_cost} was extended so that the stagnation heat flux is selected at run time from five correlations: Fay--Riddell (default), Sutton--Graves, Detra--Kemp--Riddell, Chapman and Van Driest. The optimisation driver exposes a \texttt{--correlation} option (\texttt{fr}, \texttt{sg}, \texttt{dkr}, \texttt{chapman}, \texttt{vd}), with Fay--Riddell as the default. The selection is made in the Ada/SPARK cost evaluation itself, so the search --- not merely the post-hoc re-scoring --- uses the chosen correlation.
+
+An initial Fay--Riddell screening run gave $Q = 3980.8$\,J/cm\textsuperscript{2}, roughly sixteen times the Sutton--Graves value of $243.48$\,J/cm\textsuperscript{2}. This was traced to a \emph{calculation error}, not a physical effect: the stagnation pressure was computed with the isentropic relation rather than the post-normal-shock total pressure $p_{02}$ from the Rankine--Hugoniot relations \cite{rapisarda2023mdao} (Eq.~C.35). At $M = 10.29$ the isentropic pressure exceeds $p_{02}$ by a factor of $\approx377$, and since the Fay--Riddell flux scales as $\approx p^{0.5}$ this produced a $\sim19\times$ overprediction. The stagnation density and velocity gradient were likewise recomputed from $p_{02}$ (Eqs.~C.37 and C.40), and a bounded equilibrium-air approximation was added: above a stagnation temperature of $\approx7000$\,K the property and sensible-enthalpy temperatures are capped toward $8000$\,K to represent dissociation (at $Le=1$ the dissociation-enthalpy term of Eq.~3.81 does not contribute to wall conduction). This is an external engineering approximation, not a full real-gas model, and a residual high-Mach error remains documented.
+
+{\sloppy With the corrected formulation the ten-seed campaign leaves the accepted design unchanged at $\mathbf{x}=[3.0,0.050,40.0]$ (the heat load depends only on $X_1$ and $X_2$), and the screening heat load falls to $Q = 205.06$\,J/cm\textsuperscript{2}, about $16\times$ lower than the erroneous result and close to the Sutton--Graves heat-priority figure. At the screening point the Fay--Riddell flux at the $1.10$\,m physical nose radius is $\approx15.1$\,W/cm\textsuperscript{2} versus $\approx18$\,W/cm\textsuperscript{2} from Sutton--Graves; at the flight reference radius $R_n=1.5$\,m it is $12.93$\,W/cm\textsuperscript{2}, within $\sim6.5\,\%$ of the literature peak of $13.83$\,W/cm\textsuperscript{2}. The corrected $Q=205.06$\,J/cm\textsuperscript{2} is an \emph{analytic screening} value, about $24\,\%$ above the $165.716$\,J/cm\textsuperscript{2} gate target, and no gate verdict is claimed. The artifact is \texttt{results/seeded\_ga\_campaign/}\allowbreak\texttt{ga\_only\_fr\_corrected.json} (elite seed $42$); neither this nor the Sutton--Graves heat-priority result has been submitted to DSMC, and the $136.354$\,J/cm\textsuperscript{2} DSMC value continues to belong exclusively to the original seed-47 design.\par}
 
 \subsection{Interpretation of the Trade-Off}
-The first pass's result is a $+2.14\,\%$ gain in drag coefficient bought with a +5.96\,\% rise in the screening heat load, for a $9.19\,\%$ reduction in composite cost. The gain is not free: it is bought by a smaller body ($D = 2.6719$\,m against the IRVE-3 $3.0$\,m) and a blunter nose ($R_n = 0.4898$\,m against $0.55$\,m), which is exactly the direction the drag-reward term of $J(\mathbf{x})$ pays for.
+The superseded campaign's trade-off ($-9.19\,\%$ cost, $+2.14\,\%$ drag, $+5.96\,\%$ heat) came from a smaller body ($D = 2.6719$\,m vs $3.0$\,m) and blunter nose ($R_n = 0.4898$\,m vs $0.55$\,m) -- the direction the drag-reward term of $J(\mathbf{x})$ pays for. 
 
-The first pass is nevertheless not a thermally admissible design, and the gate of Sec.~\ref{sec:hybrid_gate} says so: its DSMC re-simulation returns $q_{hybrid} = 175.580$ J/cm\textsuperscript{2} against $Q_{target} = 165.716$, so the pass-1 candidate \emph{fails} the heat gate, and the analytic screening model over-predicts the load by $2.08$ ($364.87$ against $175.580$ J/cm\textsuperscript{2}, a $51.88\,\%$ prediction error). That failure is the purpose of the second pass: the solver's verdict sets the bounded correction factor and the GA is re-run with it, and the validated outcome is the pass-2 geometry reported in Sec.~\ref{sec:hybrid_gate}.
+The current protocol does not re-run the GA: it selects one design from the ten seeded runs and submits that design alone to the gate (Sec.~\ref{sec:hybrid_gate}).
 
 \input{chapter_04_gate}
 
@@ -457,14 +548,14 @@ The convergence record and design path define the search process. The subsequent
 
 \begin{figure}[H]
     \centering
-    \BeginAccSupp{method=escape,ActualText={Two panels above a table. The left panel plots the flown meridional half-sections of four trees: the validation reference and the optimized-topology candidate are both 1.269 metres long with maximum radii 1.880 and 1.830 metres, gate pass 1 is a larger 1.597 metre body that failed the heat gate, and gate pass 2 is a 0.803 metre body that passed. The right panel zooms on the shoulder envelope of the two same-length bodies and marks a 50.4 millimetre difference between their maximum radii with a double arrow. The table lists, per tree, length, maximum radius, recorded gate heat load and verdict; the optimized-topology candidate has since been flown through the gate's DSMC leg and its recorded gate heat load is 165.716 joules per square centimetre, identical to the reference because that column is the Sutton-Graves stagnation flux times a fixed 13.58 second window and so depends only on the nose radius; its measured surface heat load is 1972.73 joules per square centimetre against the reference's 1978.765, a difference of 0.305 per cent, and the gate verdict on it is therefore a formality that passes.}}%
+    \BeginAccSupp{method=escape,ActualText={Two panels above a protocol-flow diagram. The left panel plots the meridional half-sections of two axisymmetric HIAD bodies: the validation reference and the single design selected from ten seeded analytic GA runs, seed 47. The right panel zooms on the shoulder envelope and marks the difference between their maximum radii with a double arrow. The lower panel shows four connected stages: ten analytic GA runs over seeds 42 to 51 with no solver in the loop, ten winners re-scored by the analytic cost, selection of the single lowest-cost design seed 47 with J equal to 4.11685, and one post-search DSMC leg of 2200 steps returning 136.354 joules per square centimetre, 17.72 per cent below the 165.716 target. The caption notes that the comparison against the flight value of 195.06 is single-point and not like-for-like.}}%
 \includegraphics[width=0.75\textwidth]{figures/hiad_topology_comparison.png}%
 \EndAccSupp{}%
-    \caption{Flown topologies compared: reference, optimized candidate, and the two gate passes.}
+    \caption{Selected-design comparison: the validation reference and the single design selected from the ten seeded analytic GA runs, with the search-to-DSMC protocol flow.}
     \label{fig:topology_comparison}
 \end{figure}
 
-The meridians are read from \texttt{results/\textit{tree}/HIAD\_custom.surf}: the reference and optimized candidate share $1.269$\,m length and differ by at most $50.4$\,mm, gate pass~1 grew to $1.597$\,m and failed at $175.580$\,J/cm\textsuperscript{2}, gate pass~2 shrank to $0.803$\,m and passed at $117.526$\,J/cm\textsuperscript{2}, the smooth rerun in \texttt{results/validation\_optimized\_smooth} used 2200 steps with $D=3.0$\,m, $R_n=0.55$\,m, $r_{tor}=0.135$\,m, $60^\circ$ and $n_{grid}=139$ and reproduced every DSMC column of the earlier \texttt{results/03\_opt\_geometry} tree exactly, its structural gate load is $165.716$\,J/cm\textsuperscript{2} because the fixed $13.58$\,s Sutton-Graves window depends on nose radius rather than skin, while its measured surface load is $1972.73$ against $1978.765$\,J/cm\textsuperscript{2} ($0.305\,\%$), final area-averaged flux is $575839$ against $565865$\,W/m\textsuperscript{2} ($+1.76\,\%$) and surface maximum is $1788250$ against $1824880$\,W/m\textsuperscript{2} ($-2.01\,\%$).
+The meridians are read from \texttt{results/\textit{tree}/HIAD\_custom.surf}: the validation reference and the single design selected from the ten seeded runs (seed 47) are the two profiles shown in Figure~\ref{fig:topology_comparison}. A historical smooth-rerun artifact in \texttt{results/validation\_optimized\_smooth} (2200 steps, $D=3.0$\,m, $R_n=0.55$\,m, $r_{tor}=0.135$\,m, $60^\circ$, $n_{grid}=139$), from the superseded campaign, confirms the reference geometry columns. That artifact's structural gate load is $165.716$\,J/cm\textsuperscript{2} because the fixed $13.58$\,s Sutton-Graves window depends on nose radius rather than skin, and its measured surface load is $1972.73$ against $1978.765$\,J/cm\textsuperscript{2} ($0.305\,\%$), final area-averaged flux $575839$ against $565865$\,W/m\textsuperscript{2} ($+1.76\,\%$) and surface maximum $1788250$ against $1824880$\,W/m\textsuperscript{2} ($-2.01\,\%$).
 
 \begin{figure}[H]
     \centering
@@ -508,14 +599,14 @@ The matched-IRVE-3 supporting runs are recorded under \texttt{results/matched\_i
 
 \begin{figure}[H]
 \centering
-\BeginAccSupp{method=escape,ActualText={Four rows by two columns of time histories. Rows are drag coefficient, total drag force, total heat load and deceleration load from top to bottom; columns are the reference tree on the left and the gate-passing optimized topology on the right. The reference drag force falls from 62.5 kN to about 45 kN, the peak deceleration is 22.72 g and the heat load is flat at 165.7 J per square centimetre. The optimized topology is the smaller gate-passing body: its drag force peaks at 23.0 kN and ends at 14.4 kN, its peak deceleration is 8.36 g (final 5.21 g), and its heat load is 117.5 J per square centimetre, a lighter trajectory than the reference's 45.6 kN and 22.72 g.}}
+\BeginAccSupp{method=escape,ActualText={Four rows by two columns of time histories. Rows are drag coefficient, total drag force, total heat load and deceleration load from top to bottom; columns are the reference tree on the left and the historical 2026-10-21 optimized artifact (not the current seed-47 design) on the right. The reference drag force falls from 62.5 kN to about 45 kN, the peak deceleration is 22.72 g and the heat load is flat at 165.7 J per square centimetre. The optimized topology is the smaller gate-passing body: its drag force peaks at 23.0 kN and ends at 14.4 kN, its peak deceleration is 8.36 g (final 5.21 g), and its heat load is 117.5 J per square centimetre, a lighter trajectory than the reference's 45.6 kN and 22.72 g.}}
 \includegraphics[width=0.85\textwidth]{figures/flight_history_panel.png}
 \EndAccSupp{}
-\caption{Integrated flight history of the reference and optimized bodies}
+\caption{Integrated flight history of the reference body and the historical 2026-10-21 optimized artifact (superseded by the current seed-47 design)}
 \label{fig:flight_history}
 \end{figure}
 
-The histories are reused from \texttt{results/00\_reference/plots} and \texttt{results/validation\_optimized\_round2/plots}: reference drag falls from $62.5$ to about $45$\,kN against the tabulated $45613$\,N final value, peak deceleration is $22.5$ against $22.72$\,$g$, and accumulated heat load is flat at $165.7$ against $165.716$\,J/cm\textsuperscript{2} for the reference and $117.5$ against $117.526$\,J/cm\textsuperscript{2} for the gate-passing topology; the plotted drag coefficient is the instantaneous body-area DSMC value, not the surrogate or flight-reference-area value.
+The histories are reused from \texttt{results/00\_reference/plots} and \texttt{results/validation\_optimized\_round2/plots}: reference drag falls from $62.5$ to about $45$\,kN against the tabulated $45613$\,N final value, peak deceleration is $22.5$ against $22.72$\,$g$, and accumulated heat load is flat at $165.7$ against $165.716$\,J/cm\textsuperscript{2} for the reference and $117.5$ against $117.526$\,J/cm\textsuperscript{2} for the historical gate-passing artifact; the plotted drag coefficient is the instantaneous body-area DSMC value, not the surrogate or flight-reference-area value.
 
 
 \begin{figure}[H]
@@ -544,26 +635,15 @@ The archive holds 149 sampled steps at intervals of one hundred, and the four sh
 
 \begin{figure}[H]
 \centering
-\BeginAccSupp{method=escape,ActualText={Reference geometry in four azimuth views with an axial-position color scale; length 1.2694 metres and maximum radius 1.8802 metres.}}%
-\includegraphics[width=0.62\textwidth]{figures/geometry_3d_reference.png}%
+\BeginAccSupp{method=escape,ActualText={Two-by-two grid of three-dimensional HIAD body views with an axial-position colour scale. The top row shows the reference geometry at azimuth zero and ninety degrees, with length 1.2694 metres and maximum radius 1.8802 metres. The bottom row shows the historical 2026-10-21 optimized artifact, not the current seed-47 design, at the same two azimuths, with length 1.2694 metres and maximum radius 1.8298 metres.}}%
+\includegraphics[width=0.8\textwidth]{figures/geometry_comparison_2x2.png}%
 \EndAccSupp{}%
-\caption{Reference geometry in four azimuth views, reused from \texttt{results/99\_shared/geometry/}.}
+\caption{Reference (top row) and historical 2026-10-21 optimized artifact (bottom row) in two azimuth views each, reused from \texttt{results/99\_shared/geometry/}; the current seed-47 design is not depicted here.}
 \label{fig:geometry_3d_reference}
-\end{figure}
-
-The printed cost metric belongs to the round-one run that produced this view, not to the composite cost reported in the optimization section.
-
-
-\begin{figure}[H]
-\centering
-\BeginAccSupp{method=escape,ActualText={Optimized topology in four azimuth views with an axial-position color scale; length 1.2694 metres and maximum radius 1.8298 metres.}}%
-\includegraphics[width=0.62\textwidth]{figures/geometry_3d_optimized.png}%
-\EndAccSupp{}%
-\caption{Optimized topology in four azimuth views, reused from \texttt{results/99\_shared/geometry/} and directly comparable.}
 \label{fig:geometry_3d}
 \end{figure}
 
-These are the only three-dimensional body views in the thesis; Figure~\ref{fig:topology_comparison} supplies the meridional section and envelope difference.
+The printed cost metric belongs to the round-one run that produced this view, not to the composite cost reported in the optimization section. These are the only three-dimensional body views in the thesis; Figure~\ref{fig:topology_comparison} supplies the meridional section and envelope difference.
 
 
 \begin{figure}[H]
@@ -627,7 +707,7 @@ The Newtonian method assumes a calorically perfect gas with constant specific he
 \subsection{Optimization Methodology}
 Rapisarda's framework uses a sequential, single-objective approach: the aerodynamic coefficients are computed at each design point, and the trajectory and thermal analysis are performed independently~\cite{rapisarda2023mdao}. The design space exploration relies on manual parametric sweeps with individual Newtonian panel computations.
 
-The presented framework employs a Genetic Algorithm (GA) with an analytic cost, employing a population of fifty designs seeded via Latin hypercube and utilizing tournament selection, uniform crossover, Gaussian mutation, and elitism for evolution. The current ten-seed protocol of Sec.~\ref{sec:double_pass_ga} runs one such GA per predetermined seed (42-51) and selects the single lowest-cost winner and sends only that design to post-search DSMC; the historical 2026-10-21 double-pass campaign is retained as a superseded artifact. Since the cost is closed-form, thousands of candidate geometries are evaluated without invoking an external solver, ensuring that the high-fidelity DSMC chain is utilized for reference validation and final verification rather than within the search loop. This approach is essential for exploring the five effective coordinates (body radius, torus radius, half-cone angle, toroid count, and mass) with thousands of evaluations, which would be computationally prohibitive if every candidate required an individual SPARTA simulation.
+The presented framework employs a Genetic Algorithm (GA) with an analytic cost, employing a population of fifty designs seeded via Latin hypercube and utilizing tournament selection, uniform crossover, Gaussian mutation, and elitism for evolution. The current ten-seed protocol of Sec.~\ref{sec:seeded_ga_search} runs one such GA per predetermined seed (42-51) and selects the single lowest-cost winner and sends only that design to post-search DSMC;  Since the cost is closed-form, thousands of candidate geometries are evaluated without invoking an external solver, ensuring that the high-fidelity DSMC chain is utilized for reference validation and final verification rather than within the search loop. This approach is essential for exploring the five effective coordinates (body radius, torus radius, half-cone angle, toroid count, and mass) with thousands of evaluations, which would be computationally prohibitive if every candidate required an individual SPARTA simulation.
 
 % PINN NOTE (2026-11-26): PINN is not part of the reported pipeline; it is recorded only as future work in the conclusion.
 % to produce the optimized body, so all PINN material is removed from this
@@ -652,13 +732,13 @@ The present framework is open-source, Docker-containerized, and built around an 
         Flow Regime Validity & Hypersonic continuum only ($Kn < 0.001$) & All regimes ($Kn = 0$ to $\infty$) \\
         Gas Model & Calorically perfect ($\gamma = 1.4$) & 5-species air with VSS collisions \\
         Thermal Analysis & 1D F-TPS with contact conductance & Sutton-Graves + Fay-Riddell correlations + DSMC surface computes \\
-        Optimization & Sequential parametric sweeps & Double pass GA (population 50; pass 1: 38 generations, 1,900 evaluations; pass 2: 201 generations, 10,050 evaluations) \\
+        Optimization & Sequential parametric sweeps & Ten seeded analytic GA runs (seeds 42--51); single lowest-cost design selected, then one DSMC leg.  \\
         Design Space & 3-4 parameters & 5 effective coordinates, LHS-seeded GA \\
-        Optimum Verification & Not reported & Enforced DSMC re-simulation gate; double pass GA with a bounded heat-load correction \\
+        Optimum Verification & Not reported & One post-search DSMC leg on the single selected design (seed 47, $q=136.354$\,J/cm$^2$ vs the $165.716$\,J/cm$^2$ target); the bounded heat-load correction is applied after selection, with no second GA.  \\
 
         Reproducibility & MATLAB, manual config & Ada/SPARK + Python + Docker, fully containerized \\
         Knudsen Number Mapping & Not performed & Full spatial $Kn$ field mapping \\
-        Grid Independence & Not reported & Four-level study ($70\times70$, $100\times100$, $139\times139$, $200\times200$ cells) \\
+        Grid Independence & Not reported & Five-level study ($70\times70$, $100\times100$, $139\times139$, $200\times200$, $250\times250$ cells) \\
         \bottomrule
     \end{tabularx}
 \end{table}

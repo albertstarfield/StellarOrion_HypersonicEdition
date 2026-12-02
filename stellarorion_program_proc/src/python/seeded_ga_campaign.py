@@ -21,8 +21,12 @@ Every reported number is written to the JSON artifact named by --out.
 No number is ever copied from the retired `tab:ga_two_pass` table.
 
 Usage:
-    python3 seeded_ga_campaign.py --out results/seeded_ga_campaign/campaign.json
+    python3 seeded_ga_campaign.py --dsmc --out results/seeded_ga_campaign/campaign.json
     python3 seeded_ga_campaign.py --ga-only --out results/.../ga_only.json
+
+The analytic search correlation defaults to Fay--Riddell (``--correlation fr``);
+``--correlation sg`` restores the former Sutton--Graves behaviour.  The chosen
+value is recorded in the artifact alongside the runner's own echo of it.
 """
 
 from __future__ import annotations
@@ -65,10 +69,19 @@ DISTINCT_TOL = 1.0e-6
 CORRECTION_TRIGGER_PCT = 2.0
 DEFAULT_POPULATION = 50
 DEFAULT_GENERATIONS = 200
+# User priority: minimise heat load / peak analytic heat flux (q_SG).  This
+# overrides the base W_Heat_Load=1.0 in the Ada J(x) used by the GA search so
+# the search targets the low-heat vertex of the documented drag/heat Pareto
+# front rather than the drag-regime default (W_Cd=30).
+HEAT_LOAD_WEIGHT = 30.0
+# Main-pipeline default correlation.  Fay--Riddell replaced Sutton--Graves as
+# the default heat-flux correlation of the analytic screening search; the
+# choice is applied inside the Ada cost, not only when re-scoring afterwards.
+CORRELATION_DEFAULT = "fr"
 ELITE_RULE = (
-    "The selected design is the ONE winner with the lowest re-evaluated "
-    "analytic cost J(x) among the 10 seeded winners; ties are broken by "
-    "ascending seed. Only that single design is sent to DSMC."
+    "The selected design is the ONE winner with the lowest heat-prioritised "
+    "analytic cost J(x) (heat-load weight = 30) among the 10 seeded winners; "
+    "ties are broken by ascending seed. Only that single design is sent to DSMC."
 )
 ACCEPT_RULE = (
     "The selected design is ACCEPTED iff its fresh DSMC+PINN_AUX total heat "
@@ -99,6 +112,7 @@ def run_analytic_runs(
     generations: int = DEFAULT_GENERATIONS,
     calibration_path: str | None = None,
     log_path: str | None = None,
+    correlation: str = CORRELATION_DEFAULT,
 ) -> list[dict[str, Any]]:
     """Run the ten analytic GA passes, one per predetermined seed.
 
@@ -119,6 +133,8 @@ def run_analytic_runs(
                 population_size=population,
                 max_generations=generations,
                 calibration_path=calibration_path,
+                heat_load_weight=HEAT_LOAD_WEIGHT,
+                correlation=correlation,
             )
             x_opt = tuple(float(v) for v in result["x_opt"])
             j_analytic = float(hiad_cost_function(*x_opt))
@@ -126,6 +142,7 @@ def run_analytic_runs(
             row = {
                 "run_index": i,
                 "seed": seed,
+                "correlation": str(result.get("correlation", correlation)),
                 "x_opt": list(x_opt),
                 "analytic_cost_J": j_analytic,
                 "runner_fitness": float(result["cost"]),
@@ -155,13 +172,17 @@ def run_analytic_runs(
 
 
 def _elite_rank_key(row: dict[str, Any]) -> tuple[float, int]:
-    """Deterministic elite ordering: lowest cost first, then lowest seed.
+    """Deterministic elite ordering: lowest heat-prioritised cost first, then
+    lowest seed.
 
-    A named, annotated key function instead of a bare lambda: pyrefly's
-    strict preset reports an unannotated lambda parameter as
-    implicit-any-lambda, which is an error under this project's config.
+    Ranking uses ``runner_fitness`` (the Ada runner cost evaluated with
+    ``heat_load_weight = HEAT_LOAD_WEIGHT``) rather than the base-weight
+    ``analytic_cost_J`` so that elite selection is consistent with the
+    heat-dominant GA search.  A named, annotated key function instead of a
+    bare lambda: pyrefly's strict preset reports an unannotated lambda
+    parameter as implicit-any-lambda, an error under this project's config.
     """
-    return (float(row["analytic_cost_J"]), int(row["seed"]))
+    return (float(row["runner_fitness"]), int(row["seed"]))
 
 
 def select_elites(runs: list[dict[str, Any]],
@@ -415,6 +436,11 @@ def _parse(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--population", type=int, default=DEFAULT_POPULATION)
     p.add_argument("--generations", type=int, default=DEFAULT_GENERATIONS)
     p.add_argument("--calibration", default=None)
+    p.add_argument("--correlation", choices=("fr", "sg", "dkr", "chapman", "vd"),
+                   default=CORRELATION_DEFAULT,
+                   help="stagnation correlation used by the analytic GA cost "
+                        "(default: fr; Fay--Riddell replaced Sutton--Graves "
+                        "as the main-pipeline default)")
     p.add_argument("--resume", action="store_true",
                    help="reuse completed elite DSMC artifacts instead of re-running")
     args = p.parse_args(argv)
@@ -439,11 +465,13 @@ def main(argv: list[str] | None = None) -> int:
     set_validation_refs(
         refs["q_target_jcm2"], refs["flux_ref_wcm2"],
         refs["tau_sec"], refs["cd_ref"])
-    print(f"[seeded-GA] seeds={list(GA_SEEDS)} elites={args.elites}")
+    print(f"[seeded-GA] seeds={list(GA_SEEDS)} elites={args.elites} "
+          f"correlation={args.correlation} (default={CORRELATION_DEFAULT})")
     runs = run_analytic_runs(
         population=args.population, generations=args.generations,
         calibration_path=args.calibration,
-        log_path=os.path.join(log_dir, "ga_runs.log"))
+        log_path=os.path.join(log_dir, "ga_runs.log"),
+        correlation=args.correlation)
     elites = select_elites(runs, args.elites)
     print("[seeded-GA] elites: " + ", ".join(
         f"seed {e['seed']} J={e['analytic_cost_J']:.9f}" for e in elites))
@@ -459,6 +487,8 @@ def main(argv: list[str] | None = None) -> int:
         },
         "elite_rule": ELITE_RULE,
         "accept_rule": ACCEPT_RULE,
+        "correlation": args.correlation,
+        "correlation_default": CORRELATION_DEFAULT,
         "refs": refs,
         "ga_runs": runs,
         "elites": elites,

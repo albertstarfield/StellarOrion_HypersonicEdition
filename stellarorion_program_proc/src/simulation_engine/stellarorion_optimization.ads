@@ -741,6 +741,10 @@ package StellarOrion_Optimization is
     --  [Citation: VALIDATION_Sep_2_2026.md Sec 3.1 — h=51.82 km, V=3379 m/s]
     Snapshot_Alt_Km : constant Float := 51.8;
     Snapshot_Vel_Ms : constant Float := 3378.0;
+    --  Snapshot Mach number at the validated condition (V = 3378 m/s,
+    --  T_inf ~= 268.41 K  =>  a ~= 328 m/s  =>  M ~= 10.29).  Used by the
+    --  Fay-Riddell correlation, which requires Mach as an input.
+    Snapshot_Mach : constant Float := 10.29;
 
     -- -----------------------------------------------------------------
     --  HIAD Geometry Functions
@@ -1066,6 +1070,26 @@ package StellarOrion_Optimization is
     procedure Set_Heat_Load_Weight (W : Float)
     with Pre  => W >= 0.0,
          Post => Heat_Load_Weight = W;
+
+    --  Heat-flux correlation used by the screening cost J(x).
+    --  Fay-Riddell is the default: it is the most accurate analytic
+    --  stagnation correlation for the IRVE-3 condition (Rapisarda 2023,
+    --  Table 4.10).  Sutton-Graves remains selectable for continuity
+    --  with the earlier campaign artifacts.
+    type Heat_Flux_Correlation is
+      (Sutton_Graves, Fay_Riddell, Detra_Kemp_Riddell, Chapman, Van_Driest);
+
+    function Selected_Correlation return Heat_Flux_Correlation;
+
+    --  CLI/artifact spelling of a correlation ("fr", "sg", "dkr",
+    --  "chapman", "vd").  Single source of truth for runner JSON echo.
+    function Correlation_Image (C : Heat_Flux_Correlation) return String
+    with Post => Correlation_Image'Result'Length in 2 .. 7;
+
+    --  Set the heat-flux correlation used by J(x).  Like the heat-load
+    --  weight this MUST be set BEFORE the optimisation starts.
+    procedure Set_Correlation (C : Heat_Flux_Correlation)
+    with Post => Selected_Correlation = C;
 
     --  Minimum nose sphere radius that can enclose the cylindrical
     --  payload (radius r_pay, height h_pay) plus the TPS/structure

@@ -1,198 +1,178 @@
-"""Compare the flown HIAD topologies: reference versus optimised candidates.
+"""Compare the IRVE-3 reference with the single design selected by the
+ten-seed analytic GA campaign, and illustrate the search protocol.
 
 PURPOSE
-    Show, from the geometry the DSMC solver actually integrated, how the
-    reference body, the optimised-topology candidate and the two gate
-    candidates differ. Supersedes the earlier layout whose legend escaped the
-    canvas, whose delta-r arrow used an invalid interpolation across a
-    non-monotonic polyline, and whose table rows collided with the footer.
+    Writes ``figures/hiad_topology_comparison.png`` for Chapter 4. The figure
+    shows the two meridional profiles that matter to the current protocol and
+    replaces the historical four-tree pass-1/pass-2 comparison.
 
 AXIOMS
-    A1. The flown surface of a run is exactly the polyline in
-        ``stellarorion_program_proc/results/<tree>/HIAD_custom.surf``, which is
-        the file ``in.hiad`` hands to SPARTA. Reuse it; never reconstruct it.
-    A2. The body is axisymmetric, so the meridian above the centreline
-        (r >= 0) determines it. The polyline is not single valued in x: it
-        rises to the shoulder and then falls down the back face, so no
-        interpolation in x is valid and none is used.
-    A3. The gate heat load Q of a tree is the total recorded by that tree's
-        validation time series, quoted not recomputed.
-    A4. ``03_opt_geometry`` has no independent validation time series in these
-        results, so its Q cell is "n/a" and must not be filled in.
+    * A flown surface is the polyline stored in
+      ``stellarorion_program_proc/results/<tree>/HIAD_custom.surf``.
+    * Both bodies are axisymmetric; the meridian is a sufficient view.
+    * The gate heat load is quoted from the campaign artifact, not recomputed.
+    * The ten seeded runs use no solver; DSMC runs once, after selection.
 
 THEORIES
-    T1. At equal axis scale the two 1.269 m trees differ only in the outer
-        envelope, and the pass-2 candidate is visibly a smaller body.
-    T2. Wide text inside a narrow axes escapes the canvas. Therefore the
-        panel labels are short names only and all numbers live in the table
-        below, which spans the full figure width.
-    T3. Envelope radii read from the maxima of the polylines are the honest
-        measure of the shoulder difference; a double arrow between horizontal
-        guides at those radii shows it without touching the curve shape.
+    Ten repeatable analytic GA draws (seeds 42..51) produce ten winners. The
+    single lowest re-evaluated cost J(x) is selected; only that design is
+    re-simulated with the full DSMC chain at 2200 steps.
 
 APPLICATIONS
-    Writes ``figures/hiad_topology_comparison.png`` for Chapter 4.
+    A single source of truth for Figure 4.15 of the thesis.
 
 CITATIONS
-    [1] stellarorion_program_proc/scripts/plot_hiad_3d.py - read_surf.
-    [2] stellarorion_program_proc/results/*/HIAD_custom.surf - SPARTA surface.
-    [3] results/validation_optimized_round2/DSMC_PINN_AUX_vs_reference.md.
+    Rapisarda (2023) MDAO baseline; IRVE-3 flight reconstruction (2012).
 """
 
-from __future__ import annotations
-
-import sys
 from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
+import matplotlib.pyplot as plt
+plt.rcParams['font.family'] = 'Times New Roman'
+import numpy as np
 
 FIG_DIR = Path(__file__).resolve().parent
-REPO_ROOT = FIG_DIR.parent.parent.parent.parent
+REPO_ROOT = FIG_DIR.parent.parent.parent
 PROC = REPO_ROOT / "stellarorion_program_proc"
-sys.path.insert(0, str(PROC / "scripts"))
+import sys
 
+sys.path.insert(0, str(PROC / "scripts"))
 from plot_hiad_3d import read_surf  # noqa: E402
 
 INK = "#222222"
 GRID = "#E8E8E8"
+
+# Only the reference and the one design selected by the ten-seed campaign.
 TREES = [
-    ("00_reference", "#004488", "-", "validation reference", 165.716),
-    ("03_opt_geometry", "#DDAA33", "--", "optimised candidate", None),
-    ("validation_optimized", "#228833", "-.", "gate pass 1 (failed)", 175.580),
-    ("validation_optimized_round2", "#BB5566", ":", "gate pass 2 (passed)", 117.526),
+    ("00_reference", "#004488", "-", "reference (IRVE-3)"),
+    (
+        "seeded_ga_campaign/elite1_seed47",
+        "#BB5566",
+        "-",
+        "selected design (seed 47)",
+    ),
 ]
 
 
-def load(tree: str) -> np.ndarray:
-    """Return the (x, r) polyline of ``tree`` in metres.
-
-    AXIOM A1: the surface file is the ground truth; a missing file raises,
-    it is never approximated.
-    """
+def load(tree):
     path = PROC / "results" / tree / "HIAD_custom.surf"
-    if not path.is_file():
-        raise FileNotFoundError(f"flown surface missing: {path}")
-    pts = np.asarray(read_surf(str(path)), dtype=float)
-    if pts.ndim != 2 or pts.shape[1] != 2 or len(pts) < 3:
-        raise ValueError(f"unexpected surface shape {pts.shape} in {path}")
-    return pts
+    if not path.exists():
+        raise FileNotFoundError(f"missing flown surface for {tree}: {path}")
+    points = read_surf(path)
+    return (
+        np.array([p[0] for p in points], dtype=float),
+        np.array([p[1] for p in points], dtype=float),
+    )
 
 
-def main() -> int:
-    """Render the comparison and return a process status."""
-    profiles = {tree: load(tree) for tree, *_ in TREES}
+def flow_box(ax, x, y, w, h, text, color):
+    ax.add_patch(
+        plt.Rectangle(
+            (x, y),
+            w,
+            h,
+            transform=ax.transAxes,
+            facecolor="white",
+            edgecolor=color,
+            linewidth=1.5,
+        )
+    )
+    ax.text(
+        x + w / 2,
+        y + h / 2,
+        text,
+        transform=ax.transAxes,
+        ha="center",
+        va="center",
+        fontsize=7.2,
+        color=INK,
+        linespacing=1.45,
+    )
 
-    fig = plt.figure(figsize=(6.0, 6.10))
 
+def flow_arrow(ax, x, y):
+    ax.annotate(
+        "",
+        xy=(x, y),
+        xytext=(x - 0.025, y),
+        xycoords="axes fraction",
+        textcoords="axes fraction",
+        arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.2),
+    )
+
+
+def main():
+    profiles = {tree: load(tree) for tree, _, _, _ in TREES}
+
+    fig = plt.figure(figsize=(6.0, 6.10), facecolor="white")
     ax_full = fig.add_axes([0.105, 0.545, 0.345, 0.375])
     ax_zoom = fig.add_axes([0.565, 0.545, 0.405, 0.375])
-    #  WHY: the footer gained lines for the asterisked row, so the table axes
-    #  is raised and shortened to keep the table clear of it (measured: the
-    #  footer's top edge now sits below the table's bottom edge).
-    ax_tab = fig.add_axes([0.045, 0.175, 0.910, 0.262])
-    ax_tab.axis("off")
-    ax_tab.set_xlim(0.0, 1.0)
-    ax_tab.set_ylim(0.0, 1.0)
+    ax_flow = fig.add_axes([0.045, 0.175, 0.910, 0.285])
 
-    for tree, colour, style, label, q_value in TREES:
-        pts = profiles[tree]
-        ax_full.plot(pts[:, 0], pts[:, 1], color=colour, ls=style, lw=1.7,
-                     label=label)
-
-    ax_full.set_aspect("equal", adjustable="box")
+    for tree, color, ls, label in TREES:
+        x, r = profiles[tree]
+        ax_full.plot(x, r, color=color, ls=ls, lw=1.8, label=label)
+        ax_full.plot(-x, r, color=color, ls=ls, lw=1.2, alpha=0.65)
     ax_full.set_xlim(-0.03, 1.34)
-    ax_full.set_ylim(0.0, 1.97)
-    ax_full.set_xlabel("Axial position $z$ (m)", fontsize=8.5, labelpad=1)
-    ax_full.set_ylabel("Radial position $r$ (m)", fontsize=8.5, labelpad=1)
-    ax_full.tick_params(labelsize=8.0, pad=2)
-    ax_full.grid(True, color=GRID, lw=0.6)
-    ax_full.set_axisbelow(True)
-    for side in ("top", "right"):
-        ax_full.spines[side].set_visible(False)
-    ax_full.set_title("Flown meridional half-sections", fontsize=9.5, color=INK,
-                      pad=5)
-    #  WHY: at lower right the four-entry key covered the nose arc of the
-    #  reference body; the upper left of this panel is empty.
-    ax_full.legend(loc="upper left", fontsize=7.0, frameon=True,
-                   facecolor="white", edgecolor="#BBBBBB", framealpha=1.0,
-                   handlelength=2.2, borderpad=0.45, labelspacing=0.35)
+    ax_full.set_ylim(0, 1.97)
+    ax_full.set_aspect("equal", adjustable="box")
+    ax_full.set_xlabel("axial position [m]", fontsize=7)
+    ax_full.set_ylabel("radius [m]", fontsize=7)
+    ax_full.tick_params(labelsize=6)
+    ax_full.grid(color=GRID, lw=0.6)
+    ax_full.set_title("Meridional half-sections", fontsize=8, color=INK)
+    ax_full.legend(loc="upper left", fontsize=6, frameon=False)
 
-    ref = profiles["00_reference"]
-    opt = profiles["03_opt_geometry"]
-    ax_zoom.plot(ref[:, 0], ref[:, 1], color="#004488", lw=1.9, label="reference")
-    ax_zoom.plot(opt[:, 0], opt[:, 1], color="#DDAA33", ls="--", lw=1.7,
-                 label="optimised candidate")
-    r_max_ref = float(ref[:, 1].max())
-    r_max_opt = float(opt[:, 1].max())
-    ax_zoom.axhline(r_max_ref, color="#004488", lw=0.7, ls=(0, (2, 3)))
-    ax_zoom.axhline(r_max_opt, color="#DDAA33", lw=0.7, ls=(0, (2, 3)))
-    ax_zoom.annotate("", xy=(1.285, r_max_ref), xytext=(1.285, r_max_opt),
-                     arrowprops=dict(arrowstyle="<->", lw=0.9, color=INK))
-    ax_zoom.text(1.268, 0.5 * (r_max_ref + r_max_opt),
-                 f"{(r_max_ref - r_max_opt) * 1000:.1f} mm",
-                 fontsize=7.6, color=INK, va="center", ha="right",
-                 bbox=dict(facecolor="white", edgecolor="none", pad=0.8))
+    ref_x, ref_r = profiles[TREES[0][0]]
+    sel_x, sel_r = profiles[TREES[1][0]]
+    ax_zoom.plot(ref_x, ref_r, color=TREES[0][1], lw=1.8, label="reference")
+    ax_zoom.plot(sel_x, sel_r, color=TREES[1][1], lw=1.8, label="selected")
     ax_zoom.set_xlim(0.78, 1.32)
     ax_zoom.set_ylim(1.70, 1.93)
-    ax_zoom.set_xlabel("Axial position $z$ (m)", fontsize=8.5, labelpad=1)
-    ax_zoom.set_ylabel("Radial position $r$ (m)", fontsize=8.5, labelpad=1)
-    ax_zoom.tick_params(labelsize=8.0, pad=2)
-    ax_zoom.grid(True, color=GRID, lw=0.6)
-    ax_zoom.set_axisbelow(True)
-    for side in ("top", "right"):
-        ax_zoom.spines[side].set_visible(False)
-    ax_zoom.set_title("Shoulder envelope difference", fontsize=9.5, color=INK,
-                      pad=5)
-    ax_zoom.legend(loc="lower left", fontsize=7.2, frameon=True,
-                   facecolor="white", edgecolor="#BBBBBB", framealpha=1.0)
+    ax_zoom.set_aspect("equal", adjustable="box")
+    ax_zoom.set_xlabel("axial position [m]", fontsize=7)
+    ax_zoom.tick_params(labelsize=6)
+    ax_zoom.grid(color=GRID, lw=0.6)
+    ax_zoom.set_title("Shoulder envelope detail", fontsize=8, color=INK)
+    ax_zoom.legend(loc="lower left", fontsize=6, frameon=False)
 
-    cols = [0.005, 0.360, 0.470, 0.590, 0.720]
-    header = ["flown tree", "L (m)", "$r_{max}$ (m)", "Q (J/cm$^2$)", "gate"]
-    for x, text in zip(cols, header):
-        ax_tab.text(x, 0.94, text, fontsize=8.0, fontweight="bold",
-                    color=INK, ha="left", va="center")
-    rows = [
-        ("00_reference", "1.269", "1.880", "165.716", "target"),
-        #  WHY: the optimised candidate was flown through the gate after the
-        #  first version of this table was drawn; its recorded Q is the same
-        #  165.716 J/cm^2 as the reference because the gate's heat-load column
-        #  is the Sutton-Graves stagnation flux times a fixed 13.58 s window,
-        #  which is fixed by the nose radius and independent of the skin.  The
-        #  asterisk marks a verdict that is structural, not thermal.
-        ("03_opt_geometry", "1.269", "1.830", "165.716", "PASS*"),
-        ("validation_optimized", "1.597", "2.255", "175.580", "FAIL"),
-        ("validation_optimized_round2", "0.803", "1.174", "117.526", "PASS"),
+    ax_flow.set_axis_off()
+    ax_flow.set_title("Selection protocol (the old two-pass campaign is historical)", fontsize=8, color=INK)
+    bw, bh = 0.21, 0.40
+    y = 0.30
+    boxes = [
+        (0.02, "10 analytic GA runs\nseeds 42..51\nno solver in the loop", "#004488"),
+        (0.265, "10 winners\nre-scored by J(x)", "#DDAA33"),
+        (0.51, "single lowest-cost design\nseed 47, J=4.11685", "#228833"),
+        (0.755, "one DSMC leg\n2200 steps\nq=136.354 J/cm2\n-17.72% vs target", "#BB5566"),
     ]
-    #  WHY: the rows start high and step by 0.155 so that the four data
-    #  rows clear the footer, and every footer line is short enough to fit
-    #  inside the axes width at 6.8 pt (a long line was clipped before).
-    for i, row in enumerate(rows):
-        y = 0.78 - 0.19 * i
-        for j, (x, text) in enumerate(zip(cols, row)):
-            ax_tab.text(x, y, text, fontsize=7.8, color=INK, ha="left",
-                        va="center")
-    fig.text(0.045, 0.020,
-             "The two 1.269 m trees differ by at most 50.4 mm at any vertex; the pass-2\n"
-             "body is 0.62 times the reference size. Q is the recorded total heat load of that\n"
-             "tree's validation series. * The optimised candidate was flown through the gate\n"
-             "(results/validation_optimized_smooth): Q equals the reference because the gate's\n"
-             "column is Sutton-Graves x a fixed 13.58 s window, fixed by the nose radius. Its\n"
-             "measured surface load is 1972.7 J/cm^2 against 1978.1 for the reference (-0.27 %).\n"
-             "Surfaces read from results/<tree>/HIAD_custom.surf: no simulation re-run, no geometry reconstructed.",
-             fontsize=6.4, color="#444444", ha="left", va="bottom",
-             linespacing=1.40)
+    for x, text, color in boxes:
+        flow_box(ax_flow, x, y, bw, bh, text, color)
+    for x in (0.265, 0.51, 0.755):
+        flow_arrow(ax_flow, x, y + bh / 2)
+
+    fig.text(
+        0.045,
+        0.020,
+        "Profiles read from results/00_reference/HIAD_custom.surf and\n"
+        "results/seeded_ga_campaign/elite1_seed47/HIAD_custom.surf. The gate\n"
+        "target is 165.716 J/cm2 (Sutton-Graves over a fixed 13.58 s window).\n"
+        "The DSMC heat load is a single-point value; -30.10% against the\n"
+        "trajectory-integrated flight value is not a like-for-like pass.",
+        fontsize=6.4,
+        color=INK,
+        linespacing=1.5,
+    )
 
     out = FIG_DIR / "hiad_topology_comparison.png"
     fig.savefig(out, dpi=300, facecolor="white")
-    plt.close(fig)
-    for tree, *_ in TREES:
-        p = profiles[tree]
-        print(f"{tree}: L={p[:,0].max():.5f} m  r_max={p[:,1].max():.5f} m")
-    print(f"wrote {out.name}")
+    print(f"wrote {out}")
+    for tree, _, _, label in TREES:
+        x, r = profiles[tree]
+        print(f"{label}: {tree} L={x.max():.4f} m r_max={r.max():.4f} m")
     return 0
 
 

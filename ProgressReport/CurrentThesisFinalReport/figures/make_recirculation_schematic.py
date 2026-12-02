@@ -16,6 +16,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, FancyArrowPatch
 
+plt.rcParams['font.family'] = 'Times New Roman'
 OUT = Path(__file__).with_name("recirculation_hiad_valley.png")
 
 fig, ax = plt.subplots(figsize=(12, 5.6), dpi=150)

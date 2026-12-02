@@ -92,6 +92,7 @@ import matplotlib
 matplotlib.use("Agg")  # Headless: the build machine has no display.
 import matplotlib.pyplot as plt  # noqa: E402  (must follow backend selection)
 from matplotlib.patches import (  # noqa: E402
+plt.rcParams['font.family'] = 'Times New Roman'
     Ellipse,
     FancyArrowPatch,
     FancyBboxPatch,

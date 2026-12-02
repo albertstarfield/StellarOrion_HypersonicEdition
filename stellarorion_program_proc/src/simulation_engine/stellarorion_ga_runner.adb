@@ -234,6 +234,12 @@ procedure StellarOrion_GA_Runner is
    --  round-2 injection point: W_Heat_Load + (c - 1)).
    Heat_Load_Weight_Value : Float := 1.0;
    Heat_Load_Weight_Seen  : Boolean := False;
+   --  Heat-flux correlation for THIS pass.  Fay-Riddell is the default.
+   --  Stored as the enum (not a fixed 2-char string) so dkr/chapman/vd
+   --  are representable and the JSON echo comes from one image function.
+   Correlation_Selected : StellarOrion_Optimization.Heat_Flux_Correlation :=
+     StellarOrion_Optimization.Fay_Riddell;
+   Correlation_Seen : Boolean := False;
 
    --  RNG seed of the GA (AXIOM A7: the campaign is reproducible).
    Seed_Value : Positive := 42;
@@ -273,6 +279,26 @@ begin
       elsif Argument (I) = "--heat-load-weight" and then I < Argument_Count then
          Heat_Load_Weight_Value := Float'Value (Argument (I + 1));
          Heat_Load_Weight_Seen := True;
+       elsif Argument (I) = "--correlation" and then I < Argument_Count then
+          declare
+             Arg : constant String := Argument (I + 1);
+          begin
+             if Arg = "fr" then
+                Correlation_Selected := StellarOrion_Optimization.Fay_Riddell;
+             elsif Arg = "sg" then
+                Correlation_Selected := StellarOrion_Optimization.Sutton_Graves;
+             elsif Arg = "dkr" then
+                Correlation_Selected :=
+                  StellarOrion_Optimization.Detra_Kemp_Riddell;
+             elsif Arg = "chapman" then
+                Correlation_Selected := StellarOrion_Optimization.Chapman;
+             elsif Arg = "vd" then
+                Correlation_Selected := StellarOrion_Optimization.Van_Driest;
+             else
+                Put_Line (Standard_Error, "unknown --correlation: " & Arg);
+             end if;
+          end;
+          Correlation_Seen := True;
       elsif Argument (I) = "--print-geometry-flags" then
          Print_Geometry_Flags := True;
       end if;
@@ -367,6 +393,11 @@ begin
       StellarOrion_Optimization.Set_Heat_Load_Weight (Heat_Load_Weight_Value);
    end if;
 
+    --  Heat-flux correlation selected for this pass ("fr" default).
+    if Correlation_Seen then
+       StellarOrion_Optimization.Set_Correlation (Correlation_Selected);
+    end if;
+
    --  The parallel route: the population is evaluated CONCURRENTLY by the
    --  four Ravenscar worker tasks.
    Run_SBO_GA (Config        => Config,
@@ -410,6 +441,7 @@ begin
              & (if Result.Converged then "true" else "false")
              & ", ""n_generations"": " & Natural'Image (Result.Generations_Used)
              & ", ""heat_load_weight"": " & J (Heat_Load_Weight_Value)
+              & ", ""correlation"": """ & StellarOrion_Optimization.Correlation_Image (StellarOrion_Optimization.Selected_Correlation) & """"
              & ", ""calibration_active"": "
              & (if Calibration_Is_Active then "true" else "false")
              & ", ""seed"": " & Integer'Image (Integer (Seed_Value))
