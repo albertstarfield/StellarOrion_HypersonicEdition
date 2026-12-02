@@ -14,6 +14,7 @@ with Ada.Real_Time;                 use Ada.Real_Time;
 with Ada.Text_IO;                   use Ada.Text_IO;
 with StellarOrion_Physics;          use StellarOrion_Physics;
 with StellarOrion_Environment;
+with StellarOrion_Correlation_Formulations;
 with Ada.Exceptions;
 with Ada.Directories;
 --  WHY: Delete_File lives in Ada.Directories, NOT in Ada.Text_IO.  The
@@ -109,6 +110,58 @@ package body StellarOrion_Optimization is
    --  Current_Refs, so the concurrent Ravenscar evaluation observes one
    --  immutable record for the whole run.
    Current_Heat_Load_Weight : Float := W_Heat_Load;
+
+   --  Heat-flux correlation used by the screening cost J(x).
+   --  Fay-Riddell is the default (most accurate analytic stagnation
+   --  correlation for the IRVE-3 condition, Rapisarda 2023 Table 4.10);
+   --  Sutton-Graves remains selectable for continuity with early artifacts.
+   Current_Correlation : Heat_Flux_Correlation := Fay_Riddell;
+
+   --  Single dispatcher for the selectable stagnation heat-flux correlation
+   --  (W/m^2).  SG/FR come from the Ada physics package; DKR/Chapman/VD come
+   --  from the SPARK-contracted formulation package (body Off only for
+   --  Exp/Log and self-test I/O, as in StellarOrion_Speed_Of_Sound).
+   function Selected_Heat_Flux_Wm2
+     (Density_Kgm3 : Float; Nose_Radius_M : Float; Velocity_Ms : Float)
+      return Float
+   is
+      FR_Flux : Float := 0.0;
+   begin
+      if Nose_Radius_M <= 0.0 or else Density_Kgm3 < 0.0
+        or else Velocity_Ms < 0.0
+      then
+         return 0.0;
+      end if;
+      case Current_Correlation is
+         when Sutton_Graves =>
+            return Sutton_Graves_Heat
+              (Density_Kgm3, Nose_Radius_M, Velocity_Ms);
+         when Fay_Riddell =>
+            return Fay_Riddell_Heat
+              (Density_Kgm3  => Density_Kgm3,
+               Nose_Radius_M => Nose_Radius_M,
+               Velocity_Ms   => Velocity_Ms,
+               Mach          => Snapshot_Mach,
+               Wall_Temp_K   => 1_000.0);
+         when Detra_Kemp_Riddell =>
+            return StellarOrion_Correlation_Formulations.Detra_Kemp_Riddell_Heat
+              (Density_Kgm3 => Density_Kgm3, Nose_Radius_M => Nose_Radius_M,
+               Velocity_Ms => Velocity_Ms, Wall_Temp_K => 1_000.0);
+         when Chapman =>
+            return StellarOrion_Correlation_Formulations.Chapman_Heat
+              (Density_Kgm3 => Density_Kgm3, Nose_Radius_M => Nose_Radius_M,
+               Velocity_Ms => Velocity_Ms);
+         when Van_Driest =>
+            FR_Flux := Fay_Riddell_Heat
+              (Density_Kgm3  => Density_Kgm3,
+               Nose_Radius_M => Nose_Radius_M,
+               Velocity_Ms   => Velocity_Ms,
+               Mach          => Snapshot_Mach,
+               Wall_Temp_K   => 1_000.0);
+            return StellarOrion_Correlation_Formulations.Van_Driest_Lower_Bound
+              (FR_Flux);
+      end case;
+   end Selected_Heat_Flux_Wm2;
 
    --  ------------------------------------------------------------------
    --  DSMC calibration state, key table and loader helpers
@@ -799,16 +852,12 @@ package body StellarOrion_Optimization is
          F_drag := 0.0;
       end if;
 
-      --  Step 5: Stagnation heat flux via Sutton–Graves
-      --  q_sg = C_sg * sqrt(rho / R_n) * V^3
-      if Geo.Nose_Radius_M > 0.0 and Flight.Velocity_Ms > 0.0 then
-         H_Flux := Sutton_Graves_Heat
-           (Density     => Flight.Density_Kgm3,
-            Nose_Radius => Geo.Nose_Radius_M,
-            Velocity    => Flight.Velocity_Ms);
-      else
-         H_Flux := 0.0;
-      end if;
+      --  Step 5: stagnation heat flux via the selected correlation
+      --  (single dispatcher; W/m^2, zero on invalid geometry/velocity).
+      H_Flux := Selected_Heat_Flux_Wm2
+        (Density_Kgm3  => Flight.Density_Kgm3,
+         Nose_Radius_M => Geo.Nose_Radius_M,
+         Velocity_Ms   => Flight.Velocity_Ms);
 
       --  Step 6: Assemble synthetic Simulation_Results
       Results.Drag_Force      := F_drag;
@@ -2697,6 +2746,27 @@ package body StellarOrion_Optimization is
       Current_Heat_Load_Weight := W;
    end Set_Heat_Load_Weight;
 
+   function Selected_Correlation return Heat_Flux_Correlation is -- nosec
+   begin
+      return Current_Correlation;
+   end Selected_Correlation;
+
+   procedure Set_Correlation (C : Heat_Flux_Correlation) is -- nosec
+   begin
+      Current_Correlation := C;
+   end Set_Correlation;
+
+   function Correlation_Image (C : Heat_Flux_Correlation) return String is
+   begin
+      case C is
+         when Sutton_Graves       => return "sg";
+         when Fay_Riddell         => return "fr";
+         when Detra_Kemp_Riddell  => return "dkr";
+         when Chapman             => return "chapman";
+         when Van_Driest          => return "vd";
+      end case;
+   end Correlation_Image;
+
    --  ====================================================================
    --  Load_Calibration  (design §2.6.2)
    --  ====================================================================
@@ -3064,7 +3134,11 @@ package body StellarOrion_Optimization is
          Rho   : constant Float :=
            StellarOrion_Environment.Atmosphere_Density (Snapshot_Alt_Km);
          Qdot  : constant Float :=
-           Sutton_Graves_Heat (Rho, Nose_R, Snapshot_Vel_Ms) / 10_000.0;
+           Selected_Heat_Flux_Wm2
+             (Density_Kgm3  => Rho,
+              Nose_Radius_M => Nose_R,
+              Velocity_Ms   => Snapshot_Vel_Ms)
+           / 10_000.0;
          --  Drag coefficient for the candidate geometry (the ANALYTIC
          --  law; the DSMC residual is added on top of it below)
          Cd_Raw : constant Float := Estimate_Cd (X(1), X(2), X(3));

@@ -1,0 +1,295 @@
+                          FLIGHT PERFORMANCE OF THE INFLATABLE
+                              REENTRY VEHICLE EXPERIMENT 3
+
+
+           Robert Dillman(1), John DiNonno(2), Richard Bodkin(3), Valerie Gsell(4), Nathanael Miller(5),
+                                       Aaron Olds(6), and Walt Bruce(7)
+     (1)
+         NASA Langley Research Center, MS 489, Hampton VA 23681, USA; Email: Robert.A.Dillman@nasa.gov
+     (2)
+          NASA Langley Research Center, MS 432, Hampton VA 23681, USA; Email: John.M.DiNonno@nasa.gov
+      (3)
+         NASA Langley Research Center, MS 432, Hampton VA 23681, USA; Email: Richard.J.Bodkin@nasa.gov
+            (4)
+               NASA Wallops Flight Facility, Wallops Island, VA 23337, USA; Email: Valerie.Gsell@nasa.gov
+    (5)
+       NASA Langley Research Center, MS 432, Hampton VA 23681, USA; Email: Nathanael.A.Miller@nasa.gov
+(6)
+   Analytical Mechanics Associates, 21 Enterprise Pkwy, Hampton VA 23666, USA; Email: Aaron.D.Olds@nasa.gov
+        (7)
+           NASA Langley Research Center, MS 431, Hampton VA 23681, USA; Email: Walter.E.Bruce@nasa.gov
+
+
+
+ABSTRACT                                                      during reentry and descent. The center-of-gravity (CG)
+                                                              offset mechanism introduced a lateral CG offset just
+The Inflatable Reentry Vehicle Experiment 3 (IRVE-3)          prior to reentry, to demonstrate the effect of the
+launched July 23, 2012, from NASA Wallops Flight              resulting lift vector on the reentry vehicle trajectory.
+Facility (WFF) on a Black Brant XI suborbital                 Reentry heat flux reached a peak of 14.4 W/cm2, and
+sounding rocket and successfully performed its                reentry deceleration reached 20.2G’s, which the TPS
+mission, demonstrating the survivability of a                 and inflatable structure handled as planned [1].
+hypersonic inflatable aerodynamic decelerator (HIAD)          Performance data from the entire flight was
+in the reentry heating environment and also illustrating      telemetered to the ground in real-time for later analysis.
+the effect of an offset center of gravity on the HIAD’s       All mission success criteria, both minimum and
+lift-to-drag ratio. IRVE-3 was a follow-on to 2009’s          comprehensive, were successfully met.
+IRVE-II mission, which demonstrated exo-atmospheric
+inflation, reentry survivability – without significant
+heating – and the aerodynamic stability of a HIAD
+down to subsonic flight conditions. NASA Langley
+Research Center is leading the development of HIAD
+technology for use on future interplanetary and Earth
+reentry missions.
+
+1.   MISSION DESCRIPTION
+
+IRVE-3 performed its required mission flawlessly.
+The Black Brant XI launch vehicle accurately delivered
+the payload to the desired trajectory, the yo-yo de-spin
+mechanism eliminated the launch-stabilizing rotation,
+and the launch vehicle separated cleanly from the
+payload. The attitude control system (ACS) then                           Fig. 1. IRVE-3 Mission Events
+stabilized the payload, and the launch vehicle nosecone
+separated cleanly as well, leaving the reentry vehicle        After the reentry experiment was complete, the CG
+with its hard-packed inflatable aeroshell to coast            offset mechanism performed four “bonus” maneuvers,
+through an apogee of 469km. The aeroshell launch              providing additional data on the dynamic response of
+restraint cover was pyrotechnically released, and the         the aeroshell to changes in CG position. Recovery of
+inflation system inflated the aeroshell from the on-          the vehicle after splashdown was also attempted, but
+board high-pressure nitrogen tank; the inflation system       unfortunately the reentry vehicle had sunk before the
+maintained the aeroshell at full pressure through             recovery boat was able to reach it.
+reentry and into descent. The ACS accurately aligned
+the vehicle for reentry, and also minimized roll motion
+2.   REENTRY VEHICLE DESCRIPTION                           3.   INFLATION OF THE AEROSHELL
+
+IRVE-3 inflated to the same 3m diameter 60° cone,          As shown in Fig. 3, the inflatable aeroshell was packed
+with the same general configuration, as the earlier        for launch in a roughly conical shape inside the launch
+IRVE-II mission [2]; however, it represented a             vehicle nosecone. The volume allocated for the packed
+significant step forward in both vehicle design and the    aeroshell was 7966in3; vacuum bagging and
+test environment.       The inflatable structure was       mechanical massaging during the packing process
+redesigned to handle increased loads while reducing        compressed the aeroshell down to 5994in3, for an as-
+the leak rate.     As shown in Fig. 2, the inflatable      packed density of 39lb/ft3. The forward end of the
+structure kept the stacked-toroid approach, but added      packed aeroshell was supported by a cup attached to
+individual structural straps connecting the toroids to     the axial air spring inside the nosecone. After
+each other and to the centerbody.                          separation of payload from the launch vehicle, the air
+                                                           spring pushed the nosecone clear of the reentry vehicle.
+
+                                                           The start of inflation during flight was timed so the
+                                                           aeroshell would reach its full 20psi before the start of
+                                                           reentry, even on the 2V lowest-and-fastest trajectory.
+                                                           The inflation system performance had been verified
+                                                           during rigorous ground testing, including autonomous
+                                                           filling of the flight aeroshell in a Langley test facility
+                                                           depressurized to 0.3psi to simulate flight conditions,
+                                                           and performance in flight was essentially the same as
+                                                           predicted. Since the launch vehicle performance was
+                                                           very close to the nominal predictions, the aeroshell
+                                                           reached full pressure in flight approximately 40
+                                                           seconds before the start of reentry. The IRVE-3
+                                                           system had been upgraded from the IRVE-II blow-
+                                                           down design to include an actively controlled
+     Fig. 2. Artist Rendering of IRVE-3 Reentry            electromechanical valve that allowed gas flow to be
+                                                           shut off once the aeroshell was inflated, conserving the
+The thermal protection system (TPS) was upgraded           remaining gas for use later in the mission. As the
+from the layered Nextel fabric used on IRVE-II to a        atmospheric pressure increased during descent, the
+multi-layer system able to handle flight-relevant          valve was adjusted to keep the aeroshell pressure at the
+heating levels. The new TPS covered not only the           desired 20psi above ambient conditions. Later in the
+forward surface and shoulders of the inflatable            trajectory, as the vehicle neared the point where it
+aeroshell but also covered the rigid nose of the           would lose radio contact around the curve of the planet,
+centerbody, allowing installation of enhanced sensors      the valve was fully opened to vent the remaining
+in the nose TPS, since that portion of the TPS did not     nitrogen so the post-flight recovery crew would not
+get folded while being packed for launch. As shown in      need to handle pressurized systems.
+Fig. 3, the centerbody still houses the inflation system
+and telemetry module (TM), but also contains the new       Another inflation system enhancement was the addition
+CG offset mechanism and the ACS. These additions           of a heater inside the 3000psi nitrogen tank. During
+resulted in a heavier reentry vehicle, which combined      inflation of the aeroshell, gas pressure in the tank
+with the more energetic launch vehicle to increase the     dropped, with a resulting drop in gas temperature that
+reentry heat flux.                                         lowered the pressure even more; the heater warmed the
+                                                           remaining gas, raising the pressure so that more of the
+                                                           nitrogen was usable. The loss of convection during the
+                                                           zero-G portion of the flight produced an unexpectedly
+                                                           large decrease in heater performance; however, the
+                                                           enhanced convection during the 20G reentry
+                                                           deceleration pulse enhanced performance, resulting in
+                                                           slightly higher tank pressure at the end of the reentry
+                                                           experiment than had been predicted. There was
+                                                           approximately 1100psi remaining in the inflation tank
+                                                           at the end of the reentry experiment, and approximately
+                                                           500psi by the time the vent command was issued at
+        Fig. 3. Reentry Vehicle Cross-Section              11km altitude, 892sec after launch.
+4.   ATTITUDE CONTROL                                       trajectory to changes in the CG location. The inflatable
+                                                            aeroshell was shown to respond no differently than a
+The ACS used for the IRVE-3 mission was the NIACS           traditional rigid vehicle.
+(NASA Sounding Rocket Operations Contract
+(NSROC) Inertial ACS), which has a long heritage of
+                                                            6.   TRAJECTORY RECONSTRUCTION
+successful use on sounding rocket flights. It performed
+exactly as intended, meeting all ACS mission
+                                                            The NIACS system included an inertial measurement
+requirements [3]. After the yo-yo de-spin of the launch
+                                                            unit (IMU), and the TM included a global positioning
+vehicle, the ACS damped lateral motion and the
+                                                            system (GPS) receiver; an independent set of
+remaining roll before the axial release of the nosecone.
+                                                            accelerometers was also flown, and the reentry vehicle
+The unfolding and inflation of the packed aeroshell
+                                                            was tracked as well by five ground radar stations.
+imparted additional motion to the reentry vehicle,
+                                                            These and other flight data were used to reconstruct the
+which the ACS damped out as part of the orientation
+                                                            as-flown trajectory [4] as closely as possible, to
+for reentry. The reentry orientation was timed to start
+                                                            confirm the flight environment and evaluate the
+after the aeroshell had inflated to half pressure (10psi)
+                                                            resulting heat flux. Numerous computational fluid
+so that the aeroshell could be maneuvered as a rigid
+                                                            dynamics models were used to calculate the effective
+body; the timing also ensured that the reorientation
+                                                            heat flux on the vehicle TPS at different points in the
+would be complete before the start of the 2V earliest
+                                                            trajectory.
+reentry. During reentry the ACS shifted from 3-axis
+mode to only damp roll motion, to keep the lift vector
+                                                            The CG offset mechanism’s lateral shift before reentry
+pointed up and demonstrate the trajectory effects of the
+                                                            provided an unexpected clean set of structural vibration
+CG offset, while allowing the aerodynamic
+                                                            data. With the vehicle free-falling in a vacuum, the
+performance of the vehicle to control pitch and yaw.
+                                                            shift triggered structural vibrations which were
+                                                            measured by the IMU, allowing confirmation of the
+The ACS thrusters were fed from two 5000psi argon
+                                                            reentry vehicle’s first vibration mode.
+tanks; at the end of the reentry experiment, half of the
+available ACS gas still remained. The ACS roll
+                                                            While most of the trajectory followed the expected
+thrusters provided 11.4lbs thrust, but only operated at
+                                                            smooth deceleration curve, there was a notable
+50% duty cycle during the peak aerodynamic
+                                                            exception at about 46km altitude, when deceleration
+disturbance, demonstrating more than adequate
+                                                            dropped from 16 to 14.5G’s for approximately 100ms.
+performance margin. Like the inflation system, the
+                                                            This event showed up as a small dip in the data from
+ACS vented its pressure tanks before splashdown.
+                                                            each of the multiple independent sensors monitoring
+                                                            the trajectory.        The flight video shows no
+5.   CG OFFSET                                              corresponding jump in the inflatable aeroshell,
+                                                            indicating that the change was not a result of a shift of
+The CG offset mechanism allowed IRVE-3 to launch            the aeroshell structure. Our best estimate of the cause
+with its CG on the axis of the launch vehicle, as           would be a small pocket where atmospheric density has
+required for launch stability, but reenter with the CG      decreased by 11%; such pockets are not included in the
+shifted to one side to produce a lift vector. Such a lift   traditional atmospheric models, but have been observed
+vector is typically used to steer a reentry vehicle         on space shuttle missions [5]. This unexpected event
+toward a desired landing site, but IRVE-3 kept the          also triggered structural vibrations, allowing
+vector fixed during reentry to measure the effect of the    confirmation of the first vibration mode with the
+known lift vector on the trajectory of the inflatable.      structure loaded in flight.
+The CG offset mechanism used a DC motor to laterally
+shift the aft portion of the centerbody, about half the
+                                                            7.   THERMAL PERFORMANCE
+reentry vehicle mass, relative to the inflation system
+and the inflatable aeroshell. A set of eight roller
+                                                            The IRVE-3 TPS consisted of two layers of high-
+bearings kept the halves of the centerbody aligned
+                                                            temperature Nextel fabric covering Pyrogel insulation
+relative to each other, and a pair of string
+                                                            and a Kapton/Kevlar thin film gas barrier. Numerous
+potentiometers measured the lateral translation of the
+                                                            thermocouples were embedded in the flexible TPS in
+mechanism during flight. Previous mass-properties
+                                                            between the various layers, for measurement of in-
+tests had measured the vehicle CG as a function of
+                                                            flight temperatures for post-flight performance
+mechanism displacement.
+                                                            analysis. The TPS covering the rigid nose of the
+                                                            centerbody did not need to fold up for launch, so it was
+After the reentry experiment concluded, the CG offset
+                                                            possible to add additional sensors without them being
+mechanism shifted the vehicle CG four more times to
+                                                            damaged, or causing damage, during packing of the
+provide data on the dynamic response of the vehicle
+aeroshell for launch. Five heat flux gauges and five
+pressure ports were added to the nose TPS, in addition      Development work conducted under Langley’s HIAD
+to the existing thermocouples.                              project has advanced the capabilities of flexible TPS;
+                                                            current materials can tolerate more than three times the
+The nose heat flux gauges provided flight data that         heat flux seen by IRVE-3 [6], and progress continues
+closely matched the heat flux calculations from the         to increase that level. Several proposals are underway
+trajectory reconstruction effort.           The flight      for future HIAD demonstration missions involving
+thermocouples, however, measured a peak temperature         reentry from Earth orbit.
+of 387C, much lower than expected. This was
+eventually traced to the large size of the flight
+                                                            REFERENCES
+thermocouple beads, which gave them enough thermal
+mass to slow their response to the surrounding
+                                                            1. IRVE-3 Post-Flight Analysis Review, NASA
+environment. Since the reentry heat pulse was a fairly
+                                                               Langley Research Center, March 2013.
+rapid transient, the flight thermocouples missed the
+                                                            2. Dillman R. A., Hughes S. J., Bodkin R. J., Bose D.
+peak temperatures. This effect was exacerbated by the
+                                                               M., Del Corso J., and Cheatwood F. M., Flight
+thermocouples being embedded in layers of insulating
+                                                               Performance of the Inflatable Reentry Vehicle
+fabric, whose low thermal mass put less energy into the
+                                                               Experiment II, 7th International Planetary Probe
+thermocouples than a typical piece of rigid structure.
+                                                               Workshop, Barcelona, Spain, June 2010.
+Final thermal analysis results closely matched the flight
+                                                            3. Dillman R. A., Gsell V. T., and Bowden E. L.,
+temperature data, and the project generated a list of
+                                                               Attitude Control Performance of IRVE-3 (AAS 13-
+sensor recommendations to avoid these difficulties in
+                                                               077), 36th Annual AAS Guidance & Control
+the future.
+                                                               Conference, Breckenridge, Colorado, February
+                                                               2013.
+Thermocouples on the aluminum skin of the
+                                                            4. Olds A. D., Beck R. E., Bose D. M., White J. P.,
+centerbody provided temperature data from launch
+                                                               Edquist K. T., Hollis B. R., Lindell M. C.,
+through reentry and loss of signal. The skins of the
+                                                               Cheatwood F. M., Gsell V. T., and Bowden E. L.,
+ACS and TM, which formed the outer surface of the
+                                                               IRVE-3 Post-Flight Reconstruction (AIAA 2013-
+launch vehicle and were thus exposed to aerodynamic
+                                                               1390), 22nd AIAA Aerodynamic Decelerator
+heating during ascent, reached 140-150C before
+                                                               Systems Technology Conference, Daytona Beach,
+beginning to radiatively cool once the vehicle reached
+                                                               Florida, March 2013.
+space. They continued to cool through reentry and
+                                                            5. Findlay J. T., Kelly G. M., and Troutman P. A.,
+descent, indicating that the inflated aeroshell protected
+                                                               FINAL REPORT: Shuttle Derived Atmospheric
+the centerbody from significant reentry heating. The
+                                                               Density Model (NASA CR-171824), December
+thermocouple in the center of the camera deck, on top
+                                                               1984.
+of the centerbody, stayed at room temperature during
+                                                            6. Hughes S. J., Cheatwood F. M., Calomino A. M.,
+launch since it was shielded from ascent heating by the
+                                                               Wright H. S., Wusk M. E., and Hughes M. F.,
+skin of the launch vehicle’s transition module. It began
+                                                               Hypersonic Inflatable Aerodynamic Decelerator
+warming up about 200 seconds into the mission, from
+                                                               (HIAD) Technology Development Overview, 10th
+direct solar heating in combination with the video
+                                                               International Planetary Probe Workshop, San Jose,
+processing electronics mounted to the camera deck; by
+                                                               California, June 2013.
+the end of the mission the camera deck had reached
+50C. The thermocouple attached to the inflation
+system skin, on the inside of where the inflatable
+aeroshell connected to the centerbody, stayed
+essentially at room temperature throughout the entire
+flight.
+
+8.   CONCLUSIONS
+
+The IRVE-3 reentry vehicle demonstrated that
+inflatable vehicles with flexible TPS can survive
+reentry with flight-relevant heating, and that an offset
+CG can be used to steer an inflatable vehicle as is done
+with rigid reentry bodies. All vehicle systems worked
+extremely well, and the authors would like to thank all
+of those involved in IRVE-3 for their long hours and
+dedication.
+

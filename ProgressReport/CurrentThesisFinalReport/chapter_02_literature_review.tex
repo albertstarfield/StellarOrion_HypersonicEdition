@@ -120,14 +120,12 @@ Consequently, the design of any re-entry system, including hypersonic inflatable
 
 \begin{figure}[H]
     \centering
-    \BeginAccSupp{method=escape,ActualText={Diagram of a blunt body at hypersonic speed, annotating the bow shock, the standoff distance and the flow deflection across the shock layer.}}%
-\includegraphics[width=0.8\textwidth]{figures/fig_aerothermodynamics_fixed.png}%
+    \BeginAccSupp{method=escape,ActualText={Computed Mach-number (left) and temperature (right) contours around the Dragonfly entry vehicle during atmospheric entry at Titan, showing the detached bow shock, the hot shock layer and the boundary layer on the blunt forebody. Image: NASA, public domain.}}%
+\includegraphics[width=0.5\textwidth]{figures/nasa_dragonfly_aerothermo.jpg}%
 \EndAccSupp{}%
-    \caption{Aerothermodynamic environment of a re-entry vehicle: detached bow shock, shock layer and boundary layer.}
+    \caption{Aerothermodynamic environment of a re-entry vehicle: computed Mach and temperature contours showing the detached bow shock, shock layer and boundary layer \cite{nasa_dragonfly_aerothermo}.}
     \label{fig:aerothermodynamics}
 \end{figure}
-
-Adapted from Anderson~\cite{AndersonHypersonic}.
 
 
 \subsection{Mechanisms of Aerodynamic Heating (Kinetic to Thermal energy conversion)}
@@ -219,10 +217,10 @@ For this study the HIAD is treated as rigid and fully deployed: the flexible arc
 
 \begin{figure}[H]
     \centering
-    \BeginAccSupp{method=escape,ActualText={Trajectory plot for the LOFTID inflatable decelerator demonstration, showing altitude decreasing and velocity increasing through the reentry trajectory.}}%
-\includegraphics[width=0.8\textwidth]{figures/fig_loftid_fixed.png}%
+    \BeginAccSupp{method=escape,ActualText={The 6-metre LOFTID inflatable aeroshell being prepared at NASA Langley for its November 2022 flight test.}}%
+\includegraphics[width=0.8\textwidth]{figures/nasa_loftid.jpg}%
 \EndAccSupp{}%
-    \caption{LOFTID Mission Trajectory}
+    \caption{The 6-m LOFTID inflatable aeroshell prepared at NASA Langley for its November~2022 flight test \cite{nasa_loftid}.}
     \label{fig:LoftidMission}
 \end{figure}
 
@@ -340,7 +338,7 @@ The open-over-closed behavior, as analyzed by Lawson and Barakos~\cite{lawson201
     \BeginAccSupp{method=escape,ActualText={Schematic cross-section of two HIAD toroid crests with a valley between them. A dashed shear layer bridges the valley mouth above a clockwise primary vortex and a smaller counter-rotating corner vortex near the downstream crest; freestream flow is left to right. This is an illustrative flow-topology diagram, not a solver field.}}%
 \includegraphics[width=0.7\textwidth]{figures/fig_recirculation_fixed.png}%
 \EndAccSupp{}%
-    \caption{Illustrative cross-section of recirculation in a HIAD toroid valley: the shear layer bridges the valley mouth, a.}
+    \caption{Illustrative cross-section of recirculation in a HIAD toroid valley: the shear layer bridges the valley mouth.}
     \label{fig:recirculation_zones}
 \end{figure}
 
@@ -351,8 +349,10 @@ This flow-topology schematic carries no solver data.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{figures/ch2_localized_heating.png}%
-    \caption{Illustrative schematic for Localized Peak Heating Effects}
+    \BeginAccSupp{method=escape,ActualText={Surface heat-flux field map from the SPARTA DSMC validation simulation at step 2200. Axial and radial coordinates span the blunt aeroshell; the colour scale is surface heat flux in watts per square metre. Bright yellow and orange bands are concentrated on the toroid crests, while the valleys are dark, showing that peak heating is localized on the scalloped ridges. This is the thesis's own simulation output, not an illustration.}}%
+\includegraphics[width=0.5\textwidth]{figures/ch2_localized_heating_simulation.png}%
+\EndAccSupp{}%
+    \caption{Localized peak heating on the scalloped surface: simulated surface heat-flux map at step 2200, with crest-localized peaks and cooler valleys.}
     \label{fig:ch2_localized_heating}
 \end{figure}
 
@@ -394,8 +394,10 @@ The derivation highlights the critical vulnerability of scalloped IAD geometries
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{figures/ch2_sutton_graves.png}%
-    \caption{Illustrative schematic for Stagnation Point Heating}
+    \BeginAccSupp{method=escape,ActualText={Shadowgraph of a blunt re-entry body showing the detached bow shock standing off from the nose and reducing stagnation-point heating.}}%
+\includegraphics[width=0.85\textwidth]{figures/nasa_blunt_body_reentry.png}%
+\EndAccSupp{}%
+    \caption{Shadowgraph of a blunt re-entry body showing the detached bow shock that stands off the nose and reduces stagnation heating \cite{nasa_bluntbody}.}
     \label{fig:ch2_sutton_graves}
 \end{figure}
 
@@ -408,6 +410,22 @@ The Fay-Riddell equation, while physically complete, necessitates a thorough und
 
 \noindent where $C_{SG}$ is a gas-model-dependent coefficient, $\rho_{\infty}$ is the freestream density, $R_n$ is the nose radius, and $V_{\infty}$ is the freestream velocity. The correlation is a stagnation-point bound: it gives the maximum heat flux at the stagnation point, not a spatially resolved surface distribution. For a 5-species chemically reacting air model at hypersonic velocities, $C_{SG} = 1.7415 \times 10^{-4}$ in SI units, the value adopted throughout this study \cite{sutton1971gravesh}. This correlation captures the $V^{3}$ velocity dependence that arises from the combined effects of shock compression and boundary-layer energy transport, and is used throughout this study for baseline thermal assessment.
 
+\subsection{The Fay--Riddell Correlation and Its Regime of Validity}
+\label{sec:fay_riddell_lit}
+
+The Fay--Riddell relation is a more complete continuum description of stagnation-point convective heating \cite{fay1958stagnation}. Unlike the Sutton--Graves power law, it derives the heat flux from the post-shock velocity gradient and the boundary-layer edge enthalpy, and it accounts explicitly for the wall temperature through the recovery enthalpy:
+\begin{equation}
+    \dot{q}_{FR} \;\propto\; \frac{1}{\sqrt{R_n}}\,
+    \sqrt{\frac{\rho_{\infty}}{2}}\,
+    V_{\infty}\,
+    \bigl(h_{0,e} - h_{w}\bigr)
+    \left[1 + (Le^{0.6}-1)\,\frac{h_D}{h_{0,e}}\right],
+    \label{eq:fay_riddell_lit}
+\end{equation}
+where $h_{0,e}$ is the boundary-layer edge total enthalpy, $h_w$ the wall enthalpy and $Le$ the Lewis number. Because it retains the wall-enthalpy term $h_w$, the predicted flux depends on the assumed thermal boundary condition: a hot diffuse wall at $1000$~K leaves more energy in the gas than the cold-wall limit and raises the predicted flux. Evaluated at the IRVE-3 flight reference geometry ($R_n = 1.5$~m) over the full entry with the MCD v6.1 atmosphere, Fay--Riddell is the most accurate of the analytic correlations, matching the flight-reconstructed peak flux to $-3.69\,\%$ and the integrated load to $+0.06\,\%$ ($R^2 = 0.9979$) \cite{rapisarda2023mdao} (Table~\ref{tab:traj_integrated_analytic}).
+
+An early implementation of Fay--Riddell in this work produced a screening flux roughly sixteen times the Sutton--Graves value at this condition. That discrepancy was traced to a \emph{calculation error}, not to rarefaction physics: the stagnation pressure had been evaluated with the isentropic relation $p_\infty(1+0.2M^2)^{3.5}$ instead of the post-normal-shock total pressure $p_{02}$ from the Rankine--Hugoniot relations \cite{rapisarda2023mdao} (Eq.~C.35). At $M = 10.29$ the isentropic value exceeds $p_{02}$ by a factor of about $377$; because the Fay--Riddell product scales approximately as $p^{0.5}$, this caused a $\sim19\times$ flux overprediction. After correction, the Fay--Riddell flux at the screening point ($h = 51.8$~km, $V_{\infty} = 3378$~m/s, physical $R_n = 1.10$~m, $1000$~K wall) is $\approx15.1$\,W/cm$^2$, close to the Sutton--Graves $\approx18$\,W/cm$^2$, and at the flight reference radius $R_n = 1.5$\,m it is $12.93$\,W/cm$^2$, within $\sim6.5\,\%$ of the trajectory-integrated literature peak of $13.83$\,W/cm$^2$ \cite{rapisarda2023mdao}. A further bounded equilibrium-air approximation caps the property and sensible-enthalpy temperature above $T \approx 7000$~K to represent dissociation (at $Le = 1$ the $h_D$ term of Eq.~3.81 vanishes, so dissociation energy is not conducted to the wall); this reduces a high-Mach trajectory-point flux from $\approx46$ to $\approx15$\,W/cm$^2$. It remains an engineering approximation, not a full real-gas model, and a residual high-Mach error is documented. Fay--Riddell is therefore retained as the default selectable correlation; its screening results are still analytic and not DSMC-validated, as compared in Chapter~\ref{ch:results}.
+
 Parametric evaluation of the Sutton-Graves stagnation heat flux correlation (Eq.~\ref{eq:sutton_graves_lit}) at $C_{SG} = 1.7415 \times 10^{-4}$ and $h = 51.8$~km. (Left) Variation of $\dot{q}_s$ with freestream velocity $V_{\infty}$ for nose radii $R_n = 0.1$-$3.0$~m, demonstrating the cubic velocity dependence. The IRVE-3 run condition ($R_n = 1.5$~m, $V_{\infty} = 3.378$~km/s) is marked, giving $\dot{q}_s = 15.36$~W/cm$^2$. (Right) Variation of $\dot{q}_s$ with nose radius at three fixed velocities, illustrating the $1/\sqrt{R_n}$ scaling that motivates the blunt-body design philosophy.
 
 
@@ -415,8 +433,10 @@ Parametric evaluation of the Sutton-Graves stagnation heat flux correlation (Eq.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{figures/ch2_flight_metrics.png}%
-    \caption{Illustrative schematic for Flight Performance Metrics}
+    \BeginAccSupp{method=escape,ActualText={The Black Brant XI launch of NASA's IRVE-3 flight experiment, whose entry recorded a peak heat flux of 14.36 W/cm2 and a peak deceleration of 19.7 g.}}%
+\includegraphics[width=0.85\textwidth]{figures/nasa_irve3_launch.jpg}%
+\EndAccSupp{}%
+    \caption{Black Brant XI launch of NASA's IRVE-3, whose entry reached 14.36~W/cm$^2$ and 19.7~g \cite{nasa_irve3launch}.}
     \label{fig:ch2_flight_metrics}
 \end{figure}
 
@@ -466,10 +486,14 @@ The deceleration experienced by the vehicle, expressed in multiples of Earth's s
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{figures/ch2_tps_response.png}%
-    \caption{Illustrative schematic for Thermal Protection System Thermal Response}
+    \BeginAccSupp{method=escape,ActualText={The fully inflated IRVE-3 flexible thermal protection system during testing in NASA Langley Transonic Dynamics Tunnel.}}%
+\includegraphics[width=0.85\textwidth]{figures/nasa_irve3_tps.jpg}%
+\EndAccSupp{}%
+    \caption{Fully inflated IRVE-3 flexible thermal protection system in NASA Langley\textquotesingle s Transonic Dynamics Tunnel \cite{nasa_irve3tps}.}
     \label{fig:ch2_tps_response}
 \end{figure}
+
+The photograph in Figure~\ref{fig:ch2_tps_response} shows the inflatable structure on the ground, where no entry aerodynamic load acts on the fabric, so the surface appears almost smooth. In flight the flexible skin is not a rigid cone: it is a fabric blanket stretched over discrete inflatable toroid rings. Above each toroid the fabric is supported and forms a convex \emph{crest}, whereas the spans between adjacent toroids are unsupported and deflect inward under aerodynamic pressure, forming concave \emph{valleys}. The deflection is resisted by the internal inflation pressure and the skin stiffness; this is the origin of the scalloped surface analysed in this thesis. Writing the midpoint deflection between toroids $i$ and $i+1$ as $\delta_{\mathrm{scallop}} \approx r_{\mathrm{tor}}(1-\cos\theta_c)\,\xi$, with $\xi \in [0,1]$ a skin-tension factor set by inflation pressure and material stiffness (Eq.~\eqref{eq:scallop_deflection}), a taut, highly inflated skin gives shallow scallops and a slack skin gives deep ones. The crest curvature is governed by the torus minor radius $r_{\mathrm{tor}} = 0.135$\,m rather than the body radius $R_N = 1.5$\,m, and this much smaller local radius is what concentrates heating at the crests. The present study prescribes the resulting scalloped shape as its input geometry and treats the structure as rigid and fully deployed; the pressure-driven deformation itself is physical context and is not simulated here.
 
 The thermal protection system (TPS) must be transformed into temperature forecasts for the aerodynamic loads on the HIAD. Two models are utilized for this purpose.
 
@@ -531,10 +555,10 @@ Subsonic and supersonic analysis usually treats air as a perfect gas with consta
 
 \begin{figure}[htbp]
     \centering
-    \BeginAccSupp{method=escape,ActualText={Chart of gas temperature against the chemical regimes a hypersonic flow passes through, marking the onset of vibrational excitation, dissociation and ionisation.}}%
-\includegraphics[width=0.85\textwidth]{figures/temperature_chemistry_regime.png}%
+    \BeginAccSupp{method=escape,ActualText={Degree of ionization versus temperature from the Saha equation, illustrating the onset of the ionized high-enthalpy flow regime.}}%
+\includegraphics[width=0.85\textwidth]{figures/wiki_saha_ionization.png}%
 \EndAccSupp{}%
-    \caption{Air chemistry regimes versus temperature.}
+    \caption{Degree of ionization versus temperature from the Saha equation (hydrogen), illustrating the ionized high-enthalpy regime \cite{wiki_saha}.}
     \label{fig:temperature_chemistry_regime}
 \end{figure}
 
@@ -575,12 +599,14 @@ The equation of state relates pressure, density and temperature; the perfect, th
 
 In summary, the hierarchy of gas models is defined by what is allowed to vary: the calorically perfect gas fixes both composition and specific heats, the thermally perfect gas lets $C_p$ depend on temperature, and the reacting gas lets composition itself change. At the low-density, high-enthalpy condition of this study the dense-gas correction is negligible and the high-temperature chemical effect is the relevant one, which is why the five-species reacting model is selected for the DSMC simulations. The $C_p$ distinction is developed in the appendix.
 
-\subsection{Gas-Model Algebra (Relocated)}
+\subsection{Gas-Model Algebra}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{figures/ch2_gas_algebra.png}%
-    \caption{Illustrative schematic for Gas-Model Algebra}
+    \BeginAccSupp{method=escape,ActualText={The five reacting species modelled in the DSMC simulations: molecular nitrogen N2, molecular oxygen O2, nitric oxide NO, atomic nitrogen N, and atomic oxygen O, with Variable Soft Sphere collision modelling and no fixed mole fractions.}}%
+\includegraphics[width=0.9\textwidth]{figures/ch2_five_species_model.png}%
+\EndAccSupp{}%
+    \caption{The five reacting species modelled in the DSMC simulations: molecular nitrogen (N$_2$), molecular oxygen (O$_2$), nitric oxide (NO), atomic nitrogen (N), and atomic oxygen (O). Collisions are treated with the Variable Soft Sphere (VSS) model; no fixed mole fractions are assumed, since the compositions emerge from the reacting-flow solution.}
     \label{fig:ch2_gas_algebra}
 \end{figure}
 
@@ -610,8 +636,10 @@ The $N$-particle phase-space description and Liouville's theorem are developed v
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{figures/ch2_boltzmann.png}%
-    \caption{Illustrative schematic for The Boltzmann Transport Equation}
+    \BeginAccSupp{method=escape,ActualText={Schematic of colliding gas molecules underlying the Boltzmann transport equation.}}%
+\includegraphics[width=0.55\textwidth]{figures/wiki_boltzmann_molecules.png}%
+\EndAccSupp{}%
+    \caption{Colliding gas molecules underlying the Boltzmann transport equation \cite{wiki_boltzmann_molecules}.}
     \label{fig:ch2_boltzmann}
 \end{figure}
 
@@ -622,8 +650,10 @@ The molecular-chaos closure, the Boltzmann transport equation and its collision 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{figures/ch2_h_theorem.png}%
-    \caption{Illustrative schematic for The H-Theorem}
+    \BeginAccSupp{method=escape,ActualText={Elastic molecular collisions building a Maxwell-Boltzmann velocity distribution, illustrating the approach to equilibrium behind the H-theorem.}}%
+\includegraphics[width=0.5\textwidth]{figures/wiki_translational_motion.png}%
+\EndAccSupp{}%
+    \caption{Elastic molecular collisions approaching a Maxwell--Boltzmann velocity distribution, behind Boltzmann\textquotesingle s H-theorem \cite{wiki_translational_motion}.}
     \label{fig:ch2_h_theorem}
 \end{figure}
 
@@ -650,8 +680,10 @@ In $Kn > 0.01$, the Navier-Stokes equations fail to maintain accuracy, necessita
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{figures/ch2_physical_basis.png}%
-    \caption{Illustrative schematic for Physical Basis}
+    \BeginAccSupp{method=escape,ActualText={Molecular collision frequency increasing with concentration: the physical basis of binary collisions and mean free path in kinetic theory.}}%
+\includegraphics[width=0.85\textwidth]{figures/wiki_molecular_collisions.jpg}%
+\EndAccSupp{}%
+    \caption{Molecular collisions increasing with concentration: the physical basis of binary collisions and mean free path \cite{wiki_molecular_collisions}.}
     \label{fig:ch2_physical_basis}
 \end{figure}
 
@@ -688,7 +720,7 @@ The text can be paraphrased as follows: "The number of particles in the cell is 
 \begin{figure}[htbp]
     \centering
     \BeginAccSupp{method=escape,ActualText={Flowchart of the Direct Simulation Monte Carlo algorithm, showing the per-timestep cycle of particle advection, cell collision and macroscopic property sampling.}}%
-\includegraphics[width=0.9\textwidth]{figures/dsmc_algorithm_flowchart_cropped.png}%
+\includegraphics[width=0.6\textwidth]{figures/dsmc_algorithm_flowchart_cropped.png}%
 \EndAccSupp{}%
     \caption{Flowchart of Bird's No-Time-Counter (NTC) DSMC algorithm.}
     \label{fig:dsmc_flowchart}
@@ -892,14 +924,14 @@ Rapisarda \cite{rapisarda2023mdao} developed a multidisciplinary design analysis
 
 \begin{figure}[htbp]
     \centering
-    \BeginAccSupp{method=escape,ActualText={Meridional half-section of the HIAD bladder layout, generated from the validated geometry model. The orange curve is the nose-sphere shell arc above the symmetry axis. Six toroidal bladders T1 to T6 are drawn at their computed centres along the 60-degree cone generator, shown as a dashed line. T1 is the shoulder toroid, the nose-adjacent bladder that sets the shoulder radius and the nose-to-shoulder transition. The annotation box gives R N = 0.55 m, r tor = 0.135 m, theta c = 60 degrees, N t = 6, nominal R max = 1.90 m (1.8802 m in the meshed reference) and L body = 1.2694 m. The aerodynamic skin aft of the nose tangent is omitted so that the bladder stack remains visible; there is no T7 shoulder torus.}}%
+    \BeginAccSupp{method=escape,ActualText={Meridional half-section of the HIAD bladder layout, generated from the validated geometry model. The orange curve is the nose-sphere shell arc above the symmetry axis. Six toroidal bladders T1 to T6 are drawn at their computed centres along the 60-degree cone generator, shown as a dashed line. A smaller seventh torus T7, the outboard shoulder torus of the IRVE-3 and Rapisarda configurations with a tube radius of about 0.0508 m, is drawn in orange at the aft end of the stack beyond T6. The annotation box gives R N = 0.55 m, r tor = 0.135 m, theta c = 60 degrees, N t = 6 plus one shoulder torus, nominal R max = 1.90 m (1.8802 m in the meshed reference) and L body = 1.2694 m. The aerodynamic skin aft of the nose tangent is omitted so that the bladder stack remains visible.}}%
 \includegraphics[width=0.85\textwidth]{figures/hiad_parametric_cross_section.png}%
 \EndAccSupp{}%
-    \caption{Meridional half-section of the six-torus HIAD bladder stack, generated from the validated geometry model.}
+    \caption{Meridional half-section of the HIAD bladder stack: six structural tori plus the outboard shoulder torus, generated from the validated geometry model.}
     \label{fig:hiad_parametric_cross_section}
 \end{figure}
 
-The validated geometry has $R_N=0.55$\,m, $r_{\mathrm{tor}}=0.135$\,m, $\theta_c=60^\circ$, $N_t=6$, $R_{\max}=1.90$\,m (1.8802\,m in the meshed reference) and $L_{\mathrm{body}}=1.2694$\,m; T1 is the shoulder toroid and the aft skin is omitted for visibility.
+The validated geometry has $R_N=0.55$\,m, $r_{\mathrm{tor}}=0.135$\,m, $\theta_c=60^\circ$, $N_t=6$, $R_{\max}=1.90$\,m (1.8802\,m in the meshed reference) and $L_{\mathrm{body}}=1.2694$\,m; T7 is the smaller outboard shoulder torus (tube radius about $0.0508$\,m) added beyond the six structural tori, and the aft skin is omitted for visibility.
 
 
 
@@ -915,8 +947,10 @@ The study of HIAD involves multiple competing objectives: maximizing deceleratio
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{figures/ch2_mdo.png}%
-    \caption{Illustrative schematic for Multidisciplinary Design Optimization}
+    \BeginAccSupp{method=escape,ActualText={A design-structure matrix diagram showing multidisciplinary coupling between design objectives, variables and constraints.}}%
+\includegraphics[width=0.85\textwidth]{figures/sci_mdo_dsm.jpg}%
+\EndAccSupp{}%
+    \caption{Multidisciplinary design optimization coupling aerothermodynamics, structures and the cost model \cite{sci_mdo_dsm}.}
     \label{fig:ch2_mdo}
 \end{figure}
 
@@ -1046,10 +1080,10 @@ The HIAD design problem cannot be solved by engineering intuition alone for thre
 
 \begin{figure}[htbp]
     \centering
-    \BeginAccSupp{method=escape,ActualText={Knudsen regime map plotting altitude against Knudsen number for the 3.0 m HIAD, marking the continuum, slip and free-molecular flow regions.}}%
-\includegraphics[width=0.80\textwidth]{figures/knudsen_regime_map.png}%
+    \BeginAccSupp{method=escape,ActualText={Flow regimes versus Knudsen number: continuum, slip, transitional and free-molecular, shown against characteristic length scale.}}%
+\includegraphics[width=0.80\textwidth]{figures/wiki_length_scale.png}%
 \EndAccSupp{}%
-    \caption{Knudsen regime map as a function of altitude for the 3.0~m HIAD.}
+    \caption{Flow regimes versus Knudsen number: continuum, slip, transitional and free-molecular \cite{wiki_length_scale}.}
     \label{fig:knudsen_regime_map}
 \end{figure}
 
@@ -1258,8 +1292,10 @@ Ten seeded analytic GA runs + best-of-ten selection & TA1, TA5 with MDO geometry
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{figures/ch2_closure.png}%
-    \caption{Illustrative schematic for Closure Decisions and Hand-off}
+    \BeginAccSupp{method=escape,ActualText={A schematic of sequential decisions and hand-off between analysis stages in a modelling workflow.}}%
+\includegraphics[width=0.85\textwidth]{figures/frontiers_mf_handoff.jpg}%
+\EndAccSupp{}%
+    \caption{A cross-domain illustration of closure decisions and hand-off between analysis layers \cite{frontiers_mf_handoff}.}
     \label{fig:ch2_closure}
 \end{figure}
 
@@ -1289,7 +1325,7 @@ The literature review establishes the theoretical foundations across six pillars
 
 \section{Review of Related Research}
 
-The baseline for expected thermal outcomes was established through a review of key flight tests and numerical studies. Table \ref{tab:research_comparison} summarizes the landmarks in HIAD research that support the triangulation of results in this study.
+The baseline for expected thermal outcomes was established through a review of key flight tests and numerical studies. Table \ref{tab:research_comparison} summarizes the landmarks in HIAD research that support the results of this study.
 
 \begin{longtable}{|>{\RaggedRight\arraybackslash}p{0.19\textwidth}|>{\RaggedRight\arraybackslash}p{0.21\textwidth}|>{\RaggedRight\arraybackslash}p{0.28\textwidth}|>{\RaggedRight\arraybackslash}p{0.18\textwidth}|}
 \caption{Comparison of Landmark HIAD Aerothermal Research and Flight Tests} \label{tab:research_comparison} \\
@@ -1316,15 +1352,6 @@ The baseline for expected thermal outcomes was established through a review of k
 
 \textbf{Menter (1994)} & $k$-$\omega$ SST Turbulence Model. & Superior performance in predicting separation in adverse pressure gradients. & Continuum reference for recirculation; not used here (DSMC resolves it directly). \\ \hline
 \end{longtable}
-\subsection{Triangulation of Expected Outcomes}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.85\textwidth]{figures/ch2_triangulation.png}%
-    \caption{Illustrative schematic for Triangulation of Expected Outcomes}
-    \label{fig:ch2_triangulation}
-\end{figure}
-
 The findings from the \textit{Lau et al. (2013)} and \textit{Lichodziejewski et al. (2012)}analyses suggest that the scalloped geometry observed in the study will produce localized heat flux peaks on the toroidal crests.
 
 The continuum literature resolves the stable recirculation cells within the toroidal valleys with the \textit{SST $k-\omega$} model of \textit{Menter (1994)}; this work does not implement that model, because the DSMC solver resolves the same cells directly from molecular collisions and therefore needs no turbulence closure. Finally, the use of a \textit{Thermally Perfect Gas} model reflects the high-enthalpy conditions observed in the \textit{LOFTID} mission, ensuring that the predicted shock physics align with real-gas observations rather than simplified ideal-gas assumptions.

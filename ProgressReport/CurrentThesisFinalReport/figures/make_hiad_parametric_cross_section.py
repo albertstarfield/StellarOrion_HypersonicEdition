@@ -51,7 +51,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.patches import Circle  # noqa: E402
 
 FIG_DIR = Path(__file__).resolve().parent
-REPO = FIG_DIR.parent.parent.parent.parent
+REPO = FIG_DIR.parent.parent.parent
 sys.path.insert(0, str(REPO / "stellarorion_program_proc" / "src" / "python"))
 
 from hiad_geometry import generate_cross_section  # noqa: E402
@@ -60,6 +60,7 @@ R_N = 0.55          # m, nose-sphere radius
 R_TOR = 0.135       # m, torus tube radius
 HALF_CONE = 60.0    # deg
 N_TORI = 6
+R_SHOULDER = 0.0508  # m, outboard shoulder torus tube radius (IRVE-3 / Rapisarda)
 
 SKIN = "#DDAA33"
 TORUS = "#66CCEE"
@@ -101,11 +102,23 @@ def main() -> int:
         ax.text(zc, rc, f"$T_{i}$", ha="center", va="center", fontsize=7.2,
                 color=TORUS_EDGE, fontweight="bold", zorder=4)
 
+    # Outboard shoulder torus T7: the smaller bladder at the aft end of the
+    # 7-tori IRVE-3 / Rapisarda stack (r_out,torus = 0.0508 m).
+    s_sh = (2 * N_TORI + 1) * R_TOR
+    z_sh = z_tang + s_sh * math.sin(gamma)
+    r_sh = r_tang + s_sh * math.cos(gamma)
+    ax.plot([centres[-1][0], z_sh], [centres[-1][1], r_sh],
+            color="#777777", lw=0.9, ls=(0, (5, 3)), zorder=1)
+    ax.add_patch(Circle((z_sh, r_sh), R_SHOULDER, facecolor="#FFCC80",
+                        edgecolor="#A64B00", lw=1.0, alpha=0.85, zorder=3))
+    ax.annotate("T7 shoulder", xy=(z_sh, r_sh), xytext=(z_sh - 0.30, r_sh + 0.13),
+                fontsize=6.6, color="#A64B00", ha="center",
+                arrowprops=dict(arrowstyle="-", color="#A64B00", lw=0.7))
     ax.axhline(0.0, color="#777777", lw=1.0, ls=":")
 
     ax.set_aspect("equal", adjustable="box")
     ax.set_xlim(0.0, 1.32)
-    ax.set_ylim(0.0, r_max + 0.14)
+    ax.set_ylim(0.0, r_sh + R_SHOULDER + 0.14)
     ax.set_xlabel("Axial coordinate $z$ (m)", fontsize=8.5)
     ax.set_ylabel("Radial coordinate $r$ (m)", fontsize=8.5)
     ax.tick_params(labelsize=8.0)
@@ -115,7 +128,7 @@ def main() -> int:
     info = (f"$R_N$ = {R_N:.2f} m\n"
             f"$r_{{\\mathrm{{tor}}}}$ = {R_TOR:.3f} m\n"
             f"$\\theta_c$ = {HALF_CONE:.0f}$^\\circ$\n"
-            f"$N_t$ = {N_TORI}\n"
+            f"$N_t$ = {N_TORI} + shoulder\n"
             f"$R_{{\\max}}$ = {r_max:.2f} m\n"
             f"$L_{{\\mathrm{{body}}}}$ = {x.max():.3f} m")
     fig.text(0.605, 0.50, info, va="center", ha="left", fontsize=8.6,

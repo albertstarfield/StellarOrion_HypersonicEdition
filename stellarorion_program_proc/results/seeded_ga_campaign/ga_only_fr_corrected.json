@@ -1,0 +1,329 @@
+{
+  "protocol": "10 seeded analytic GA runs -> select the single best design -> DSMC on that one design only -> IRVE-3 comparison -> correction",
+  "seed_scheme": {
+    "choice": "10 predetermined distinct seeds",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ],
+    "ada_core_modified": false
+  },
+  "elite_rule": "The selected design is the ONE winner with the lowest heat-prioritised analytic cost J(x) (heat-load weight = 30) among the 10 seeded winners; ties are broken by ascending seed. Only that single design is sent to DSMC.",
+  "accept_rule": "The selected design is ACCEPTED iff its fresh DSMC+PINN_AUX total heat load q_hybrid <= q_target (165.716 J/cm2, gate criterion A4); otherwise REJECTED. Peak flux and peak g are compared with IRVE-3 flight as diagnostics, not as like-for-like pass criteria.",
+  "correlation": "fr",
+  "correlation_default": "fr",
+  "refs": {
+    "q_target_jcm2": 165.715973,
+    "flux_ref_wcm2": 14.361,
+    "tau_sec": 13.582459438757747,
+    "cd_ref": 1.765511,
+    "flight_q_jcm2": 195.0577
+  },
+  "ga_runs": [
+    {
+      "run_index": 1,
+      "seed": 42,
+      "correlation": "fr",
+      "x_opt": [
+        3.0,
+        0.0500000007450581,
+        40.0
+      ],
+      "analytic_cost_J": 4.90159273147583,
+      "runner_fitness": 33.0646820068359,
+      "analytic_Q_Jcm2": 205.0616455078125,
+      "Cd": 1.531315565109253,
+      "physical_geometry": {
+        "diameter_m": 6.0,
+        "nose_radius_m": 1.10000002384186,
+        "toroid_radius_m": 0.0500000007450581,
+        "angle_deg": 40.0,
+        "toroid_count": 6.0
+      },
+      "n_evals": 2200,
+      "n_generations": 43,
+      "converged": true,
+      "elapsed_s": 0.102911,
+      "winner_sha256": "d58bb9377f898e489ec759becfd727b3e8292037ddc866b3f3e5d873c5cfe7de"
+    },
+    {
+      "run_index": 2,
+      "seed": 43,
+      "correlation": "fr",
+      "x_opt": [
+        3.0,
+        0.0500000007450581,
+        40.0
+      ],
+      "analytic_cost_J": 4.90159273147583,
+      "runner_fitness": 33.0646820068359,
+      "analytic_Q_Jcm2": 205.0616455078125,
+      "Cd": 1.531315565109253,
+      "physical_geometry": {
+        "diameter_m": 6.0,
+        "nose_radius_m": 1.10000002384186,
+        "toroid_radius_m": 0.0500000007450581,
+        "angle_deg": 40.0,
+        "toroid_count": 6.0
+      },
+      "n_evals": 1700,
+      "n_generations": 33,
+      "converged": true,
+      "elapsed_s": 0.021541,
+      "winner_sha256": "0ab04bd93de8eb480c6ad2ae5017e35c40030cef39905aaed6180cf4518032c1"
+    },
+    {
+      "run_index": 3,
+      "seed": 44,
+      "correlation": "fr",
+      "x_opt": [
+        3.0,
+        0.0500000007450581,
+        40.0
+      ],
+      "analytic_cost_J": 4.90159273147583,
+      "runner_fitness": 33.0646820068359,
+      "analytic_Q_Jcm2": 205.0616455078125,
+      "Cd": 1.531315565109253,
+      "physical_geometry": {
+        "diameter_m": 6.0,
+        "nose_radius_m": 1.10000002384186,
+        "toroid_radius_m": 0.0500000007450581,
+        "angle_deg": 40.0,
+        "toroid_count": 6.0
+      },
+      "n_evals": 2650,
+      "n_generations": 52,
+      "converged": true,
+      "elapsed_s": 0.024225,
+      "winner_sha256": "b26a4282ca67eb821ea1241b39c451cd39fc6e26a172d81ffb6123f308368a70"
+    },
+    {
+      "run_index": 4,
+      "seed": 45,
+      "correlation": "fr",
+      "x_opt": [
+        3.0,
+        0.0500000007450581,
+        40.0
+      ],
+      "analytic_cost_J": 4.90159273147583,
+      "runner_fitness": 33.0646820068359,
+      "analytic_Q_Jcm2": 205.0616455078125,
+      "Cd": 1.531315565109253,
+      "physical_geometry": {
+        "diameter_m": 6.0,
+        "nose_radius_m": 1.10000002384186,
+        "toroid_radius_m": 0.0500000007450581,
+        "angle_deg": 40.0,
+        "toroid_count": 6.0
+      },
+      "n_evals": 2100,
+      "n_generations": 41,
+      "converged": true,
+      "elapsed_s": 0.023522,
+      "winner_sha256": "2f8fbbb2361cefa5c9ad6a2c07a0e19f09b6e610ba0edc19185c52cabab008c3"
+    },
+    {
+      "run_index": 5,
+      "seed": 46,
+      "correlation": "fr",
+      "x_opt": [
+        3.0,
+        0.0500000007450581,
+        40.0
+      ],
+      "analytic_cost_J": 4.90159273147583,
+      "runner_fitness": 33.0646820068359,
+      "analytic_Q_Jcm2": 205.0616455078125,
+      "Cd": 1.531315565109253,
+      "physical_geometry": {
+        "diameter_m": 6.0,
+        "nose_radius_m": 1.10000002384186,
+        "toroid_radius_m": 0.0500000007450581,
+        "angle_deg": 40.0,
+        "toroid_count": 6.0
+      },
+      "n_evals": 1600,
+      "n_generations": 31,
+      "converged": true,
+      "elapsed_s": 0.066685,
+      "winner_sha256": "75c31bc45d7367dc47554587727f33d2b12a553be9862389dc0f86f198af4ecf"
+    },
+    {
+      "run_index": 6,
+      "seed": 47,
+      "correlation": "fr",
+      "x_opt": [
+        3.0,
+        0.0500000007450581,
+        40.0
+      ],
+      "analytic_cost_J": 4.90159273147583,
+      "runner_fitness": 33.0646820068359,
+      "analytic_Q_Jcm2": 205.0616455078125,
+      "Cd": 1.531315565109253,
+      "physical_geometry": {
+        "diameter_m": 6.0,
+        "nose_radius_m": 1.10000002384186,
+        "toroid_radius_m": 0.0500000007450581,
+        "angle_deg": 40.0,
+        "toroid_count": 6.0
+      },
+      "n_evals": 1950,
+      "n_generations": 38,
+      "converged": true,
+      "elapsed_s": 0.023316,
+      "winner_sha256": "b45a337a8a3931c282155a42fd6e6d3f8804170a2652a1db6643ae567074d322"
+    },
+    {
+      "run_index": 7,
+      "seed": 48,
+      "correlation": "fr",
+      "x_opt": [
+        3.0,
+        0.0500000007450581,
+        40.0
+      ],
+      "analytic_cost_J": 4.90159273147583,
+      "runner_fitness": 33.0646820068359,
+      "analytic_Q_Jcm2": 205.0616455078125,
+      "Cd": 1.531315565109253,
+      "physical_geometry": {
+        "diameter_m": 6.0,
+        "nose_radius_m": 1.10000002384186,
+        "toroid_radius_m": 0.0500000007450581,
+        "angle_deg": 40.0,
+        "toroid_count": 6.0
+      },
+      "n_evals": 1550,
+      "n_generations": 30,
+      "converged": true,
+      "elapsed_s": 0.021867,
+      "winner_sha256": "d16a21407e59bc97755f054fd41b6f6d0d962657c31afe4ef93b88614d94f6de"
+    },
+    {
+      "run_index": 8,
+      "seed": 49,
+      "correlation": "fr",
+      "x_opt": [
+        3.0,
+        0.0500000007450581,
+        40.0
+      ],
+      "analytic_cost_J": 4.90159273147583,
+      "runner_fitness": 33.0646858215332,
+      "analytic_Q_Jcm2": 205.0616455078125,
+      "Cd": 1.531315565109253,
+      "physical_geometry": {
+        "diameter_m": 6.0,
+        "nose_radius_m": 1.10000002384186,
+        "toroid_radius_m": 0.0500000007450581,
+        "angle_deg": 40.0,
+        "toroid_count": 6.0
+      },
+      "n_evals": 1400,
+      "n_generations": 27,
+      "converged": true,
+      "elapsed_s": 0.0212,
+      "winner_sha256": "a6b598f81907094df27ee4f73c9ce0ad0fce751a91238f2dfd4db2cd2844fb09"
+    },
+    {
+      "run_index": 9,
+      "seed": 50,
+      "correlation": "fr",
+      "x_opt": [
+        3.0,
+        0.0500000007450581,
+        40.0
+      ],
+      "analytic_cost_J": 4.90159273147583,
+      "runner_fitness": 33.0646820068359,
+      "analytic_Q_Jcm2": 205.0616455078125,
+      "Cd": 1.531315565109253,
+      "physical_geometry": {
+        "diameter_m": 6.0,
+        "nose_radius_m": 1.10000002384186,
+        "toroid_radius_m": 0.0500000007450581,
+        "angle_deg": 40.0,
+        "toroid_count": 6.0
+      },
+      "n_evals": 2500,
+      "n_generations": 49,
+      "converged": true,
+      "elapsed_s": 0.023426,
+      "winner_sha256": "33e8bfb7dc82fc8a015c4582b265b627bf2d90e4f3ee24c426f020843f239f04"
+    },
+    {
+      "run_index": 10,
+      "seed": 51,
+      "correlation": "fr",
+      "x_opt": [
+        3.0,
+        0.0500000007450581,
+        40.0
+      ],
+      "analytic_cost_J": 4.90159273147583,
+      "runner_fitness": 33.0646820068359,
+      "analytic_Q_Jcm2": 205.0616455078125,
+      "Cd": 1.531315565109253,
+      "physical_geometry": {
+        "diameter_m": 6.0,
+        "nose_radius_m": 1.10000002384186,
+        "toroid_radius_m": 0.0500000007450581,
+        "angle_deg": 40.0,
+        "toroid_count": 6.0
+      },
+      "n_evals": 2100,
+      "n_generations": 41,
+      "converged": true,
+      "elapsed_s": 0.028439,
+      "winner_sha256": "8c305c74f22c53b6c55cc33ff573e68ed7609d4882adc4c0535ec572e03829cd"
+    }
+  ],
+  "elites": [
+    {
+      "run_index": 1,
+      "seed": 42,
+      "correlation": "fr",
+      "x_opt": [
+        3.0,
+        0.0500000007450581,
+        40.0
+      ],
+      "analytic_cost_J": 4.90159273147583,
+      "runner_fitness": 33.0646820068359,
+      "analytic_Q_Jcm2": 205.0616455078125,
+      "Cd": 1.531315565109253,
+      "physical_geometry": {
+        "diameter_m": 6.0,
+        "nose_radius_m": 1.10000002384186,
+        "toroid_radius_m": 0.0500000007450581,
+        "angle_deg": 40.0,
+        "toroid_count": 6.0
+      },
+      "n_evals": 2200,
+      "n_generations": 43,
+      "converged": true,
+      "elapsed_s": 0.102911,
+      "winner_sha256": "d58bb9377f898e489ec759becfd727b3e8292037ddc866b3f3e5d873c5cfe7de",
+      "elite_rank": 1
+    }
+  ],
+  "dsmc": [],
+  "complete": false,
+  "complete_rule": "true iff --dsmc ran and every selected elite has a DSMC verdict; a --ga-only artifact always has complete=false",
+  "correction": {
+    "triggered": false,
+    "rows": []
+  },
+  "artifact_sha256": "5328325a14c8d6e454077589761743fa9cc0268e22beeede5d348c7f48105d13"
+}

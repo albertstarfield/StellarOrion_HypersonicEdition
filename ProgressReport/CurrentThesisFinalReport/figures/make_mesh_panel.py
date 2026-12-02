@@ -95,12 +95,12 @@ from matplotlib.ticker import MultipleLocator  # noqa: E402
 # Paths -- derived from this file, never from the caller's working directory.
 # ---------------------------------------------------------------------------
 FIG_DIR = Path(__file__).resolve().parent
-REPO_ROOT = FIG_DIR.parent.parent.parent.parent
+REPO_ROOT = FIG_DIR.parent.parent.parent
 RESULTS = REPO_ROOT / "stellarorion_program_proc" / "results"
 SCRIPTS = REPO_ROOT / "stellarorion_program_proc" / "scripts"
 
 REFERENCE_TREE = "00_reference"
-OPTIMISED_TREE = "03_opt_geometry"
+OPTIMISED_TREE = "seeded_ga_campaign/elite1_seed47"
 GRID_STEP = 2200
 
 GRID_DUMP = RESULTS / REFERENCE_TREE / f"grid.{GRID_STEP}.out"
@@ -549,7 +549,7 @@ def main() -> int:
         f"  Cells inside surface       {log_facts['cells_inside']}",
         f"  Cells overlapping surface  {log_facts['cells_overlapping']}",
         f"  Reference body  len {ref_length:.4f} m  r_max {ref_rmax:.4f} m",
-        f"  Optimised body  len {opt_length:.4f} m  r_max {opt_rmax:.4f} m",
+        f"  Selected design (seed 47)  len {opt_length:.4f} m  r_max {opt_rmax:.4f} m",
         f"  Freestream  Mach {freestream['mach']:.5f}  T_inf {freestream['t_inf']:.2f} K",
         f"  Zoom window (b)  z {ZOOM_Z[0]:.2f}..{ZOOM_Z[1]:.2f} m  "
         f"r {ZOOM_R[0]:.2f}..{ZOOM_R[1]:.2f} m",
@@ -571,7 +571,7 @@ def main() -> int:
         Line2D([0], [0], color=BODY_REFERENCE, linewidth=BODY_LW,
                label="reference body (00_reference)"),
         Line2D([0], [0], color=BODY_OPTIMISED, linewidth=BODY_LW, linestyle="--",
-               label="optimised body (03_opt_geometry)"),
+               label="selected design (seed 47)"),
         Line2D([0], [0], color=CELL_EDGE, linewidth=1.2, label="Cartesian cell edges"),
     ]
     legend = ax_stats.legend(

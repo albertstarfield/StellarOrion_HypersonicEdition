@@ -335,7 +335,7 @@ Statistical convergence and spatial convergence are different requirements, and 
 \section{Survivability Optimization}
 \label{sec:ga_opt}
 
-The optimization process employs a genetic algorithm (GA) with an initial population that is a Latin hypercube sample of the design box. It excludes central composite screens, response surface data, Gaussian-process surrogates, and Bayesian acquisition methods. Each individual, including the initial population, is evaluated using the closed-form cost function defined by~\eqref{eq:ga_cost}. The high-fidelity DSMC solver is not integrated into the search loop; it is employed only for validating the baseline reference and the single lowest-cost design selected in Sec.~\ref{sec:double_pass_ga}. The entire search from the design box to the accepted geometry is outlined in Figure~\ref{fig:optimization_flowchart}.
+The optimization process employs a genetic algorithm (GA) with an initial population that is a Latin hypercube sample of the design box. It excludes central composite screens, response surface data, Gaussian-process surrogates, and Bayesian acquisition methods. Each individual, including the initial population, is evaluated using the closed-form cost function defined by~\eqref{eq:ga_cost}. The high-fidelity DSMC solver is not integrated into the search loop; it is employed only for validating the baseline reference and the single lowest-cost design selected in Sec.~\ref{sec:seeded_ga_search}. The entire search from the design box to the accepted geometry is outlined in Figure~\ref{fig:optimization_flowchart}.
 
 \begin{figure}[htbp]
     \centering
@@ -380,7 +380,7 @@ The $1.5$\,m reference body radius is mapped to the $0.55$\,m nose of the refere
         Vehicle mass & $m$ & $[10, 1000]$ & kg \\ \hline
     \end{tabularx}
 \end{table}
-The bounds in the table~\ref{tab:design_variables} represent the analytical screening box for the production runner (\texttt{Project\_To\_Analytic\_Box} in the StellarOrion engine). These parameters are not the wider $[0.25, 7.5]$\,m validity precondition that the geometry kernel accepts. Instead, the pass-2 winner occupies the $X_1=3.0$\,m ceiling and the $X_2=0.05$\,m floor of this bounding box, which is why it is reported as boundary-limited.
+The bounds in the table~\ref{tab:design_variables} represent the analytical screening box for the production runner (\texttt{Project\_To\_Analytic\_Box} in the StellarOrion engine). These parameters are not the wider $[0.25, 7.5]$\,m validity precondition that the geometry kernel accepts. Instead, the selected design lies inside this bounding box.
 
 A design is only permissible within the structural envelope. The maximum body radius derived from $(X_1,X_2,X_3,N_t)$ cannot exceed $R_{\max} = 3.0$\,m (the IRVE-3 diameter limit), the body radius must not fall below $1.0$\,m, and the nose cap must contain the payload cavity. These limits are incorporated into the cost function as quadratic penalties rather than as rigid filters, thereby ensuring that the population remains unblockable through an infeasible region on its journey to a feasible destination.
 
@@ -416,7 +416,7 @@ The constraint penalty is stated as Eq.~\eqref{eq:penalty} in Chapter~\ref{chap:
 
 All terms are dimensionless and non-negative, so $J(\mathbf{x}) \ge 0$ by construction, and the cost is analytic: its evaluation requires no solver call. The high-fidelity DSMC solution enters only through the validation of the closed-form correlations, not through the optimization loop.
 
-\noindent Deceleration is computed but not priced. For every candidate the analytic model returns the snapshot load $n(\mathbf{x}) = \bar{q}\,C_d(\mathbf{x})\,A(\mathbf{x})/(m\,g_0)$, and that value is reported beside $J$ rather than folded into it, because a structural limit is a decision rather than a tradeable currency. At the baseline geometry the Ada/SPARK evaluation gives $14.24\,g$; the DSMC reference run gives $22.72\,g$, and the IRVE-3 flight peak is $19.7\,g$. Each design is therefore screened after scoring against the $25\,g$ limit: the pass-1 candidate reaches $32.34\,g$ and is non-survivable on that criterion, while the pass-2 candidate reaches $8.36\,g$ and the DSMC reference $22.72\,g$, both inside the limit. Folding the same quantity into $J$ as a quadratic penalty is deliberately avoided: with $\Lambda_{pen}=100$ the term reaches $5.4\times10^{3}$ at the pass-1 state against an objective of $4.18$, which would swamp every physical term and convert a trade-off into a constraint-satisfaction search. The decision is exposed to the driver as a separate query, so a candidate can be rejected without altering its cost.
+\noindent Deceleration is computed but not priced. For every candidate the analytic model returns the snapshot load $n(\mathbf{x}) = \bar{q}\,C_d(\mathbf{x})\,A(\mathbf{x})/(m\,g_0)$, and that value is reported beside $J$ rather than folded into it, because a structural limit is a decision rather than a tradeable currency. At the baseline geometry the Ada/SPARK evaluation gives $14.24\,g$; the DSMC reference run gives $22.72\,g$, and the IRVE-3 flight peak is $19.7\,g$. Each design is therefore screened after scoring against the $25\,g$ limit: the selected seed-47 design and the DSMC reference are inside the limit. Folding the same quantity into $J$ as a quadratic penalty is deliberately avoided: with $\Lambda_{pen}=100$ the term would swamp the physical terms and convert a trade-off into a constraint-satisfaction search. The decision is exposed to the driver as a separate query, so a candidate can be rejected without altering its cost.
 
 \subsection{Genetic Algorithm}
 \label{sec:ga_operators}
@@ -437,10 +437,10 @@ The GA maintains a population of $P = 50$ designs and evolves it for at most $G_
 
 The population is evaluated simultaneously. Each individual's cost is determined solely by that individual, ensuring that a pool of worker tasks retrieves indices from the published generation and records one cost per index. The master waits for the entire batch before proceeding to breed. The worker pool explicitly applies the Ravenscar restriction set within its context clause, which limits task allocation to a static set of tasks with protected-object rendezvous and no heap allocation. The parallel outcome is identical to the sequential outcome: the evaluation of an index depends on that index alone, so the order in which results are stored does not alter any costs.
 
-The search terminates when the generation cap is reached or when the best cost has not improved by more than $\epsilon = 10^{-6}$ for $G_{pat} = 20$ consecutive generations. The stagnation counter is maintained by a verified core routine that saturates instead of overflowing and rejects non-finite costs, so a failed evaluation is counted as "not stagnating" and the search continues rather than silently spinning. The recorded campaign reported in Chapter~\ref{ch:results} converged on the stagnation criterion after 38 generations and 1900 individual evaluations; the corrected pass-2 re-run used 201 generations and 10050 evaluations.
+The search terminates when the generation cap is reached or when the best cost has not improved by more than $\epsilon = 10^{-6}$ for $G_{pat} = 20$ consecutive generations. The stagnation counter is maintained by a verified core routine that saturates instead of overflowing and rejects non-finite costs, so a failed evaluation is counted as "not stagnating" and the search continues rather than silently spinning. The current ten-seed campaign converged on the stagnation criterion in each seeded run.
 
 \subsection{Ten-Run Seeded Search and Post-Search Validation}
-\label{sec:double_pass_ga}
+\label{sec:seeded_ga_search}
 The search is separated from the check. A low-fidelity closed-form cost is
 evaluated for every candidate and every one of ten predetermined seeds, so no
 solver call occurs inside the search. The high-fidelity SPARTA DSMC chain is
@@ -485,9 +485,7 @@ fidelity of the correlation. The factor is applied to the heat-load term alone;
 the drag and ballistic-coefficient terms of Eq.~\eqref{eq:ga_cost} are geometric
 integrals with no thermal-model bias. Because $|c-1|\leq 1$, the correction can
 at most halve or double the heat-load weight. The corrected objective is stated as Eq.~\eqref{eq:corrected_cost} in Chapter~\ref{chap:literature} and is applied after the selection to the single DSMC-measured design, with no second GA
-search. The ten-seed campaign JSON is complete; Chapter~4 reports that campaign
-as the current record and retains the 2026-10-21 two-pass results only as a
-historical artifact.
+search. The ten-seed campaign JSON is complete and Chapter~4 reports that campaign as the current record.
 
 \section{Multi-Solver Architecture}
 

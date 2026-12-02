@@ -48,6 +48,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+plt.rcParams['font.family'] = 'Times New Roman'
 from PIL import Image  # noqa: E402
 
 # The print-fit loop, its tolerance, the achieved print scale and the

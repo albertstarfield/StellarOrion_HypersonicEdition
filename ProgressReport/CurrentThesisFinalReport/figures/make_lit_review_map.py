@@ -68,6 +68,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.patches import Circle, Rectangle, Wedge  # noqa: E402
+plt.rcParams['font.family'] = 'Times New Roman'
 from PIL import Image  # noqa: E402
 
 import print_fit as pf  # noqa: E402  sibling module, unique print geometry
