@@ -49,10 +49,10 @@ GRID = "#E8E8E8"
 TREES = [
     ("00_reference", "#004488", "-", "reference (IRVE-3)"),
     (
-        "seeded_ga_campaign/elite1_seed47",
+        "seeded_ga_campaign/elite1_seed42",
         "#BB5566",
         "-",
-        "selected design (seed 47)",
+        "selected design (seed 42, Fay--Riddell)",
     ),
 ]
 
@@ -130,8 +130,8 @@ def main():
     sel_x, sel_r = profiles[TREES[1][0]]
     ax_zoom.plot(ref_x, ref_r, color=TREES[0][1], lw=1.8, label="reference")
     ax_zoom.plot(sel_x, sel_r, color=TREES[1][1], lw=1.8, label="selected")
-    ax_zoom.set_xlim(0.78, 1.32)
-    ax_zoom.set_ylim(1.70, 1.93)
+    ax_zoom.set_xlim(0.30, 0.78)
+    ax_zoom.set_ylim(0.78, 1.10)
     ax_zoom.set_aspect("equal", adjustable="box")
     ax_zoom.set_xlabel("axial position [m]", fontsize=7)
     ax_zoom.tick_params(labelsize=6)
@@ -146,8 +146,8 @@ def main():
     boxes = [
         (0.02, "10 analytic GA runs\nseeds 42..51\nno solver in the loop", "#004488"),
         (0.265, "10 winners\nre-scored by J(x)", "#DDAA33"),
-        (0.51, "single lowest-cost design\nseed 47, J=4.11685", "#228833"),
-        (0.755, "one DSMC leg\n2200 steps\nq=136.354 J/cm2\n-17.72% vs target", "#BB5566"),
+        (0.51, "single lowest-cost design\nseed 42, J=4.9614\nFay--Riddell correlation", "#228833"),
+        (0.755, "one DSMC leg\n2200 steps\nq=117.526 J/cm2\n-29.08% vs target", "#BB5566"),
     ]
     for x, text, color in boxes:
         flow_box(ax_flow, x, y, bw, bh, text, color)
@@ -158,9 +158,9 @@ def main():
         0.045,
         0.020,
         "Profiles read from results/00_reference/HIAD_custom.surf and\n"
-        "results/seeded_ga_campaign/elite1_seed47/HIAD_custom.surf. The gate\n"
-        "target is 165.716 J/cm2 (Sutton-Graves over a fixed 13.58 s window).\n"
-        "The DSMC heat load is a single-point value; -30.10% against the\n"
+        "results/seeded_ga_campaign/elite1_seed42/HIAD_custom.surf (Fay--Riddell).\n"
+        "The gate target is 165.716 J/cm2 (Sutton-Graves over a fixed 13.58 s window).\n"
+        "The DSMC heat load is a single-point value; -39.75% against the\n"
         "trajectory-integrated flight value is not a like-for-like pass.",
         fontsize=6.4,
         color=INK,

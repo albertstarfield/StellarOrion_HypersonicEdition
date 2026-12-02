@@ -25,6 +25,8 @@ project StellarOrion_GA_Runner is
       "stellarorion_speed_of_sound.adb",
       "stellarorion_correlation_formulations.ads",
       "stellarorion_correlation_formulations.adb",
+      "stellarorion_equilibrium_air.ads",
+      "stellarorion_equilibrium_air.adb",
       "stellarorion_geometry.ads",
       "stellarorion_geometry.adb",
       "stellarorion_physics.ads",
