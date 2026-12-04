@@ -31,6 +31,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle
 plt.rcParams['font.family'] = 'Times New Roman'
 import numpy as np
 
@@ -116,6 +117,17 @@ def main():
         x, r = profiles[tree]
         ax_full.plot(x, r, color=color, ls=ls, lw=1.8, label=label)
         ax_full.plot(-x, r, color=color, ls=ls, lw=1.2, alpha=0.65)
+    # Fixed IRVE-3 payload envelope (not an optimization variable).  Only the
+    # upper half is inside the plotted radial half-section.
+    payload = Rectangle(
+        (0.0, -0.275), 1.7, 0.55,
+        facecolor="#DDDDDD", edgecolor="#777777",
+        linewidth=1.2, linestyle="--", alpha=0.85,
+        label="fixed payload: h=1.7 m, r=0.275 m (IRVE-3)",
+    )
+    ax_full.add_patch(payload)
+    ax_full.text(0.85, 0.045, "payload height 1.7 m", ha="center", va="bottom",
+                 fontsize=5.2, color="#666666")
     ax_full.set_xlim(-0.03, 1.34)
     ax_full.set_ylim(0, 1.97)
     ax_full.set_aspect("equal", adjustable="box")
@@ -140,7 +152,7 @@ def main():
     ax_zoom.legend(loc="lower left", fontsize=6, frameon=False)
 
     ax_flow.set_axis_off()
-    ax_flow.set_title("Selection protocol (the old two-pass campaign is historical)", fontsize=8, color=INK)
+    ax_flow.set_title("Selection protocol (current Fay--Riddell ten-seed campaign)", fontsize=8, color=INK)
     bw, bh = 0.21, 0.40
     y = 0.30
     boxes = [

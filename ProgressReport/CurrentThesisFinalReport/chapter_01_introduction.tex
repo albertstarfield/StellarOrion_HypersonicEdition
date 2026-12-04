@@ -31,16 +31,16 @@ The development of IADs requires an approach that combines aerodynamics, structu
 The flexible TPS is a composite stack rather than a single skin: an outer woven fabric takes the aerodynamic shear, one or more insulation plies set the backface temperature, and an internal gas barrier retains the inflation gas; load tapes carry the membrane loads into the toroidal structure~\cite{Guo2011Polyimide}.
 
 \section{Problem Statement}
-Designing a deployable HIAD requires predicting the aerothermodynamic environment in which structural flexibility and fluid-structure interaction couple the shape of the inflated aeroshell to its own heating. At hypersonic entry the freestream above 50\,km is already rarefied and the flow inside the shock layer and near the surface reaches the transitional regime (Kn between 0.01 and 1), where the continuum assumption behind Navier-Stokes CFD fails and particle methods such as DSMC~\cite{bird1994molecular} are required. Survivability then depends on balancing drag, peak heating, ballistic coefficient and structural mass over a high-dimensional design space that cannot be swept with solver-in-the-loop CFD. An integrated framework is therefore needed that couples rarefied-flow prediction, automated parametric geometry generation and a population-based optimiser; this study supplies that framework and validates it against IRVE-3 flight data.
+Designing a deployable HIAD requires predicting the aerothermodynamic environment in which structural flexibility and fluid-structure interaction couple the shape of the inflated aeroshell to its own heating. At hypersonic entry the freestream above 50\,km is already rarefied and the flow inside the shock layer and near the surface reaches the transitional regime (Kn between 0.01 and 1), where the continuum assumption behind Navier-Stokes CFD fails and particle methods such as DSMC~\cite{bird1994molecular} are required. Survivability then depends on balancing drag, peak heating, ballistic coefficient and structural mass over a high-dimensional design space that cannot be swept with solver-in-the-loop CFD. An integrated framework is therefore needed that can predict the flow, build shield shapes automatically and search for the best one; this study supplies that framework and checks it against IRVE-3 flight data.
 
 \section{Research Objective}
-This study develops and validates a computational framework for the aerodynamic analysis and survivability optimization of a Hypersonic Inflatable Aerodynamic Decelerator (HIAD), using the SPARTA DSMC solver with an enhanced genetic algorithm. The specific objectives are:
+This study aims to design a safer and more effective inflatable heat shield for spacecraft returning through the atmosphere. To do this, it builds a computer framework that can explore many possible shield shapes quickly, choose the most promising one, and then check that choice carefully with a detailed simulation and real flight data. The work is guided by three objectives:
 \begin{enumerate}
-    \item \textbf{Parametric Geometry Generation:} develop an automated parametric pipeline for HIAD profiles based on IRVE-3 specifications, with parametric variation of toroid count, cone angle, nose radius and aeroshell diameter for design-space exploration.
+    \item \textbf{Build a flexible shape generator:} create a tool that can produce a range of realistic HIAD shapes based on the IRVE-3 design, so that different sizes and arrangements can be compared easily.
 
-    \item \textbf{DSMC Aerothermal Analysis and Regime Mapping:} perform high-fidelity rarefied-gas simulations with SPARTA in the transitional flow regime ($0.01 < Kn < 1$) at 50-60\,km altitude, characterising the Knudsen-number distribution across the surface and predicting heat flux, pressure and shear distributions.
+    \item \textbf{Find the best design efficiently:} use a fast, simplified search to compare many candidate shapes and pick the one that best balances the competing goals of slowing down, limiting heat, and staying light, then carry that single best design forward.
 
-    \item \textbf{Survivability Optimization and Flight Validation:} implement a genetic algorithm on a closed-form Sutton-Graves/geometric-drag cost to optimise HIAD geometry for ballistic coefficient, heat load, peak flux and drag, and validate the aerothermal predictions against IRVE-3 flight data.
+    \item \textbf{Check the design against reality:} confirm the predicted heating and flow behaviour against the IRVE-3 flight measurements, and run one detailed, high-resolution check of the chosen shape to make sure the conclusions hold.
 \end{enumerate}
 
 \section{Research Gap}
@@ -59,7 +59,7 @@ Several lacunarities exist in the current state of HIAD aerothermal analysis as 
 This study contributes to the field of hypersonic aerothermodynamic analysis and HIAD design.
 
 \begin{enumerate}
-    \item \textbf{First Integrated DSMC-Optimization Framework for HIAD:} This study presents the first computational framework that couples automated parametric geometry generation (CadQuery), high-fidelity DSMC rarefied gas dynamics (SPARTA), and genetic-algorithm optimization in a unified pipeline for HIAD survivability analysis.
+    \item \textbf{First integrated design framework for HIAD:} This study presents the first computer framework that brings together automatic shield-shape generation, detailed flow simulation and an automatic design search in one pipeline for HIAD survivability analysis.
 
     \item \textbf{DSMC-Based Design Space Exploration:} Unlike prior studies limited to continuum CFD (RANS/LES), this framework employs particle-based DSMC to accurately capture the transitional flow regime ($0.01 < Kn < 1$) encountered at reentry altitudes above 50 km, enabling physically correct aerothermal load prediction for inflatable decelerators.
 
@@ -79,39 +79,37 @@ This study addresses the aerothermal properties and survivability of the Flexibl
 \end{enumerate}
 
 \section{Methodology Overview}
-The study employs a multi-stage computational framework to analyze the aerothermal performance and optimize the survivability of a Hypersonic Inflatable Aerodynamic Decelerator (HIAD). The framework integrates automated parametric geometry generation, DSMC-based rarefied gas dynamics simulation, and Genetic Algorithm optimization. The methodology is designed to compare a smooth rigid sphere-cone baseline against the scalloped inflatable architecture under identical hypersonic flight conditions. The workflow is illustrated in Figure~\ref{fig:flowchart_ch1}.
+The study employs a multi-stage computational framework to analyze the aerothermal performance and optimize the survivability of a Hypersonic Inflatable Aerodynamic Decelerator (HIAD). The framework combines automatic shield-shape generation, detailed flow simulation and an automatic design search. It compares a simple rigid baseline shape against the scalloped inflatable design under the same flight conditions. The workflow is illustrated in Figure~\ref{fig:flowchart_ch1}.
 
-The implementation is not Python-only: the StellarOrion simulation core is written in Ada/SPARK, and a thin Python FFI wrapper exposes it to the sidecar; the formally verified core is described in the appendix, while this chapter records only its role and scope. The search uses two fidelities. A low-fidelity closed-form Sutton-Graves and geometric drag/ballistic model evaluates every Latin-hypercube and genetic-algorithm individual with no solver call; the high-fidelity SPARTA DSMC chain is reserved for final checking and in-depth analysis of the reference and optimized geometries. Both optimization passes are analytic model-space passes, each followed by one high-fidelity validation run.
+The search runs in two steps. A fast, simplified model scores every candidate shape without running the detailed simulation; the detailed simulation is kept for the final check and closer study of the reference and chosen shapes. Each search step uses this simple model and is followed by one detailed validation run.
 
 \begin{figure}[htbp]
     \centering
-    % flowchart.png is a tall vertical workflow diagram (1760x3600 px,
-    % aspect ratio 0.489). Sizing it by width alone at 0.5\textwidth would give
-    % a ~1000 pt tall image, far beyond the ~600 pt text height, and the float
-    % would be unplaceable ("Float too large for page"). The height is
-    % constrained instead and keepaspectratio derives the width. The 0.80 factor
-    % leaves room for the caption beneath it on the same page.
-    % Regenerated by figures/make_flowchart.py.
-    \BeginAccSupp{method=escape,ActualText={Vertical flowchart of the numerical research workflow, read from top to bottom: Start, then a literature stage comprising a survey of various papers feeding into a literature study and into a data retrieval and familiar-study collection stage (which also replicates the axisymmetric slice model and adjusts if replication fails); a simulation stage that runs the geometry at Mach 10.29, the solver's configured run condition; a parallelogram for the simulation result; a single validation decision asking whether the result is theoretically valid or within the error range, whose No branch is labelled Invalid and loops back to the simulation stage while its Yes branch is labelled valid; then a survivability optimization stage using a genetic algorithm, a data analysis and simulation stage, a conclusion and recommendation stage, and End.}}%
-\includegraphics[width=0.9\textwidth]{figures/fig_flowchart_fixed.png}%
+    % Flowchart.drawio.png: operator-supplied research-flow flowchart
+    % (inserted 2026-12-04 on operator instruction, same artwork used in
+    % Chapter 3). Near-square source (548x568 px), so size by width
+    % (0.9\textwidth); the aspect keeps the float within the text height,
+    % leaving room for the caption beneath it on the same page.
+    \BeginAccSupp{method=escape,ActualText={Research flow flowchart in three columns with decision loops. Column one: Start; Literature Review; Search Papers Works; Fetch Referential Conditions Parameter, drawn as a parallelogram; Recreate IRVE-3 model parameter; Simulate DSMC with Referential Parameter, validated against IRVE-3 flight. Column two, entered at connector A: Generate LHS Variant of the Model Parameters with Design Space; Analyze the Variant models with low-fidelity analytic; GA Algorithm with objective, defined cost function and constraints; decision diamond Did it run 10x, with a No loop back to variant generation and a Yes path down. Column three: Select the best of the 10 optimized results; High-fidelity DSMC Simulation; Post Process the Raw Data; decision diamond Requirement readjustment on the constraints due to ineffective result, with a Yes path returning to connector A and a No path down; Compare it against Reference IRVE-3; Write Report Paper, drawn as a parallelogram; End.}}%
+\includegraphics[width=0.9\textwidth]{Flowchart.drawio.png}%
 \EndAccSupp{}%
     \caption{Research methodology flowchart.}
     \label{fig:flowchart_ch1}
 \end{figure}
 
-Research methodology flowchart. The single validation decision carries a feedback loop: an invalid or out-of-range result returns to the simulation stage, and the optimization stage follows that validation gate before the post-optimization data-analysis stage. This is the overview only; the twelve-stage validation run, the ten seeded analytic GA runs with a single post-search DSMC leg are expanded in Figure~\ref{fig:optimization_flowchart}.
+Research methodology flowchart. The workflow opens with the literature review and a search of the published papers, then fetches the referential flight conditions, recreates the IRVE-3 model parameters, and confirms a reference DSMC simulation against IRVE-3 flight. The design search then generates Latin-hypercube variants of the model parameters across the design space, screens them with a low-fidelity analytic model, and runs the genetic algorithm with its objective, cost function and constraints until ten runs are complete; the best of the ten results is carried into a high-fidelity DSMC simulation and post-processing. If the result does not satisfy the constraints, the flow returns to variant generation for a readjustment; otherwise it is compared against the reference IRVE-3 case and reported.
 
 
 \subsection*{a. Literature Study}
 The initial stage involves a comprehensive literature review of hypersonic aerothermodynamics, rarefied gas dynamics, DSMC methodology, and HIAD design principles. Key topics include the Boltzmann equation, the Direct Simulation Monte Carlo method (~\cite{bird1994molecular}), the Sutton-Graves heating correlation, and the IRVE-3/LOFTID flight experiment results. This establishes the theoretical foundation for the computational framework.
 
-\subsection*{b. Parametric Geometry Generation}
-The 3D CAD models for the HIAD are produced through the application of CadQuery, a Python-based parametric CAD scripting library. The specified geometric parameters, including the aeroshell diameter, forebody cone angle, toroid count, toroid radius, and nose radius, are defined as input parameters for automated generation, resulting in the creation of numerous design variants. These variants are then exported into STL files for SPARTA ingestion.
+\subsection*{b. Building the shield shapes}
+The three-dimensional shield models are generated automatically from a small set of inputs: the aeroshell diameter, cone angle, number and size of the toroids, and the nose radius. Varying these inputs produces many design variants, which are then prepared for the detailed simulation.
 
-\subsection*{c. Survivability Optimization}
-The Genetic Algorithm (GA) optimizes the HIAD geometry, beginning with a Latin hypercube sample of the design box. The first generation is stratified across all coordinates without employing a factorial screen or response surface. Each candidate is assessed using a closed-form cost derived from the Sutton-Graves correlation, geometric drag law, and ballistic coefficient ratio, avoiding the need for a solver. Ten seeded analytic runs are compared, and the single lowest-cost design is re-simulated using DSMC. The measured-to-predicted peak-flux ratio sets a bounded correction factor, which is applied to that design after selection; the GA is not re-run. SPARTA simulations are reserved for reference validation and one post-search leg. The cost function balances total heat load, peak heat flux, ballistic coefficient, and drag coefficient against user-defined reference values, with quadratic penalties for envelope and payload violations.
+\subsection*{c. Finding the best design}
+A fast, simplified model scores every candidate without running the detailed simulation. The model balances the competing goals of total heat, peak heating, slowing down and weight against set reference values, with penalties when a design falls outside the allowed size or cannot hold the payload. Many candidate shapes are compared across repeated runs, and the single best design is carried forward. A bounded correction from a measured-to-predicted heat comparison is applied to that design after it is chosen; the search is not repeated. The detailed simulation is used only to check the reference case and to verify the chosen design once.
 
-\subsection*{d. DSMC Simulation}
+\subsection*{d. Detailed simulation check}
 The SPARTA solver executes the DSMC simulation within a Docker-containerized Linux environment. The simulation domain is initialized with freestream conditions matching the target trajectory point ($v = 3378$ m/s, $\rho = 7.851 \times 10^{-4}$ kg/m$^3$, $T = 268.41$ K at 51.8 km altitude, from the atmospheric model built into the solver). SPARTA tracks millions of simulated particles, modeling their advection, collisions (VSS model), and surface interactions. Surface computes accumulate force (drag, lift) and energy (heat flux) data, while grid dumps provide field maps of density, temperature, pressure, velocity, and Knudsen number.
 
 % PINN NOTE (2026-11-26): PINN is not part of the reported pipeline; it is recorded only as future work in the conclusion.
@@ -123,7 +121,7 @@ The SPARTA solver executes the DSMC simulation within a Docker-containerized Lin
 % Bayesian-optimization material has been removed from this thesis.
 
 \section{Thesis Outline}
-Chapter I states the research context, objectives, scope and methodology overview. Chapter II reviews hypersonic aerothermodynamics, kinetic theory, DSMC, heating correlations and optimisation, keeping only what the thesis uses and placing full derivations in the appendix. Chapter III presents the parametric geometry, DSMC configuration and two-fidelity optimisation pipeline. Chapter IV reports the surface and flow-field results, flight validation, analytic-fidelity gate and comparison with prior work. Chapter V summarises the findings and recommendations.
+Chapter I states the research context, objectives, scope and methodology overview. Chapter II reviews hypersonic aerothermodynamics, kinetic theory, DSMC, heating correlations and optimisation, keeping only what the thesis uses and placing full derivations in the appendix. Chapter III presents the shield-shape generation, simulation setup and the two-step optimisation pipeline. Chapter IV reports the surface and flow-field results, flight validation, analytic-fidelity gate and comparison with prior work. Chapter V summarises the findings and recommendations.
 
 \section*{Chapter Summary}
 This chapter establishes the research context by outlining the background on hypersonic inflatable aerodynamic decelerators (HIADs), highlighting the necessity for accurate aerothermal analysis in the transitional flow regime. The work's novelty is demonstrated through the first DSMC-optimization framework for HIAD design, which addresses the three key research gaps identified in rarefied regime modeling, automated design space exploration, and multi-objective survivability optimization.
