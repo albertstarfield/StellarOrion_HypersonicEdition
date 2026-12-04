@@ -71,9 +71,13 @@ APPLICATIONS
 CORRECTIONS APPLIED TO THE OLD ARTWORK
     1. The axiom chips are renumbered A1 through A7 with no duplicate A3 and
        no A7 before A6, matching the research axiom table.
-    2. The fifth main box reads "Genetic survivability
-       optimization" to match the chapter 3 caption, which the
-       old artwork shortened to "GA Optimization".
+    2. Operator instructions 2026-12-03: the fifth main box
+       ("Genetic survivability optimization", with its "Global
+       Search" transition chip and J* equation cell) is removed,
+       and the fourth box now names the Fay--Riddell correlation,
+       the default of the analytic cost in Chapter~4. The chain
+       ends at the Fay--Riddell surface-heating relation and the
+       title ends "to Surface Heating".
     3. The Boltzmann equation carries proper f' primes, which the old artwork
        rendered without visible primes.
     4. Every equation is split into short lines whose same-row widths sum
@@ -94,7 +98,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402  backend must be forced first
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch  # noqa: E402
 
-plt.rcParams['font.family'] = 'Times New Roman'
+# Operator instruction 2026-12-03: typeset the figure in the LaTeX font
+# (Computer Modern) instead of Times New Roman. text.usetex routes every
+# string -- plain and math -- through latex + dvipng, so the figure matches
+# the document's own math rendering rather than matplotlib's mathtext.
+plt.rcParams['text.usetex'] = True
+plt.rcParams['font.family'] = 'serif'
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import fig_metrics as fm  # noqa: E402  sibling module, shared measurement
@@ -135,27 +144,35 @@ FOOTER_TEXT = "#7F8C8C"
 ARROW_COLOR = "#2C3E50"
 
 MARGIN_X = 0.08
-N_BOX = 5
+# Operator instruction 2026-12-03: drop the fifth main box
+# ("Genetic survivability optimization") so the chain ends at the
+# Fay--Riddell surface-heating relation. N_BOX 5 -> 4 also widens each
+# box from 1.011 to 1.282 in, which only relaxes the collision guard.
+N_BOX = 4
 GAP = 0.074
 BOX_W = (PRINT_W_IN - 2.0 * MARGIN_X - (N_BOX - 1) * GAP) / N_BOX
-EQ_W = 0.90
+# Equation-cell width: must equal the main-box width so the cell spans the
+# same footprint as the box above it. The old constant 0.90 left the cell
+# 0.38 in narrower than BOX_W while the 11.5 pt equation text was centred on
+# box_center, so every line wider than ~0.90 in (e.g. the Fay--Riddell
+# "x[1+(Le^0.6-1)" at 1.30 in) printed past the cell border (operator
+# report 2026-12-03: "Figure 2.38 ... this is clipping").
+EQ_W = BOX_W
 
 TITLE = ("Governing Equations: Derivation Chain",
-          "from Kinetic Theory to Optimization")
+          "from Kinetic Theory to Surface Heating")
 
 BOX_TITLES = (
     ("Kinetic", "Theory"),
     ("DSMC", "Method"),
     ("Navier-", "Stokes", "Equations"),
-    ("Sutton-", "Graves", "Correlation"),
-    ("Genetic", "survivability", "optimization"),
+    ("Fay-", "Riddell", "Correlation"),
 )
 
 TRANSITIONS = (
     ("Discretize", "(Bird, 1994)"),
     ("Continuum", "Limit (Kn->0)"),
-    ("Regression", "Correlation"),
-    ("Global", "Search"),
+    ("Boundary", "layer theory"),
 )
 
 EQUATIONS = (
@@ -167,14 +184,13 @@ EQUATIONS = (
     (r"$\partial \rho/\partial t$",
      r"$+\nabla\cdot(\rho$",
      r"$\mathbf{u})=0$"),
-    (r"$\dot{q}_s=k$",
-     r"$\sqrt{\rho_\infty/R_N}$",
-     r"$V_\infty^3$"),
-    (r"$J^*=$",
-     r"$\min(\beta$",
-     r"$-\beta_{target})^2$",
-     r"$+\lambda\sum$",
-     r"$\max(0,g_i)$"),
+    (r"$\dot{q}_{FR}\ \propto\ \frac{1}{\sqrt{R_n}}$",
+     r"$\sqrt{\rho_\infty/2}\,\ V_\infty$",
+     r"$(h_{0,e}-h_w)$",
+     # split so no line exceeds BOX_W (1.282 in): the old combined
+     # "x[1+(Le^0.6-1)" measured 1.30 in and printed past the cell edge
+     r"$\times[1+(Le^{0.6}$",
+     r"$-1)\times h_D/h_{0,e}]$"),
 )
 
 Q_DEF = r"$Q(f,f) = \int (f' f_1' - f f_1)\, g\, \sigma\, d\Omega\, d\mathbf{v}_1$"
@@ -215,7 +231,7 @@ def box_center(i: int) -> float:
 def gap_center(i: int) -> float:
     """Return the centre x of the gap after box i in inches.
 
-    :param i: zero based box index, 0 to 4.
+    :param i: zero based box index, 0 to N_BOX-2.
     :returns: x coordinate of the gap centre.
     """
     return box_left(i) + BOX_W + GAP / 2.0
@@ -246,7 +262,7 @@ def draw_main_box(ax: object, i: int) -> None:
 
 
 def draw_arrows(ax: object) -> None:
-    """Draw the four right-arrows between the main boxes.
+    """Draw the right-arrows between the main boxes.
 
     :param ax: the axes to draw on.
     :returns: None.
@@ -264,13 +280,13 @@ def draw_arrows(ax: object) -> None:
 
 
 def draw_transition_chips(ax: object) -> None:
-    """Draw the four transition chips in two rows over the gaps.
+    """Draw the three transition chips in two rows over the gaps.
 
     :param ax: the axes to draw on.
     :returns: None.
     """
     top_indices = (0, 2)
-    bot_indices = (1, 3)
+    bot_indices = (1,)
     for row, indices in enumerate((top_indices, bot_indices)):
         y = 4.39 - row * 0.30
         for i in indices:
@@ -291,7 +307,7 @@ def draw_transition_chips(ax: object) -> None:
 
 
 def draw_equation_boxes(ax: object) -> None:
-    """Draw the five equation boxes under the main boxes.
+    """Draw the equation boxes under the main boxes.
 
     :param ax: the axes to draw on.
     :returns: None.
@@ -411,6 +427,52 @@ def verify(fig: object, scale: float) -> None:
             for a, b, ox, oy in overlaps[:8]
         )
         raise RuntimeError("printed labels overlap: %s" % detail)
+    _check_cell_containment(fig)
+
+
+def _check_cell_containment(fig: object) -> None:
+    """Check that every equation line fits inside its white cell.
+
+    The collision guard only compares label against label, so a line wider
+    than the cell it sits in used to pass verification while printing over
+    the cell border (operator report 2026-12-03: "Figure 2.38 ... this is
+    clipping"). Equation rows are the texts whose centre y lies inside the
+    cell band (1.50 < y < 3.24 in figure data units); each is centred on
+    box_center(i), so its half-width must stay inside [box_left(i),
+    box_left(i) + EQ_W].
+
+    :param fig: the figure that was written, still open.
+    :returns: None.
+    :raises RuntimeError: if an equation line crosses its cell border.
+    """
+    ax = fig.axes[0]
+    renderer = fig.canvas.get_renderer()
+    dpi = fig.dpi
+    # data units -> inches at the figure's current size (save_to_print_width
+    # may have resized the figure, so derive the ratio instead of assuming 1)
+    inches_per_data = fig.get_size_inches()[0] / PRINT_W_IN
+    bad = []
+    for text in ax.texts:
+        y = text.get_position()[1]
+        if not (1.50 < y < 3.24):
+            continue
+        bbox = text.get_window_extent(renderer=renderer)
+        w_data = (bbox.width / dpi) / inches_per_data
+        cx = text.get_position()[0]
+        # nearest cell centre (equation rows are centred on a box centre)
+        i = min(range(N_BOX), key=lambda j: abs(box_center(j) - cx))
+        left = cx - w_data / 2.0
+        right = cx + w_data / 2.0
+        cell_l = box_left(i)
+        cell_r = cell_l + EQ_W
+        if left < cell_l - 1e-6 or right > cell_r + 1e-6:
+            bad.append(
+                "box%d %.3f in wide [%.3f, %.3f] outside cell [%.3f, %.3f]: %s"
+                % (i, w_data * inches_per_data, left, right, cell_l, cell_r,
+                   text.get_text())
+            )
+    if bad:
+        raise RuntimeError("equation text clips its cell: " + "; ".join(bad))
 
 
 def main() -> int:

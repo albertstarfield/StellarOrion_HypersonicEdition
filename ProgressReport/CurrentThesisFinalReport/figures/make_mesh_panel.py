@@ -126,10 +126,11 @@ CELL_LW = 0.30          # points; >= 0.25 as required for hairline survival
 BODY_LW = 2.0
 
 # ---------------------------------------------------------------------------
-# Zoom window on the shoulder of the reference aeroshell.
+# Zoom window covering the shoulder of both the reference and selected-design
+# bodies.
 # ---------------------------------------------------------------------------
-ZOOM_Z = (0.85, 1.35)
-ZOOM_R = (1.15, 1.95)
+ZOOM_Z = (0.30, 1.35)
+ZOOM_R = (0.60, 1.95)
 
 # ---------------------------------------------------------------------------
 # Figure geometry (inches).  Chosen so the panels sit exactly on their data
@@ -142,7 +143,7 @@ TITLE_BAND = 0.68
 XLABEL_BAND = 0.42
 GAP_H = 0.46
 GAP_W = 0.24
-ZOOM_W = 1.75          # panel (b) width; height follows from the data aspect
+ZOOM_W = 2.18          # panel (b) width; height follows from the data aspect
 STATS_H = 2.80         # panel (c) height, tied to panel (b) height
 
 
@@ -527,7 +528,7 @@ def main() -> int:
     ax_zoom.set_ylim(*ZOOM_R)
     ax_zoom.xaxis.set_major_locator(MultipleLocator(0.1))
     ax_zoom.yaxis.set_major_locator(MultipleLocator(0.2))
-    style_axes(ax_zoom, "(b)  Shoulder zoom")
+    style_axes(ax_zoom, "(b)  Shoulder zoom (both bodies)")
 
     # --- panel (c): statistics --------------------------------------------
     ax_stats.set_facecolor(FIG_BG)

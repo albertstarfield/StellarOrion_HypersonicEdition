@@ -14,7 +14,9 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.font_manager import FontProperties
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Circle, Ellipse
+from matplotlib.textpath import TextPath
 
 plt.rcParams['font.family'] = 'Times New Roman'
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -32,17 +34,71 @@ def base(title: str):
     ax.set_ylim(0, 4.0)
     ax.axis("off")
     ax.set_title(title, fontsize=12, fontweight="bold", pad=8)
+    fig.canvas.draw()  # establish the renderer so text can be measured in points
     return fig, ax
 
 
+def wrap_lines(s, fs, weight, max_pt):
+    """Word-wrap s into lines no wider than max_pt points, measured in the
+    declared Times New Roman face.  A single word longer than max_pt is kept
+    intact (it cannot be split), but the schematic strings used here all wrap.
+    """
+    fp = FontProperties(family="Times New Roman", size=fs, weight=weight)
+    lines, cur = [], ""
+    for word in s.split():
+        trial = (cur + " " + word).strip()
+        width = TextPath((0, 0), trial, prop=fp).get_extents().width
+        if width <= max_pt or not cur:
+            cur = trial
+        else:
+            lines.append(cur)
+            cur = word
+    if cur:
+        lines.append(cur)
+    return lines
+
+
 def box(ax, x, y, w, h, label, text, fc="#e9f2f3", ec="#264653", fs=9.5):
+    """Draw one labelled box with text wrapped to the box width and the
+    wrapped lines distributed vertically.  No line overflows into a neighbour.
+
+    2026-12-03 operator fix: the old version drew label and body as single
+    lines that overlapped adjacent panels (a line could be 469 px wide inside
+    a 210 px box).  Both are now wrapped to the inner box width and stacked.
+    """
     p = FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.05,rounding_size=0.06",
                        linewidth=1.3, edgecolor=ec, facecolor=fc)
     ax.add_patch(p)
-    ax.text(x + w / 2, y + h * 0.66, label, ha="center", va="center",
-            fontsize=fs, fontweight="bold", color="#1d3557")
-    ax.text(x + w / 2, y + h * 0.30, text, ha="center", va="center",
-            fontsize=fs - 1.2, color="#222222")
+    fig = ax.figure
+    renderer = fig.canvas.get_renderer()
+    ax_px = ax.get_window_extent(renderer=renderer).width
+    px_per_data = ax_px / 10.0
+    inner_px = max(28.0, w * px_per_data - 16.0)
+    max_pt = inner_px * 72.0 / fig.dpi
+    body_fs = fs - 1.2
+    lab_lines = wrap_lines(label, fs, "bold", max_pt)
+    body_lines = wrap_lines(text, body_fs, "normal", max_pt)
+
+    # Shrink only if the wrapped block would not fit the box height.
+    line_data = (fs * 1.05) * fig.dpi / 72.0 / px_per_data
+    while (len(lab_lines) + len(body_lines) + 1) * line_data > h * 0.94 and fs > 6.5:
+        fs -= 0.5
+        body_fs = fs - 1.2
+        lab_lines = wrap_lines(label, fs, "bold", max_pt)
+        body_lines = wrap_lines(text, body_fs, "normal", max_pt)
+        line_data = (fs * 1.05) * fig.dpi / 72.0 / px_per_data
+
+    total = (len(lab_lines) + len(body_lines) + 1) * line_data
+    cy = y + (h + total) / 2.0
+    for ln in lab_lines:
+        ax.text(x + w / 2, cy, ln, ha="center", va="center",
+                fontsize=fs, fontweight="bold", color="#1d3557")
+        cy -= line_data
+    cy -= line_data  # gap between label and body
+    for ln in body_lines:
+        ax.text(x + w / 2, cy, ln, ha="center", va="center",
+                fontsize=body_fs, color="#222222")
+        cy -= line_data
 
 
 def arrow(ax, x1, y1, x2, y2, color="#e76f51", text=None):
@@ -60,10 +116,10 @@ def flow(title, panels, note=NOTE, extras=None):
     x0 = 0.4
     for i, (label, text) in enumerate(panels):
         x = x0 + i * dx
-        box(ax, x, 1.55, dx * 0.84, 1.35, label, text)
+        box(ax, x, 0.90, dx * 0.92, 2.45, label, text)
         if i < n - 1:
-            arrow(ax, x + dx * 0.86, 2.22, x + dx, 2.22)
-    ax.text(5.0, 0.55, note, ha="center", va="center", fontsize=8.5,
+            arrow(ax, x + dx * 0.94, 2.12, x + dx, 2.12)
+    ax.text(5.0, 0.40, note, ha="center", va="center", fontsize=8.5,
             color="#555555", style="italic")
     if extras:
         extras(ax)
@@ -85,10 +141,10 @@ def make(name, title, panels, extras=None):
     x0 = 0.4
     for i, (label, text) in enumerate(panels):
         x = x0 + i * dx
-        box(ax, x, 1.55, dx * 0.84, 1.35, label, text)
+        box(ax, x, 0.90, dx * 0.92, 2.45, label, text)
         if i < n - 1:
-            arrow(ax, x + dx * 0.86, 2.22, x + dx, 2.22)
-    ax.text(5.0, 0.55, NOTE, ha="center", va="center", fontsize=8.5,
+            arrow(ax, x + dx * 0.94, 2.12, x + dx, 2.12)
+    ax.text(5.0, 0.40, NOTE, ha="center", va="center", fontsize=8.5,
             color="#555555", style="italic")
     if extras:
         extras(ax)
@@ -173,7 +229,7 @@ FIGURES = [
      [("Design box", "Bounded variables"), ("LHS", "Space-filling samples"),
       ("Population", "50 initial designs"), ("Output", "Training set")]),
     ("ch2_analytic_costs.png", "Analytic costs, no surrogate",
-     [("Closed form", "Sutton-Graves + drag law"), ("Every individual", "Direct evaluation"),
+     [("Closed form", "Fay--Riddell + drag law"), ("Every individual", "Direct evaluation"),
       ("No solver", "DSMC only after search"), ("Benefit", "Fast screening")]),
     ("ch2_ga.png", "Genetic algorithm optimization",
      [("Selection", "Tournament k = 3"), ("Variation", "Crossover 0.7, mutation 0.1"),
