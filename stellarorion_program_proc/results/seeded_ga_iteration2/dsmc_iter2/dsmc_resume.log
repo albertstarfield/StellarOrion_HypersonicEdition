@@ -1,0 +1,173 @@
+[LOCK] Lock file exists: main.lock
+[LOCK] Attempting to break stale lock ...
+[LOCK] Lock acquired: main.lock
+[CORES] Detecting P-core count ...
+[CORES] Apple Silicon P-cores detected:  6
+[GPU] Detecting NVIDIA GPU via nvidia-smi ...
+[GPU] No NVIDIA GPU detected (nvidia-smi not available).
+[CONFIG] Solver     : sparta
+[CONFIG] Vehicle    : irve3
+[CONFIG] Chemistry  : 5sp
+[CONFIG] TPS        : irve3-ftps
+[CONFIG] DB Path    : ./stellarorion_db
+[CONFIG] Objective  : DRAG_OBJ
+[CONFIG] DoE        : CCD
+[CONFIG] Samples    : 100
+[CONFIG] Nose       : smooth
+[CONFIG] Payload    : Lost+Found/HIAD_custom_full.step
+
+[DOCKER] Pre-flight Docker check ...
+Docker version 29.10.1, build c48360f51c
+Client: Docker Engine - Community
+ Version:    29.10.1
+ Context:    colima
+ Debug Mode: false
+
+Server:
+ Containers: 1
+  Running: 0
+  Paused: 0
+  Stopped: 1
+ Images: 28
+ Server Version: 29.5.2
+ Storage Driver: overlayfs
+  driver-type: io.containerd.snapshotter.v1
+ Logging Driver: json-file
+ Cgroup Driver: cgroupfs
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+ CDI spec directories:
+  /etc/cdi
+  /run/cdi
+ Discovered Devices:
+  cdi: lima-vm.io/rosetta=cached
+ Swarm: inactive
+ Runtimes: io.containerd.runc.v2 runc
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: 193637f7ee8ae5f5aa5248f49e7baa3e6164966e
+ runc version: v1.3.5-0-g488fc13e
+ init version: de40ad0
+ Security Options:
+  apparmor
+  seccomp
+   Profile: builtin
+  cgroupns
+ Kernel Version: 6.8.0-117-generic
+ Operating System: Ubuntu 24.04.4 LTS
+ OSType: linux
+ Architecture: aarch64
+ CPUs: 6
+ Total Memory: 5.773GiB
+ Name: colima
+ ID: 01b990de-48a8-4313-9ff5-41c30e989d97
+ Docker Root Dir: /var/lib/docker
+ Debug Mode: false
+ Experimental: false
+ Insecure Registries:
+  ::1/128
+  127.0.0.0/8
+ Live Restore Enabled: false
+ Firewall Backend: iptables
+  EnableUserlandProxy: true
+  UserlandProxyPath: /usr/bin/docker-proxy
+
+[DOCKER] Docker daemon is running.
+[IDLE] AmaryllisIdleAutomode detected at /usr/local/AmaryllisIdleAutomode
+[IDLE] Creating idle-resume script ...
+[IDLE] Resume script: resumeDSMCResearch_ada_executeMeAtIdle.sh
+[VALIDATE] ====== Full Validation Pipeline ======
+
+[VALIDATE] Step 1: Setting up flight parameters ...
+  Mach        :  1.00000E+01
+  Altitude    :  5.20000E+01 km
+  Velocity    :  2.70000E+03 m/s
+  Density     :  6.96740E-04 kg/m^3
+  Temperature :  2.67850E+02 K
+  Diameter    :  1.00000E+01 m
+  Steps       :  2200
+  Grid factor :  7.00000E-01
+  Cores       :  6
+  GPU         : FALSE
+  Fnum        :  3.50000E+19
+
+[VALIDATE] Step 2: Pre-simulation geometry QA ...
+  Geometry validation: PASSED
+
+[VALIDATE] Step 3a: Generating procedural HIAD surface ...
+  Procedural .surf written to: results/seeded_ga_iteration2/dsmc_iter2/HIAD_custom.surf
+
+[VALIDATE] Step 3b: Generating SPARTA input script ...
+[SPARTA] Script written: results/seeded_ga_iteration2/dsmc_iter2/in.hiad
+  Script written to: results/seeded_ga_iteration2/dsmc_iter2/in.hiad
+
+[VALIDATE] Step 4: Building SPARTA Docker image ...
+[SPARTA] Building Docker image stellarorion/sparta ...
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon    208MB
+Step 1/10 : FROM ubuntu:22.04
+ ---> b000e69a50ff
+Step 2/10 : ENV DEBIAN_FRONTEND=noninteractive
+ ---> Using cache
+ ---> b2f3d9101750
+Step 3/10 : RUN apt-get -o Acquire::AllowInsecureRepositories=true -o Acquire::AllowDowngradeToInsecureRepositories=true update &&     apt-get install -y --allow-unauthenticated     build-essential     cmake     g++     gcc     gfortran     libopenmpi-dev     openmpi-bin     python3     python3-pip     git     wget     && rm -rf /var/lib/apt/lists/*
+ ---> Using cache
+ ---> 5adbb0f7349d
+Step 4/10 : WORKDIR /workspace
+ ---> Using cache
+ ---> 3cddfc48f85b
+Step 5/10 : COPY sparta /workspace/sparta
+ ---> Using cache
+ ---> 0aa9d576ccd7
+Step 6/10 : RUN rm -rf /workspace/sparta/build/CMakeCache.txt /workspace/sparta/build/CMakeFiles &&     mkdir -p /workspace/sparta/build && cd /workspace/sparta/build &&     cmake ../cmake     -DSPARTA_LIB=yes     -DSPARTA_SHARED_LIB=no     -DBUILD_LIB=ON     -DBUILD_SHARED_LIBS=OFF     -DCMAKE_POSITION_INDEPENDENT_CODE=ON     -DPKG_PYTHON=yes     -DPKG_MPI=yes     -DPKG_MPI_STUBS=no     -DCMAKE_CXX_FLAGS="-D_Static_assert=static_assert" &&     make -j$(nproc) &&     cp src/spa_ /usr/local/bin/spa
+ ---> Using cache
+ ---> 2bd4b36300e0
+Step 7/10 : ENV OMP_NUM_THREADS=4
+ ---> Using cache
+ ---> 70a951485f5f
+Step 8/10 : ENV IN_DOCKER=1
+ ---> Using cache
+ ---> 9c884c88fa19
+Step 9/10 : ENV SPARTA_GPU=0
+ ---> Using cache
+ ---> 483d56ba3ec7
+Step 10/10 : CMD ["spa", "-in", "in.hiad"]
+ ---> Using cache
+ ---> 204371feecd4
+Successfully built 204371feecd4
+Successfully tagged stellarorion/sparta:latest
+[SPARTA] Docker build complete.
+  Docker image built (or already up to date).
+
+[VALIDATE] Step 5: Running SPARTA simulation ...
+  This may take several minutes depending on steps count.
+[SPARTA] Executing SPARTA via Docker...
+[SPARTA] Cleaned stale dump files.
+[SPARTA] Docker Run CMD: docker run --rm --name hiad-runner --shm-size 2g -v .:/app --workdir /app -e IN_DOCKER=1 -e PYTHONUNBUFFERED=1 -e DOCKER_WORKDIR=/app -e SPARTA_GPU=0 -e OMP_NUM_THREADS=1 stellarorion/sparta mpirun --allow-run-as-root --oversubscribe -np 6 spa -in results/seeded_ga_iteration2/dsmc_iter2/in.hiad
+--------------------------------------------------------------------------
+MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+with errorcode 1.
+
+NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+You may or may not see output from other processes, depending on
+exactly when Open MPI kills them.
+--------------------------------------------------------------------------
+SPARTA (24 Sep 2025)
+Running on 6 MPI task(s)
+Reading restart file ...
+ERROR on proc 0: Cannot open restart file results_reference/restart.1000.sparta (/workspace/sparta/src/read_restart.cpp:114)
+[SPARTA] docker exit status = 256, surf dump files = 0, surf dump files required = 2
+[SPARTA] FAILED: docker exit status = 256, surf dump files = 0.
+[SPARTA]   the container did NOT exit cleanly -- its output is incomplete and MUST NOT be graded.
+[SPARTA]   no surf dump files were produced.
+
+  SPARTA simulation FAILED or produced no output.
+  Check Docker logs and results/seeded_ga_iteration2/dsmc_iter2/ for details.
+[LOCK] Lock released: main.lock
+[TIMING_ANCHOR] Main elapsed:  2.901890000s

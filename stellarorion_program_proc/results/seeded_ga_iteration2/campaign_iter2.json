@@ -1,0 +1,320 @@
+{
+  "iteration": 2,
+  "design_space": [
+    [
+      5.0,
+      7.0
+    ],
+    [
+      0.05,
+      0.5
+    ],
+    [
+      40.0,
+      80.0
+    ]
+  ],
+  "mach_inf": 10.242661870573217,
+  "pm_weight": 100.0,
+  "population": 50,
+  "generations": 200,
+  "winners": [
+    {
+      "seed": 42,
+      "x": [
+        5.0,
+        0.05,
+        40.0
+      ],
+      "cost": 41.04563903808594,
+      "components": {
+        "heat_load_ratio": 0.9910374879837036,
+        "flux_ratio": 0.8419598340988159,
+        "beta_dev": 0.1469627171754837,
+        "cd_ratio": 0.9168986082077026,
+        "penalty": 38.12710189819336,
+        "total": 41.04563903808594,
+        "heat_load_jcm2": 164.23074340820312,
+        "cd_deficit": 0.04776793345808983
+      },
+      "recirculation": {
+        "mach_downstream": 1.6579640389645147,
+        "prandtl_meyer_rad": 0.9873818411264615,
+        "prandtl_meyer_deg": 56.57281226440302,
+        "shoulder_length_m": 5.95876796297105,
+        "reattach_radius_m": 0.4235783863075571,
+        "recirculation_penalty": 0.0
+      }
+    },
+    {
+      "seed": 43,
+      "x": [
+        5.0,
+        0.05,
+        40.0
+      ],
+      "cost": 41.04563903808594,
+      "components": {
+        "heat_load_ratio": 0.9910374879837036,
+        "flux_ratio": 0.8419598340988159,
+        "beta_dev": 0.1469627171754837,
+        "cd_ratio": 0.9168986082077026,
+        "penalty": 38.12710189819336,
+        "total": 41.04563903808594,
+        "heat_load_jcm2": 164.23074340820312,
+        "cd_deficit": 0.04776793345808983
+      },
+      "recirculation": {
+        "mach_downstream": 1.6579640389645147,
+        "prandtl_meyer_rad": 0.9873818411264615,
+        "prandtl_meyer_deg": 56.57281226440302,
+        "shoulder_length_m": 5.95876796297105,
+        "reattach_radius_m": 0.4235783863075571,
+        "recirculation_penalty": 0.0
+      }
+    },
+    {
+      "seed": 44,
+      "x": [
+        5.0,
+        0.05,
+        40.0
+      ],
+      "cost": 41.04563903808594,
+      "components": {
+        "heat_load_ratio": 0.9910374879837036,
+        "flux_ratio": 0.8419598340988159,
+        "beta_dev": 0.1469627171754837,
+        "cd_ratio": 0.9168986082077026,
+        "penalty": 38.12710189819336,
+        "total": 41.04563903808594,
+        "heat_load_jcm2": 164.23074340820312,
+        "cd_deficit": 0.04776793345808983
+      },
+      "recirculation": {
+        "mach_downstream": 1.6579640389645147,
+        "prandtl_meyer_rad": 0.9873818411264615,
+        "prandtl_meyer_deg": 56.57281226440302,
+        "shoulder_length_m": 5.95876796297105,
+        "reattach_radius_m": 0.4235783863075571,
+        "recirculation_penalty": 0.0
+      }
+    },
+    {
+      "seed": 45,
+      "x": [
+        5.0,
+        0.05,
+        40.0
+      ],
+      "cost": 41.04563903808594,
+      "components": {
+        "heat_load_ratio": 0.9910374879837036,
+        "flux_ratio": 0.8419598340988159,
+        "beta_dev": 0.1469627171754837,
+        "cd_ratio": 0.9168986082077026,
+        "penalty": 38.12710189819336,
+        "total": 41.04563903808594,
+        "heat_load_jcm2": 164.23074340820312,
+        "cd_deficit": 0.04776793345808983
+      },
+      "recirculation": {
+        "mach_downstream": 1.6579640389645147,
+        "prandtl_meyer_rad": 0.9873818411264615,
+        "prandtl_meyer_deg": 56.57281226440302,
+        "shoulder_length_m": 5.95876796297105,
+        "reattach_radius_m": 0.4235783863075571,
+        "recirculation_penalty": 0.0
+      }
+    },
+    {
+      "seed": 46,
+      "x": [
+        5.0,
+        0.05,
+        40.0
+      ],
+      "cost": 41.04563903808594,
+      "components": {
+        "heat_load_ratio": 0.9910374879837036,
+        "flux_ratio": 0.8419598340988159,
+        "beta_dev": 0.1469627171754837,
+        "cd_ratio": 0.9168986082077026,
+        "penalty": 38.12710189819336,
+        "total": 41.04563903808594,
+        "heat_load_jcm2": 164.23074340820312,
+        "cd_deficit": 0.04776793345808983
+      },
+      "recirculation": {
+        "mach_downstream": 1.6579640389645147,
+        "prandtl_meyer_rad": 0.9873818411264615,
+        "prandtl_meyer_deg": 56.57281226440302,
+        "shoulder_length_m": 5.95876796297105,
+        "reattach_radius_m": 0.4235783863075571,
+        "recirculation_penalty": 0.0
+      }
+    },
+    {
+      "seed": 47,
+      "x": [
+        5.0,
+        0.05,
+        40.0
+      ],
+      "cost": 41.04563903808594,
+      "components": {
+        "heat_load_ratio": 0.9910374879837036,
+        "flux_ratio": 0.8419598340988159,
+        "beta_dev": 0.1469627171754837,
+        "cd_ratio": 0.9168986082077026,
+        "penalty": 38.12710189819336,
+        "total": 41.04563903808594,
+        "heat_load_jcm2": 164.23074340820312,
+        "cd_deficit": 0.04776793345808983
+      },
+      "recirculation": {
+        "mach_downstream": 1.6579640389645147,
+        "prandtl_meyer_rad": 0.9873818411264615,
+        "prandtl_meyer_deg": 56.57281226440302,
+        "shoulder_length_m": 5.95876796297105,
+        "reattach_radius_m": 0.4235783863075571,
+        "recirculation_penalty": 0.0
+      }
+    },
+    {
+      "seed": 48,
+      "x": [
+        5.0,
+        0.05,
+        40.0
+      ],
+      "cost": 41.04563903808594,
+      "components": {
+        "heat_load_ratio": 0.9910374879837036,
+        "flux_ratio": 0.8419598340988159,
+        "beta_dev": 0.1469627171754837,
+        "cd_ratio": 0.9168986082077026,
+        "penalty": 38.12710189819336,
+        "total": 41.04563903808594,
+        "heat_load_jcm2": 164.23074340820312,
+        "cd_deficit": 0.04776793345808983
+      },
+      "recirculation": {
+        "mach_downstream": 1.6579640389645147,
+        "prandtl_meyer_rad": 0.9873818411264615,
+        "prandtl_meyer_deg": 56.57281226440302,
+        "shoulder_length_m": 5.95876796297105,
+        "reattach_radius_m": 0.4235783863075571,
+        "recirculation_penalty": 0.0
+      }
+    },
+    {
+      "seed": 49,
+      "x": [
+        5.0,
+        0.05,
+        40.0
+      ],
+      "cost": 41.04563903808594,
+      "components": {
+        "heat_load_ratio": 0.9910374879837036,
+        "flux_ratio": 0.8419598340988159,
+        "beta_dev": 0.1469627171754837,
+        "cd_ratio": 0.9168986082077026,
+        "penalty": 38.12710189819336,
+        "total": 41.04563903808594,
+        "heat_load_jcm2": 164.23074340820312,
+        "cd_deficit": 0.04776793345808983
+      },
+      "recirculation": {
+        "mach_downstream": 1.6579640389645147,
+        "prandtl_meyer_rad": 0.9873818411264615,
+        "prandtl_meyer_deg": 56.57281226440302,
+        "shoulder_length_m": 5.95876796297105,
+        "reattach_radius_m": 0.4235783863075571,
+        "recirculation_penalty": 0.0
+      }
+    },
+    {
+      "seed": 50,
+      "x": [
+        5.0,
+        0.05,
+        40.0
+      ],
+      "cost": 41.04563903808594,
+      "components": {
+        "heat_load_ratio": 0.9910374879837036,
+        "flux_ratio": 0.8419598340988159,
+        "beta_dev": 0.1469627171754837,
+        "cd_ratio": 0.9168986082077026,
+        "penalty": 38.12710189819336,
+        "total": 41.04563903808594,
+        "heat_load_jcm2": 164.23074340820312,
+        "cd_deficit": 0.04776793345808983
+      },
+      "recirculation": {
+        "mach_downstream": 1.6579640389645147,
+        "prandtl_meyer_rad": 0.9873818411264615,
+        "prandtl_meyer_deg": 56.57281226440302,
+        "shoulder_length_m": 5.95876796297105,
+        "reattach_radius_m": 0.4235783863075571,
+        "recirculation_penalty": 0.0
+      }
+    },
+    {
+      "seed": 51,
+      "x": [
+        5.0,
+        0.05,
+        40.0
+      ],
+      "cost": 41.04563903808594,
+      "components": {
+        "heat_load_ratio": 0.9910374879837036,
+        "flux_ratio": 0.8419598340988159,
+        "beta_dev": 0.1469627171754837,
+        "cd_ratio": 0.9168986082077026,
+        "penalty": 38.12710189819336,
+        "total": 41.04563903808594,
+        "heat_load_jcm2": 164.23074340820312,
+        "cd_deficit": 0.04776793345808983
+      },
+      "recirculation": {
+        "mach_downstream": 1.6579640389645147,
+        "prandtl_meyer_rad": 0.9873818411264615,
+        "prandtl_meyer_deg": 56.57281226440302,
+        "shoulder_length_m": 5.95876796297105,
+        "reattach_radius_m": 0.4235783863075571,
+        "recirculation_penalty": 0.0
+      }
+    }
+  ],
+  "selected": {
+    "seed": 42,
+    "x": [
+      5.0,
+      0.05,
+      40.0
+    ],
+    "cost": 41.04563903808594,
+    "components": {
+      "heat_load_ratio": 0.9910374879837036,
+      "flux_ratio": 0.8419598340988159,
+      "beta_dev": 0.1469627171754837,
+      "cd_ratio": 0.9168986082077026,
+      "penalty": 38.12710189819336,
+      "total": 41.04563903808594,
+      "heat_load_jcm2": 164.23074340820312,
+      "cd_deficit": 0.04776793345808983
+    },
+    "recirculation": {
+      "mach_downstream": 1.6579640389645147,
+      "prandtl_meyer_rad": 0.9873818411264615,
+      "prandtl_meyer_deg": 56.57281226440302,
+      "shoulder_length_m": 5.95876796297105,
+      "reattach_radius_m": 0.4235783863075571,
+      "recirculation_penalty": 0.0
+    }
+  }
+}

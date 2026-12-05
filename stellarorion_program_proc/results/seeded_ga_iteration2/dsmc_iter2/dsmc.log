@@ -1,0 +1,414 @@
+[LOCK] Lock acquired: main.lock
+[CORES] Detecting P-core count ...
+[CORES] Apple Silicon P-cores detected:  6
+[GPU] Detecting NVIDIA GPU via nvidia-smi ...
+[GPU] No NVIDIA GPU detected (nvidia-smi not available).
+[CONFIG] Solver     : sparta
+[CONFIG] Vehicle    : irve3
+[CONFIG] Chemistry  : 5sp
+[CONFIG] TPS        : irve3-ftps
+[CONFIG] DB Path    : ./stellarorion_db
+[CONFIG] Objective  : DRAG_OBJ
+[CONFIG] DoE        : CCD
+[CONFIG] Samples    : 100
+[CONFIG] Nose       : smooth
+[CONFIG] Payload    : Lost+Found/HIAD_custom_full.step
+
+[DOCKER] Pre-flight Docker check ...
+Docker version 29.10.1, build c48360f51c
+Client: Docker Engine - Community
+ Version:    29.10.1
+ Context:    colima
+ Debug Mode: false
+
+Server:
+ Containers: 1
+  Running: 0
+  Paused: 0
+  Stopped: 1
+ Images: 22
+ Server Version: 29.5.2
+ Storage Driver: overlayfs
+  driver-type: io.containerd.snapshotter.v1
+ Logging Driver: json-file
+ Cgroup Driver: cgroupfs
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+ CDI spec directories:
+  /etc/cdi
+  /run/cdi
+ Discovered Devices:
+  cdi: lima-vm.io/rosetta=cached
+ Swarm: inactive
+ Runtimes: io.containerd.runc.v2 runc
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: 193637f7ee8ae5f5aa5248f49e7baa3e6164966e
+ runc version: v1.3.5-0-g488fc13e
+ init version: de40ad0
+ Security Options:
+  apparmor
+  seccomp
+   Profile: builtin
+  cgroupns
+ Kernel Version: 6.8.0-117-generic
+ Operating System: Ubuntu 24.04.4 LTS
+ OSType: linux
+ Architecture: aarch64
+ CPUs: 6
+ Total Memory: 5.773GiB
+ Name: colima
+ ID: 01b990de-48a8-4313-9ff5-41c30e989d97
+ Docker Root Dir: /var/lib/docker
+ Debug Mode: false
+ Experimental: false
+ Insecure Registries:
+  ::1/128
+  127.0.0.0/8
+ Live Restore Enabled: false
+ Firewall Backend: iptables
+  EnableUserlandProxy: true
+  UserlandProxyPath: /usr/bin/docker-proxy
+
+[DOCKER] Docker daemon is running.
+[IDLE] AmaryllisIdleAutomode detected at /usr/local/AmaryllisIdleAutomode
+[IDLE] Creating idle-resume script ...
+[IDLE] Resume script: resumeDSMCResearch_ada_executeMeAtIdle.sh
+[VALIDATE] ====== Full Validation Pipeline ======
+
+[VALIDATE] Step 1: Setting up flight parameters ...
+  Mach        :  1.00000E+01
+  Altitude    :  5.20000E+01 km
+  Velocity    :  2.70000E+03 m/s
+  Density     :  6.96740E-04 kg/m^3
+  Temperature :  2.67850E+02 K
+  Diameter    :  1.00000E+01 m
+  Steps       :  2200
+  Grid factor :  7.00000E-01
+  Cores       :  6
+  GPU         : FALSE
+  Fnum        :  3.50000E+19
+
+[VALIDATE] Step 2: Pre-simulation geometry QA ...
+  Geometry validation: PASSED
+
+[VALIDATE] Step 3a: Generating procedural HIAD surface ...
+  Procedural .surf written to: results/seeded_ga_iteration2/dsmc_iter2/HIAD_custom.surf
+
+[VALIDATE] Step 3b: Generating SPARTA input script ...
+[SPARTA] Script written: results/seeded_ga_iteration2/dsmc_iter2/in.hiad
+  Script written to: results/seeded_ga_iteration2/dsmc_iter2/in.hiad
+
+[VALIDATE] Step 4: Building SPARTA Docker image ...
+[SPARTA] Building Docker image stellarorion/sparta ...
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon    208MB
+Step 1/10 : FROM ubuntu:22.04
+ ---> b000e69a50ff
+Step 2/10 : ENV DEBIAN_FRONTEND=noninteractive
+ ---> Using cache
+ ---> b2f3d9101750
+Step 3/10 : RUN apt-get -o Acquire::AllowInsecureRepositories=true -o Acquire::AllowDowngradeToInsecureRepositories=true update &&     apt-get install -y --allow-unauthenticated     build-essential     cmake     g++     gcc     gfortran     libopenmpi-dev     openmpi-bin     python3     python3-pip     git     wget     && rm -rf /var/lib/apt/lists/*
+ ---> Using cache
+ ---> 5adbb0f7349d
+Step 4/10 : WORKDIR /workspace
+ ---> Using cache
+ ---> 3cddfc48f85b
+Step 5/10 : COPY sparta /workspace/sparta
+ ---> 0aa9d576ccd7
+Step 6/10 : RUN rm -rf /workspace/sparta/build/CMakeCache.txt /workspace/sparta/build/CMakeFiles &&     mkdir -p /workspace/sparta/build && cd /workspace/sparta/build &&     cmake ../cmake     -DSPARTA_LIB=yes     -DSPARTA_SHARED_LIB=no     -DBUILD_LIB=ON     -DBUILD_SHARED_LIBS=OFF     -DCMAKE_POSITION_INDEPENDENT_CODE=ON     -DPKG_PYTHON=yes     -DPKG_MPI=yes     -DPKG_MPI_STUBS=no     -DCMAKE_CXX_FLAGS="-D_Static_assert=static_assert" &&     make -j$(nproc) &&     cp src/spa_ /usr/local/bin/spa
+ ---> Running in b4ef79c86ac8
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Setting policy CMP0074 to use <TPL>_ROOT variables
+-- Found MPI_C: /usr/lib/aarch64-linux-gnu/openmpi/lib/libmpi.so (found version "3.1") 
+-- Found MPI_CXX: /usr/lib/aarch64-linux-gnu/openmpi/lib/libmpi_cxx.so (found version "3.1") 
+-- Found MPI: TRUE (found version "3.1")  
+-- Found Python: /usr/bin/python3.10 (found version "3.10.12") found components: Interpreter 
+-- Found Python: /usr/bin/python3.10 (found version "3.10.12") found components: Interpreter Development Development.Module Development.Embed 
+-- 
+-- ****************** Begin SPARTA Settings ******************
+-- Enabled packages
+--   PKG_PYTHON
+-- 
+-- Enabled TPLs
+--   BUILD_MPI
+-- 
+-- Enabled extra options
+-- 
+-- SPARTA_DEFAULT_CXX_COMPILE_FLAGS: -DSPARTA_PYTHON;-DSPARTA_PYTHON;-DSPARTA_GZIP
+-- SPARTA_CXX_COMPILE_FLAGS: 
+-- Checking for old sparta build artifacts
+-- Checking for old sparta build artifacts - done
+-- ****************** End   SPARTA Settings ******************
+-- 
+-- Configuring done
+-- Generating done
+[91mCMake Warning:
+  Manually-specified variables were not used by the project:
+
+    BUILD_LIB
+    PKG_MPI
+    SPARTA_LIB
+    SPARTA_SHARED_LIB
+
+
+[0m-- Build files have been written to: /workspace/sparta/build
+[  0%] Building CXX object src/PYTHON/CMakeFiles/pkg_python.dir/python_impl.cpp.o
+[  0%] Built target sparta__PRE_BUILD
+[  1%] Linking CXX static library libpkg_python.a
+[  1%] Built target pkg_python
+Consolidate compiler generated dependencies of target sparta_
+[  2%] Building CXX object src/CMakeFiles/sparta_.dir/adapt_grid.cpp.o
+[  2%] Building CXX object src/CMakeFiles/sparta_.dir/balance_grid.cpp.o
+[  3%] Building CXX object src/CMakeFiles/sparta_.dir/collide_vss.cpp.o
+[  4%] Building CXX object src/CMakeFiles/sparta_.dir/collide.cpp.o
+[  4%] Building CXX object src/CMakeFiles/sparta_.dir/comm.cpp.o
+[  5%] Building CXX object src/CMakeFiles/sparta_.dir/compute.cpp.o
+[  5%] Building CXX object src/CMakeFiles/sparta_.dir/compute_boundary.cpp.o
+[  6%] Building CXX object src/CMakeFiles/sparta_.dir/compute_count.cpp.o
+[  7%] Building CXX object src/CMakeFiles/sparta_.dir/compute_distsurf_grid.cpp.o
+[  7%] Building CXX object src/CMakeFiles/sparta_.dir/compute_dt_grid.cpp.o
+[  8%] Building CXX object src/CMakeFiles/sparta_.dir/compute_eflux_grid.cpp.o
+[  9%] Building CXX object src/CMakeFiles/sparta_.dir/compute_gas_collision_grid.cpp.o
+[  9%] Building CXX object src/CMakeFiles/sparta_.dir/compute_gas_collision_tally.cpp.o
+[ 10%] Building CXX object src/CMakeFiles/sparta_.dir/compute_gas_reaction_grid.cpp.o
+[ 10%] Building CXX object src/CMakeFiles/sparta_.dir/compute_gas_reaction_tally.cpp.o
+[ 11%] Building CXX object src/CMakeFiles/sparta_.dir/compute_grid.cpp.o
+[ 12%] Building CXX object src/CMakeFiles/sparta_.dir/compute_isurf_grid.cpp.o
+[ 12%] Building CXX object src/CMakeFiles/sparta_.dir/compute_ke_particle.cpp.o
+[ 13%] Building CXX object src/CMakeFiles/sparta_.dir/compute_lambda_grid.cpp.o
+[ 14%] Building CXX object src/CMakeFiles/sparta_.dir/compute_pflux_grid.cpp.o
+[ 14%] Building CXX object src/CMakeFiles/sparta_.dir/compute_property_grid.cpp.o
+[ 15%] Building CXX object src/CMakeFiles/sparta_.dir/compute_property_surf.cpp.o
+[ 15%] Building CXX object src/CMakeFiles/sparta_.dir/compute_react_boundary.cpp.o
+[ 16%] Building CXX object src/CMakeFiles/sparta_.dir/compute_react_isurf_grid.cpp.o
+[ 17%] Building CXX object src/CMakeFiles/sparta_.dir/compute_react_surf.cpp.o
+[ 17%] Building CXX object src/CMakeFiles/sparta_.dir/compute_reduce.cpp.o
+[ 18%] Building CXX object src/CMakeFiles/sparta_.dir/compute_sonine_grid.cpp.o
+[ 19%] Building CXX object src/CMakeFiles/sparta_.dir/compute_surf.cpp.o
+[ 19%] Building CXX object src/CMakeFiles/sparta_.dir/compute_surf_collision_tally.cpp.o
+[ 20%] Building CXX object src/CMakeFiles/sparta_.dir/compute_surf_reaction_tally.cpp.o
+[ 20%] Building CXX object src/CMakeFiles/sparta_.dir/compute_temp.cpp.o
+[ 21%] Building CXX object src/CMakeFiles/sparta_.dir/compute_thermal_grid.cpp.o
+[ 22%] Building CXX object src/CMakeFiles/sparta_.dir/compute_tvib_grid.cpp.o
+[ 22%] Building CXX object src/CMakeFiles/sparta_.dir/create_box.cpp.o
+[ 23%] Building CXX object src/CMakeFiles/sparta_.dir/create_grid.cpp.o
+[ 24%] Building CXX object src/CMakeFiles/sparta_.dir/create_isurf.cpp.o
+[ 24%] Building CXX object src/CMakeFiles/sparta_.dir/create_particles.cpp.o
+[ 25%] Building CXX object src/CMakeFiles/sparta_.dir/custom.cpp.o
+[ 25%] Building CXX object src/CMakeFiles/sparta_.dir/cut2d.cpp.o
+[ 26%] Building CXX object src/CMakeFiles/sparta_.dir/cut3d.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/sparta_.dir/domain.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/sparta_.dir/dump.cpp.o
+[ 28%] Building CXX object src/CMakeFiles/sparta_.dir/dump_grid.cpp.o
+[ 29%] Building CXX object src/CMakeFiles/sparta_.dir/dump_image.cpp.o
+[ 29%] Building CXX object src/CMakeFiles/sparta_.dir/dump_movie.cpp.o
+[ 30%] Building CXX object src/CMakeFiles/sparta_.dir/dump_particle.cpp.o
+[ 30%] Building CXX object src/CMakeFiles/sparta_.dir/dump_surf.cpp.o
+[ 31%] Building CXX object src/CMakeFiles/sparta_.dir/dump_tally.cpp.o
+[ 32%] Building CXX object src/CMakeFiles/sparta_.dir/error.cpp.o
+[ 32%] Building CXX object src/CMakeFiles/sparta_.dir/finish.cpp.o
+[ 33%] Building CXX object src/CMakeFiles/sparta_.dir/fix.cpp.o
+[ 34%] Building CXX object src/CMakeFiles/sparta_.dir/fix_ablate.cpp.o
+[ 34%] Building CXX object src/CMakeFiles/sparta_.dir/fix_ablate_multi_inner.cpp.o
+[ 35%] Building CXX object src/CMakeFiles/sparta_.dir/fix_adapt.cpp.o
+[ 35%] Building CXX object src/CMakeFiles/sparta_.dir/fix_ambipolar.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/sparta_.dir/fix_ave_grid.cpp.o
+[ 37%] Building CXX object src/CMakeFiles/sparta_.dir/fix_ave_histo.cpp.o
+[ 37%] Building CXX object src/CMakeFiles/sparta_.dir/fix_ave_histo_weight.cpp.o
+[ 38%] Building CXX object src/CMakeFiles/sparta_.dir/fix_ave_surf.cpp.o
+[ 39%] Building CXX object src/CMakeFiles/sparta_.dir/fix_ave_time.cpp.o
+[ 39%] Building CXX object src/CMakeFiles/sparta_.dir/fix_balance.cpp.o
+[ 40%] Building CXX object src/CMakeFiles/sparta_.dir/fix_custom.cpp.o
+[ 40%] Building CXX object src/CMakeFiles/sparta_.dir/fix_dt_reset.cpp.o
+[ 41%] Building CXX object src/CMakeFiles/sparta_.dir/fix_emit.cpp.o
+[ 42%] Building CXX object src/CMakeFiles/sparta_.dir/fix_emit_face.cpp.o
+[ 42%] Building CXX object src/CMakeFiles/sparta_.dir/fix_emit_face_file.cpp.o
+[ 43%] Building CXX object src/CMakeFiles/sparta_.dir/fix_emit_surf.cpp.o
+[ 44%] Building CXX object src/CMakeFiles/sparta_.dir/fix_field_grid.cpp.o
+[ 44%] Building CXX object src/CMakeFiles/sparta_.dir/fix_field_particle.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/sparta_.dir/fix_grid_check.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/sparta_.dir/fix_halt.cpp.o
+[ 46%] Building CXX object src/CMakeFiles/sparta_.dir/fix_move_surf.cpp.o
+[ 47%] Building CXX object src/CMakeFiles/sparta_.dir/fix_print.cpp.o
+[ 47%] Building CXX object src/CMakeFiles/sparta_.dir/fix_surf_temp.cpp.o
+[ 48%] Building CXX object src/CMakeFiles/sparta_.dir/fix_temp_global_rescale.cpp.o
+[ 49%] Building CXX object src/CMakeFiles/sparta_.dir/fix_temp_rescale.cpp.o
+[ 49%] Building CXX object src/CMakeFiles/sparta_.dir/fix_vibmode.cpp.o
+[ 50%] Building CXX object src/CMakeFiles/sparta_.dir/geometry.cpp.o
+[ 50%] Building CXX object src/CMakeFiles/sparta_.dir/grid.cpp.o
+[ 51%] Building CXX object src/CMakeFiles/sparta_.dir/grid_adapt.cpp.o
+[ 52%] Building CXX object src/CMakeFiles/sparta_.dir/grid_collate.cpp.o
+[ 52%] Building CXX object src/CMakeFiles/sparta_.dir/grid_comm.cpp.o
+[ 53%] Building CXX object src/CMakeFiles/sparta_.dir/grid_custom.cpp.o
+[ 54%] Building CXX object src/CMakeFiles/sparta_.dir/grid_id.cpp.o
+[ 54%] Building CXX object src/CMakeFiles/sparta_.dir/grid_surf.cpp.o
+[ 55%] Building CXX object src/CMakeFiles/sparta_.dir/hashlittle.cpp.o
+[ 55%] Building CXX object src/CMakeFiles/sparta_.dir/image.cpp.o
+[ 56%] Building CXX object src/CMakeFiles/sparta_.dir/input.cpp.o
+[ 57%] Building CXX object src/CMakeFiles/sparta_.dir/irregular.cpp.o
+[ 57%] Building CXX object src/CMakeFiles/sparta_.dir/library.cpp.o
+[ 58%] Building CXX object src/CMakeFiles/sparta_.dir/main.cpp.o
+[ 59%] Building CXX object src/CMakeFiles/sparta_.dir/marching_cubes.cpp.o
+[ 59%] Building CXX object src/CMakeFiles/sparta_.dir/marching_squares.cpp.o
+[ 60%] Building CXX object src/CMakeFiles/sparta_.dir/math_eigen.cpp.o
+[ 60%] Building CXX object src/CMakeFiles/sparta_.dir/math_extra.cpp.o
+[ 61%] Building CXX object src/CMakeFiles/sparta_.dir/memory.cpp.o
+[ 62%] Building CXX object src/CMakeFiles/sparta_.dir/mixture.cpp.o
+[ 62%] Building CXX object src/CMakeFiles/sparta_.dir/modify.cpp.o
+[ 63%] Building CXX object src/CMakeFiles/sparta_.dir/move_surf.cpp.o
+[ 64%] Building CXX object src/CMakeFiles/sparta_.dir/output.cpp.o
+[ 64%] Building CXX object src/CMakeFiles/sparta_.dir/particle.cpp.o
+[ 65%] Building CXX object src/CMakeFiles/sparta_.dir/particle_custom.cpp.o
+[ 65%] Building CXX object src/CMakeFiles/sparta_.dir/random_knuth.cpp.o
+[ 66%] Building CXX object src/CMakeFiles/sparta_.dir/random_mars.cpp.o
+[ 67%] Building CXX object src/CMakeFiles/sparta_.dir/rcb.cpp.o
+[ 67%] Building CXX object src/CMakeFiles/sparta_.dir/react.cpp.o
+[ 68%] Building CXX object src/CMakeFiles/sparta_.dir/react_bird.cpp.o
+[ 69%] Building CXX object src/CMakeFiles/sparta_.dir/react_qk.cpp.o
+[ 69%] Building CXX object src/CMakeFiles/sparta_.dir/react_tce.cpp.o
+[ 70%] Building CXX object src/CMakeFiles/sparta_.dir/react_tce_qk.cpp.o
+[ 70%] Building CXX object src/CMakeFiles/sparta_.dir/read_grid.cpp.o
+[ 71%] Building CXX object src/CMakeFiles/sparta_.dir/read_isurf.cpp.o
+[ 72%] Building CXX object src/CMakeFiles/sparta_.dir/read_particles.cpp.o
+[ 72%] Building CXX object src/CMakeFiles/sparta_.dir/read_restart.cpp.o
+[ 73%] Building CXX object src/CMakeFiles/sparta_.dir/read_surf.cpp.o
+[ 74%] Building CXX object src/CMakeFiles/sparta_.dir/region.cpp.o
+[ 74%] Building CXX object src/CMakeFiles/sparta_.dir/region_block.cpp.o
+[ 75%] Building CXX object src/CMakeFiles/sparta_.dir/region_cylinder.cpp.o
+[ 75%] Building CXX object src/CMakeFiles/sparta_.dir/region_intersect.cpp.o
+[ 76%] Building CXX object src/CMakeFiles/sparta_.dir/region_plane.cpp.o
+[ 77%] Building CXX object src/CMakeFiles/sparta_.dir/region_sphere.cpp.o
+[ 77%] Building CXX object src/CMakeFiles/sparta_.dir/region_union.cpp.o
+[ 78%] Building CXX object src/CMakeFiles/sparta_.dir/remove_surf.cpp.o
+[ 79%] Building CXX object src/CMakeFiles/sparta_.dir/run.cpp.o
+[ 79%] Building CXX object src/CMakeFiles/sparta_.dir/scale_particles.cpp.o
+[ 80%] Building CXX object src/CMakeFiles/sparta_.dir/spapython.cpp.o
+[ 80%] Building CXX object src/CMakeFiles/sparta_.dir/sparta.cpp.o
+[ 81%] Building CXX object src/CMakeFiles/sparta_.dir/stats.cpp.o
+[ 82%] Building CXX object src/CMakeFiles/sparta_.dir/surf.cpp.o
+[ 82%] Building CXX object src/CMakeFiles/sparta_.dir/surf_collate.cpp.o
+[ 83%] Building CXX object src/CMakeFiles/sparta_.dir/surf_collide.cpp.o
+[ 84%] Building CXX object src/CMakeFiles/sparta_.dir/surf_collide_adiabatic.cpp.o
+[ 84%] Building CXX object src/CMakeFiles/sparta_.dir/surf_collide_cll.cpp.o
+[ 85%] Building CXX object src/CMakeFiles/sparta_.dir/surf_collide_diffuse.cpp.o
+[ 85%] Building CXX object src/CMakeFiles/sparta_.dir/surf_collide_impulsive.cpp.o
+[ 86%] Building CXX object src/CMakeFiles/sparta_.dir/surf_collide_piston.cpp.o
+[ 87%] Building CXX object src/CMakeFiles/sparta_.dir/surf_collide_specular.cpp.o
+[ 87%] Building CXX object src/CMakeFiles/sparta_.dir/surf_collide_td.cpp.o
+[ 88%] Building CXX object src/CMakeFiles/sparta_.dir/surf_collide_transparent.cpp.o
+[ 89%] Building CXX object src/CMakeFiles/sparta_.dir/surf_collide_vanish.cpp.o
+[ 89%] Building CXX object src/CMakeFiles/sparta_.dir/surf_comm.cpp.o
+[ 90%] Building CXX object src/CMakeFiles/sparta_.dir/surf_custom.cpp.o
+[ 90%] Building CXX object src/CMakeFiles/sparta_.dir/surf_react.cpp.o
+[ 91%] Building CXX object src/CMakeFiles/sparta_.dir/surf_react_adsorb.cpp.o
+[ 92%] Building CXX object src/CMakeFiles/sparta_.dir/surf_react_global.cpp.o
+[ 92%] Building CXX object src/CMakeFiles/sparta_.dir/surf_react_prob.cpp.o
+[ 93%] Building CXX object src/CMakeFiles/sparta_.dir/timer.cpp.o
+[ 94%] Building CXX object src/CMakeFiles/sparta_.dir/universe.cpp.o
+[ 94%] Building CXX object src/CMakeFiles/sparta_.dir/update.cpp.o
+[ 95%] Building CXX object src/CMakeFiles/sparta_.dir/utils.cpp.o
+[ 95%] Building CXX object src/CMakeFiles/sparta_.dir/variable.cpp.o
+[ 96%] Building CXX object src/CMakeFiles/sparta_.dir/write_grid.cpp.o
+[ 97%] Building CXX object src/CMakeFiles/sparta_.dir/write_isurf.cpp.o
+[ 97%] Building CXX object src/CMakeFiles/sparta_.dir/write_restart.cpp.o
+[ 98%] Building CXX object src/CMakeFiles/sparta_.dir/write_surf.cpp.o
+[ 99%] Linking CXX static library libsparta_.a
+[ 99%] Built target sparta_
+[ 99%] Building CXX object src/CMakeFiles/spa_.dir/main.cpp.o
+[100%] Linking CXX executable spa_
+   text	   data	    bss	    dec	    hex	filename
+2771099	 152472	   1216	2924787	 2ca0f3	spa_
+[100%] Built target spa_
+ ---> Removed intermediate container b4ef79c86ac8
+ ---> 2bd4b36300e0
+Step 7/10 : ENV OMP_NUM_THREADS=4
+ ---> Running in 65d54d813737
+ ---> Removed intermediate container 65d54d813737
+ ---> 70a951485f5f
+Step 8/10 : ENV IN_DOCKER=1
+ ---> Running in c46f7c53c3a4
+ ---> Removed intermediate container c46f7c53c3a4
+ ---> 9c884c88fa19
+Step 9/10 : ENV SPARTA_GPU=0
+ ---> Running in dfb37b0f553c
+ ---> Removed intermediate container dfb37b0f553c
+ ---> 483d56ba3ec7
+Step 10/10 : CMD ["spa", "-in", "in.hiad"]
+ ---> Running in b67ac3d2ccdf
+ ---> Removed intermediate container b67ac3d2ccdf
+ ---> 204371feecd4
+Successfully built 204371feecd4
+Successfully tagged stellarorion/sparta:latest
+[SPARTA] Docker build complete.
+  Docker image built (or already up to date).
+
+[VALIDATE] Step 5: Running SPARTA simulation ...
+  This may take several minutes depending on steps count.
+[SPARTA] Executing SPARTA via Docker...
+[SPARTA] Cleaned stale dump files.
+[SPARTA] Docker Run CMD: docker run --rm --name hiad-runner --shm-size 2g -v .:/app --workdir /app -e IN_DOCKER=1 -e PYTHONUNBUFFERED=1 -e DOCKER_WORKDIR=/app -e SPARTA_GPU=0 -e OMP_NUM_THREADS=1 stellarorion/sparta mpirun --allow-run-as-root --oversubscribe -np 6 spa -in results/seeded_ga_iteration2/dsmc_iter2/in.hiad
+SPARTA (24 Sep 2025)
+Running on 6 MPI task(s)
+Created orthogonal box = (-5 0 -0.5) to (9 3.9375 0.5)
+WARNING: Could not acquire nearby ghost cells b/c grid partition is not clumped (/workspace/sparta/src/grid.cpp:473)
+Created 19321 child grid cells
+  CPU time = 0.0279417 secs
+  create/ghost percent = 14.0476 85.9524
+Balance grid migrated 16147 cells
+  CPU time = 0.0367952 secs
+  reassign/sort/migrate/ghost percent = 93.1721 0.0344229 1.86462 4.92885
+Reading surface file ...
+  76 lines
+  0.000287533 0.932383 xlo xhi
+  0 1.51734 ylo yhi
+  0 0 zlo zhi
+  0.00232507 min line length
+  115 0 = cells overlapping surfs, overlap cells with unmarked corner pts
+  18918 288 115 = cells outside/inside/overlapping surfs
+  114 1 = surf cells with 1,2,etc splits
+  677.894325362948 677.894325362948 = cell-wise and global flow volume
+  CPU time = 0.00502177 secs
+  read/check/sort/surf2grid/ghost/inout/particle percent = 9.79524 2.88729 2.4849 58.5847 26.2478 9.51813 0.439726
+  surf2grid time = 0.00294199 secs
+  map/comm1/comm2/comm3/comm4/split percent = 62.5101 1.53519 14.138 0.773253 2.36082 6.5797
+Creating particles ...
+Created 1396223 particles
+  CPU time = 0.0556141 secs
+Balance grid migrated 545 cells
+  CPU time = 0.011678 secs
+  reassign/sort/migrate/ghost percent = 16.6402 13.0085 58.0163 12.3349
+Memory usage per proc in Mbytes:
+  particles (ave,min,max) = 23.4375 23.4375 23.4375
+  grid      (ave,min,max) = 1.57629 1.51379 1.88879
+  surf      (ave,min,max) = 0.00782776 0.00782776 0.00782776
+  total     (ave,min,max) = 25.7594 25.6828 26.1416
+Step CPU Np c_drag c_lift c_heat 
+       0            0  1396223            0            0            0 
+     100     28.72414  1393051      39057.9   -8908.9007    3938590.3 
+     200    68.705182  1387949    31255.309   -8457.2798    2721944.6 
+     300    119.22067  1382212    31169.944    -9109.516    2569453.5 
+     400    179.96196  1376048    30229.128   -9285.6025      2393743 
+     500    250.88799  1368971    29214.559    -9122.024    2251568.8 
+     600    333.60626  1361647    29391.985   -9565.1258    2196543.2 
+     700    432.15808  1353616    28541.882   -9890.1676    1923365.1 
+     800    545.79277  1345272    26815.488   -9479.7982      2063959 
+     900    677.68095  1337392    27232.128   -9647.7366    1872344.8 
+    1000    814.18219  1328930    27094.366    -10299.26      1655717 

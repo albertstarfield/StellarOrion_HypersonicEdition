@@ -91,20 +91,8 @@ Table~\ref{tab:default_params} lists the default parameter values used throughou
 \end{table}
 
 \section{Research Design and Workflow}
-This chapter outlines the computational framework employed to investigate the aerodynamic effects of surface topology on a Hypersonic Inflatable Aerodynamic Decelerator (HIAD). The research methodology follows a multi-stage approach, beginning with parametric geometry generation and progressing to high-fidelity Direct Simulation Monte Carlo (DSMC) simulation and Genetic Algorithm (GA) optimization.
-
-To isolate the effects of the scalloped surface geometry, a methodology has been designed to compare a baseline smooth sphere-cone against the proposed inflatable architecture under identical hypersonic flight conditions. The high-level workflow is shown as Figure~\ref{fig:flowchart_ch1} in the Introduction and is deliberately not reprinted here; the detailed pipeline is Figure~\ref{fig:optimization_flowchart} later in this chapter. The process comprises five primary stages:
-\begin{enumerate}
-    \item \textbf{Parametric Geometry Generation:} Automated 3D CAD generation of the scalloped (inflatable) and smooth (baseline) profiles using CadQuery Python scripting, enabling parametric variation of toroid count, cone angle, nose radius, and aeroshell diameter.
-
-    \item \textbf{DSMC Simulation Setup:} Configuration of the SPARTA solver with freestream conditions matching the target trajectory point, including the 5-species air model (N$_2$, O$_2$, NO, N, O) with Variable Soft Sphere (VSS) collision physics.
-
-    \item \textbf{Particle-Based Simulation:} initiates the DSMC simulation in a Docker-containerized Linux environment, tracking a large population of particle trajectories through advection, molecular collisions, and surface interactions.
+The framework compares a smooth sphere-cone baseline with the scalloped inflatable architecture under identical hypersonic conditions. The high-level workflow is Figure~\ref{fig:flowchart_ch1} in the Introduction; the detailed pipeline is Figure~\ref{fig:optimization_flowchart} later in this chapter. In brief, the five stages are: (1) automated CadQuery generation of the two profiles with variable toroid count, cone angle, nose radius and diameter; (2) SPARTA setup at the target trajectory point with the 5-species air model (N$_2$, O$_2$, NO, N, O) and Variable Soft Sphere collisions; (3) the DSMC run in a Docker-containerized Linux environment; (4) survivability optimization with a Genetic Algorithm (tournament selection, uniform crossover, Gaussian mutation, elitism); and (5) validation through a five-level grid independence study ($70\times70$, $100\times100$, $139\times139$, $200\times200$, $250\times250$ cells, Figure~\ref{fig:grid_independence}) and against the Sutton-Graves correlation and IRVE-3 flight data.
 % PINN NOTE (2026-11-26): PINN is not part of the reported pipeline; it is recorded only as future work in the conclusion.
-    \item \textbf{Survivability Optimization:} a Genetic Algorithm (GA) employing tournament selection, uniform crossover, Gaussian mutation, and elitism as components for automated multi-objective optimization of HIAD geometry.
-
-    \item \textbf{Validation and Analysis:} Validation of the solution through a five-level grid independence study ($70\times70$, $100\times100$, $139\times139$, $200\times200$ and $250\times250$ cells, Figure~\ref{fig:grid_independence}) and validation of thermal results against the Sutton-Graves stagnation-point correlation and IRVE-3 flight data.
-\end{enumerate}
 
 \section{Geometric Modeling and Computational Domain}
 
@@ -304,6 +292,9 @@ The correlation constant is the value implemented in the thermal model, $C_{SG} 
 \subsubsection*{Note on SPARTA Surface Energy}
 The raw SPARTA DSMC kinetic energy ($ke$) surface computation cannot be used directly as an absolute heat flux in W/m$^2$. SPARTA's \texttt{fix ave/surf} outputs kinetic energy per simulated particle per timestep per face element, which is a simulation-internal unit that depends on $f_{num}$, timestep $dt$, and face area in a non-trivially-normalized way. It is retained only as a \textbf{relative shape-ranking signal}, not as an absolute surface flux. Absolute thermal comparisons use the correlations described above, while the current search scores candidates with the Fay-Riddell default (Chapter~\ref{ch:results}).
 
+\paragraph{Discovery: payload wake heating.}
+The first-pass campaign did not include the payload in the DSMC mesh: only the forebody and the inflated toroids were resolved. Gas expanding around the shoulder forms a recirculation region in the wake, and reattachment of that gas onto the payload surface produces a local heating load that the forebody stagnation correlation cannot represent. Consequently the first-pass search could not detect a payload lying inside the wake-heated recirculation zone; the accepted geometry was screened on forebody heating, drag and mass alone. This is a limitation of the first-pass model, not a defect of the optimizer.
+
 \subsection{Surface Temperature - Radiative Equilibrium}
 At the TPS outer surface, radiative cooling balances the convective heat flux at steady state. Assuming the same gray body radiation.
 
@@ -427,6 +418,14 @@ Table~\ref{tab:design_variables} fixes the search box; Table~\ref{tab:design_con
         \bottomrule
     \end{tabularx}
 \end{table}
+
+\paragraph{First-pass failure: no Prandtl--Meyer recirculation constraint.}
+The extent of the wake recirculation region is governed by the expansion fan at the aeroshell shoulder. The shoulder turning angle is related to the post-shock Mach number by the Prandtl--Meyer function
+\begin{equation}
+\nu(M)=\sqrt{\frac{\gamma+1}{\gamma-1}}\arctan\sqrt{\frac{\gamma-1}{\gamma+1}\left(M^2-1\right)}-\arctan\sqrt{M^2-1},
+\label{eq:prandtl_meyer}
+\end{equation}
+and this angle sets where the expanded flow reattaches. The first-pass cost function and constraint set contained no term derived from $\nu(M)$, so the recirculation attachment point on the payload was unconstrained. A design that scores well on stagnation heating and drag can therefore still place the payload inside the wake-heated recirculation zone and degrade payload integrity. This omission is documented here as a failed first pass; it motivated the second-iteration methodology below.
 
 \subsection{Latin Hypercube Initialisation}
 The initial population is a Latin hypercube (LHS) over the five effective coordinates~\cite{mckay1979lhs}. Each coordinate is divided into $P=50$ equal strata, the stratum assignment is a fresh random permutation for every coordinate, and one individual is placed inside each stratum of each coordinate. The design is therefore stratified in every one-dimensional marginal: no stratum is empty and no stratum receives two individuals, which is the property that a uniform random draw does not have. The stratified start covers the box before the first fitness evaluation and avoids the clustering that otherwise leaves whole regions of the search space unvisited.
@@ -589,6 +588,9 @@ the drag and ballistic-coefficient terms of Eq.~\eqref{eq:ga_cost} are geometric
 integrals with no thermal-model bias. Because $|c-1|\leq 1$, the correction can
 at most halve or double the heat-load weight. The corrected objective is stated as Eq.~\eqref{eq:corrected_cost} in Chapter~\ref{chap:literature} and is applied after the selection to the single DSMC-measured design, with no second GA
 search. The ten-seed campaign JSON is complete and Chapter~4 reports that campaign as the current record.
+
+\subsection{Second iteration: Prandtl--Meyer-aware design space and payload meshing}
+The first-pass methodology described above is retained as the baseline. The second iteration extends it in three ways. First, the design box is enlarged: the body radius is no longer capped near $3$\,m but is allowed over the $5$--$7$\,m range, with the remaining coordinates rescaled accordingly. Second, the Prandtl--Meyer angle of Eq.~\eqref{eq:prandtl_meyer} is evaluated at the shoulder for every candidate and used as a recirculation constraint, so that the attachment point of the expanded flow is kept clear of the payload. Third, the payload is included explicitly in the DSMC surface mesh of the validation leg, so that wake heating on the payload is resolved rather than inferred from the forebody correlation. The analytic search, the ten seeded runs and the single post-search validation leg are unchanged: only the bounds, the constraint set and the meshed surface are updated.
 
 \section{Multi-Solver Architecture}
 
