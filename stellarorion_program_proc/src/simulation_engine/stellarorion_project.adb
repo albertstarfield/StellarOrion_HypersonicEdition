@@ -215,6 +215,7 @@ package body StellarOrion_Project is
       Put_Line ("Flight Options:");
       Put_Line ("  --solver <name>           sparta | openfoam | pyfluent | pyansys");
       Put_Line ("  --steps <N>               SPARTA timesteps (default: 1000)");
+      Put_Line ("  --surf-file <path>        Payload-meshed .surf for --validate");
       Put_Line ("  --skip-pinn              Skip the PINN extrapolation leg that");
       Put_Line ("                           --validate runs by default (DSMC -> PINN:");
       Put_Line ("                           PINN extrapolates this run's DSMC");
@@ -250,6 +251,7 @@ package body StellarOrion_Project is
       Put_Line ("  --samples <N>             Number of DoE samples");
       Put_Line ("  --db <path>               Database directory");
       Put_Line ("  --fnum <str>              Real molecules per particle (default: 1.5e20)");
+      Put_Line ("  --timestep <sec>          SPARTA timestep in seconds (default: 1e-6)");
       Put_Line ("  --stats-interval <N>      Statistics output interval (default: 100)");
       Put_Line ("  --restart-file <path>     Restart file path");
       New_Line;
@@ -403,7 +405,10 @@ package body StellarOrion_Project is
       --  FIX: Lower default fnum from 1.5e20 (335K particles) to 1.2e19
       --  (~4M particles at Mach 10 / 52 km conditions for accurate DSMC).
    Fnum_Str : constant String := Get_Option ("--fnum", "3.5e19");
+   Timestep_Seconds : constant Float := Get_Float ("--timestep", 1.0e-6);
       Restart_File     : constant String := Get_Option ("--restart-file", "");
+      --  Iteration-2 payload-meshed surf injection (empty = procedural surf).
+      Surf_File        : constant String := Get_Option ("--surf-file", "");
       --  Echoed in the [CONFIG] log only (no file is read from this default).
       Payload_File_Str : constant String := Get_Option ("--payload-file", "Lost+Found/HIAD_custom_full.step");
       SSH_Host         : constant String := Get_Option ("--ssh-host", "");
@@ -1383,7 +1388,9 @@ package body StellarOrion_Project is
                             --  the surrogate is fitted to the run just validated
                             --  instead of to a previous run's data. --skip-pinn
                             --  is the documented opt-out.
-                             Run_Pinn      => not Has_Flag ("--skip-pinn"));
+                             Surf_File     => Surf_File,
+                             Run_Pinn      => not Has_Flag ("--skip-pinn"),
+                             Timestep      => Timestep_Seconds);
          goto Cleanup;
       end if;
 

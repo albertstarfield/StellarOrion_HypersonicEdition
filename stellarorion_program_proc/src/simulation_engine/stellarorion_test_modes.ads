@@ -113,7 +113,13 @@ package StellarOrion_Test_Modes is
       --  APPLICATION: --validate supplies `not Has_Flag ("--skip-pinn")`.
       --  CITATION: NASA TP-2013-4012 (IRVE-3 trajectory, 300M-step span);
       --              Raissi et al. 2019 (PINN), DeepXDE library.
-      Run_Pinn      : Boolean := True);
+      Run_Pinn      : Boolean := True;
+      --  Optional payload-meshed .surf file (iteration-2). When non-empty,
+      --  Run_Validate_Full copies this file into Results_Dir/HIAD_custom.surf
+      --  instead of generating a bare HIAD surface, so SPARTA consumes the
+      --  payload mesh. Empty (default) preserves first-pass behaviour.
+      Surf_File     : String := "";
+      Timestep      : Float := 1.0e-6);
 
    --  Format float to "N.DD" (2 decimal places, no scientific notation).
    --  Contract: pre => True (no input constraints); post => returns computed value derived from parameters

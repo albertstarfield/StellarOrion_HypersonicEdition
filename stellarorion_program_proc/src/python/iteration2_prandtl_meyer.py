@@ -234,18 +234,79 @@ def recirculation_penalty(
     }
 
 
+PASS1_MAX_RADIUS_LIMIT = 3.0
+PASS1_NOSE_RADIUS_LIMIT = 1.0
+PASS1_PAYLOAD_NOSE_RADIUS_MIN = math.sqrt(
+    PAYLOAD_RADIUS_M**2 + (PAYLOAD_HEIGHT_M / 2.0) ** 2
+) + PAYLOAD_STANDOFF_M
+LAMBDA_PEN = 100.0
+
+
+def _max_radius(x1: float, x2: float, x3: float, n_tori: int = 6) -> float:
+    """Outer radius R_max from the verified first-pass geometry relation."""
+    gamma = math.radians(90.0 - float(x3))
+    r_tang = float(x1) * math.cos(gamma)
+    s_last = float(2 * n_tori - 1) * float(x2)
+    return r_tang + s_last * math.cos(gamma) + float(x2)
+
+
+def _cost_components(
+    x1: float,
+    x2: float,
+    x3: float,
+    max_radius_limit: float = PASS1_MAX_RADIUS_LIMIT,
+    nose_radius_limit: float = PASS1_NOSE_RADIUS_LIMIT,
+    payload_nose_radius_min: float = PASS1_PAYLOAD_NOSE_RADIUS_MIN,
+    lambda_pen: float = LAMBDA_PEN,
+) -> dict[str, float]:
+    """Ada FFI components with *Pass-2-opt-in* envelope limits.
+
+    Defaults reproduce the verified first-pass/Pass-2 objective exactly.
+    Nothing in ``seeded_ga_campaign.py`` or verified Ada core is changed.
+    Only ``penalty`` and ``total`` are rebuilt when a caller explicitly
+    overrides one of the penalty limits for an experimental Pass-2 objective.
+    """
+    comps = dict(hiad_cost_components(x1, x2, x3))  # never bypass FFI guard
+    if (
+        float(max_radius_limit) == PASS1_MAX_RADIUS_LIMIT
+        and float(nose_radius_limit) == PASS1_NOSE_RADIUS_LIMIT
+        and float(payload_nose_radius_min) == PASS1_PAYLOAD_NOSE_RADIUS_MIN
+        and float(lambda_pen) == LAMBDA_PEN
+    ):
+        return comps
+    old_penalty = float(comps.get("penalty", 0.0))
+    pen_r = max(0.0, _max_radius(x1, x2, x3) - float(max_radius_limit)) ** 2
+    pen_n = max(0.0, float(nose_radius_limit) - float(x1)) ** 2
+    pen_p = max(0.0, float(payload_nose_radius_min) - float(x1)) ** 2
+    new_penalty = float(lambda_pen) * (pen_r + pen_n + pen_p)
+    total_without_old_penalty = float(comps["total"]) - old_penalty
+    comps["penalty"] = new_penalty
+    comps["total"] = total_without_old_penalty + new_penalty
+    return comps
+
+
 def second_iteration_cost(
     x: np.ndarray,
     mach_inf: float = DEFAULT_MACH_INF,
     pm_weight: float = 100.0,
+    max_radius_limit: float = PASS1_MAX_RADIUS_LIMIT,
+    nose_radius_limit: float = PASS1_NOSE_RADIUS_LIMIT,
+    payload_nose_radius_min: float = PASS1_PAYLOAD_NOSE_RADIUS_MIN,
+    lambda_pen: float = LAMBDA_PEN,
 ) -> float:
-    """Base J(x) (verified Ada FFI) + Prandtl--Meyer recirculation penalty.
+    """Verified base J(x) + envelope rebuild + Prandtl--Meyer penalty.
 
-    The base cost is EXACTLY the first-pass J(x); the only addition is the
-    documented screening penalty, so the two iterations remain comparable.
+    Defaults are backwards-compatible. Pass-2 experiments can explicitly
+    override envelope limits for X1=5..7 without touching Pass-1.
     """
     x1, x2, x3 = (float(x[0]), float(x[1]), float(x[2]))
-    base = hiad_cost_function(x1, x2, x3)  # never bypass the FFI guard
+    base = _cost_components(
+        x1, x2, x3,
+        max_radius_limit=max_radius_limit,
+        nose_radius_limit=nose_radius_limit,
+        payload_nose_radius_min=payload_nose_radius_min,
+        lambda_pen=lambda_pen,
+    )["total"]
     rec = recirculation_penalty(x1, x3, mach_inf=mach_inf)
     return base + pm_weight * rec["recirculation_penalty"]
 
@@ -328,7 +389,10 @@ def augment_surf_with_payload(
     line_id = len(existing_lines) + 1
 
     if dim == 2:
-        # rectangle in (r,z): (0,z0), (R,z0), (R,z1), (0,z1)
+        # CLOSED rectangle in (r,z) so SPARTA's watertight check passes.
+        # A tiny inner radius (matching the original nose point) avoids a
+        # degenerate on-axis closing line; 4 lines give every point degree 2.
+        r_inner = 0.000287532806
         ids = {
             "front_axis": next_id,
             "front_wall": next_id + 1,
@@ -336,15 +400,16 @@ def augment_surf_with_payload(
             "aft_axis": next_id + 3,
         }
         new_points = [
-            (0.0, z0),
+            (r_inner, z0),
             (payload_radius_m, z0),
             (payload_radius_m, z1),
-            (0.0, z1),
+            (r_inner, z1),
         ]
         for i, j in (
             (ids["front_axis"], ids["front_wall"]),
             (ids["front_wall"], ids["aft_wall"]),
             (ids["aft_wall"], ids["aft_axis"]),
+            (ids["aft_axis"], ids["front_axis"]),  # closing line -> watertight
         ):
             new_lines.append((line_id, i, j))
             line_id += 1
@@ -413,6 +478,10 @@ def run_iteration2_ga(
     seeds: tuple[int, ...] = tuple(range(42, 52)),
     pm_weight: float = 100.0,
     mach_inf: float = DEFAULT_MACH_INF,
+    max_radius_limit: float = PASS1_MAX_RADIUS_LIMIT,
+    nose_radius_limit: float = PASS1_NOSE_RADIUS_LIMIT,
+    payload_nose_radius_min: float = PASS1_PAYLOAD_NOSE_RADIUS_MIN,
+    lambda_pen: float = LAMBDA_PEN,
 ) -> dict[str, Any]:
     """Ten seeded GA runs over the widened design space (screening only).
 
@@ -440,7 +509,18 @@ def run_iteration2_ga(
         best_x = pop[0].copy()
         best_cost = math.inf
         for gen in range(generations):
-            costs = np.array([second_iteration_cost(ind, mach_inf, pm_weight) for ind in pop])
+            costs = np.array([
+                second_iteration_cost(
+                    ind,
+                    mach_inf,
+                    pm_weight,
+                    max_radius_limit=max_radius_limit,
+                    nose_radius_limit=nose_radius_limit,
+                    payload_nose_radius_min=payload_nose_radius_min,
+                    lambda_pen=lambda_pen,
+                )
+                for ind in pop
+            ])
             order = np.argsort(costs)
             if costs[order[0]] < best_cost:
                 best_cost = float(costs[order[0]])
@@ -461,7 +541,13 @@ def run_iteration2_ga(
                 "seed": int(seed),
                 "x": [float(v) for v in best_x],
                 "cost": float(best_cost),
-                "components": hiad_cost_components(*[float(v) for v in best_x]),
+                "components": _cost_components(
+                    *[float(v) for v in best_x],
+                    max_radius_limit=max_radius_limit,
+                    nose_radius_limit=nose_radius_limit,
+                    payload_nose_radius_min=payload_nose_radius_min,
+                    lambda_pen=lambda_pen,
+                ),
                 "recirculation": recirculation_penalty(
                     float(best_x[0]), float(best_x[2]), mach_inf=mach_inf
                 ),
@@ -475,6 +561,10 @@ def run_iteration2_ga(
         "design_space": [list(b) for b in BOUNDS2],
         "mach_inf": float(mach_inf),
         "pm_weight": float(pm_weight),
+        "max_radius_limit": float(max_radius_limit),
+        "nose_radius_limit": float(nose_radius_limit),
+        "payload_nose_radius_min": float(payload_nose_radius_min),
+        "lambda_pen": float(lambda_pen),
         "population": int(population),
         "generations": int(generations),
         "winners": winners,
@@ -489,6 +579,14 @@ def main() -> int:
     ap.add_argument("--generations", type=int, default=200)
     ap.add_argument("--pm-weight", type=float, default=100.0)
     ap.add_argument("--mach-inf", type=float, default=DEFAULT_MACH_INF)
+    ap.add_argument("--max-radius-limit", type=float, default=PASS1_MAX_RADIUS_LIMIT,
+                    help="Pass-2-only envelope radius limit; Pass-1 remains unchanged")
+    ap.add_argument("--nose-radius-limit", type=float, default=PASS1_NOSE_RADIUS_LIMIT,
+                    help="Pass-2-only minimum nose-radius envelope; Pass-1 remains unchanged")
+    ap.add_argument("--payload-nose-radius-min", type=float, default=PASS1_PAYLOAD_NOSE_RADIUS_MIN,
+                    help="Pass-2-only payload nose-radius envelope; Pass-1 remains unchanged")
+    ap.add_argument("--lambda-pen", type=float, default=LAMBDA_PEN,
+                    help="Envelope penalty weight; default preserves verified objective")
     ap.add_argument("--augment-surf", default=None, help="HIAD .surf to copy+mesh payload")
     ap.add_argument("--augmented-surf-out", default=None, help="destination for augmented .surf")
     args = ap.parse_args()
@@ -507,6 +605,10 @@ def main() -> int:
         generations=args.generations,
         pm_weight=args.pm_weight,
         mach_inf=args.mach_inf,
+        max_radius_limit=args.max_radius_limit,
+        nose_radius_limit=args.nose_radius_limit,
+        payload_nose_radius_min=args.payload_nose_radius_min,
+        lambda_pen=args.lambda_pen,
     )
     if args.augment_surf:
         if not args.augmented_surf_out:

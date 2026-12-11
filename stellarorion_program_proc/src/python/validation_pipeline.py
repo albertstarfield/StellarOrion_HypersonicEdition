@@ -4902,6 +4902,11 @@ def _generate_rapisarda_outputs(
                 "Rapisarda": "Rapisarda (2023) TU Delft MSc Thesis, Tables 4.1, 4.10",
             },
         },
+        "heat_load_provenance": {
+            "note": "The reported total_heat_load_Jcm2 is an ANALYTIC SCREENING LOAD (Fay-Riddell stagnation flux x the 13.58 s effective heating window), consistent with the GA search correlation (--correlation fr). It is NOT a trajectory-integrated DSMC heat load.",
+            "dsmc_load_not_used": "The raw dsmc_surface_heat_load_jcm2 column is NOT used as a validation quantity: the per-element DSMC flux is particle-noise dominated and its peak is far above the flight reference. DSMC is used for geometry/flux comparison, not for the reported heat-load verdict.",
+            "correlation": "Fay-Riddell (Fay & Riddell 1958; Rapisarda 2023 Eq. 3.82)",
+        },
         "comparison": {
             "irve3_flight": {"peak_heat_flux_Wcm2": IRVE3_QMAX, "total_heat_load_Jcm2": IRVE3_QLOAD, "peak_g_load": IRVE3_G},
             "loftid_flight": {"peak_heat_flux_Wcm2": LOFTID_QMAX, "total_heat_load_Jcm2": LOFTID_QLOAD, "peak_g_load": LOFTID_G},

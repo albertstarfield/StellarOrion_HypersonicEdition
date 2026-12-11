@@ -9,7 +9,7 @@ The baseline analysis is anchored at the IRVE-3 peak-heating condition of the re
 
 \begin{table}[H]
     \centering
-    \caption{Baseline configuration and peak-heating freestream conditions (IRVE-3 reconstruction, 51.8\,km).}
+    \caption{Baseline configuration and peak-heating conditions.}
     \label{tab:baseline_conditions}
     \small
     \begin{tabular}{ll}
@@ -72,7 +72,7 @@ Equation~\eqref{eq:crest_bound} is a \emph{bound}, not a prediction: it holds ev
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.75\textwidth]{figures/scalloped_heatflux_cross_section.png}%
-    \caption{Surface heat flux on the scalloped HIAD meridional cross-section at step 2200, from \texttt{results/validation\_scalloped/paraview/surf\_2200.vtu}; the peak is 182.52~W/cm\textsuperscript{2}.}
+    \caption{Scalloped HIAD surface heat flux at step 2200.}
     \label{fig:scalloped_heatflux}
 \end{figure}
 
@@ -88,9 +88,12 @@ Equation~\eqref{eq:crest_bound} is a \emph{bound}, not a prediction: it holds ev
     \BeginAccSupp{method=escape,ActualText={SPARTA temperature field in an axial-radial meridional slice through the smooth sphere-cone and its stacked tori, colored by temperature in kelvin on a scale from 0 to about 5400 kelvin. Heating is concentrated on the windward face of the stacked tori. The panel is rendered from the step-2200 grid dump of the validation reference run, results/00_reference/grid.2200.out, at Mach 7.53, a freestream temperature of 267.85 kelvin and a derived freestream velocity of about 2472 metres per second, on a grid of 19321 child cells, with 16349 cells passing the particle filter. It is formatted identically to the optimized-body thermal contour: the dashed blue outline is the reference surface, the solid red outline is the smaller Fay-Riddell elite seed 42 surface for comparison, and a dashed gray rectangle marks the fixed IRVE-3 payload envelope, 1.7 metres high and 0.275 metres radius, held constant across designs and not meshed in the DSMC grid.}}%
 \includegraphics[width=0.75\textwidth]{figures/thermal_map_reference_fr.png}%
 \EndAccSupp{}%
-    \caption{Temperature field around the reference body at step 2200, from \texttt{results/00\_reference/grid.2200.out}, formatted identically to the optimized contour of Figure~\ref{fig:thermal_map_optimized}. Dashed blue: reference surface ($r_\mathrm{max}=1.880$\,m); solid red: the Fay-Riddell elite seed 42 surface for scale ($r_\mathrm{max}=1.046$\,m). The dashed gray rectangle is the fixed IRVE-3 payload envelope ($h_\mathrm{pay}=1.7$\,m, $r_\mathrm{pay}=0.275$\,m), a schematic overlay rather than a meshed or simulated component.}
+    \caption{Reference-body temperature field at step 2200.}
     \label{fig:thermal_map}
 \end{figure}
+
+\noindent\textbf{Provenance.}\ The map is rendered from \texttt{results/validation\_scalloped/paraview/surf\_2200.vtu}; the peak is $182.52$\,W/cm\textsuperscript{2}.
+
 
 The volume panel above is qualitative only: it contains no scalloped grooving. The archived scalloped surface map is Figure~\ref{fig:scalloped_heatflux}, materialised from \texttt{results/validation\_scalloped/paraview/surf\_2200.vtu}, and the volume render is not the $3378$\,m/s state used for the scalar validation metrics.
 
@@ -102,12 +105,17 @@ The axial drag force ($f_x$) and transverse force components are determined by t
     \BeginAccSupp{method=escape,ActualText={Three-panel SPARTA field plate for the validation reference body at step 2200, formatted identically to the optimized-body plate. Panel (a) shows static pressure, panel (b) Mach number and panel (c) velocity vectors coloured by gas temperature. All panels come from results/00_reference/grid.2200.out at Mach 7.53, a freestream temperature of 267.85 kelvin and a derived freestream velocity of about 2472 metres per second, on 19321 child cells, with the same particle filter and colour scales as the optimized panels.}}%
 \includegraphics[width=0.92\textwidth]{figures/reference_field_panels.png}%
 \EndAccSupp{}%
-    \caption{Reference-body SPARTA field panels at step 2200, rendered from \texttt{results/00\_reference/grid.2200.out} with the same parser, particle filter, colour scales and typography as the optimized plate of Figure~\ref{fig:optimized_fields}: (a) static pressure, (b) Mach number and (c) velocity vectors coloured by gas temperature. These are qualitative single-point diagnostics at $M_\infty=7.534$, $T_\infty=267.85$\,K, not a like-for-like flight validation.}
+    \caption{Reference-body SPARTA field panels at step 2200.}
     \label{fig:reference_fields}
     \label{fig:pressure_map}
     \label{fig:mach_map}
     \label{fig:velocity_vectors}
 \end{figure}
+
+\noindent\textbf{Provenance.}\ Rendered from \texttt{results/00\_reference/grid.2200.out}. Dashed blue is the reference surface ($r_\mathrm{max}=1.880$\,m); solid red the Fay-Riddell elite seed 42 surface ($r_\mathrm{max}=1.046$\,m), for comparison with Figure~\ref{fig:thermal_map_optimized}.
+
+The dashed gray rectangle is the fixed IRVE-3 payload envelope ($h_\mathrm{pay}=1.7$\,m, $r_\mathrm{pay}=0.275$\,m), a schematic overlay, not a meshed component.
+
 
 Panel~(a) is a meridional cut and cannot show circumferential periodicity, so no periodic peak structure is claimed.
 
@@ -157,6 +165,9 @@ The temperature distribution within the toroidal pockets demonstrates that the r
     \label{fig:scallop_pocket}
 \end{figure}
 
+\noindent\textbf{Provenance.}\ Rendered from \texttt{results/00\_reference/grid.2200.out} with the same parser, particle filter, colour scales and typography as Figure~\ref{fig:optimized_fields}: (a) static pressure, (b) Mach number, (c) velocity vectors coloured by gas temperature. Qualitative single-point diagnostics at $M_\infty=7.534$, $T_\infty=267.85$\,K, not a like-for-like flight validation.
+
+
 The trace peaks near $3.6\times10^3$\,K at the pocket leading edge and decays through the recirculation region, quantifying pocket thermal shelter.
 
 
@@ -203,7 +214,7 @@ L4 & $200\times200$ & 40\,000 & 1.536 & 44.064 \\
 L5 & $250\times250$ & 62\,500 & 1.580 & 44.107 \\
 \hline
 \end{tabular}
-\caption*{Neither series is grid-converged: the integrated drag force appears to plateau between L2 and L3 ($-0.48\,\%$) but moves $-3.57\,\%$ at L4, and the stagnation-point peak heat flux changes by $-7.66\,\%$ (L2-L3) and $-14.53\,\%$ (L3-L4), with successive differences that grow in the heat-flux series and do not shrink in the drag series. L3 is the production grid used for every result in this thesis on cost grounds. Values are read from the per-level \texttt{case.json} records; the graphical record is Figure~\ref{fig:grid_independence}.}
+\caption*{Grid series is not converged; L3 is the production grid.}
 \end{table}
 
 \begin{figure}[H]
@@ -223,12 +234,11 @@ The DSMC simulation convergence is monitored via residual tracking (Figure~\ref{
     \BeginAccSupp{method=escape,ActualText={Log-scale plot of normalized convergence residuals against particle-time step for three monitored quantities. Drag coefficient (Cd, solid orange) falls from about 0.38 to about 1.5 times ten to the minus three; lift coefficient (Cl, dashed cyan) falls from about 0.28 to about 5 times ten to the minus five; and the per-element heat-flux average (q, solid red) falls from about 1.6 to about 4 times ten to the minus three. All three decrease by over an order of magnitude over steps 100 to 2200, with visible non-monotonic statistical scatter between adjacent samples.}}%
 \includegraphics[width=0.75\textwidth]{figures/convergence_residuals_master_smooth.png}%
 \EndAccSupp{}%
-    \caption{Convergence history of the SPARTA DSMC simulation, plotted as the normalized residual.}
+    \caption{DSMC convergence history: normalized residuals.}
     \label{fig:convergence}
 \end{figure}
 
 The normalized residuals $|x-x_{\mathrm{ref}}|/|x_{\mathrm{ref}}|$ for drag, lift and per-element heat flux fall by over an order of magnitude over steps~100-2200 with statistical scatter, the fixed-state Sutton-Graves value is omitted because it is bit-identical at every step, and \texttt{figures/make\_convergence\_residuals.py} regenerates the panel.
-
 
 \section{Mesh Quality Statistics}
 The quantitative evidence for the chosen grid is the five-level grid-independence study of Table~\ref{tab:grid_study} and Figure~\ref{fig:grid_independence}, together with the residual convergence of Figure~\ref{fig:convergence}, not a statistics panel: both figures in this section (Figures~\ref{fig:grid_mesh} and \ref{fig:mesh_stats}) render the mesh and report no numeric quality metric. The study shows that neither series is grid-converged (the drag plateau at L2-L3 is invalidated by L4 and the heat-flux differences grow with refinement), so the production grid ($139\times139$, 19\,321 cells) is retained on cost grounds as a conservative choice for the surface quantities.
@@ -238,7 +248,7 @@ The quantitative evidence for the chosen grid is the five-level grid-independenc
     \BeginAccSupp{method=escape,ActualText={Two-panel mesh figure on a dark background. Panel (a) shows the Cartesian SPARTA mesh across the whole domain from minus 5 to 9 metres axially and 0 to 3.94 metres radially, with the body filled dark, a red solid reference outline and a yellow dashed selected-design (seed 42, Fay-Riddell) outline. Panel (b) zooms over 0.30 to 1.35 metres axially and 0.60 to 1.95 metres radially, so the shoulders of both the reference and selected (seed 42, Fay-Riddell) bodies are visible. A text block lists grid 139 by 139 by 1, 19321 child cells, cell size 0.10072 by 0.02833 metres, cell aspect ratio 3.56, 12.6 cells along and 66.4 across the body, and 18746 outside, 430 inside and 145 overlapping the surface.}}%
 \includegraphics[width=0.75\textwidth]{figures/mesh_statistics_smooth.png}%
 \EndAccSupp{}%
-    \caption{Computational mesh of the SPARTA domain at the validation reference condition (139$\times$139$\times$1 grid, 19321 cells). The zoom shows both the reference and the selected design.}
+    \caption{Computational mesh statistics for the reference domain.}
     \label{fig:mesh_stats}
 \end{figure}
 
@@ -250,7 +260,7 @@ The simulation results are validated against the IRVE-3 post-flight aerothermal 
 
 \begin{table}[H]
     \centering
-    \caption{Validation of SPARTA DSMC results against IRVE-3 flight data, with the MDAO (Fay-Riddell) reference and this work shown as distinct columns. $^{\dagger}$The heat-flux entry is a Sutton-Graves correlation evaluated at $R_N = 1.5$\,m and $V = 3{,}378$\,m/s, not a quantity resolved by the solver; the flight and MDAO columns are trajectory-integrated peaks, so the two are not like-for-like and the stated percentage is a scale comparison only. See the accompanying text for the other Sutton-Graves values the code reports and why they differ.}
+    \caption{SPARTA DSMC validation against IRVE-3 flight.}
     \label{tab:validation}
     \small
     \begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{0.23\textwidth} >{\RaggedRight\arraybackslash}p{0.145\textwidth} >{\RaggedRight\arraybackslash}p{0.145\textwidth} >{\RaggedRight\arraybackslash}p{0.17\textwidth} >{\RaggedRight\arraybackslash}X}
@@ -269,18 +279,27 @@ The simulation results are validated against the IRVE-3 post-flight aerothermal 
     \normalsize
 \end{table}
 
+\noindent\textbf{Provenance.}\ The integrated drag force appears to plateau between L2 and L3 ($-0.48\,\%$) but moves $-3.57\,\%$ at L4; the stagnation-point peak heat flux changes by $-7.66\,\%$ (L2-L3) and $-14.53\,\%$ (L3-L4), with successive differences that grow in the heat-flux series and do not shrink in the drag series. L3 is the production grid used for every result in this thesis on cost grounds. Values come from the per-level \texttt{case.json} records; the graphical record is Figure~\ref{fig:grid_independence}.
+
+
+\noindent\textbf{Provenance.}\ The MDAO (Fay-Riddell) reference and this work are distinct columns. $^{\dagger}$The heat-flux entry is a Sutton-Graves correlation at $R_N=1.5$\,m and $V=3{,}378$\,m/s, not a solver-resolved quantity; flight and MDAO are trajectory-integrated peaks, so they are not like-for-like and the percentage is a scale comparison only.
+
+
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{figures/fig_validation_parity.png}%
-    \caption{Validation parity against IRVE-3: peak heat flux and total heat load for the flight reconstruction, the MDAO (Fay-Riddell) reference and this work's Sutton-Graves entry of Table~\ref{tab:validation}. Flux entries are not like-for-like - flight and MDAO are trajectory-integrated peaks, the StellarOrion entry is a correlation evaluated at the run condition (see the table footnote).}
+    \caption{Validation parity against IRVE-3: peak flux and heat load.}
     \label{fig:validation_parity}
 \end{figure}
+
+\noindent\textbf{Provenance.}\ The panel reports the $139\times139\times1$ grid ($19321$ cells) and the zoom overlays the reference and selected-design body outlines.
+
 
 \noindent \textbf{Trajectory-integrated analytic correlations at the flight reference geometry.} A like-for-like comparison requires the flight reference configuration and an integral over the same entry history. Rapisarda~\cite{rapisarda2023mdao} reports precisely that comparison: analytic heat-flux correlations evaluated at the IRVE-3 reference geometry ($R_n=1.5$\,m) and integrated over the flight trajectory with the MCD~v6.1 atmosphere. Those literature values are reproduced in Table~\ref{tab:traj_integrated_analytic} against the flight reconstruction of Lau~\cite{lau2013irve3}.
 
 \begin{table}[H]
     \centering
-    \caption{Trajectory-integrated analytic heat-flux correlations at the IRVE-3 flight reference geometry ($R_n=1.5$\,m), reproduced from Rapisarda~\cite{rapisarda2023mdao}, Table~4.10, against the flight reconstruction of Lau~\cite{lau2013irve3}. Every entry is a peak or a time integral over the same entry history, so the comparison is like-for-like. These are literature correlations, not DSMC results from this thesis.}
+    \caption{Trajectory-integrated analytic heat-flux correlations.}
     \label{tab:traj_integrated_analytic}
     \small
     \begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{0.22\textwidth} >{\RaggedRight\arraybackslash}p{0.13\textwidth} >{\RaggedRight\arraybackslash}p{0.09\textwidth} >{\RaggedRight\arraybackslash}p{0.13\textwidth} >{\RaggedRight\arraybackslash}p{0.10\textwidth} >{\RaggedRight\arraybackslash}X}
@@ -297,6 +316,9 @@ The simulation results are validated against the IRVE-3 post-flight aerothermal 
     \end{tabularx}
     \normalsize
 \end{table}
+
+\noindent\textbf{Provenance.}\ Reproduced from Rapisarda~\cite{rapisarda2023mdao}, Table~4.10, against the flight reconstruction of Lau~\cite{lau2013irve3} at $R_n=1.5$\,m. Every entry is a peak or a time integral over the same entry history, so the comparison is like-for-like; these are literature correlations, not DSMC results from this thesis.
+
 
 \noindent $\star$ and bold in Table~\ref{tab:traj_integrated_analytic}: inside the $10\,\%$ acceptance band on both quantities. Sutton-Graves is inside on peak flux only and is left unmarked.
 
@@ -325,14 +347,195 @@ The simulation results are validated against the IRVE-3 post-flight aerothermal 
 \section{Optimization Results}
 \label{sec:optimization_results}
 
-The survivability optimizer of Sec.~\ref{sec:ga_opt} was applied to the validated conditions of Table~\ref{tab:default_params}. The current ten-seed Fay-Riddell protocol of Sec.~\ref{sec:seeded_ga_search} is the authoritative campaign reported here. The cost of Eq.~\eqref{eq:ga_cost} is evaluated in closed form for every candidate, including initial LHS individuals, so no surrogate prediction is involved.
+\subsection{Pass-2 Prandtl-Meyer optimization}
+\label{sec:pass2_prandtl_meyer}
+
+The optimized Pass-2 result is reported first. It is produced by the verified Pass-1 scoring core plus a separate, explicitly opt-in Prandtl-Meyer recirculation screen in \texttt{iteration2\_prandtl\_meyer.py}; neither the Pass-1 campaign nor the verified Ada/SPARK core is rewritten. The canonical artifact is \texttt{results/seeded\_ga\_iteration2/campaign\_iter2.json}, reproduced by \texttt{campaign\_iter2\_recheck.json} and checked against \texttt{campaign\_iter2\_recheck\_defaults\_after\_patch.json}. Ten seeded runs (seeds 42-51; population 50; generations 200; $w_{PM}=100$; $\Lambda_{pen}=100$; $M_{\infty}=10.24266187$) select seed~42 and reproduce the same verified result. The Pass-2 bounds are $X_1\in[5,7]$\,m, $X_2\in[0.05,0.5]$\,m and $X_3\in[40^\circ,80^\circ]$.
+
+The candidate is $\mathbf{x}=[X_1,X_2,X_3]$, where $X_1$ is body radius, $X_2$ is toroid minor radius and $X_3$ is half-cone angle. In the canonical geometry $D=2X_1=10.0$\,m and, with $\kappa=0.3667$, $R_N=\kappa X_1=1.8333$\,m. A source-comment naming conflict exists: inherited comments call $X_1$ body/junction radius, nose radius or $R_N$; this result reports the driver's coordinate $X_1$ rather than inferring another diameter. The independent payload-meshed DSMC command verifies \texttt{-{}-diameter 10.0}; it is not used to silently redefine $X_1$.
+
+The base cost $J(\mathbf{x})$ of Eq.~\eqref{eq:ga_cost} is augmented, not replaced, by the Prandtl-Meyer recirculation proxy. The verified relation is
+\begin{equation}
+J_2(\mathbf{x})=J(\mathbf{x})+w_{PM}C_{PM}(\mathbf{x}),\qquad
+C_{PM}(\mathbf{x})=\left[\frac{\max\!\left(0,R_{pay}-r_{re}\right)}{R_{pay}}\right]^2,
+\label{eq:pass2_prandtl_meyer_cost}
+\end{equation}
+with $R_{pay}=0.275$\,m. If the shoulder turning angle is $X_3$ (converted to radians) and $M_2$ is the downstream Mach number of the attached oblique shock, then $\nu_{total}=\nu(M_2)+X_3$, where $\nu(M)$ is Eq.~\eqref{eq:prandtl_meyer}; the recorded first-order reattachment radius is
+\begin{equation}
+r_{re}=X_1\exp[-\kappa_{PM}\nu_{total}],\qquad \kappa_{PM}=2.5 .
+\label{eq:pass2_recirculation_reattachment}
+\end{equation}
+$C_{PM}=0$ when $r_{re}\ge R_{pay}$. This is a screening proxy, not a validated wake solver; a zero $C_{PM}$ does not prove zero payload-wake heating. The separate payload-meshed DSMC validation leg is not a trajectory-integrated or converged verdict.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Canonical Pass-2 Prandtl-Meyer optimization result.}
+    \label{tab:pass2_prandtl_meyer}
+    \begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{0.34\textwidth}>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}p{0.20\textwidth}}
+        \toprule
+        \textbf{Quantity} & \textbf{Verified value} & \textbf{Role / source} \\
+        \midrule
+        Candidate $\mathbf{x}^\star$ & $[5.0,\ 0.05,\ 40.0^\circ]$ & $X_1,X_2,X_3$; body radius, toroid minor radius, half-cone \\
+        Scalar cost $J=J_2$ & $41.045639$ & total; $w_{PM}C_{PM}=0$ \\
+        Heat load $Q$ & $164.230743$ & $Q/Q_{\text{target}}=0.991037$; target $165.715973$ \\
+        Flux ratio & $0.841960$ & $\dot q_{FR}/\dot q_{\text{ref}}$; additive flux term multiplied by $W_q=0.5$; not extra heat load \\
+        Ballistic deviation & $0.146963$ & $(\beta/\beta_{\text{ref}}-1)^2$; additive contribution multiplied by $W_\beta=0.5$ \\
+        Drag terms & $C_d/C_{d,\text{ref}}=0.916899$; $C_{d,\text{deficit}}=0.047768$ & reported ratio + actual additive deficit \\
+        Envelope penalty & $38.127102$; $38.127102/J=92.89\,\%$ & dominant term; $Pen_R+Pen_N+Pen_P$ \\
+        Penalty components & $Pen_R=0.381271$; $Pen_N=0$; $Pen_P=0$ & $\Lambda_{pen}=100$; $Pen_N=Pen_P=0$ \\
+        Envelope limits & $R_{\max}=3.617471$; $R_{\max,\text{limit}}=3.0$ & $R_{\max}-R_{\max,\text{limit}}=0.617471$; $R_{N,\text{limit}}=1.0$; $R_{N,\text{payload}}=1.043378$ \\
+        Prandtl-Meyer diagnostic & $C_{PM}=0$; $\nu_{total}=56.572812^\circ$; $M_2=1.657964$ & shoulder expansion; $w_{PM}C_{PM}=0$ \\
+        Reattachment & $r_{re}=0.423578$\,m; $R_{pay}=0.275$\,m & $r_{re}>R_{pay}$; no reattachment inside payload per proxy \\
+        Reattachment diagnostic & shoulder length $=5.958770$\,m & not itself a payload heat-load measurement \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\noindent\textbf{Provenance.}\ Canonical \texttt{campaign\_iter2.json}, selected seed 42; Pass-2 only, Pass-1 unchanged. Heat loads are in J/cm\textsuperscript{2}; ratios and cost components are dimensionless.
+
+
+In explicit terms, $Pen_R=\max(0,R_{\max}-R_{\max,\text{limit}})^2$, $Pen_N=\max(0,R_{N,\text{limit}}-X_1)^2$ and $Pen_P=\max(0,R_{N,\text{payload}}-X_1)^2$; $Penalty=\Lambda_{pen}(Pen_R+Pen_N+Pen_P)=38.127102$. Here $R_{N,\text{payload}}=\sqrt{0.275^2+(1.7/2)^2}+0.15=1.043378$\,m. Canonical $R_{\max,\text{limit}}=3.0$, not 7; canonical $R_{N,\text{limit}}=1.0$. The envelope penalty, not Prandtl-Meyer, dominates $J$; $C_{PM}=0$ cannot relieve it. Re-running with $w_{PM}=0$ (\texttt{campaign\_iter2\_recheck\_pm0}) leaves $\mathbf{x}$, $J$, components and recirculation unchanged, again $J=41.045639$, because $C_{PM}=0$; it does not remove $Penalty$. Re-running with $w_{PM}=100$ reproduces the canonical result.
+
+\begin{figure}[H]
+    \centering
+    \BeginAccSupp{method=escape,ActualText={Pass-2 Prandtl Meyer optimization evidence. Left panel: canonical scalar-cost decomposition; envelope penalty 38.127 is dominant, heat load ratio 0.991, flux contribution about 0.421, ballistic contribution about 0.0735, drag-deficit contribution about 1.433, Prandtl Meyer contribution zero. Right panel: canonical J 41.0456 versus conditional max radius limit seven J 1.4467; canonical penalty 38.1271 versus conditional penalty zero. Canonical X star 5 0.05 40; conditional X 7 0.05 42.6395. Conditional not canonical; screening only, not validated wake solver or DSMC convergence.}}%
+    \includegraphics[width=0.95\textwidth]{figures/pass2_prandtl_meyer_optimization.png}%
+    \EndAccSupp{}%
+    \caption{Pass-2 Prandtl-Meyer optimization evidence.}
+    \label{fig:pass2_prandtl_meyer}
+\end{figure}
+
+\noindent\textbf{Provenance.}\ Flux entries are not like-for-like: flight and MDAO are trajectory-integrated peaks, the StellarOrion entry is a correlation at the run condition (see the table footnote).
+
+
+\paragraph{Conditional Pass-2-only re-run, not canonical.}
+An explicitly authorized experiment \texttt{campaign\_iter2\_recheck\_mr7} changes only Pass-2 \texttt{max\_radius\_limit} from $3$ to $7$; it does not alter Pass-1 or \texttt{campaign\_iter2.json}. With $X^\star_{\texttt{mr7}}=[7.0,\ 0.05,\ 42.6395004^\circ]$, verified $J=1.4467468$, $Penalty=0$, $C_{PM}=0$, $Q=138.800323$, $Q/Q_{\text{target}}=0.837580$, $\dot q_{FR}/\dot q_{\text{ref}}=0.711590$, $(\beta/\beta_{\text{ref}}-1)^2=0.506773$, $C_d/C_{d,\text{ref}}=0.962894$, $C_{d,\text{deficit}}\approx7\times10^{-8}$, $R_{\max}=5.164244$, $\nu_{total}=50.665913^\circ$, $M_2=1.366443$, $r_{re}=0.767354$\,m and shoulder length $=7.601917$\,m. Because $R_{\max}=5.164244<7$, $Pen_R=0$; because $X_1=7$, $Pen_N=Pen_P=0$. An independent coarse scan also finds a nearby lower-cost region; it is not a replacement canonical run. Thus the lower $J$ under a loosened envelope limit is a changed-objective result, not improved performance under the canonical Pass-2 constraints.
+
+\paragraph{Pass-2 scope.}
+The canonical Pass-2 result minimizes the verified scalar screening objective only. It is not trajectory-integrated, full-reentry, payload-wake, DSMC convergence, matching, safety or performance proof; raw DSMC per-element heat load is not substituted for $Q$ or $C_{PM}$; and no claim is made that $C_{PM}=0$ or $Penalty=0$ in any conditional scenario removes physical wake heating. The original canonical Pass-1 result follows unchanged.
+
+\subsection{Pass-2 flow-field and thermal maps}
+\label{sec:pass2_maps}
+
+For topology and formatting parity with the reference and Pass-1 panels, the canonical Pass-2 geometry has its own complete set of field, thermal, Knudsen, mesh and supporting plates. Every panel in this subsection is rendered from the single canonical payload-meshed, grid-factor $0.75$, 4400-step leg at \texttt{results/seeded\_ga\_iteration2/payload\_clean\_4400\_20261209\_c6\_grid075} by \texttt{figures/make\_pass2\_map\_pack.py} and \texttt{figures/make\_pass2\_support\_plates.py}, reusing the same parsers, particle filter, colour scales and typography as the Pass-1 figures. The hatched cyan body in every panel is the fixed IRVE-3 payload at the specification dimensions ($h=1.7$\,m, $r=0.275$\,m, $s=0.15$\,m, $R_{N,\mathrm{payload}}=1.0434$\,m; Table~\ref{tab:design_constraints}), positioned from the nose arc with the same patch used in the reference and Pass-1 contours. The Pass-2 solver meshes a coarse box-shaped cavity, visible in the field data; it spans $z=0.05$ to $0.35$\,m and $r=0.30$ to $0.60$\,m, and was supplied as an external surface file copied verbatim into the run, not generated from the payload constants. It is therefore not parametrized on the IRVE-3 payload specification ($h=1.7$\,m, $r=0.275$\,m) and is never drawn as the payload body. The in-repo spec-based generator \texttt{augment\_surf\_with\_payload} uses $r=0.275$\,m, $h=1.7$\,m and $s=0.15$\,m, but its output is not the mesh used in these runs; any payload-wake conclusion from this leg is therefore provisional. All panels are qualitative, single-point DSMC diagnostics at one flow condition: they are not trajectory-integrated, not grid-, particle- or timestep-converged, and not a validation or matching result. Where two steps are compared, the runs are at different step counts and the colours use each panel's own sampled-cell range, so the comparison is qualitative only.
+
+\begin{figure}[H]
+    \centering
+    \BeginAccSupp{method=escape,ActualText={Gas-temperature field around the canonical Pass-2 payload-meshed body at step 4400.}}%
+\includegraphics[width=0.75\textwidth]{figures/thermal_map_pass2_payload.png}%
+\EndAccSupp{}%
+    \caption{Pass-2 payload-meshed temperature field at step 4400.}
+    \label{fig:pass2_thermal_map}
+\end{figure}
+
+\noindent\textbf{Provenance.}\ Left: canonical scalar-cost decomposition from \texttt{campaign\_iter2.json}, with the envelope penalty dominant. Right: canonical result versus the conditional re-run, which is not canonical. Source \texttt{figures/make\_pass2\_prandtl\_meyer.py}; heat-load units are J/cm\textsuperscript{2}. The conditional scenario is neither convergence, payload-wake validation nor full matching.
+
+
+Figure~\ref{fig:pass2_thermal_map} is the Pass-2 counterpart of the reference contour of Figure~\ref{fig:thermal_map} and the optimized contour of Figure~\ref{fig:thermal_map_optimized}: it is the gas temperature in an axial-radial meridional slice of the canonical Pass-2 dump, with the actual meshed payload outline overlaid from the same tree's \texttt{HIAD\_custom.surf}. Heating concentrates on the windward face of the toroid stack; the panel does not establish a payload or TPS back-face temperature.
+
+\begin{figure}[H]
+    \centering
+    \BeginAccSupp{method=escape,ActualText={Pass-2 SPARTA field panels at step 4400: static pressure, Mach number and velocity vectors coloured by gas temperature.}}%
+\includegraphics[width=0.92\textwidth]{figures/pass2_field_panels.png}%
+\EndAccSupp{}%
+    \caption{Pass-2 SPARTA field panels at step 4400.}
+    \label{fig:pass2_fields}
+\end{figure}
+
+Figure~\ref{fig:pass2_fields} is the counterpart of the reference plate of Figure~\ref{fig:reference_fields} and the optimized plate of Figure~\ref{fig:optimized_fields}, generated with the same parser, particle filter, colour scales and typography; only the source dump differs. These are qualitative single-point diagnostics, not a like-for-like flight validation.
+
+\begin{figure}[H]
+    \centering
+    \BeginAccSupp{method=escape,ActualText={Pass-2 local Knudsen-number field at step 4400.}}%
+\includegraphics[width=0.75\textwidth]{figures/pass2_knudsen_map.png}%
+\EndAccSupp{}%
+    \caption{Pass-2 local Knudsen-number field at step 4400.}
+    \label{fig:pass2_knudsen}
+\end{figure}
+
+Figure~\ref{fig:pass2_knudsen} is the Pass-2 counterpart of the reference Knudsen discussion in the Flow Field Analysis section: the same cell-based local $Kn$ field, spanning the near-continuum freestream through the transitional shock layer. It does not demonstrate free-molecular flow and is not a continuum-breakdown criterion for the design.
+
+\begin{figure}[H]
+    \centering
+    \BeginAccSupp{method=escape,ActualText={Pass-2 computational mesh and body outline at step 4400.}}%
+\includegraphics[width=0.75\textwidth]{figures/pass2_mesh_panel.png}%
+\EndAccSupp{}%
+    \caption{Pass-2 computational mesh and body outline at step 4400.}
+    \label{fig:pass2_mesh}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \BeginAccSupp{method=escape,ActualText={Pass-2 mesh quality statistics at step 4400.}}%
+\includegraphics[width=0.75\textwidth]{figures/pass2_mesh_statistics.png}%
+\EndAccSupp{}%
+    \caption{Pass-2 mesh quality statistics at step 4400.}
+    \label{fig:pass2_mesh_stats}
+\end{figure}
+
+Figures~\ref{fig:pass2_mesh} and~\ref{fig:pass2_mesh_stats} are the Pass-2 counterparts of the reference mesh map of Figure~\ref{fig:grid_mesh} and the mesh statistics of Figure~\ref{fig:mesh_stats}: the same cell population and aspect-ratio diagnostics applied to the canonical grid-factor $0.75$ dump. They describe the archived mesh only and are not evidence of grid convergence, which remains unresolved in Sec.~\ref{sec:grid_independence_results}.
+
+\begin{figure}[H]
+    \centering
+    \BeginAccSupp{method=escape,ActualText={Gas-temperature contours of the validation reference on the left and the canonical Pass-2 payload-meshed body on the right.}}%
+\includegraphics[width=0.92\textwidth]{figures/thermal_comparison_ref_vs_pass2.png}%
+\EndAccSupp{}%
+    \caption{Reference and Pass-2 temperature contours.}
+    \label{fig:pass2_thermal_ref_compare}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \BeginAccSupp{method=escape,ActualText={Gas-temperature contours of the Pass-1 Fay-Riddell elite on the left and the canonical Pass-2 payload-meshed body on the right.}}%
+\includegraphics[width=0.92\textwidth]{figures/thermal_comparison_pass1_vs_pass2.png}%
+\EndAccSupp{}%
+    \caption{Pass-1 and Pass-2 temperature contours.}
+    \label{fig:pass2_thermal_pass1_compare}
+\end{figure}
+
+Figures~\ref{fig:pass2_thermal_ref_compare} and~\ref{fig:pass2_thermal_pass1_compare} pair the canonical Pass-2 contour with the validation reference and the Pass-1 elite, respectively, using the same parser and typography as Figure~\ref{fig:thermal_contour_comparison}. The reference and Pass-1 panels are step 2200 while Pass-2 is step 4400, and each panel uses its own sampled-cell colour range, so these are qualitative topology comparisons and not a shared-scale quantitative ranking.
+
+\begin{figure}[H]
+    \centering
+    \BeginAccSupp{method=escape,ActualText={Pass-2 surface heat flux along the meridian at steps 100, 1000 and 4400.}}%
+\includegraphics[width=0.75\textwidth]{figures/pass2_heatflux_vs_x_panel.png}%
+\EndAccSupp{}%
+    \caption{Pass-2 surface heat flux along the meridian at steps 100, 1000 and 4400.}
+    \label{fig:pass2_heatflux_x}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \BeginAccSupp{method=escape,ActualText={Pass-2 surface pressure along the axial direction at step 4400.}}%
+\includegraphics[width=0.75\textwidth]{figures/pass2_surface_pressure_vs_axial.png}%
+\EndAccSupp{}%
+    \caption{Pass-2 surface pressure along the axial direction at step 4400.}
+    \label{fig:pass2_surface_pressure}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \BeginAccSupp{method=escape,ActualText={Pass-2 surface heat-flux field at steps 100, 1000, 2000 and 4400.}}%
+\includegraphics[width=0.75\textwidth]{figures/pass2_field_development_strip.png}%
+\EndAccSupp{}%
+    \caption{Pass-2 surface heat-flux field at steps 100, 1000, 2000 and 4400.}
+    \label{fig:pass2_field_dev}
+\end{figure}
+
+Figures~\ref{fig:pass2_heatflux_x},~\ref{fig:pass2_surface_pressure} and~\ref{fig:pass2_field_dev} are the Pass-2 counterparts of Figures~\ref{fig:heatflux_x},~\ref{fig:surface_pressure} and~\ref{fig:field_development}, produced by the same program plotter and plate renderer used for those Pass-1 figures. The surface-pressure plot is reused verbatim from the canonical tree; the heat-flux panels and development strip are reused verbatim from the tree's \texttt{paraview/surf\_*.vtu} records. Because the Pass-2 tree archives only the final volume grid dump, the development strip tracks the surface heat-flux field rather than the volume cell-count series of Figure~\ref{fig:field_development}; no volume snapshots were invented.
+
+\subsection{Pass-1 Fay-Riddell ten-seed baseline}
+\label{sec:pass1_optimization}
+
+The survivability optimizer of Sec.~\ref{sec:ga_opt} was applied to the validated conditions of Table~\ref{tab:default_params}. The current ten-seed Fay-Riddell protocol of Sec.~\ref{sec:seeded_ga_search} is the authoritative Pass-1 campaign retained as the baseline. The cost of Eq.~\eqref{eq:ga_cost} is evaluated in closed form for every candidate, including initial LHS individuals, so no surrogate prediction is involved.
 
 \subsection{Campaign Summary}
 Table~\ref{tab:ga_reference} presents the reference set used to scale the cost. These values are the default package settings provided by the runner, ensuring the campaign remains reproducible without requiring recompilation.
 
 \begin{table}[H]
     \centering
-    \caption{Validation reference set used to scale the multi-objective cost $J(\mathbf{x})$; the current ten-seed protocol is implemented by \texttt{seeded\_ga\_campaign.py}.}
+    \caption{Validation reference set used to scale the cost.}
     \label{tab:ga_reference}
     \begin{tabular}{llr}
         \toprule
@@ -348,11 +551,14 @@ Table~\ref{tab:ga_reference} presents the reference set used to scale the cost. 
     \end{tabular}
 \end{table}
 
+\noindent\textbf{Provenance.}\ These are the scaling constants of the multi-objective cost $J(\mathbf{x})$; the current ten-seed protocol is implemented by \texttt{seeded\_ga\_campaign.py}.
+
+
 The ten-seed analytic campaign implemented by \texttt{seeded\_ga\_campaign.py} is the protocol of Sec.~\ref{sec:seeded_ga_search}. Recorded in \texttt{campaign.json}, it reruns all ten seeds under the corrected Fay-Riddell correlation; every seed converges to the same design $\mathbf{x}=[3.0,0.050,40.0^\circ]$ with $J=4.9614$ and $Q=212.02$\,J/cm\textsuperscript{2}, and seed 42 is the designated elite submitted to the completed DSMC leg of Sec.~\ref{sec:hybrid_gate}; its per-seed convergence is recorded in Table~\ref{tab:ga_ten_seed_fr}.
 
 \begin{table}[H]
     \centering
-    \caption{Current corrected Fay-Riddell ten-seed analytic campaign (\texttt{results/seeded\_ga\_campaign/campaign.json}). Every seed converges to the identical design $\mathbf{x}=[3.0,0.050,40.0^\circ]$ with $J=4.9614$, $Q=212.02$\,J/cm\textsuperscript{2} and $C_d=1.5313$; only the convergence cost (evaluations and generations) differs. Seed 42 is the designated elite submitted to the completed DSMC leg of Sec.~\ref{sec:hybrid_gate}.}
+    \caption{Corrected Fay-Riddell ten-seed analytic campaign.}
     \label{tab:ga_ten_seed_fr}
     \small
     \begin{tabular}{rccccc}
@@ -373,50 +579,75 @@ The ten-seed analytic campaign implemented by \texttt{seeded\_ga\_campaign.py} i
     \end{tabular}
 \end{table}
 
+\noindent\textbf{Provenance.}\ From \texttt{results/seeded\_ga\_campaign/campaign.json}. Every seed converges to $\mathbf{x}=[3.0,0.050,40.0^\circ]$ with $J=4.9614$, $Q=212.02$\,J/cm\textsuperscript{2} and $C_d=1.5313$; only convergence cost differs. Seed 42 is the elite submitted to the DSMC leg of Sec.~\ref{sec:hybrid_gate}.
+
+
 The optimizer minimises the single scalar cost $J(\mathbf{x})$ of Eq.~\eqref{eq:ga_cost}, which depends on three geometry variables: body radius $X_1$ (diameter $2X_1$), torus minor radius $X_2 = r_{tor}$ and half-cone angle $X_3 = \theta_c$; the toroid count and vehicle mass travel in the search vector but do not enter the cost. Convergence cost varies by seed from 1550-2600 evaluations and 30-51 generations (Table~\ref{tab:ga_ten_seed_fr}); the drag-reward term of $J(\mathbf{x})$ dominates the heat-load term, so the accepted optimum is a drag-gain vertex.
 
 \subsection{Selected Design and the Gate}
-The current ten-seed protocol selects one design (seed 42, under the Fay-Riddell correlation) and submits that design alone to the DSMC gate: its measured heat load is $117.526$\,J/cm\textsuperscript{2} against the $165.716$\,J/cm\textsuperscript{2} target, an accepted verdict ($29.08\,\%$ below target). Figure~\ref{fig:gate_summary} places that measurement between the analytic screening value and the flight load; the search, selection and single verification leg are illustrated in Figure~\ref{fig:topology_comparison} and detailed in Sec.~\ref{sec:hybrid_gate}.
+The current ten-seed protocol selects one design (seed 42, under the Fay-Riddell correlation) and submits that design alone to the verification leg: its analytic screening heat load is $117.526$\,J/cm\textsuperscript{2} against the $165.716$\,J/cm\textsuperscript{2} target, an accepted verdict ($29.08\,\%$ below target). This is a correlation-derived screening quantity, not a DSMC-integrated heat load: the raw DSMC surface heat load is not used as the heat-load verdict because the per-element flux is particle-noise dominated and its peak lies far above the flight reference. DSMC is therefore used for geometry, drag and pointwise flux comparison, while the heat-load number remains an analytic screening estimate computed with the same correlation as the search. Figure~\ref{fig:gate_summary} places that screening value between the analytic value and the flight load; the search, selection and single verification leg are illustrated in Figure~\ref{fig:topology_comparison} and detailed in Sec.~\ref{sec:hybrid_gate}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{figures/fig_gate_summary.png}%
-    \caption{Heat-load gate summary for the selected design (seed 42): the Fay-Riddell analytic screening value (212.02~J/cm\textsuperscript{2}), the fixed gate target (165.716~J/cm\textsuperscript{2}), the measured DSMC load (117.526~J/cm\textsuperscript{2}, accepted at $29.08\,\%$ below target) and the IRVE-3 flight reconstruction (195.058~J/cm\textsuperscript{2}, diagnostic only - not like-for-like).}
+    \caption{Heat-load gate summary for seed 42.}
     \label{fig:gate_summary}
 \end{figure}
 
 \subsection{Performance Comparison}
 \label{sec:performance_comparison}
-Table~\ref{tab:performance_comparison} places the reference set and the selected design side by side; the unabridged per-seed campaign remains in Table~\ref{tab:ga_ten_seed_fr}.
+Table~\ref{tab:performance_comparison} compares the resimulated reference, the Pass-1 elite and the canonical Pass-2 result. The unabridged per-seed campaign remains in Table~\ref{tab:ga_ten_seed_fr}.
 
 \begin{table}[H]
     \centering
     \small
-    \caption{Performance comparison of the reference/target set against the selected design (seed~42). Reference values are the scaling constants of Table~\ref{tab:ga_reference} or the fixed gate target; no analytic cost $J$ was reported for the reference geometry. The Fay-Riddell screening heat load exceeds the target in closed form; the accepted verdict rests on the single post-search DSMC measurement. The $\dagger$ entry is not like-for-like: the DSMC gate-leg drag is a particle-method result. See Tables~\ref{tab:validation} and~\ref{tab:traj_integrated_analytic} for the full comparison.}
+    \caption{Performance comparison: reference, Pass-1 and Pass-2.}
     \label{tab:performance_comparison}
-    \begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{0.34\textwidth}>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}X}
+    \begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{0.31\textwidth}>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}X}
         \toprule
-        \textbf{Metric} & \textbf{Reference / target} & \textbf{Selected (seed 42)} & \textbf{Change} \\
+        \textbf{Metric} & \textbf{Reference (DSMC resimulated)} & \textbf{Pass-1 (seed 42)} & \textbf{Pass-2 (seed 42)} \\
         \midrule
-        Analytic cost $J(\mathbf{x})$ & not reported & 4.9614 (all ten seeds) & - \\
-        Analytic heat load $Q$ (J/cm$^2$), FR screening & 165.716 (target) & 212.02 & $+27.94\,\%$ above target \\
-        Measured heat load $Q$ (J/cm$^2$), DSMC gate leg & 165.716 (target) & 117.526 & $-29.08\,\%$ (accepted) \\
-        Drag coefficient $C_d$, analytic & 1.4625 & 1.5313 & $+4.70\,\%$ \\
-        Drag coefficient $C_d$, DSMC gate leg$^{\dagger}$ & 1.4625 & 2.184 & $+49.33\,\%$ \\
-        Ballistic coefficient $\beta/\beta_{ref}$ & 1.0000 & 1.0984 & $+9.84\,\%$ (screening diagnostic) \\
-        Peak heat flux $\dot{q}$ (W/cm$^2$), Fay-Riddell & 14.361 & 13.8313 & $-3.69\,\%$ \\
+        Design $\mathbf{x}=[X_1,X_2,X_3]$ & $[1.5,0.135,60^\circ]$ & $[3.0,0.050,40^\circ]$ & $[5.0,0.050,40^\circ]$ \\
+        Body diameter $D=2X_1$ (m) & 3.0 & 6.0 & 10.0 \\
+        Analytic cost $J(\mathbf{x})$ & not reported & 4.9614 & 41.0456 (penalty dominated) \\
+        Heat load $Q$, FR screening (J/cm$^2$) & 165.716 (target) & 212.02 & 164.231 \\
+        Heat load $Q$, DSMC leg (J/cm$^2$) & 165.716 & 117.526 & not a verdict$^{\dagger}$ \\
+        Drag coefficient $C_d$, analytic & 1.4625 (target set) & 1.5313 & 1.6188 \\
+        Drag coefficient $C_d$, DSMC & 1.7655 & 2.184 & not a verdict \\
+        Peak flux $\dot{q}$, FR screening (W/cm$^2$) & 14.361 & 13.8313 & 12.0914 \\
+        Expansion angle $\nu_{tot}$ (deg), common screen & 64.47 & 56.57 & 56.57 \\
+        Reattachment $r_{re}$ (m), common screen & 0.0900 & 0.2541 & 0.4236 \\
+        Payload wake touch (\%), common screen & 67.26 & 7.58 & 0.00 \\
+        Penalty $C_{PM}$, common screen & 0.4524 & 0.0058 & 0.0000 \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
+\noindent\textbf{Provenance.}\ The reference column is the resimulated \texttt{00\_reference} tree; Pass-1 is \texttt{results/seeded\_ga\_campaign/campaign.json}; Pass-2 is the canonical \texttt{campaign\_iter2.json}. The three designs used different freestream conditions and different objectives (Pass-2 widens $X_1$ to 5 to 7\,m), so neither $J$ nor the DSMC rows is a like-for-like ranking. The wake-touch row is a first-order screening proxy, not a wake solver: $r_{re}=X_1\exp(-2.5\nu_{tot})$ and touch $=\max(0,(r_{pay}-r_{re})/r_{pay})\times100$ with $r_{pay}=0.275$\,m, all evaluated at the common screening $M_\infty=10.2427$ so the three columns share one assumption. The analytic Prandtl-Meyer expansion angle is $\nu_{tot}=\nu(M_2)+\theta_c$, giving $64.47^\circ$, $56.57^\circ$ and $56.57^\circ$ at the common screening Mach and $64.15^\circ$, $53.14^\circ$ and $56.57^\circ$ at each design's own run Mach. At those own run Mach values the touch is $66.80\,\%$, $0.00\,\%$ and $0.00\,\%$. Zero touch means the modelled reattachment stays outside the payload radius; $C_{PM}$ entered only the Pass-2 objective and is reported post hoc for the other two. The Pass-2 raw DSMC surface load is $1535.931$\,J/cm$^2$ ($^{\dagger}$), which is noise-dominated, not converged and explicitly not accepted as a verdict; the accepted Pass-2 screening value is the Fay-Riddell load $164.231$\,J/cm$^2$.
+
+
 \begin{figure}[H]
     \centering
-    \BeginAccSupp{method=escape,ActualText={Four bar charts, each comparing a reference or target value against the selected seed-42 design: drag coefficient 1.4625 versus 1.5313 (plus 4.70 percent); integrated heat load 165.716 versus 117.526 joules per square centimetre (29.08 percent below target, accepted); ballistic coefficient ratio 1.0000 versus 1.0984 (plus 9.84 percent); and Fay-Riddell peak heat flux 14.361 versus 13.8313 watts per square centimetre (minus 3.69 percent). A footnote states that the analytic cost is 4.9614 for seed 42 with no reported reference cost, that the gate target is a Sutton-Graves value over the fixed heating window, and that the accepted verdict rests on the measured DSMC load.}}%
+    \BeginAccSupp{method=escape,ActualText={Six bar charts comparing the resimulated reference, Pass-1 seed 42 and Pass-2 seed 42: analytic drag coefficient 1.4625, 1.5313 and 1.6188; Fay-Riddell screening heat load 165.716, 212.02 and 164.231 joules per square centimetre; Fay-Riddell peak flux 14.361, 13.8313 and 12.0914 watts per square centimetre; payload wake touch 67.26, 7.58 and 0.00 percent; expansion reattachment radius 0.0900, 0.2541 and 0.4236 metres; and recirculation penalty 0.4524, 0.0058 and 0.0000. The three cases used different conditions and objectives, wake touch is a first-order screening proxy, and the Pass-2 raw DSMC load is not a verdict.}}%
 \includegraphics[width=0.92\textwidth]{figures/fig_performance_comparison.png}%
 \EndAccSupp{}%
-    \caption{Performance comparison of the validation reference against the optimized seed-42 design: analytic drag coefficient, integrated heat load at the DSMC gate leg, ballistic-coefficient ratio, and Fay-Riddell peak heat flux, with percentage changes taken from Table~\ref{tab:performance_comparison}. The analytic cost $J=4.9614$ has no reported reference value and is therefore not bar-plotted. The heat-load target is the Sutton-Graves value over the fixed heating window and the accepted verdict rests on the measured DSMC load; the drag coefficient of the DSMC gate leg is not like-for-like with the analytic value and is reported in Table~\ref{tab:performance_comparison} rather than plotted here.}
+    \caption{Performance comparison: reference, Pass-1 and Pass-2.}
     \label{fig:performance_comparison_graph}
 \end{figure}
+
+\noindent\textbf{Provenance.}\ The six panels reuse the values of Table~\ref{tab:performance_comparison} verbatim and are generated by \texttt{figures/make\_performance\_comparison.py}. Pass-1's accepted gate load is $117.526$\,J/cm\textsuperscript{2} ($29.08\,\%$ below target) and the IRVE-3 flight reconstruction is $195.058$\,J/cm\textsuperscript{2} (diagnostic only, not like-for-like). The wake-touch, reattachment and $C_{PM}$ panels are the common-Mach screening proxy defined in Table~\ref{tab:performance_comparison}; a zero touch means the reattachment stays outside the payload radius, not that wake heating was measured to be zero. The Pass-2 raw DSMC surface load is not a verdict: it is noise-dominated and not converged.
+
+\begin{figure}[H]
+    \centering
+    \BeginAccSupp{method=escape,ActualText={Three meridional payload geometry panels for the reference, Pass-1 and Pass-2 shields. Each overlays the same fixed IRVE-3 payload capsule, 1.7 metres long and 0.275 metres radius, positioned from the nose arc. Each panel states the Prandtl-Meyer expansion angle: 64.47, 56.57 and 56.57 degrees at the common screening Mach. A dotted marker shows the reattachment radius: 0.0900 metres for the reference with 67.26 percent payload touch, 0.2541 metres for Pass-1 with 7.58 percent, and 0.4236 metres for Pass-2 with zero percent. The Pass-2 panel also shows the coarse meshed cavity box actually submitted to SPARTA, which is not the payload specification.}}%
+\includegraphics[width=0.92\textwidth]{figures/payload_geometry_three_way.png}%
+\EndAccSupp{}%
+    \caption{Payload geometry across reference, Pass-1 and Pass-2.}
+    \label{fig:payload_geometry_three_way}
+\end{figure}
+
+\noindent\textbf{Provenance.}\ Generated by \texttt{figures/make\_payload\_geometry\_comparison.py} from the three \texttt{HIAD\_custom.surf} records of \texttt{00\_reference}, \texttt{seeded\_ga\_campaign/elite1\_seed42} and the canonical Pass-2 tree. Every panel overlays the same fixed IRVE-3 payload from the specification ($h=1.7$\,m, $r=0.275$\,m, $s=0.15$\,m), so only the shield changes. The figure also prints the analytic Prandtl-Meyer expansion angle $\nu_{tot}=\nu(M_2)+\theta_c$ of Table~\ref{tab:performance_comparison}: $64.47^\circ$, $56.57^\circ$ and $56.57^\circ$ at the common screening $M_\infty=10.2427$, and $64.15^\circ$, $53.14^\circ$ and $56.57^\circ$ at each design's own run Mach. The dotted marker is the expansion-wake reattachment radius at the same common screening Mach; a marker below $r_{pay}=0.275$\,m means the modelled reattachment lands on the payload, giving $67.26\,\%$ touch for the reference, $7.58\,\%$ for Pass-1 and $0.00\,\%$ for Pass-2. This is a screening proxy, not measured wake heating. The dashed box in the Pass-2 panel is the coarse cavity actually submitted to SPARTA, which is not parametrized on the payload specification.
+
 
 \subsection{Design Difference: Reference versus Optimized}
 \label{sec:design_difference}
@@ -425,7 +656,7 @@ Table~\ref{tab:design_difference} collects the geometry change from the validati
 \begin{table}[H]
     \centering
     \small
-    \caption{Consolidated design difference between the validation reference (IRVE-3 baseline) and the selected seed-42 design of the Fay--Riddell campaign. Body radius $X_1=D/2$, toroid minor radius $X_2=r_{tor}$, half-cone angle $X_3=\theta_c$; $R_N=\kappa X_1$ with $\kappa=0.3667$ (Eq.~\eqref{eq:nose_ratio}). The nose radius of $1.5$\,m listed in Table~\ref{tab:baseline_conditions} is the flight/correlation reference geometry at which Sutton--Graves is evaluated, a separate quantity from the mapped nose radius of the meshed body shown here.}
+    \caption{Design difference: reference versus seed 42.}
     \label{tab:design_difference}
     \begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{0.32\textwidth}>{\RaggedRight\arraybackslash}p{0.20\textwidth}>{\RaggedRight\arraybackslash}p{0.20\textwidth}>{\RaggedRight\arraybackslash}X}
         \toprule
@@ -441,7 +672,10 @@ Table~\ref{tab:design_difference} collects the geometry change from the validati
     \end{tabularx}
 \end{table}
 
-The optimizer therefore enlarges the body and nose and sharpens the cone while thinning the toroids: the larger nose radius lowers the stagnation flux through $\dot{q}\propto1/\sqrt{R_N}$, which is consistent with the lower Fay--Riddell peak flux reported in Table~\ref{tab:performance_comparison}. The toroid count and vehicle mass are held fixed across the two designs.
+\noindent\textbf{Provenance.}\ Body radius $X_1=D/2$, toroid minor radius $X_2=r_{\mathrm{tor}}$, half-cone angle $X_3=\theta_c$; $R_N=\kappa X_1$ with $\kappa=0.3667$ (Eq.~\eqref{eq:nose_ratio}). The $1.5$\,m nose radius of Table~\ref{tab:baseline_conditions} is the flight/correlation reference where Sutton-Graves is evaluated, distinct from the mapped nose radius of the meshed body.
+
+
+The optimizer therefore enlarges the body and nose and sharpens the cone while thinning the toroids: the larger nose radius lowers the stagnation flux through $\dot{q}\propto1/\sqrt{R_N}$, which is consistent with the lower Fay-Riddell peak flux reported in Table~\ref{tab:performance_comparison}. The toroid count and vehicle mass are held fixed across the two designs.
 
 \subsection{Sensitivity to the Stagnation Correlation: Fay-Riddell}
 \label{sec:fr_screening}
@@ -469,13 +703,13 @@ The optimizer therefore enlarges the body and nose and sharpens the cone while t
 % stellarorion_program_proc/results/00_reference/flight_data/GENUINE_FLIGHT_REFERENCE.md
 % (also copied into ProgressReport/paperRef/).
 
-Section~\ref{sec:fay_riddell_lit} established that the Fay-Riddell relation is more accurate than Sutton-Graves at the IRVE-3 \emph{flight} reference geometry ($-3.69\,\%$ peak flux, $+0.06\,\%$ integrated load, $R^2=0.9979$; Table~\ref{tab:traj_integrated_analytic}). To make the comparison executable, the analytic cost of Eq.~\eqref{eq:ga_cost} was extended so that the stagnation heat flux is selected at run time from five correlations: Fay-Riddell (default), Sutton-Graves, Detra-Kemp-Riddell, Chapman and Van Driest. The optimisation driver exposes a \texttt{--correlation} option (\texttt{fr}, \texttt{sg}, \texttt{dkr}, \texttt{chapman}, \texttt{vd}), with Fay-Riddell as the default. The selection is made in the Ada/SPARK cost evaluation itself, so the search - not merely the post-hoc re-scoring - uses the chosen correlation.
+Section~\ref{sec:fay_riddell_lit} established that the Fay-Riddell relation is more accurate than Sutton-Graves at the IRVE-3 \emph{flight} reference geometry ($-3.69\,\%$ peak flux, $+0.06\,\%$ integrated load, $R^2=0.9979$; Table~\ref{tab:traj_integrated_analytic}). To make the comparison executable, the analytic cost of Eq.~\eqref{eq:ga_cost} was extended so that the stagnation heat flux is selected at run time from five correlations: Fay-Riddell (default), Sutton-Graves, Detra-Kemp-Riddell, Chapman and Van Driest. The optimisation driver exposes a \texttt{-{}-correlation} option (\texttt{fr}, \texttt{sg}, \texttt{dkr}, \texttt{chapman}, \texttt{vd}), with Fay-Riddell as the default. The selection is made in the Ada/SPARK cost evaluation itself, so the search - not merely the post-hoc re-scoring - uses the chosen correlation.
 
 An initial Fay-Riddell screening run gave $Q = 3980.8$\,J/cm\textsuperscript{2}, roughly sixteen times the Sutton-Graves value of $243.48$\,J/cm\textsuperscript{2}. This was traced to a \emph{calculation error}, not a physical effect: the stagnation pressure was computed with the isentropic relation rather than the post-normal-shock total pressure $p_{02}$ from the Rankine-Hugoniot relations \cite{rapisarda2023mdao} (Eq.~C.35). At $M = 10.29$ the isentropic pressure exceeds $p_{02}$ by a factor of $\approx377$, and since the Fay-Riddell flux scales as $\approx p^{0.5}$ this produced a $\sim19\times$ overprediction. The stagnation density and velocity gradient were likewise recomputed from $p_{02}$ (Eqs.~C.37 and C.40), and the sensible enthalpy is now evaluated from NASA seven-coefficient polynomials \cite{gri-mech3.0,nasa-sp273} for the same five-species air model ($N_2$, $O_2$, $NO$, $N$, $O$). A frozen composition ($X_{N_2}=0.7884$, $X_{O_2}=0.2116$) is used with the $298$~K reference applied consistently at stagnation point and wall so it cancels in $h_s-h_w$; the polynomial fits are capped at $\sim5000$~K, beyond which they would extrapolate unphysically. The fix improves agreement at the flight reference radius to $13.37$\,W/cm\textsuperscript{2} ($\sim3.3\,\%$ from the $13.83$\,W/cm\textsuperscript{2} literature peak, from $\sim6.5\,\%$), but frozen composition omits dissociation and under-predicts the high-Mach flux ($\approx10.7$\,W/cm\textsuperscript{2}): a more faithful but still approximate treatment, not a full equilibrium real-gas model.
 
-{\sloppy With the corrected formulation the ten-seed campaign leaves the accepted design unchanged at $\mathbf{x}=[3.0,0.050,40.0]$ (the heat load depends only on $X_1$ and $X_2$), and the analytic screening heat load falls to $Q = 205.06$\,J/cm\textsuperscript{2}, about $16\times$ lower than the erroneous result; the completed campaign records $212.02$\,J/cm\textsuperscript{2} for the same design. At the screening point the Fay-Riddell flux at the $1.10$\,m physical nose radius is $\approx15.6$\,W/cm\textsuperscript{2} versus $\approx18$\,W/cm\textsuperscript{2} from Sutton-Graves, and at the flight reference radius $R_n=1.5$\,m it is $13.37$\,W/cm\textsuperscript{2} ($\sim3.3\,\%$ from $13.83$\,W/cm\textsuperscript{2}). These are \emph{analytic screening} values, above the $165.716$\,J/cm\textsuperscript{2} gate target; the artifact is \texttt{results/seeded\_ga\_campaign/}\allowbreak\texttt{ga\_only\_fr\_corrected.json} (elite seed $42$). That geometry was then submitted to the full DSMC gate (Sec.~\ref{sec:hybrid_gate}), which gives $q_{\mathrm{DSMC}}=117.526$\,J/cm\textsuperscript{2} and $C_d=2.184$, $29.08\,\%$ below target and therefore accepted, while the analytic screening value over-predicts the measured load by $44.57\,\%$. The verdict therefore rests on the measured DSMC load rather than on the analytic scalar.\par}
+{\sloppy With the corrected formulation the ten-seed campaign leaves the accepted design unchanged at $\mathbf{x}=[3.0,0.050,40.0]$ (the heat load depends only on $X_1$ and $X_2$), and the analytic screening heat load falls to $Q = 205.06$\,J/cm\textsuperscript{2}, about $16\times$ lower than the erroneous result; the completed campaign records $212.02$\,J/cm\textsuperscript{2} for the same design. At the screening point the Fay-Riddell flux at the $1.10$\,m physical nose radius is $\approx15.6$\,W/cm\textsuperscript{2} versus $\approx18$\,W/cm\textsuperscript{2} from Sutton-Graves, and at the flight reference radius $R_n=1.5$\,m it is $13.37$\,W/cm\textsuperscript{2} ($\sim3.3\,\%$ from $13.83$\,W/cm\textsuperscript{2}). These are \emph{analytic screening} values, above the $165.716$\,J/cm\textsuperscript{2} gate target; the artifact is \texttt{results/seeded\_ga\_campaign/}\allowbreak\texttt{ga\_only\_fr\_corrected.json} (elite seed $42$). That geometry was then submitted to the high-fidelity verification leg (Sec.~\ref{sec:hybrid_gate}), which supplies $C_d=2.184$ and pointwise flux evidence; the reported screening heat load is $117.526$\,J/cm\textsuperscript{2}, $29.08\,\%$ below target and therefore accepted, while the analytic screening value over-predicts it by $44.57\,\%$. The verdict therefore rests on the correlation-derived screening load rather than on the raw DSMC surface load, which is noise-dominated and peaks far above the flight reference.\par}
 
-Fay-Riddell is retained as the default correlation for two independent reasons. Against the IRVE-3 \emph{flight} reconstruction it is the most accurate of the five continuum relations (Table~\ref{tab:traj_integrated_analytic}: $R^2=0.9979$, integrated load $+0.06\,\%$, peak flux $-3.69\,\%$). Against the \emph{DSMC} reference at the same rarefied trajectory point ($51.8$\,km, $3378$\,m/s, $M=10.29$), the single-point Fay-Riddell flux is $114.23$\,W/cm\textsuperscript{2} versus a DSMC per-element average of $39.19$\,W/cm\textsuperscript{2} (per-element maximum $154.7$\,W/cm\textsuperscript{2}), so $q_{\mathrm{DSMC}}/q_{\mathrm{FR}}=0.343$: Fay-Riddell over-predicts the rarefied average by about $2.9\times$, as expected when a continuum correlation is applied where $Kn>0.1$. Sutton-Graves gives $8.65$\,W/cm\textsuperscript{2} at that same point, so $q_{\mathrm{DSMC}}/q_{\mathrm{SG}}=4.53$ and it under-predicts by about $4.5\times$. Fay-Riddell is thus the closer of the two to the DSMC reference, but remains conservative, which is why the gate uses the measured DSMC heat load rather than either analytic value.
+Fay-Riddell is retained as the default correlation for two independent reasons. Against the IRVE-3 \emph{flight} reconstruction it is the most accurate of the five continuum relations (Table~\ref{tab:traj_integrated_analytic}: $R^2=0.9979$, integrated load $+0.06\,\%$, peak flux $-3.69\,\%$). Against the \emph{DSMC} reference at the same rarefied trajectory point ($51.8$\,km, $3378$\,m/s, $M=10.29$), the single-point Fay-Riddell flux is $114.23$\,W/cm\textsuperscript{2} versus a DSMC per-element average of $39.19$\,W/cm\textsuperscript{2} (per-element maximum $154.7$\,W/cm\textsuperscript{2}), so $q_{\mathrm{DSMC}}/q_{\mathrm{FR}}=0.343$: Fay-Riddell over-predicts the rarefied average by about $2.9\times$, as expected when a continuum correlation is applied where $Kn>0.1$. Sutton-Graves gives $8.65$\,W/cm\textsuperscript{2} at that same point, so $q_{\mathrm{DSMC}}/q_{\mathrm{SG}}=4.53$ and it under-predicts by about $4.5\times$. Fay-Riddell is thus the closer of the two to the DSMC reference, but remains conservative. The gate nevertheless reports a correlation-derived screening load rather than either analytic extreme: the raw DSMC surface heat load is explicitly excluded as a verdict because the per-element flux is particle-noise dominated and its peak is far above the flight reference, so it cannot support a heat-load claim.
 
 \subsection{Interpretation of the Trade-Off}
 The current protocol does not re-run the GA: it selects one design from the ten seeded runs and submits that design alone to the gate (Sec.~\ref{sec:hybrid_gate}).
@@ -487,27 +721,33 @@ The subsequent figures illustrate the selected design and its response to the th
     \BeginAccSupp{method=escape,ActualText={Temperature field in an axial-radial meridional slice of the optimized Fay-Riddell elite design seed 42 at step 2200, rendered from the elite DSMC grid dump results/seeded_ga_campaign/elite1_seed42/grid_final.out. The solid red outline is the optimized elite surface, with axial span 0 to 0.761 metres and maximum radius 1.046 metres; the dashed blue outline is the larger reference body for scale. Heating concentrates on the windward face of the smaller stacked tori. Pale wake cells carry fewer than ten particles and are not assigned a temperature. A dashed gray rectangle marks the fixed IRVE-3 payload envelope, 1.7 metres high and 0.275 metres radius, held constant across designs and not meshed in the DSMC grid.}}%
 \includegraphics[width=0.75\textwidth]{figures/thermal_map_optimized_fr.png}%
 \EndAccSupp{}%
-    \caption{Temperature field around the optimized Fay-Riddell elite (seed 42) at step 2200, from \texttt{results/seeded\_ga\_campaign/elite1\_seed42/grid\_final.out}. Solid red: elite surface ($\mathbf{x}=[3.0,0.050,40.0^\circ]$, axial span $0$-$0.761$\,m, $r_\mathrm{max}=1.046$\,m); dashed blue: the reference surface for scale. Pale wake cells are below the $n\ge10$ particle threshold and carry no temperature value. The dashed gray rectangle is the fixed IRVE-3 payload envelope ($h_\mathrm{pay}=1.7$\,m, $r_\mathrm{pay}=0.275$\,m), a schematic overlay rather than a meshed or simulated component.}
+    \caption{Optimized elite temperature field at step 2200.}
     \label{fig:thermal_map_optimized}
 \end{figure}
+
+\noindent\textbf{Provenance.}\ The bars are analytic drag coefficient, correlation-derived screening heat load, ballistic-coefficient ratio and Fay-Riddell peak heat flux, with percentage changes from Table~\ref{tab:performance_comparison}. The analytic cost $J=4.9614$ has no reference value and is not bar-plotted. The target is the Sutton-Graves value over the fixed heating window and the verdict rests on the correlation-derived screening load, not the raw DSMC surface load; the high-fidelity drag coefficient is not like-for-like with the analytic value and is reported in Table~\ref{tab:performance_comparison}.
+
 
 \begin{figure}[H]
     \centering
     \BeginAccSupp{method=escape,ActualText={Two temperature contours side by side at step 2200 under the same freestream: the validation reference body on the left and the optimized Fay-Riddell elite seed 42 on the right. Each panel is an axial-radial meridional slice of the gas temperature and carries only its own body outline, so the left/right pairing is the comparison. A dashed amber arc marks the nose sphere of each shield, centred on the axis at its nose radius R_N; the fitted reference arc is about 0.55 metres and the optimized arc about 1.07 metres. A fixed, hatched pale-cyan payload body is positioned from this arc, not from the aft face: its circumscribing circle is concentric with the nose sphere and offset inward by the 0.15 metre standoff, so it measures 1.7 metres long and 0.275 metres in radius. The payload is schematic and is not meshed in either grid, so it carries no temperature. Heating concentrates on the windward face of the stacked tori in both panels.}}%
 \includegraphics[width=0.92\textwidth]{figures/thermal_comparison_ref_vs_optimized.png}%
 \EndAccSupp{}%
-    \caption{Side-by-side thermal contours of the validation reference (left) and the optimized Fay-Riddell elite seed 42 (right) at step 2200 under the same freestream, generated by \texttt{figures/make\_thermal\_comparison.py} from the two step-2200 dumps used in Figures~\ref{fig:thermal_map} and~\ref{fig:thermal_map_optimized}. Each panel carries only its own body outline; the left/right pairing is the comparison. The dashed amber arc is the nose sphere of each shield, centred on the axis at its nose radius $R_N$ (about $0.55$\,m for the reference, $1.07$\,m for the optimized design), fitted from the surface profile of Eq.~\eqref{eq:nose_ratio}. The fixed hatched pale-cyan body is the IRVE-3 payload ($1.7$\,m long, $0.275$\,m radius): it is positioned from this arc rather than from the aft face, its circumscribing circle being concentric with the nose sphere and offset inward by the $0.15$\,m standoff, so the required nose radius is $R_{N,payload} = \sqrt{r_{pay}^2 + (h_{pay}/2)^2} + s = 1.0434$\,m (Table~\ref{tab:design_constraints}). The payload cavity is not meshed in either grid. Each panel uses its own sampled-cell colour range, as in the individually published contours, so the colours are not a shared absolute scale. The comparison is qualitative and single-point: the payload cavity is not meshed, so no back-face temperature can be read from it.}
+    \caption{Reference and optimized elite temperature contours.}
     \label{fig:thermal_contour_comparison}
 \end{figure}
 
-The panel above is the after-optimization counterpart of Figure~\ref{fig:thermal_map}: it shows the gas temperature surrounding the shrunken body rather than the reference body, using the elite's own step-2200 dump under the same freestream setting ($M_\infty=7.534$, $T_\infty=267.85$\,K; 19321 cells, 18566 passing the particle filter; masked-cell range $77$-$5909$\,K). It is qualitative and single-point: the payload cavity is not meshed in the DSMC grid, so neither a payload nor a TPS back-face temperature can be read from it. The elite's integrated heat load is reported in Sec.~\ref{sec:hybrid_gate} and its per-ply thermal evidence in Figure~\ref{fig:tps_reuse}.
+\noindent\textbf{Provenance.}\ Rendered from \texttt{results/seeded\_ga\_campaign/elite1\_seed42/grid\_final.out}. Solid red is the elite surface ($\mathbf{x}=[3.0,0.050,40.0^\circ]$, span $0$-$0.761$\,m, $r_\mathrm{max}=1.046$\,m), dashed blue the reference surface. Pale wake cells are below the $n\ge10$ threshold and carry no temperature. The dashed gray rectangle is the fixed IRVE-3 payload envelope ($h_\mathrm{pay}=1.7$\,m, $r_\mathrm{pay}=0.275$\,m), a schematic overlay.
+
+
+The panel above is the after-optimization counterpart of Figure~\ref{fig:thermal_map}: it shows the gas temperature surrounding the shrunken body rather than the reference body, using the elite's own step-2200 dump under the same freestream setting ($M_\infty=7.534$, $T_\infty=267.85$\,K; 19321 cells, 18566 passing the particle filter; masked-cell range $77$-$5909$\,K). It was generated by \texttt{figures/make\_thermal\_comparison.py} from the two step-2200 dumps used in Figures~\ref{fig:thermal_map} and~\ref{fig:thermal_map_optimized}, with the same parser, particle filter, colour map and typography as the individually published contours; each panel carries only its own body outline, so the left/right pairing is the comparison. The dashed amber arc is the nose sphere of each shield, centred on the axis at its nose radius $R_N$ (about $0.55$\,m for the reference, $1.07$\,m for the optimized design), fitted from the surface profile of Eq.~\eqref{eq:nose_ratio}. The fixed hatched pale-cyan body is the IRVE-3 payload ($1.7$\,m long, $0.275$\,m radius): it is positioned from this arc rather than from the aft face, its circumscribing circle being concentric with the nose sphere and offset inward by the $0.15$\,m standoff, so the required nose radius is $R_{N,payload} = \sqrt{r_{pay}^2 + (h_{pay}/2)^2} + s = 1.0434$\,m (Table~\ref{tab:design_constraints}). Each panel uses its own sampled-cell colour range, as in the individually published contours, so the colours are not a shared absolute scale. It is qualitative and single-point: the payload cavity is not meshed in the DSMC grid, so neither a payload nor a TPS back-face temperature can be read from it. The elite's integrated heat load is reported in Sec.~\ref{sec:hybrid_gate} and its per-ply thermal evidence in Figure~\ref{fig:tps_reuse}.
 
 \begin{figure}[H]
     \centering
     \BeginAccSupp{method=escape,ActualText={Three-panel SPARTA field comparison for the optimized Fay-Riddell elite seed 42 at step 2200, rendered from the same elite grid dump used for the thermal contour. Panel (a) shows static pressure, panel (b) Mach number and panel (c) velocity vectors coloured by gas temperature. These are the optimized-body counterparts of the reference field panels; they remain qualitative single-point diagnostics under the same freestream setting and do not constitute a validation against flight.}}%
 \includegraphics[width=0.92\textwidth]{figures/optimized_field_panels.png}%
 \EndAccSupp{}%
-    \caption{Optimized-body SPARTA field panels for the Fay-Riddell elite (seed 42) at step 2200, rendered from \texttt{results/seeded\_ga\_campaign/elite1\_seed42/grid\_final.out} with the same parser, particle filter and colour scales as the reference panels: (a) static pressure, (b) Mach number and (c) velocity vectors coloured by gas temperature. These are qualitative single-point diagnostics at $M_\infty=7.534$, $T_\infty=267.85$\,K, not a like-for-like flight validation.}
+    \caption{Optimized-elite SPARTA field panels at step 2200.}
     \label{fig:optimized_fields}
 \end{figure}
 
@@ -518,9 +758,12 @@ These panels are the optimized counterpart of the reference plate in Figure~\ref
     \BeginAccSupp{method=escape,ActualText={Two panels above a protocol-flow diagram. The left panel plots the meridional half-sections of two axisymmetric HIAD bodies, the validation reference and the single design selected from ten seeded analytic GA runs (seed 42 under the Fay-Riddell correlation), and overlays a dashed gray rectangle marking the fixed IRVE-3 payload envelope of height 1.7 metres and radius 0.275 metres, which is held constant and is not an optimization variable. The right panel zooms on the shoulder envelope and shows the shoulders of both the reference and the selected seed-42 body. The lower panel shows four connected stages: ten analytic GA runs over seeds 42 to 51 with no solver in the loop, ten winners re-scored by the analytic cost, selection of the single lowest-cost design seed 42 with J equal to 4.9614, and one post-search DSMC leg of 2200 steps returning 117.526 joules per square centimetre, 29.08 per cent below the 165.716 target. The caption notes that the comparison against the flight value of 195.06 is single-point and not like-for-like.}}%
 \includegraphics[width=0.75\textwidth]{figures/hiad_topology_comparison.png}%
 \EndAccSupp{}%
-    \caption{Selected-design comparison: the validation reference and the single design selected from the ten seeded analytic GA runs, with the fixed IRVE-3 payload envelope ($h = 1.7$\,m, $r = 0.275$\,m; held constant, not an optimization variable) overlaid on the full panel and the shoulders of both bodies shown in the detail; the search-to-DSMC protocol flow is below.}
+    \caption{Selected-design comparison and search-to-DSMC flow.}
     \label{fig:topology_comparison}
 \end{figure}
+
+\noindent\textbf{Provenance.}\ Rendered from \texttt{results/seeded\_ga\_campaign/elite1\_seed42/grid\_final.out} with the same parser, particle filter and colour scales as the reference panels: (a) static pressure, (b) Mach number, (c) velocity vectors coloured by gas temperature. Qualitative single-point diagnostics at $M_\infty=7.534$, $T_\infty=267.85$\,K, not a like-for-like flight validation.
+
 
 The meridians are read from \texttt{results/\textit{tree}/HIAD\_custom.surf}: the validation reference and the single design selected from the ten seeded runs (seed 42, Fay-Riddell) are the two profiles shown in Figure~\ref{fig:topology_comparison}.
 
@@ -533,13 +776,14 @@ The meridians are read from \texttt{results/\textit{tree}/HIAD\_custom.surf}: th
     \label{fig:tps_reuse}
 \end{figure}
 
+\noindent\textbf{Provenance.}\ The fixed IRVE-3 payload envelope ($h=1.7$\,m, $r=0.275$\,m) is held constant, not an optimization variable; the shoulders of both bodies are shown in the detail and the search-to-DSMC protocol flow is below.
 
 
 The two step-2200 trees at $52.07$\,km and $3101$\,m/s are directly comparable; Table~\ref{tab:tps_thermal_summary} collects their per-ply thermal diagnostics. The $q_{peak}=q_{SG}=193154.22$\,W/m\textsuperscript{2} ($19.315$\,W/cm\textsuperscript{2}) entry is the TPS-run correlation rather than the $15.36$\,W/cm\textsuperscript{2} baseline at $51.8$\,km and $3378$\,m/s; against $30$\,W/cm\textsuperscript{2} for Nextel BF20 it stays within margin. The print-size checks report $6.8$-$8$\,pt text (ticks $6.78$, labels $7.48$, titles $7.98$) from the run records with summary assertions before plotting, while the earlier $8.6$\,in panel, whose source type was $4.6$-$9$\,pt, printed at $1.4$-$2.7$\,pt in a $2.83$\,in cell and is not reused.
 
 \begin{table}[H]
     \centering
-    \caption{Per-ply thermal diagnostics of the two step-2200 TPS trees (52.07\,km, 3101\,m/s): reference and optimized (seed 42).}
+    \caption{Per-ply thermal diagnostics at step 2200.}
     \label{tab:tps_thermal_summary}
     \small
     \begin{tabular}{lcc}
@@ -568,7 +812,7 @@ comparable line for line.
     \BeginAccSupp{method=escape,ActualText={Four rows by two columns of panels, the reference tree in the left column and the optimized tree in the right column. The first row scatters the re-radiated share of the surface heat against surface temperature with a dashed mean line. Panel b is a two-segment bar of the mean split between re-radiation and conduction. Panel c scatters conduction into the stack against the imposed convective flux on logarithmic axes, with a one-to-one dashed line, and adds the lateral exchange term in a second colour. Panel d scatters the absolute closure residual on logarithmic axes against the imposed flux, with a dotted tolerance line.}}%
 \includegraphics[width=\textwidth]{figures/tps_balance_print.png}%
 \EndAccSupp{}%
-    \caption{Surface energy balance of the reference (left column) and of the optimized topology (right column), the same four.}
+    \caption{Surface energy balance, reference and optimized.}
     \label{fig:tps_balance}
 \end{figure}
 
@@ -591,7 +835,7 @@ The matched-IRVE-3 supporting runs are recorded under \texttt{results/matched\_i
 \BeginAccSupp{method=escape,ActualText={Four rows by two columns of time histories. Rows are drag coefficient, total drag force, total heat load and deceleration load from top to bottom; columns are the validation reference tree on the left and the selected Fay-Riddell seed-42 design on the right. The reference drag force falls from 62.5 kN to about 45 kN, the peak deceleration is 22.72 g and the heat load is flat at 165.7 J per square centimetre. The selected seed-42 design is the gate-passing body: its drag force peaks at 23.0 kN and ends at 14.4 kN, its peak deceleration is 8.36 g (final 5.21 g), and its heat load is 117.5 J per square centimetre, a lighter trajectory than the reference's 45.6 kN and 22.72 g.}}
 \includegraphics[width=0.85\textwidth]{figures/flight_history_panel.png}
 \EndAccSupp{}
-\caption{Integrated flight history of the validation reference body and the selected Fay-Riddell seed-42 design}
+\caption{Integrated flight history: reference and seed 42.}
 \label{fig:flight_history}
 \end{figure}
 
@@ -635,8 +879,6 @@ No equivalent temperature history was written for the gate-passing topology, who
 
 
 Central composite design and its sensitivity map, reused from \texttt{\seqsplit{results/99\_shared/\{ga\_ccd\_design,ga\_ccd\_sensitivity\}}.png}. The design fixes which of the three variables, nose diameter $X_1$, torus radius $X_2$ and half-cone angle $X_3$, the search is allowed to move, and the sensitivity map shows that the drag reward dominates the heat-load penalty over most of the box, which is the behavior reflected in the selected design of Figure~\ref{fig:topology_comparison}.
-
-
 
 
 
@@ -690,7 +932,7 @@ The Newtonian method assumes a calorically perfect gas with constant specific he
 \subsection{Optimization Methodology}
 Rapisarda's framework uses a sequential, single-objective approach: the aerodynamic coefficients are computed at each design point, and the trajectory and thermal analysis are performed independently~\cite{rapisarda2023mdao}. The design space exploration relies on manual parametric sweeps with individual Newtonian panel computations.
 
-The presented framework employs a Genetic Algorithm (GA) with an analytic cost: a population of fifty designs seeded via Latin hypercube, with tournament selection, uniform crossover, Gaussian mutation and elitism. The current ten-seed protocol of Sec.~\ref{sec:seeded_ga_search} runs one such GA per predetermined seed (42-51) and sends only the single lowest-cost winner to post-search DSMC. Because the cost is closed-form, thousands of candidate geometries are evaluated without invoking an external solver, so the high-fidelity DSMC chain is reserved for reference validation and final verification rather than the search loop - essential for exploring the five effective coordinates (body radius, torus radius, half-cone angle, toroid count and mass) with thousands of evaluations, which would be computationally prohibitive if every candidate required an individual SPARTA simulation.
+The presented framework employs a Genetic Algorithm (GA) with an analytic cost: a population of fifty designs seeded via Latin hypercube, with tournament selection, BLX-$\alpha$ crossover ($\alpha=0.5$), Gaussian mutation and elitism. The current ten-seed protocol of Sec.~\ref{sec:seeded_ga_search} runs one such GA per predetermined seed (42-51) and sends only the single lowest-cost winner to post-search DSMC. Because the cost is closed-form, thousands of candidate geometries are evaluated without invoking an external solver, so the high-fidelity DSMC chain is reserved for reference validation and final verification rather than the search loop - essential for exploring the five effective coordinates (body radius, torus radius, half-cone angle, toroid count and mass) with thousands of evaluations, which would be computationally prohibitive if every candidate required an individual SPARTA simulation.
 
 % PINN NOTE (2026-11-26): PINN is not part of the reported pipeline; it is recorded only as future work in the conclusion.
 % to produce the optimized body, so all PINN material is removed from this

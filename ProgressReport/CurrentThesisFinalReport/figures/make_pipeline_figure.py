@@ -352,7 +352,7 @@ def main() -> int:
         # and stage 12 (Export fields and plots) the data EXIT, so those two
         # are input/output parallelograms; every other stage is a process and
         # keeps the rectangle. The dedicated labeled Start/Stop terminals are
-        # separate nodes below — the first/last stages are real steps, not
+        # separate nodes below - the first/last stages are real steps, not
         # terminators, so rounding them would conflate process and terminal.
         if i in (0, len(stages) - 1):
             bw, t = io_box(ax, x0, y0, w, h, label, fc)

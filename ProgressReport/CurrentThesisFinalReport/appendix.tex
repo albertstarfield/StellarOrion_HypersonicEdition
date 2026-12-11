@@ -12,7 +12,7 @@ Table~\ref{tab:constants} lists the physical constants as defined in \texttt{\se
 
 \begin{table}[H]
 \centering
-\caption{Fundamental physical constants used in StellarOrion (from \texttt{stellarorion\_types.ads}).}
+\caption{Fundamental physical constants.}
 \label{tab:constants}
 \begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{0.24\textwidth} >{\RaggedRight\arraybackslash}p{0.12\textwidth} >{\RaggedRight\arraybackslash}p{0.19\textwidth} >{\RaggedRight\arraybackslash}X@{}}
 \hline
@@ -63,7 +63,7 @@ Table~\ref{tab:geometry} presents the default HIAD geometry parameters correspon
 
 \begin{table}[H]
 \centering
-\caption{Default HIAD geometry parameters (IRVE-3 MDAO baseline from Rapisarda, 2023).}
+\caption{Default HIAD geometry parameters.}
 \label{tab:geometry}
 \begin{tabular}{lll}
 \hline
@@ -260,7 +260,7 @@ Toroid radius & 0.135\,m & 0.135\,m & 0.135\,m & 0 \\
 \hline
 \end{tabularx}
 \normalsize
-\caption*{Flight data from NASA TP-2013-4012 and Rapisarda (2023) Table 4.10; MDAO values are the Fay-Riddell reconstruction; StellarOrion values are from the SPARTA DSMC simulation at grid-factor 0.7 (single trajectory point, step 2200). The MDAO column is a reference model, not a result of this work. The StellarOrion heat load and deceleration, being solver-resolved, fall below the trajectory-integrated flight values, whereas the StellarOrion heat flux is a Sutton-Graves correlation value evaluated at the run condition and therefore rises above the flight value.}
+\caption*{Flight and reference data sources for the validation table.}
 \end{table}
 
 \section{Grid Independence Study Results}
@@ -357,7 +357,7 @@ Table~\ref{tab:app_chain} is the map. The left column is the level of descriptio
 
 \begin{table}[H]
 \centering
-\caption{The derivation chain of this appendix. Each row is obtained from the row above by the operation named in the middle column.}
+\caption{Derivation chain of this appendix.}
 \label{tab:app_chain}
 \begin{tabularx}{\textwidth}{@{}c >{\RaggedRight\arraybackslash}p{0.20\textwidth} >{\RaggedRight\arraybackslash}X >{\RaggedRight\arraybackslash}p{0.24\textwidth}@{}}
 \toprule
@@ -372,12 +372,15 @@ Table~\ref{tab:app_chain} is the map. The left column is the level of descriptio
 6 & Perturbation & Chapman-Enskog expansion in $Kn$ & transport coefficients $\mu$, $\kappa$ \\
 7 & Stochastic & operator splitting, no-time-counter sampling & DSMC algorithm over the Boltzmann equation \\
 8 & Surface & Planck integration, Fourier conduction & Eqs.~\eqref{eq:thermal_balance}-\eqref{eq:lateral} \\
-9 & Correlation & boundary-layer similarity, cold-wall limit & Sutton-Graves, Eq.~\eqref{eq:sutton_graves} \\
+9 & Correlation & boundary-layer similarity, cold-wall limit & Sutton-Graves, Eq.~\eqref{eq:sutton_graves_lit} \\
 10 & Flight & Newton's second law on the vehicle & $\beta$ and $n$, Eq.~\eqref{eq:beta_ratio} \\
 11 & Objective & normalisation of the physical responses & cost $J$, Eq.~\eqref{eq:ga_cost} \\
 \bottomrule
 \end{tabularx}
 \end{table}
+
+\noindent\textbf{Provenance.}\ Flight data are from NASA TP-2013-4012 and Rapisarda (2023), Table 4.10; MDAO values are the Fay-Riddell reconstruction; StellarOrion values come from the SPARTA DSMC simulation at grid-factor 0.7 (one trajectory point, step 2200). The MDAO column is a reference model, not a result of this work. The StellarOrion heat load and deceleration, being solver-resolved, fall below the trajectory-integrated flight values, whereas the StellarOrion heat flux is a Sutton-Graves correlation at the run condition and therefore rises above the flight value.
+
 
 \section{Postulates}
 \label{app:postulates}
@@ -873,7 +876,7 @@ Three assumptions now reduce \eqref{eq:app_fr_scaled} to a form in the freestrea
     \dot{q}_s = C_{SG}\sqrt{\frac{\rho_\infty}{R_N}}\,V_\infty^{3} ,
     \label{eq:app_sg_reduction}
 \end{equation}
-where the last step uses $\mu_e \propto T_e^{\omega}$ with $T_e \propto V_\infty^2$, so that $\mu_e^{0.4} \propto V_\infty^{0.8\omega} \approx V_\infty^{0.6}$ for $\omega = 0.75$, which combines with the explicit $V_\infty^2$ of the cold-wall enthalpy to give the cubic. Equation~\eqref{eq:app_sg_reduction} is the Sutton-Graves correlation~\cite{sutton1971gravesh}, Eq.~\eqref{eq:sutton_graves} of Chapter~\ref{ch:methodology}, and the exponents $1/2$, $-1/2$ and $3$ are its derivable content.
+where the last step uses $\mu_e \propto T_e^{\omega}$ with $T_e \propto V_\infty^2$, so that $\mu_e^{0.4} \propto V_\infty^{0.8\omega} \approx V_\infty^{0.6}$ for $\omega = 0.75$, which combines with the explicit $V_\infty^2$ of the cold-wall enthalpy to give the cubic. Equation~\eqref{eq:app_sg_reduction} is the Sutton-Graves correlation~\cite{sutton1971gravesh}, Eq.~\eqref{eq:sutton_graves_lit} of Chapter~\ref{ch:methodology}, and the exponents $1/2$, $-1/2$ and $3$ are its derivable content.
 
 The constant $C_{SG}$ is not derivable in closed form: it absorbs the similarity coefficient $0.763$, the numerical factors of $\beta$, the density ratio and the viscosity law, and it is obtained by fitting \eqref{eq:app_sg_reduction} to the Fay-Riddell or equilibrium-air solutions over the flight envelope. For Earth air the fitted value is $C_{SG} = 1.7415\times10^{-4}$ in SI units, and it is dimensional,
 \begin{equation}
@@ -974,7 +977,7 @@ Table~\ref{tab:app_results} lists every equation derived above against the equat
 
 \begin{table}[H]
 \centering
-\caption{Provenance of the governing equations: each result of this appendix and the place it is used.}
+\caption{Provenance of the governing equations.}
 \label{tab:app_results}
 \begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{0.30\textwidth} >{\RaggedRight\arraybackslash}X >{\RaggedRight\arraybackslash}p{0.18\textwidth}@{}}
 \toprule
@@ -991,7 +994,7 @@ No-time-counter identity, Eq.~\eqref{eq:app_ntc_identity} & rejection sampling i
 Stefan-Boltzmann, Eq.~\eqref{eq:app_stefan} & Planck integration & Eq.~\eqref{eq:thermal_balance} \\
 Surface temperature, Eq.~\eqref{eq:app_tsurf} & radiative balance & Eq.~\eqref{eq:thermal_balance} \\
 Backface temperature, Eq.~\eqref{eq:app_lag} & lumped capacitance with lag & Eq.~\eqref{eq:thermal_balance} \\
-Sutton-Graves, Eq.~\eqref{eq:app_sg_reduction} & Fay-Riddell, cold wall, constant density ratio & Eq.~\eqref{eq:sutton_graves} \\
+Sutton-Graves, Eq.~\eqref{eq:app_sg_reduction} & Fay-Riddell, cold wall, constant density ratio & Eq.~\eqref{eq:sutton_graves_lit} \\
 Ballistic coefficient, Eq.~\eqref{eq:app_beta} & drag area & Eq.~\eqref{eq:beta_ratio} \\
 Deceleration, Eq.~\eqref{eq:app_gl} & Newton's second law & screening metric \\
 Cost, Eq.~\eqref{eq:app_cost} & normalised responses and weights & Eq.~\eqref{eq:ga_cost} \\

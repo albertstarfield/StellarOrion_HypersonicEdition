@@ -12,7 +12,7 @@ To address this challenge, deployable entry systems termed inflatable aerodynami
     \BeginAccSupp{method=escape,ActualText={Artist rendering of a fully deployed Hypersonic Inflatable Aerodynamic Decelerator above the Earth's limb. A blunt, pink-tan inflatable aeroshell with visible concentric toroid ribs forms the forebody, with a white spacecraft bus behind it and a blue atmospheric limb below.}}%
 \includegraphics[width=0.7\textwidth]{figures/HIADsDeployed.png}%
 \EndAccSupp{}%
-    \caption{A deployed HIAD aeroshell in flight, showing the inflated toroidal forebody and the spacecraft bus.}
+    \caption{Deployed HIAD aeroshell showing the inflated toroidal forebody.}
     \label{fig:Hiaddeployed}
 \end{figure}
 
@@ -24,7 +24,7 @@ The development of IADs requires an approach that combines aerodynamics, structu
     \BeginAccSupp{method=escape,ActualText={The five-ply flexible TPS layup modelled in this work, from hot face to cold face: two Nicalon SiC outer plies of 0.506 mm each, two Pyrogel 3350 insulation plies of 3.047 mm each, and a 0.025 mm Kapton gas barrier back face. The hot face is treated by radiative equilibrium with emissivity 0.80 and heat penetrates the stack through a one-dimensional transient conduction chain with series resistance.}}%
 \includegraphics[width=0.85\textwidth]{figures/ch1_tps_five_ply_stack.png}%
 \EndAccSupp{}%
-    \caption{Five-ply flexible TPS layup modelled in this work: two Nicalon SiC outer plies (0.506\,mm each), two Pyrogel 3350 insulation plies (3.047\,mm each) and a Kapton gas-barrier back face (0.025\,mm). The hot face is treated by radiative equilibrium ($\epsilon = 0.80$) and heat penetrates the stack through a one-dimensional transient conduction chain.}
+    \caption{Five-ply flexible TPS layup modelled in this work.}
     \label{fig:Hiadlayer}
 \end{figure}
 
@@ -96,6 +96,9 @@ The search runs in two steps. A fast, simplified model scores every candidate sh
     \caption{Research methodology flowchart.}
     \label{fig:flowchart_ch1}
 \end{figure}
+
+\noindent\textbf{Provenance.}\ The stack is two Nicalon SiC outer plies ($0.506$\,mm each), two Pyrogel 3350 insulation plies ($3.047$\,mm each) and a Kapton gas-barrier back face ($0.025$\,mm). The hot face is in radiative equilibrium ($\epsilon=0.80$) and heat crosses the stack through a one-dimensional transient conduction chain.
+
 
 Research methodology flowchart. The workflow opens with the literature review and a search of the published papers, then fetches the referential flight conditions, recreates the IRVE-3 model parameters, and confirms a reference DSMC simulation against IRVE-3 flight. The design search then generates Latin-hypercube variants of the model parameters across the design space, screens them with a low-fidelity analytic model, and runs the genetic algorithm with its objective, cost function and constraints until ten runs are complete; the best of the ten results is carried into a high-fidelity DSMC simulation and post-processing. If the result does not satisfy the constraints, the flow returns to variant generation for a readjustment; otherwise it is compared against the reference IRVE-3 case and reported.
 

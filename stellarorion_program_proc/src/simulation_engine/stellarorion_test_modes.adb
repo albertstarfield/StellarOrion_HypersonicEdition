@@ -1194,7 +1194,9 @@ package body StellarOrion_Test_Modes with SPARK_Mode => Off is
       Fnum_Str      : String;
       Restart_File  : String;
       Results_Dir   : String;
-      Run_Pinn      : Boolean := True)
+      Run_Pinn      : Boolean := True;
+      Surf_File     : String := "";
+      Timestep      : Float := 1.0e-6)
    is
    --  Contract: pre => True (no input constraints); post => normal termination; effects limited to documented outputs
       Flight     : Flight_Parameters;
@@ -1333,9 +1335,15 @@ package body StellarOrion_Test_Modes with SPARK_Mode => Off is
       New_Line;
 
       --  Step 3: Generate procedural HIAD surface + SPARTA input script
-      Put_Line ("[VALIDATE] Step 3a: Generating procedural HIAD surface ...");
-      Generate_HIAD_Surf (Geo, Results_Dir & "/HIAD_custom.surf");
-      Put_Line ("  Procedural .surf written to: " & Results_Dir & "/HIAD_custom.surf");
+      if Surf_File /= "" then
+         Put_Line ("[VALIDATE] Step 3a: Copying payload-meshed surface from: " & Surf_File);
+         Copy_File (Surf_File, Results_Dir & "/HIAD_custom.surf");
+         Put_Line ("  Payload-meshed .surf installed at: " & Results_Dir & "/HIAD_custom.surf");
+      else
+         Put_Line ("[VALIDATE] Step 3a: Generating procedural HIAD surface ...");
+         Generate_HIAD_Surf (Geo, Results_Dir & "/HIAD_custom.surf");
+         Put_Line ("  Procedural .surf written to: " & Results_Dir & "/HIAD_custom.surf");
+      end if;
       New_Line;
 
       Put_Line ("[VALIDATE] Step 3b: Generating SPARTA input script ...");
@@ -1347,7 +1355,8 @@ package body StellarOrion_Test_Modes with SPARK_Mode => Off is
          Chemistry    => Chemistry,
          Fnum         => Fnum,
          Restart_File => Restart_File,
-         Results_Dir  => Results_Dir);
+         Results_Dir  => Results_Dir,
+         Timestep     => Timestep);
       Put_Line ("  Script written to: " & Results_Dir & "/in.hiad");
       New_Line;
 

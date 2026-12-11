@@ -42,7 +42,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 FIG_DIR = Path(__file__).resolve().parent
-REPO_ROOT = FIG_DIR.parent.parent.parent.parent
+REPO_ROOT = FIG_DIR.parent.parent.parent  # repo root (StellarOrion_HypersonicEdition)
 TPS_ROOT = REPO_ROOT / "stellarorion_program_proc/results/tps_conduction"
 INK = "#222222"
 CB = ["#004488", "#DDAA33", "#BB5566", "#228833"]

@@ -11,7 +11,7 @@ $Ma\approx5$ marks the failure of linear supersonic approximations, not a discre
 
 \subsection{Shock Wave Formation and Properties}
 
-Upstream-propagating disturbances coalesce into a thin, strong bow shock \cite{AndersonHypersonic}. Rankine--Hugoniot jump relations are stated in Appendix~\ref{app:relocated_shock_relations}. As $M\to\infty$, pressure and temperature ratios diverge while $\rho_2/\rho_1\to(\gamma+1)/(\gamma-1)\approx6$ for air ($\gamma=1.4$); the close shock envelope can impinge on toroid crests, creating local hotspots.
+Upstream-propagating disturbances coalesce into a thin, strong bow shock \cite{AndersonHypersonic}. Rankine-Hugoniot jump relations are stated in Appendix~\ref{app:relocated_shock_relations}. As $M\to\infty$, pressure and temperature ratios diverge while $\rho_2/\rho_1\to(\gamma+1)/(\gamma-1)\approx6$ for air ($\gamma=1.4$); the close shock envelope can impinge on toroid crests, creating local hotspots.
 
 \subsection{Invalidity of Subsonic/Supersonic Assumptions (Entropy layers, Viscous interaction)}
 
@@ -34,8 +34,8 @@ with $\lambda$ the local mean free path and $L$ the characteristic (aeroshell) l
 \begin{tabular}{|l|c|c|p{4.5cm}|}\hline
 \textbf{Regime} & \textbf{$Kn$} & \textbf{Method} & \textbf{Physical description} \\\hline
 Continuum & $<0.001$ & RANS/NS & Collisions dominate; continuum valid \\ \hline
-Slip & $0.001$--$0.01$ & NS + slip BC & Velocity/temperature slip at walls \\ \hline
-Transitional & $0.01$--$1$ & DSMC & Molecular structure matters; NS degrades \\ \hline
+Slip & $0.001$-$0.01$ & NS + slip BC & Velocity/temperature slip at walls \\ \hline
+Transitional & $0.01$-$1$ & DSMC & Molecular structure matters; NS degrades \\ \hline
 Free molecular & $>1$ & DSMC & Wall collisions dominate \\ \hline
 \end{tabular}
 \end{table}
@@ -61,7 +61,7 @@ No-slip shear generates heat: \begin{equation} q_w=-k_w(\partial T/\partial y)_w
 
 \subsection{Bow Shock Stand-off/detachment Distance}
 
-Blunt bodies force a curved detached bow shock; the stagnation-streamline gap is the stand-off distance $\Delta$. The Billig scaling is given in Appendix~\ref{app:relocated_standoff}. Real-gas effects raise $\rho_2/\rho_\infty$ beyond the ideal limit of 6, shrinking $\Delta$ and steepening velocity gradients; for scalloped surfaces $\Delta$ comparable to valley depth causes shock--shock interaction or impingement on the structure.
+Blunt bodies force a curved detached bow shock; the stagnation-streamline gap is the stand-off distance $\Delta$. The Billig scaling is given in Appendix~\ref{app:relocated_standoff}. Real-gas effects raise $\rho_2/\rho_\infty$ beyond the ideal limit of 6, shrinking $\Delta$ and steepening velocity gradients; for scalloped surfaces $\Delta$ comparable to valley depth causes shock-shock interaction or impingement on the structure.
 
 \subsection{H. Julian Allen’s Blunt Body Theory }
 
@@ -69,7 +69,7 @@ Allen and Eggers (NACA Ames, 1953) \cite{AndersonHypersonic} showed that a sharp
 
 \section{Thermal Protection Systems (TPS) Technology}
 
-The TPS holds the bondline below $\sim175^\circ$C while the surface exceeds $2000^\circ$C \cite{TPS-stateofIndustryNASA}. Ablatives (PICA, Avcoat) use pyrolysis and blowing; reusable insulations (LI-900, RCC) re-radiate with $\epsilon\approx0.9$; rigid aeroshell diameter is launch-fairing limited. HIADs remove that bound: stacked toroids form a blunt cone whose scalloped skin lowers $\beta=m/(C_dA)$, so deceleration occurs higher and cooler \cite{DiNonnoLOFTID}; LOFTID flew a 6\,m aeroshell on 10 November 2022 above $1400^\circ$C. Here the HIAD is rigid and fully deployed -- an assumption, not simulated structural coupling -- giving larger drag area and a scalloped surface (Table~\ref{tab:tps_comparison}).
+The TPS holds the bondline below $\sim175^\circ$C while the surface exceeds $2000^\circ$C \cite{TPS-stateofIndustryNASA}. Ablatives (PICA, Avcoat) use pyrolysis and blowing; reusable insulations (LI-900, RCC) re-radiate with $\epsilon\approx0.9$; rigid aeroshell diameter is launch-fairing limited. HIADs remove that bound: stacked toroids form a blunt cone whose scalloped skin lowers $\beta=m/(C_dA)$, so deceleration occurs higher and cooler \cite{DiNonnoLOFTID}; LOFTID flew a 6\,m aeroshell on 10 November 2022 above $1400^\circ$C. Here the HIAD is rigid and fully deployed - an assumption, not simulated structural coupling - giving larger drag area and a scalloped surface (Table~\ref{tab:tps_comparison}).
 
 \begin{table}[H]
 \centering
@@ -77,7 +77,7 @@ The TPS holds the bondline below $\sim175^\circ$C while the surface exceeds $200
 \label{tab:tps_comparison}
 \begin{tabularx}{\textwidth}{|l|X|X|}\hline
 \rowcolor{gray!20} \textbf{Parameter} & \textbf{Rigid capsule} & \textbf{HIAD} \\ \hline
-Launch limit & Fairing diameter (4--5\,m) & Packable; $>10$\,m deployed \\ \hline
+Launch limit & Fairing diameter (4-5\,m) & Packable; $>10$\,m deployed \\ \hline
 Surface & Smooth OML & Scalloped (stacked toroids) \\ \hline
 Drag & Lower $A$, higher $\beta$ & Large $A$, low $\beta$ \\ \hline
 Thermal & Ablation or re-radiation & Flexible insulation + gas barriers \\ \hline
@@ -118,23 +118,23 @@ Stagnation temperature sets the energy potential, \begin{equation} T_0/T_\infty=
 
 \subsubsection*{The Geometric Scaling (Heat Flux Rate)}
 
-The rate follows Fay--Riddell \begin{equation} q_s\approx0.76\,Pr^{-0.6}(h_0-h_w)\sqrt{\rho_e\mu_e}\sqrt{(du_e/dx)_s},\qquad (du_e/dx)_s\approx\frac{V_\infty}{R}\sqrt{\frac{2\rho_\infty}{\rho_0}}, \end{equation} giving $q_s\propto1/\sqrt{R}$. The global effective radius is large but the local toroid radius ($r_{\mathrm{tor}}=0.135$\,m versus body $R_N=1.5$\,m) is small, so each crest is a local stagnation point with peak-heating spikes above a smooth sphere-cone of equal size.
+The rate follows Fay-Riddell \begin{equation} q_s\approx0.76\,Pr^{-0.6}(h_0-h_w)\sqrt{\rho_e\mu_e}\sqrt{(du_e/dx)_s},\qquad (du_e/dx)_s\approx\frac{V_\infty}{R}\sqrt{\frac{2\rho_\infty}{\rho_0}}, \end{equation} giving $q_s\propto1/\sqrt{R}$. The global effective radius is large but the local toroid radius ($r_{\mathrm{tor}}=0.135$\,m versus body $R_N=1.5$\,m) is small, so each crest is a local stagnation point with peak-heating spikes above a smooth sphere-cone of equal size.
 
 \subsection{Stagnation Point Heating: The Sutton-Graves Correlation}
 \label{sec:sutton_graves_lit}
 
-Sutton--Graves is a closed-form engineering bound at the stagnation point, not a surface distribution \cite{sutton1971gravesh}:
+Sutton-Graves is a closed-form engineering bound at the stagnation point, not a surface distribution \cite{sutton1971gravesh}:
 \begin{equation} \dot{q}_s=C_{SG}\sqrt{\rho_\infty/R_n}\,V_\infty^3 \label{eq:sutton_graves_lit} \end{equation}
 with $C_{SG}=1.7415\times10^{-4}$ (SI) for five-species air, capturing the $V^3$ dependence from shock compression and boundary-layer transport; it is used for baseline thermal assessment and as the fixed-window gate target. Its parametric evaluation at $h=51.8$\,km, $R_n=1.5$\,m and $V_\infty=3.378$\,km/s gives $\dot{q}_s=15.36$\,W/cm$^2$, illustrating $V^3$ and $1/\sqrt{R_n}$ scaling.
 
 \subsection{The Fay-Riddell Correlation and Its Regime of Validity}
 \label{sec:fay_riddell_lit}
 
-Fay--Riddell is the more complete continuum description \cite{fay1958stagnation}:
+Fay-Riddell is the more complete continuum description \cite{fay1958stagnation}:
 \begin{equation} \dot{q}_{FR}\propto\frac{1}{\sqrt{R_n}}\sqrt{\frac{\rho_\infty}{2}}V_\infty(h_{0,e}-h_w)\left[1+(Le^{0.6}-1)\frac{h_D}{h_{0,e}}\right] \label{eq:fay_riddell_lit} \end{equation}
 with edge enthalpy $h_{0,e}$, wall enthalpy $h_w$ and Lewis number $Le$; a hot diffuse wall at $1000$\,K raises the predicted flux relative to the cold-wall limit. At $R_n=1.5$\,m over the MCD v6.1 atmosphere it matches flight reconstruction to $-3.69\,\%$ peak and $+0.06\,\%$ integrated load ($R^2=0.9979$) \cite{rapisarda2023mdao} (Table~\ref{tab:traj_integrated_analytic}).
 
-An early implementation overpredicted by $\sim16\times$: isentropic $p_\infty(1+0.2M^2)^{3.5}$ was used instead of post-normal-shock $p_{02}$ (factor $\sim377$ at $M=10.29$; $\dot q\propto p^{0.5}$ gives $\sim19\times$) \cite{rapisarda2023mdao}. Corrected, at $h=51.8$\,km, $V_\infty=3378$\,m/s, $R_n=1.10$\,m and $1000$\,K wall the flux is $\approx15.1$\,W/cm$^2$ versus Sutton--Graves $\approx18$\,W/cm$^2$; at $R_n=1.5$\,m it is $12.93$\,W/cm$^2$, within $\sim6.5\,\%$ of the $13.83$\,W/cm$^2$ literature peak. Using NASA seven-coefficient polynomials \cite{gri-mech3.0,nasa-sp273} for five-species air with frozen $X_{N_2}=0.7884$, $X_{O_2}=0.2116$, referenced to $\approx298$\,K and capped at $5000$\,K (beyond which extrapolation is unphysical), gives $13.37$\,W/cm$^2$ ($\sim3.3\,\%$ error); at high Mach the frozen model underpredicts ($\approx10.7$\,W/cm$^2$) because dissociation enthalpy is omitted. This is approximate, not a full equilibrium real-gas model; Fay--Riddell remains the default selectable correlation, still analytic and not DSMC-validated (Chapter~\ref{ch:results}).
+An early implementation overpredicted by $\sim16\times$: isentropic $p_\infty(1+0.2M^2)^{3.5}$ was used instead of post-normal-shock $p_{02}$ (factor $\sim377$ at $M=10.29$; $\dot q\propto p^{0.5}$ gives $\sim19\times$) \cite{rapisarda2023mdao}. Corrected, at $h=51.8$\,km, $V_\infty=3378$\,m/s, $R_n=1.10$\,m and $1000$\,K wall the flux is $\approx15.1$\,W/cm$^2$ versus Sutton-Graves $\approx18$\,W/cm$^2$; at $R_n=1.5$\,m it is $12.93$\,W/cm$^2$, within $\sim6.5\,\%$ of the $13.83$\,W/cm$^2$ literature peak. Using NASA seven-coefficient polynomials \cite{gri-mech3.0,nasa-sp273} for five-species air with frozen $X_{N_2}=0.7884$, $X_{O_2}=0.2116$, referenced to $\approx298$\,K and capped at $5000$\,K (beyond which extrapolation is unphysical), gives $13.37$\,W/cm$^2$ ($\sim3.3\,\%$ error); at high Mach the frozen model underpredicts ($\approx10.7$\,W/cm$^2$) because dissociation enthalpy is omitted. This is approximate, not a full equilibrium real-gas model; Fay-Riddell remains the default selectable correlation, still analytic and not DSMC-validated (Chapter~\ref{ch:results}).
 
 \subsection{Flight Performance Metrics}
 
@@ -143,7 +143,7 @@ An early implementation overpredicted by $\sim16\times$: isentropic $p_\infty(1+
     \BeginAccSupp{method=escape,ActualText={The Black Brant XI launch of NASA's IRVE-3 flight experiment, whose entry recorded a peak heat flux of 14.36 W/cm2 and a peak deceleration of 19.7 g.}}%
 \includegraphics[width=0.85\textwidth]{figures/nasa_irve3_launch.jpg}%
 \EndAccSupp{}%
-    \caption{Black Brant XI launch of NASA's IRVE-3, whose entry reached 14.36~W/cm$^2$ and 19.7~g \cite{nasa_irve3launch}.}
+    \caption{NASA IRVE-3 Black Brant XI launch.}
     \label{fig:ch2_flight_metrics}
 \end{figure}
 
@@ -170,7 +170,7 @@ DSMC number density $n_\rho$ gives \begin{equation} \rho=n_\rho M_{\text{air}}/N
     \BeginAccSupp{method=escape,ActualText={The fully inflated IRVE-3 flexible thermal protection system during testing in NASA Langley Transonic Dynamics Tunnel.}}%
 \includegraphics[width=0.85\textwidth]{figures/nasa_irve3_tps.jpg}%
 \EndAccSupp{}%
-    \caption{Fully inflated IRVE-3 flexible thermal protection system in NASA Langley\textquotesingle s Transonic Dynamics Tunnel \cite{nasa_irve3tps}.}
+    \caption{IRVE-3 flexible TPS in the NASA Langley tunnel.}
     \label{fig:ch2_tps_response}
 \end{figure}
 
@@ -210,7 +210,7 @@ The perfect and reacting equations of state are compared in Table~\ref{tab:gas_m
 Equation of state & $p=\rho RT$ & $p=\rho R_{mix}T$ (variable $R$) \\ \hline
 Specific heats & Constant & $C_p(T)$ via vibration \\ \hline
 Internal energy & $e=C_vT$ & $e=f(T)$, chemical potential \\ \hline
-Shock density ratio & $\le(\gamma+1)/(\gamma-1)=6$ & Can exceed 10--12 \\ \hline
+Shock density ratio & $\le(\gamma+1)/(\gamma-1)=6$ & Can exceed 10-12 \\ \hline
 Temperature & Over-predicted & Lower (chemistry absorbs energy) \\ \hline
 \end{tabularx}
 \end{table}
@@ -222,7 +222,7 @@ The five species are $N_2$, $O_2$, $NO$, $N$, $O$; compositions emerge from the 
 \section{Kinetic Theory and the Boltzmann Equation}
 \label{sec:boltzmann_lit}
 
-The Navier--Stokes equations of Sec.~\ref{sec:cfd_framework} assume $\lambda\ll L$; above $\sim50$\,km the gas is rarefied and the continuum assumption breaks \cite{bird1994molecular}.
+The Navier-Stokes equations of Sec.~\ref{sec:cfd_framework} assume $\lambda\ll L$; above $\sim50$\,km the gas is rarefied and the continuum assumption breaks \cite{bird1994molecular}.
 
 \subsection{The Liouville Theorem and Phase Space}
 
@@ -234,15 +234,15 @@ Molecular-chaos closure, the transport equation and its collision integral are i
 
 \subsection{The H-Theorem and Equilibrium Distribution}
 
-$H(t)=\int f\ln f\,d\mathbf{v}$ never increases and minimizes at the Maxwell--Boltzmann distribution; density, momentum and temperature are its first three moments (derivation and Chapman--Enskog in Appendix~E).
+$H(t)=\int f\ln f\,d\mathbf{v}$ never increases and minimizes at the Maxwell-Boltzmann distribution; density, momentum and temperature are its first three moments (derivation and Chapman-Enskog in Appendix~E).
 
 \subsection{Chapman-Enskog Expansion: From Boltzmann to Navier-Stokes}
 
-Chapman--Enskog recovers compressible Navier--Stokes as $Kn\to0$; the expansion and transport coefficients are in Appendix~\ref{app:relocated_chapman_enskog}.
+Chapman-Enskog recovers compressible Navier-Stokes as $Kn\to0$; the expansion and transport coefficients are in Appendix~\ref{app:relocated_chapman_enskog}.
 
 \section{The Direct Simulation Monte Carlo (DSMC) Method}
 
-For $Kn>0.01$ Navier--Stokes degrades and Bird's DSMC \cite{bird1994molecular} stochastically solves the Boltzmann equation. Each simulated particle represents $\sim10^{10}$--$10^{15}$ real molecules; time steps alternate ballistic streaming $\mathbf r_i^{n+1}=\mathbf r_i^n+\mathbf v_i^n\Delta t$ with pairwise collisions in cells (probability $\propto\sigma g$, post-collision velocities from momentum and energy conservation).
+For $Kn>0.01$ Navier-Stokes degrades and Bird's DSMC \cite{bird1994molecular} stochastically solves the Boltzmann equation. Each simulated particle represents $\sim10^{10}$-$10^{15}$ real molecules; time steps alternate ballistic streaming $\mathbf r_i^{n+1}=\mathbf r_i^n+\mathbf v_i^n\Delta t$ with pairwise collisions in cells (probability $\propto\sigma g$, post-collision velocities from momentum and energy conservation).
 
 \subsection{Physical Basis}
 
@@ -290,7 +290,7 @@ with $Kn=\lambda/L$ setting the method; DSMC cells must be smaller than $\lambda
 \label{tab:cfd_vs_dsmc}
 \begin{tabularx}{\textwidth}{|>{\RaggedRight\arraybackslash}p{0.22\textwidth}|>{\RaggedRight\arraybackslash}X|>{\RaggedRight\arraybackslash}X|}\hline
 \textbf{Aspect} & \textbf{Continuum (RANS/NS)} & \textbf{DSMC} \\ \hline
-Equations & Navier--Stokes & Boltzmann \\ \hline
+Equations & Navier-Stokes & Boltzmann \\ \hline
 Regime & $Kn<0.01$ & $Kn>0.01$ \\ \hline
 Model & Continuous fluid & Discrete particles \\ \hline
 Turbulence & SST $k$-$\omega$, LES, DNS & Molecular chaos (no closure) \\ \hline
@@ -321,7 +321,7 @@ r_{\text{tor}}&\in[50,300]\,\text{mm}, & R_N&\ge R_{\text{pay}}/\sin\theta_c
 \subsection{Structural Integration Constraint (Rapisarda Eq.\ 3.4)}
 
 \begin{equation} R_N=R_{\text{pay}}/\sin\theta_c \label{eq:structural_integration} \end{equation}
-\cite{rapisarda2023mdao} fixes the nose radius so the nose--cone tangent aligns with the payload radius $R_{\text{pay}}$; for $R_{\text{pay}}=500$\,mm and $\theta_c=60^\circ$, $R_N=577.4$\,mm.
+\cite{rapisarda2023mdao} fixes the nose radius so the nose-cone tangent aligns with the payload radius $R_{\text{pay}}$; for $R_{\text{pay}}=500$\,mm and $\theta_c=60^\circ$, $R_N=577.4$\,mm.
 
 \subsection{Toroid Radius Derivation (Rapisarda Eq.\ 3.3)}
 
@@ -335,14 +335,14 @@ where the tension factor $\xi$ depends on inflation pressure and skin stiffness;
 
 \subsection{IRVE-3 Baseline and Rapisarda Material Configuration}
 
-IRVE-3 (2012) deployed a 3.0\,m HIAD at $Mach>10$, peaking at 19.7\,g and 14.36\,W/cm$^2$ \cite{old2013irve3postflight}; its TPS was Pyrogel\texttrademark\,XTE aerogel under Kapton\texttrademark\ \cite{dillman2015irve3}. Rapisarda \cite{rapisarda2023mdao} introduced three unified stacks: stiff (50\,mm Pyrogel; $\rho=200$\,kg/m$^3$, $C_p=2500$\,J/(kg\,K), $\epsilon=0.85$), hybrid (25\,mm Pyrogel + 3\,mm Kapton; 380, 1100, 0.80) and flexible (15\,mm + 1.5\,mm; 300, 1500, 0.82). The baseline is calibrated to 13.83\,W/cm$^2$ (Fay--Riddell) versus 14.36 flight and 195.17\,J/cm$^2$ versus 195.06 flight.
+IRVE-3 (2012) deployed a 3.0\,m HIAD at $Mach>10$, peaking at 19.7\,g and 14.36\,W/cm$^2$ \cite{old2013irve3postflight}; its TPS was Pyrogel\texttrademark\,XTE aerogel under Kapton\texttrademark\ \cite{dillman2015irve3}. Rapisarda \cite{rapisarda2023mdao} introduced three unified stacks: stiff (50\,mm Pyrogel; $\rho=200$\,kg/m$^3$, $C_p=2500$\,J/(kg\,K), $\epsilon=0.85$), hybrid (25\,mm Pyrogel + 3\,mm Kapton; 380, 1100, 0.80) and flexible (15\,mm + 1.5\,mm; 300, 1500, 0.82). The baseline is calibrated to 13.83\,W/cm$^2$ (Fay-Riddell) versus 14.36 flight and 195.17\,J/cm$^2$ versus 195.06 flight.
 
 \begin{figure}[htbp]
     \centering
     \BeginAccSupp{method=escape,ActualText={Meridional half-section of the HIAD bladder layout, generated from the validated geometry model. The orange curve is the nose-sphere shell arc above the symmetry axis. Six toroidal bladders T1 to T6 are drawn at their computed centres along the 60-degree cone generator, shown as a dashed line. A smaller seventh torus T7, the outboard shoulder torus of the IRVE-3 and Rapisarda configurations with a tube radius of about 0.0508 m, is drawn in orange at the aft end of the stack beyond T6. The annotation box gives R N = 0.55 m, r tor = 0.135 m, theta c = 60 degrees, N t = 6 plus one shoulder torus, nominal R max = 1.90 m (1.8802 m in the meshed reference) and L body = 1.2694 m. The aerodynamic skin aft of the nose tangent is omitted so that the bladder stack remains visible.}}%
 \includegraphics[width=0.85\textwidth]{figures/hiad_parametric_cross_section.png}%
 \EndAccSupp{}%
-    \caption{Meridional half-section of the HIAD bladder stack: six structural tori plus the outboard shoulder torus, generated from the validated geometry model.}
+    \caption{HIAD bladder stack: six tori plus the shoulder torus.}
     \label{fig:hiad_parametric_cross_section}
 \end{figure}
 
@@ -365,11 +365,11 @@ The initial population is a Latin hypercube sample \cite{mckay1979lhs}: each coo
 
 \subsection{Analytic Costs and Surrogate-Free Optimization}
 
-Surrogates amortize expensive objectives, not cheap ones \cite{rasmussen2003}. Here the objective is closed-form (Sutton--Graves flux at the physical nose radius, heat load over a fixed window, geometry-derived ballistic/drag coefficients; Sec.~\ref{sec:ga_opt}); DSMC validates rather than enters the loop. No posterior, acquisition function or fitted response surface is used: each individual is scored analytically.
+Surrogates amortize expensive objectives, not cheap ones \cite{rasmussen2003}. Here the objective is closed-form (Fay-Riddell flux at the physical nose radius, heat load over a fixed window, geometry-derived ballistic/drag coefficients; Sec.~\ref{sec:ga_opt}); DSMC validates rather than enters the loop. No posterior, acquisition function or fitted response surface is used: each individual is scored analytically.
 
 \subsection{Genetic Algorithm Optimization}
 
-The optimizer used in this work is a real-valued simple genetic algorithm (SGA): the genes are the continuous design variables themselves, and the search is single-objective, with the competing goals combined into one weighted cost. It is population-based \cite{Goldberg1989}, robust for non-differentiable, multi-modal, bounded problems without derivatives; tournament selection needs no fitness scaling, uniform crossover is coordinate-symmetric, Gaussian mutation alone injects new values, and elitism keeps the best cost non-increasing. Independent per-individual costs make parallel and sequential evaluation equivalent.
+The optimizer used in this work is a real-valued simple genetic algorithm (SGA) implemented with BLX-$\alpha$ recombination: the genes are the continuous design variables themselves, and the search is single-objective, with the competing goals combined into one weighted cost. Recombination uses BLX-$\alpha$ (blend crossover, $\alpha=0.5$), not uniform crossover. It is population-based \cite{Goldberg1989}, robust for non-differentiable, multi-modal, bounded problems without derivatives; tournament selection needs no fitness scaling, BLX-$\alpha$ samples offspring from intervals extending around the parents, Gaussian mutation injects perturbations, and elitism keeps the best cost non-increasing. Independent per-individual costs make parallel and sequential evaluation equivalent.
 
 \subsubsection{Selection}
 
@@ -377,15 +377,23 @@ Tournament of $k_t$ individuals keeps the lowest cost; $k_t=3$ balances diversit
 
 \subsubsection{Crossover}
 
-Uniform crossover with mask $m_i\in\{0,1\}$:
-\begin{equation} x_i^{\text{child}}=\begin{cases}x_i^{(1)} & m_i=1\\ x_i^{(2)} & m_i=0\end{cases} \label{eq:crossover} \end{equation}
-symmetric across coordinates.
+BLX-$\alpha$ crossover with blending parameter $\alpha=0.5$. For each gene,
+\begin{equation}
+x_i^{\mathrm{child}}\sim
+\mathcal{U}\!\left(
+\min\!\left(x_i^{(1)},x_i^{(2)}\right)-\alpha d_i,\,
+\max\!\left(x_i^{(1)},x_i^{(2)}\right)+\alpha d_i
+\right),
+\qquad d_i=\lvert x_i^{(1)}-x_i^{(2)}\rvert
+\label{eq:crossover}
+\end{equation}
+where $\mathcal{U}(a,b)$ is the uniform distribution on $[a,b]$. The two child genes are sampled independently and clamped to the parameter bounds. Recombination is applied with probability $p_c$; otherwise the children retain their respective parents before mutation.
 
 \subsubsection{Mutation}
 
 Gaussian perturbation with probability $p_m$:
 \begin{equation} x_i^{\text{mutated}}=x_i+\mathcal N(0,\sigma_m^2) \label{eq:mutation} \end{equation}
-with $\sigma_m$ typically 5--10\,\% of the variable range.
+with $\sigma_m=0.1$ times the variable range in the implementation, followed by clamping to the parameter bounds.
 
 \subsubsection{Elitism and Constraint Handling}
 
@@ -401,7 +409,7 @@ for heat load, peak flux, ballistic and drag coefficients; weights encode missio
 
 \subsection{Why Optimization is Necessary}
 
-Intuition fails because (i) larger $\theta_c$ lowers heating but raises mass and shifts the centre of pressure, (ii) $N_t$ and $r_{\text{tor}}$ are coupled discrete--continuous variables (Eq.~\ref{eq:toroid_radius}), and (iii) DSMC costs 30--60\,min per case. Hence the two-fidelity split: the closed-form aerothermal model scores every LHS and GA candidate with no solver call, while SPARTA DSMC is reserved for final checking of the reference and selected geometries (Chapter~4); no candidate in the loop is re-simulated.
+Intuition fails because (i) larger $\theta_c$ lowers heating but raises mass and shifts the centre of pressure, (ii) $N_t$ and $r_{\text{tor}}$ are coupled discrete-continuous variables (Eq.~\ref{eq:toroid_radius}), and (iii) DSMC costs 30-60\,min per case. Hence the two-fidelity split: the closed-form aerothermal model scores every LHS and GA candidate with no solver call, while SPARTA DSMC is reserved for final checking of the reference and selected geometries (Chapter~4); no candidate in the loop is re-simulated.
 
 \section{Construction of the Analysis Framework}
 \label{sec:framework_construction}
@@ -410,7 +418,7 @@ This section assembles the reviewed ingredients into the derivation chain implem
 
 \subsection{Sequence of Model Layers}
 
-The chain starts from Boltzmann's $f(\mathbf x,\mathbf v,t)$ (TA1, TA2, TA4; Sec.~\ref{sec:boltzmann_lit}), closed by conservation, molecular chaos and Maxwell--Boltzmann equilibrium, and is solved by DSMC with VSS collisions (TA6), delivering resolved surface pressure and heat flux. Chapman--Enskog recovers Navier--Stokes as $Kn\to0$ (TA3), the continuum benchmark. For thousands of candidates the resolved flux is replaced by the Fay--Riddell correlation (TA5) \cite{fay1958stagnation} (default in Eq.~\eqref{eq:ga_cost}); Sutton--Graves remains selectable and sets the Chapter~\ref{ch:results} gate, with $C_{SG}=1.7415\times10^{-4}$ for five-species air. The cost couples to Rapisarda's five-variable geometry \cite{rapisarda2023mdao,dillman2015irve3}; ten seeded analytic GA runs (seeds 42--51) search it and the best design is selected. Figure~\ref{fig:governing_equations} shows the first four layers; the split is explicit -- analytic scoring across the design box, SPARTA only for final checking.
+The chain starts from Boltzmann's $f(\mathbf x,\mathbf v,t)$ (TA1, TA2, TA4; Sec.~\ref{sec:boltzmann_lit}), closed by conservation, molecular chaos and Maxwell-Boltzmann equilibrium, and is solved by DSMC with VSS collisions (TA6), delivering resolved surface pressure and heat flux. Chapman-Enskog recovers Navier-Stokes as $Kn\to0$ (TA3), the continuum benchmark. For thousands of candidates the resolved flux is replaced by the Fay-Riddell correlation (TA5) \cite{fay1958stagnation} (default in Eq.~\eqref{eq:ga_cost}); Sutton-Graves remains selectable and sets the Chapter~\ref{ch:results} gate, with $C_{SG}=1.7415\times10^{-4}$ for five-species air. The cost couples to Rapisarda's five-variable geometry \cite{rapisarda2023mdao,dillman2015irve3}; ten seeded analytic GA runs (seeds 42-51) search it and the best design is selected. Figure~\ref{fig:governing_equations} shows the first four layers; the split is explicit - analytic scoring across the design box, SPARTA only for final checking.
 
 \subsection{Derivation Chain and Governing Equations}
 \label{sec:derivation_chain}
@@ -419,11 +427,11 @@ The chain starts from Boltzmann's $f(\mathbf x,\mathbf v,t)$ (TA1, TA2, TA4; Sec
 
 \paragraph{Step 2 (TA6).} Bird's DSMC \cite{bird1994molecular} converges to Boltzmann as $N\to\infty$: advection, VSS collisions, cell sampling per time step.
 
-\paragraph{Step 3 (TA3).} Chapman--Enskog gives compressible Navier--Stokes as $Kn\to0$ \cite{chapman1970kinetic}.
+\paragraph{Step 3 (TA3).} Chapman-Enskog gives compressible Navier-Stokes as $Kn\to0$ \cite{chapman1970kinetic}.
 
-\paragraph{Step 4 (TA5).} Fay--Riddell (Sec.~\ref{sec:fay_riddell_lit}, Eq.~\eqref{eq:fay_riddell_lit}) is the default analytic flux \cite{fay1958stagnation}; alternatives are Sutton--Graves, Detra--Kemp--Riddell, Chapman and Van Driest, with Sutton--Graves retained as the initial estimate and DSMC benchmark (Sec.~\ref{sec:validation_irve3}).
+\paragraph{Step 4 (TA5).} Fay-Riddell (Sec.~\ref{sec:fay_riddell_lit}, Eq.~\eqref{eq:fay_riddell_lit}) is the default analytic flux \cite{fay1958stagnation}; alternatives are Sutton-Graves, Detra-Kemp-Riddell, Chapman and Van Driest, with Sutton-Graves retained as the initial estimate and DSMC benchmark (Sec.~\ref{sec:validation_irve3}).
 
-\paragraph{Step 5 (GA).} The closed-form Eq.~\eqref{eq:ga_cost} is optimized by a population of fifty LHS-initialized designs using tournament selection, crossover, Gaussian mutation and elitism, with no solver call and no factorial screening or fitted surface.
+\paragraph{Step 5 (GA).} The closed-form Eq.~\eqref{eq:ga_cost} is optimized by a population of fifty LHS-initialized designs using tournament selection, BLX-$\alpha$ crossover, Gaussian mutation and elitism, with no solver call and no factorial screening or fitted surface.
 
 Figure~\ref{fig:governing_equations} shows the governing equation at each stage; anchors are listed in Chapter~3, Table~\ref{tab:theory_anchors}.
 
@@ -432,14 +440,14 @@ Figure~\ref{fig:governing_equations} shows the governing equation at each stage;
     \BeginAccSupp{method=escape,ActualText={Panel of the governing equations used in the study, listing the continuity, momentum and energy equations together with the state and transport relations.}}%
 \includegraphics[width=\textwidth]{figures/governing_equations.png}%
 \EndAccSupp{}%
-    \caption{Governing equations derivation chain: from the Boltzmann transport equation through DSMC discretization.}
+    \caption{Governing-equations derivation chain.}
     \label{fig:governing_equations}
 \end{figure}
 
 \subsection{Operational Equations Used in the Methodology}
 \label{sec:operational_equations}
 
-Equations used in Chapter~3 are collected here; VSS (Eq.~\eqref{eq:vss_cross_section}), density (Eq.~\eqref{eq:mass_density}), dynamic pressure (Eq.~\eqref{eq:dynamic_pressure}), $\beta$ (Eq.~\eqref{eq:ballistic_coefficient}), g-load (Eq.~\eqref{eq:gload}), Sutton--Graves (Eq.~\eqref{eq:sutton_graves_lit}), radiative equilibrium (Eq.~\eqref{eq:radiative_equilibrium}) and backface temperature (Eq.~\eqref{eq:backface_temperature}) were introduced above. The remaining forms follow.
+Equations used in Chapter~3 are collected here; VSS (Eq.~\eqref{eq:vss_cross_section}), density (Eq.~\eqref{eq:mass_density}), dynamic pressure (Eq.~\eqref{eq:dynamic_pressure}), $\beta$ (Eq.~\eqref{eq:ballistic_coefficient}), g-load (Eq.~\eqref{eq:gload}), Sutton-Graves (Eq.~\eqref{eq:sutton_graves_lit}), radiative equilibrium (Eq.~\eqref{eq:radiative_equilibrium}) and backface temperature (Eq.~\eqref{eq:backface_temperature}) were introduced above. The remaining forms follow.
 
 Flight metrics and local regime:
 \begin{equation} \beta=m/(C_DA) \label{eq:ballistic_drag_form} \end{equation}
@@ -457,8 +465,8 @@ with $R_{i-1,i}=\delta_i/(2k_i)+\delta_{i-1}/(2k_{i-1})$.
 Geometry and analytic cost:
 \begin{equation} R_n=\kappa X_1,\qquad \kappa=0.3667 \label{eq:nose_ratio} \end{equation}
 \begin{equation} R_{\max}=X_1\cos\gamma+(2N_t-1)X_2\cos\gamma+X_2,\qquad \gamma=\pi/2-X_3 \label{eq:rmax} \end{equation}
-\begin{equation} \dot q_{SG}=C_{SG}\sqrt{\rho_\infty/R_n}\,V_\infty^3,\qquad C_{SG}=1.7415\times10^{-4} \label{eq:sutton_graves} \end{equation}
-\begin{equation} Q=\dot q_{SG}\tau,\qquad \tau=13.582459\,\text{s} \label{eq:heat_load} \end{equation}
+\begin{equation} \dot q_{FR}=\text{Fay-Riddell}(R_n,\rho_\infty,V_\infty,M_\infty,T_w),\qquad R_n=\kappa X_1 \label{eq:fay_riddell_ga} \end{equation}
+\begin{equation} Q=\dot q_{FR}\tau,\qquad \tau=13.582459\,\text{s} \label{eq:heat_load} \end{equation}
 \begin{equation} \beta/\beta_{\text{ref}}=C_{d,\text{ref}}A_{\text{ref}}/(C_dA) \label{eq:beta_ratio} \end{equation}
 \begin{equation} C_d=C_{d,0}(R_{\max}/R_{\text{ref}})^{0.15}\left[1+0.05(R_{\text{ref}}/X_1-1)\right],\quad C_{d,0}=1.47,\ R_{\text{ref}}=1.5\,\text{m} \label{eq:cd_law} \end{equation}
 
@@ -467,7 +475,7 @@ J(\mathbf x)={}&W_{HL}\,Q(\mathbf x)/Q_{\text{target}}+W_q\,\dot q_{FR}(\mathbf 
 &+W_{Cd}\max\!\left(0,\frac{C_{d,\text{goal}}-C_d(\mathbf x)}{C_{d,\text{goal}}}\right)+\Lambda_{\text{pen}}\Phi(\mathbf x)
 \end{aligned} \label{eq:ga_cost} \end{equation}
 \begin{equation} \Phi(\mathbf x)=\max(0,R_{\max}(\mathbf x)-3.0)^2+\max(0,1.0-X_1)^2+\max(0,R_{N,\text{payload}}-X_1)^2 \label{eq:penalty} \end{equation}
-with $R_{N,\text{payload}}=1.0434$\,m and $W_{HL}=1.0$, $W_q=0.5$, $W_\beta=0.5$, $W_{Cd}=30$, $\Lambda_{\text{pen}}=100$; the flux term uses Fay--Riddell by default, selected at run time from five options (Sec.~\ref{sec:fr_screening}).
+with $R_{N,\text{payload}}=1.0434$\,m and $W_{HL}=1.0$, $W_q=0.5$, $W_\beta=0.5$, $W_{Cd}=30$, $\Lambda_{\text{pen}}=100$; the flux term uses Fay-Riddell by default, selected at run time from five options (Sec.~\ref{sec:fr_screening}).
 
 Bounded post-search correction (applied after selection, no second search):
 \begin{equation} c=\operatorname{clamp}\!\left(q^{\mathrm{DSMC}}_{\mathrm{flux}}/q^{\mathrm{SG}}_{\mathrm{flux}},\,0.5,\,2.0\right) \label{eq:correction_factor} \end{equation}
@@ -487,8 +495,8 @@ Table~\ref{tab:framework_layer_map} maps each approximation to an anchor; the la
 \textbf{Layer} & \textbf{Anchor} & \textbf{Quantity passed onward} \\ \midrule
 Boltzmann & TA1, TA2, TA4 & $f$ and its moments \\
 DSMC & TA6 & Surface pressure and heat flux \\
-Navier--Stokes & TA3 & Continuum benchmark ($Kn\to0$) \\
-Sutton--Graves & TA5 & Closed-form $q_s(R_n,V_\infty,\rho_\infty)$ \\
+Navier-Stokes & TA3 & Continuum benchmark ($Kn\to0$) \\
+Sutton-Graves & TA5 & Closed-form $q_s(R_n,V_\infty,\rho_\infty)$ \\
 Ten seeded GA runs + best-of-ten & TA1, TA5 + geometry & Survivability cost over the design box \\
 \bottomrule
 \end{tabularx}
@@ -496,19 +504,19 @@ Ten seeded GA runs + best-of-ten & TA1, TA5 + geometry & Survivability cost over
 
 \subsection{Closure Decisions and Hand-off}
 
-Two decisions bound the framework: the optimization loop is analytic (no solver per individual), keeping DSMC as the physical reference; and the OML is a frozen, deployed rigid shape, isolating surface topology without fluid--structure coupling. The one-dimensional layered thermal solver is a downstream post-processing layer, not another flow solver. Campaign caveats: vehicle mass is fixed at 281\,kg, ten seeded analytic runs use seeds 42--51 with seed 42 selected, and the bounded fidelity correction is applied once after selection with no second GA run. The methodology therefore combines parametric geometry, DSMC validation, an analytic heat load in a GA survivability search, and one-dimensional TPS response; the governing-equation chain is in Sec.~\ref{sec:derivation_chain}.
+Two decisions bound the framework: the optimization loop is analytic (no solver per individual), keeping DSMC as the physical reference; and the OML is a frozen, deployed rigid shape, isolating surface topology without fluid-structure coupling. The one-dimensional layered thermal solver is a downstream post-processing layer, not another flow solver. Campaign caveats: vehicle mass is fixed at 281\,kg, ten seeded analytic runs use seeds 42-51 with seed 42 selected, and the bounded fidelity correction is applied once after selection with no second GA run. The methodology therefore combines parametric geometry, DSMC validation, an analytic heat load in a GA survivability search, and one-dimensional TPS response; the governing-equation chain is in Sec.~\ref{sec:derivation_chain}.
 
 \section{Summary of Literature Review}
 
 \begin{enumerate}
-    \item \textbf{Hypersonic aerodynamics:} $Ma>10$ flow about a HIAD has strong shocks, real-gas effects and SBLI driven by the scalloped surface (Sections 2.2--2.6).
-    \item \textbf{Continuum CFD:} Navier--Stokes with SST $k$-$\omega$ applies only for $Kn<0.001$ (Sections 2.7--2.8).
-    \item \textbf{Kinetic theory/DSMC:} Boltzmann + VSS + mean free path is the appropriate stochastic tool for the locally transitional regime ($Kn\approx0.03$ in the shock layer at 52\,km; Sections 2.3, 2.9--2.11).
+    \item \textbf{Hypersonic aerodynamics:} $Ma>10$ flow about a HIAD has strong shocks, real-gas effects and SBLI driven by the scalloped surface (Sections 2.2-2.6).
+    \item \textbf{Continuum CFD:} Navier-Stokes with SST $k$-$\omega$ applies only for $Kn<0.001$ (Sections 2.7-2.8).
+    \item \textbf{Kinetic theory/DSMC:} Boltzmann + VSS + mean free path is the appropriate stochastic tool for the locally transitional regime ($Kn\approx0.03$ in the shock layer at 52\,km; Sections 2.3, 2.9-2.11).
     \item \textbf{Parametric geometry:} five variables ($D,\theta_c,N_t,r_{\text{tor}},R_N$) with structural integration (Eq.~\ref{eq:structural_integration}) and toroid radius (Eq.~\ref{eq:toroid_radius}); Rapisarda's optimized IRVE-3 stack (Section 2.13).
     \item \textbf{Optimization:} MDO with ten seeded analytic GA runs and best-of-ten selection navigates the coupled design space (Section~\ref{sec:optimization_theory}).
 \end{enumerate}
 
-The first-pass framework above screened designs on forebody heating, drag and mass alone; a documented failure was the absence of any Prandtl--Meyer recirculation constraint, so a payload could sit in a wake-heated zone and lose integrity with no penalty in the cost. The second iteration therefore enlarges the design space from the first-pass body radius of about $3$\,m to the $5$--$7$\,m range and treats the shoulder expansion explicitly through the Prandtl--Meyer angle, which sets the wake recirculation that can impinge on the payload. The payload is meshed in the DSMC validation run so that wake heating is resolved directly, closing the first-pass gap. The first-pass methodology is retained as the baseline; only the screening box, the recirculation constraint and the validation mesh are updated.
+The first-pass framework above screened designs on forebody heating, drag and mass alone; a documented failure was the absence of any Prandtl-Meyer recirculation constraint, so a payload could sit in a wake-heated zone and lose integrity with no penalty in the cost. The second iteration therefore enlarges the design space from the first-pass body radius of about $3$\,m to the $5$-$7$\,m range and treats the shoulder expansion explicitly through the Prandtl-Meyer angle, which sets the wake recirculation that can impinge on the payload. The payload is meshed in the DSMC validation run so that wake heating is resolved directly, closing the first-pass gap. The first-pass methodology is retained as the baseline; only the screening box, the recirculation constraint and the validation mesh are updated.
 
 These justify Chapter~3: a Rapisarda-based geometry engine, SPARTA for validation, analytic heat load inside a GA survivability search, and one-dimensional TPS response.
 
@@ -533,7 +541,7 @@ Flight tests and numerical studies set the expected thermal outcomes summarized 
 \textbf{NASA IRVE-3} (Lau et al., 2013) & 3\,m stacked-toroid HIAD & Scalloping raises local heating versus smooth surfaces & Primary validation \\ \hline
 \textbf{NASA LOFTID} (Cassell et al., 2022) & 6\,m HIAD, Gen-2 FTPS & Thermal survival; flank transition onset & Validates FTPS at high enthalpy \\ \hline
 \textbf{Lichodzie\-jewski et al. (2012)} & Deformed OML & Irregularities between tori augment local flux & Justifies smooth Config~B comparison \\ \hline
-\textbf{HEART} (Cassell et al., 2014) & Optimized nose--IAD junction & Junction creates a secondary heat-flux peak & Predicts local hot spots \\ \hline
+\textbf{HEART} (Cassell et al., 2014) & Optimized nose-IAD junction & Junction creates a secondary heat-flux peak & Predicts local hot spots \\ \hline
 \textbf{Menter (1994)} & $k$-$\omega$ SST & Predicts separated adverse-pressure-gradient flow & Continuum reference; not used (DSMC resolves cells) \\ \hline
 \end{longtable}
 

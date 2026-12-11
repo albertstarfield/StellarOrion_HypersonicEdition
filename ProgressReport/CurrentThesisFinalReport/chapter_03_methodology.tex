@@ -1,4 +1,7 @@
 \clearpage
+
+
+\noindent\textbf{Provenance.}\ The panel is regenerated from the engine seeding loop at seed 42; one individual occupies each of the fifty strata per marginal.
 \chapter{METHODOLOGY}
 \label{ch:methodology}
 
@@ -44,7 +47,7 @@ The StellarOrion engine orchestrates the multi-solver pipeline shown in Figure~\
     \BeginAccSupp{method=escape,ActualText={Architecture diagram of the software pipeline in five columns: input, core engine, solvers, models and output. The input column holds CadQuery geometry export, flight conditions and the design variables. The core engine is the StellarOrion engine. The solvers column holds SPARTA as the DSMC solver in Docker and the one-dimensional layered thermal solver. The models column holds the Genetic Algorithm with a population of fifty. The output column holds ParaView VTK and STL rendering. An orange feedback arrow labelled GA optimization returns from the genetic algorithm to the core engine.}}%
 \includegraphics[width=\textwidth]{figures/software_pipeline.png}%
 \EndAccSupp{}%
-    \caption{StellarOrion engine software pipeline: input geometry and flight conditions to SPARTA DSMC.}
+    \caption{StellarOrion engine software pipeline.}
     \label{fig:software_pipeline}
 \end{figure}
 
@@ -83,7 +86,7 @@ Table~\ref{tab:default_params} lists the default parameter values used throughou
 \multirow{6}{=}{\textbf{GA Optimization}} & Population ($P$) & 50 \\
  & Generations ($G_{\max}$) & 200 \\
  & Tournament size ($k_t$) & 3 \\
- & Crossover rate ($p_c$) & 0.7 (uniform) \\
+ & Crossover rate ($p_c$) & 0.7 (BLX-$\alpha$, $\alpha=0.5$) \\
  & Mutation rate ($p_m$) & 0.1 (Gaussian, $\sigma$ = 10\,\% of range) \\
  & Elites ($E$), stagnation stop & 2, 20 generations at $\epsilon = 10^{-6}$ \\
 \bottomrule
@@ -91,7 +94,7 @@ Table~\ref{tab:default_params} lists the default parameter values used throughou
 \end{table}
 
 \section{Research Design and Workflow}
-The framework compares a smooth sphere-cone baseline with the scalloped inflatable architecture under identical hypersonic conditions. The high-level workflow is Figure~\ref{fig:flowchart_ch1} in the Introduction; the detailed pipeline is Figure~\ref{fig:optimization_flowchart} later in this chapter. In brief, the five stages are: (1) automated CadQuery generation of the two profiles with variable toroid count, cone angle, nose radius and diameter; (2) SPARTA setup at the target trajectory point with the 5-species air model (N$_2$, O$_2$, NO, N, O) and Variable Soft Sphere collisions; (3) the DSMC run in a Docker-containerized Linux environment; (4) survivability optimization with a Genetic Algorithm (tournament selection, uniform crossover, Gaussian mutation, elitism); and (5) validation through a five-level grid independence study ($70\times70$, $100\times100$, $139\times139$, $200\times200$, $250\times250$ cells, Figure~\ref{fig:grid_independence}) and against the Sutton-Graves correlation and IRVE-3 flight data.
+The framework compares a smooth sphere-cone baseline with the scalloped inflatable architecture under identical hypersonic conditions. The high-level workflow is Figure~\ref{fig:flowchart_ch1} in the Introduction; the detailed pipeline is Figure~\ref{fig:optimization_flowchart} later in this chapter. In brief, the five stages are: (1) automated CadQuery generation of the two profiles with variable toroid count, cone angle, nose radius and diameter; (2) SPARTA setup at the target trajectory point with the 5-species air model (N$_2$, O$_2$, NO, N, O) and Variable Soft Sphere collisions; (3) the DSMC run in a Docker-containerized Linux environment; (4) survivability optimization with a Genetic Algorithm (tournament selection, BLX-$\alpha$ crossover, Gaussian mutation, elitism); and (5) validation through a five-level grid independence study ($70\times70$, $100\times100$, $139\times139$, $200\times200$, $250\times250$ cells, Figure~\ref{fig:grid_independence}) and against the Sutton-Graves correlation and IRVE-3 flight data.
 % PINN NOTE (2026-11-26): PINN is not part of the reported pipeline; it is recorded only as future work in the conclusion.
 
 \section{Geometric Modeling and Computational Domain}
@@ -151,7 +154,7 @@ The Knudsen number compares the mean free path with a characteristic length; the
 \begin{table}[H]
     \centering
     \small
-    \caption{Knudsen-number state at the validated snapshot and regime thresholds. The relations for $\lambda$ and $Kn$ are derived in Appendix~\ref{app:governing_derivations}; $d$ is the molecular diameter and $n$ the number density.}
+    \caption{Knudsen-number state and regime thresholds.}
     \label{tab:kn_reference_state}
     \begin{tabular}{ll}
         \toprule
@@ -169,18 +172,24 @@ The Knudsen number compares the mean free path with a characteristic length; the
     \normalsize
 \end{table}
 
+\noindent\textbf{Provenance.}\ The relations for $\lambda$ and $Kn$ are derived in Appendix~\ref{app:governing_derivations}; $d$ is the molecular diameter and $n$ the number density.
+
+
 At $51.8$\,km the computed $Kn$ is three orders below the $0.01$ threshold, so the run condition is continuum; for this vehicle the transitional band is reached only near $90$\,km. The DSMC runs are therefore the high-fidelity reference for surface flux and shock-layer structure rather than a remedy for a failed continuum description, and DSMC becomes unavoidable only in the rarefied band~\cite{bird1994molecular,tsien1946}.
 
 \subsection{SPARTA Solver Configuration}
 The simulations are performed using the SPARTA (Sandia Parallel Algorithm for Real-Time Application) DSMC solver~\cite{plimpton2014sparta}. SPARTA is executed within a Docker-containerized Linux environment to ensure reproducibility of the build and execution across platforms.
 
 \subsubsection*{Freestream Conditions}
-The freestream conditions are prescribed to match the target trajectory point for IRVE-3 reentry at 51.8\,km altitude. All atmospheric values below are obtained from the atmospheric model evaluated in the solver at that altitude, not from an independent hand calculation:
+The freestream conditions are prescribed to match the target trajectory point for IRVE-3 reentry at 51.8\,km altitude. All atmospheric values below are obtained from the atmospheric model evaluated in the solver at that altitude, not from an independent hand calculation.
+
+\paragraph{Why a single trajectory point rather than a full reentry.}
+A full DSMC trajectory would repeat the solver at every flight state, which exceeds this workstation's compute budget since even one 2200-step leg is costly. One calibrated point is therefore used for high fidelity, with integrated loads from closed-form correlations - a resource-driven scope limit, not an equivalence claim. Full-trajectory DSMC is future work.
 
 \begin{table}[H]
     \centering
     \small
-    \caption{Freestream conditions at the IRVE-3 target point (51.8\,km), evaluated by the atmospheric model in the solver.}
+    \caption{Freestream conditions at the IRVE-3 target point.}
     \label{tab:freestream_conditions}
     \begin{tabular}{>{\RaggedRight\arraybackslash}p{0.42\textwidth}>{\RaggedRight\arraybackslash}p{0.50\textwidth}}
         \toprule
@@ -368,7 +377,7 @@ The optimization process employs a genetic algorithm (GA) with an initial popula
     \BeginAccSupp{method=escape,ActualText={Research flow flowchart in three columns with decision loops. Column one: Start; Literature Review; Search Papers Works; Fetch Referential Conditions Parameter, drawn as a parallelogram; Recreate IRVE-3 model parameter; Simulate DSMC with Referential Parameter, validated against IRVE-3 flight. Column two, entered at connector A: Generate LHS Variant of the Model Parameters with Design Space; Analyze the Variant models with low-fidelity analytic; GA Algorithm with objective, defined cost function and constraints; decision diamond Did it run 10x, with a No loop back to variant generation and a Yes path down. Column three: Select the best of the 10 optimized results; High-fidelity DSMC Simulation; Post Process the Raw Data; decision diamond Requirement readjustment on the constraints due to ineffective result, with a Yes path returning to connector A and a No path down; Compare it against Reference IRVE-3; Write Report Paper, drawn as a parallelogram; End.}}%
 \includegraphics[width=0.85\textwidth]{Flowchart.drawio.png}%
 \EndAccSupp{}
-    \caption{Methodology flowchart: literature review and paper search, reference conditions and IRVE-3 model recreation, reference DSMC validated against IRVE-3 flight, Latin-hypercube variants screened by the low-fidelity analytic cost, the ten-run seeded genetic algorithm, high-fidelity DSMC of the selected design, a constraint readjustment loop, and the comparison against the reference IRVE-3 case.}
+    \caption{Methodology flowchart from literature search to DSMC.}
     \label{fig:optimization_flowchart}
 \end{figure}
 
@@ -403,7 +412,7 @@ Table~\ref{tab:design_variables} fixes the search box; Table~\ref{tab:design_con
 \begin{table}[H]
     \centering
     \small
-    \caption{Constraints on the design space and how each is enforced. The envelope penalties enter Eq.~\eqref{eq:penalty} with $\Lambda_{pen}=100$; the drag goal enters Eq.~\eqref{eq:ga_cost} with $W_{Cd}=30$; the heat-load and deceleration limits are checked after scoring rather than priced in $J$.}
+    \caption{Design-space constraints and their enforcement.}
     \label{tab:design_constraints}
     \begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{0.26\textwidth}>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}X}
         \toprule
@@ -419,8 +428,11 @@ Table~\ref{tab:design_variables} fixes the search box; Table~\ref{tab:design_con
     \end{tabularx}
 \end{table}
 
-\paragraph{First-pass failure: no Prandtl--Meyer recirculation constraint.}
-The extent of the wake recirculation region is governed by the expansion fan at the aeroshell shoulder. The shoulder turning angle is related to the post-shock Mach number by the Prandtl--Meyer function
+\noindent\textbf{Provenance.}\ The envelope penalties enter Eq.~\eqref{eq:penalty} with $\Lambda_{pen}=100$; the drag goal enters Eq.~\eqref{eq:ga_cost} with $W_{Cd}=30$; the heat-load and deceleration limits are checked after scoring rather than priced into $J$.
+
+
+\paragraph{First-pass failure: no Prandtl-Meyer recirculation constraint.}
+The extent of the wake recirculation region is governed by the expansion fan at the aeroshell shoulder. The shoulder turning angle is related to the post-shock Mach number by the Prandtl-Meyer function
 \begin{equation}
 \nu(M)=\sqrt{\frac{\gamma+1}{\gamma-1}}\arctan\sqrt{\frac{\gamma-1}{\gamma+1}\left(M^2-1\right)}-\arctan\sqrt{M^2-1},
 \label{eq:prandtl_meyer}
@@ -437,7 +449,7 @@ The LHS is the only seeding the GA uses. There are no factorial points, no axial
     \BeginAccSupp{method=escape,ActualText={Two scatter panels of the fifty Latin-hypercube initial designs. Left: body diameter against half-cone angle; right: nose radius against toroid minor radius. A light ten-by-ten grid makes the stratification visible; each marginal contains exactly one point per stratum.}}%
 \includegraphics[width=0.85\textwidth]{figures/thesis_lhs_initial_population.png}%
 \EndAccSupp{}%
-    \caption{Latin-hypercube initial population of fifty individuals, regenerated from the engine's seeding loop at seed $42$.}
+    \caption{Latin-hypercube initial population, seed 42.}
     \label{fig:lhs_initial_population}
 \end{figure}
 
@@ -448,7 +460,7 @@ A check over all four continuous coordinates confirms one individual in each of 
 The analytic model and the weighted cost are defined in Chapter~\ref{chap:literature} (Eqs.~\eqref{eq:rmax}-\eqref{eq:cd_law}, \eqref{eq:ga_cost} and \eqref{eq:penalty}) and are not re-derived here. This section records only the configuration applied in the campaign, collected in Table~\ref{tab:cost_configuration}.
 \begin{table}[H]
     \centering
-    \caption{Cost-function configuration used in the campaign; the defining relations are in Chapter~\ref{chap:literature}.}
+    \caption{Cost-function configuration.}
     \label{tab:cost_configuration}
     \small
     \begin{tabular}{>{\RaggedRight\arraybackslash}p{0.44\textwidth}>{\RaggedRight\arraybackslash}p{0.50\textwidth}}
@@ -491,7 +503,7 @@ All terms are dimensionless and non-negative, so $J(\mathbf{x}) \ge 0$; the drag
 \begin{table}[H]
     \centering
     \small
-    \caption{Deceleration metrics used for screening. The limit is applied after scoring and is not folded into $J$.}
+    \caption{Deceleration metrics used for screening.}
     \label{tab:deceleration_reference}
     \begin{tabular}{ll}
         \toprule
@@ -516,7 +528,7 @@ The configuration used in this thesis is collected in Table~\ref{tab:ga_settings
 \begin{table}[H]
     \centering
     \small
-    \caption{Genetic-algorithm settings. The gene ranges are those of Table~\ref{tab:design_variables}.}
+    \caption{Genetic-algorithm settings.}
     \label{tab:ga_settings}
     \begin{tabular}{ll}
         \toprule
@@ -524,7 +536,7 @@ The configuration used in this thesis is collected in Table~\ref{tab:ga_settings
         Maximum generations $G_{\max}$ & $200$ \\
         Initiation & one Latin-hypercube individual per stratum \\
         Selection & tournament, $k_t=3$ \\
-        Crossover & uniform, $p_c=0.7$ \\
+        Crossover & BLX-$\alpha$, $\alpha=0.5$, $p_c=0.7$ \\
         Mutation & Gaussian, $p_m=0.1$, $\sigma=10\,\%$ of gene range, clamped \\
         Elitism & best $E=2$ \\
         Stall tolerance $\epsilon$ & $10^{-6}$ \\
@@ -535,7 +547,7 @@ The configuration used in this thesis is collected in Table~\ref{tab:ga_settings
 \end{table}
 
 
-Initialisation uses the Latin hypercube of Sec.~\ref{sec:ga_opt}, one individual per stratum and no uniform-random, factorial or surrogate-trained start. Selection is tournament, crossover uniform, mutation Gaussian clamped to the box of Table~\ref{tab:design_variables}, and elitism preserves the best individuals; all probabilities, counts and tolerances are those of Table~\ref{tab:ga_settings}.
+Initialisation uses the Latin hypercube of Sec.~\ref{sec:ga_opt}, one individual per stratum and no uniform-random, factorial or surrogate-trained start. Selection is tournament; recombination uses BLX-$\alpha$ with $\alpha=0.5$; mutation is Gaussian clamped to the box of Table~\ref{tab:design_variables}; and elitism preserves the best individuals. All probabilities, counts and tolerances are those of Table~\ref{tab:ga_settings}.
 
 The population is evaluated simultaneously: a pool of worker tasks retrieves indices from the published generation and records one cost per index, and the master waits for the entire batch before breeding. The worker pool applies the Ravenscar restriction set within its context clause, limiting task allocation to a static set of tasks with protected-object rendezvous and no heap allocation.
 
@@ -549,6 +561,26 @@ solver call occurs inside the search. The high-fidelity SPARTA DSMC chain is
 applied only after the selection, with one leg on the single selected design,
 alongside the reference geometry. This is the two-fidelity strategy stated in Chapter~1: the
 analytic model searches the whole design space; DSMC checks the finalists.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Fidelity levels and phenomena neglected at low fidelity.}
+    \label{tab:fidelity_levels}
+    \begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{0.27\textwidth}>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}X}
+        \toprule
+        \textbf{High fidelity (DSMC)} & \textbf{Low fidelity (analytic)} & \textbf{Neglected at low fidelity} \\
+        \midrule
+        Particle collisions, non-equilibrium flow & Fay-Riddell and Sutton-Graves correlations & Molecular non-equilibrium and statistical scatter \\
+        Surface-resolved heat flux & Stagnation-point correlation & Scallop peaks and circumferential variation \\
+        Payload-meshed wake and recirculation & Inviscid Prandtl-Meyer turn & Recirculation and payload wake heating \\
+        One validated flight condition & Single-point evaluation & Trajectory integration over the entry \\
+       Drag and ballistic coefficient from surface forces & Closed-form drag scaling & Pressure distribution around the body \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Table~\ref{tab:fidelity_levels} states what each level resolves and what the analytic search omits. Only the DSMC column is a flow solve; the inviscid Prandtl-Meyer row is a screening proxy, not a wake prediction.
 
 \textbf{Seed scheme and analytic runs.} The search uses ten predetermined
 distinct seeds, $42,43,\ldots,51$, implemented in the Python FFI wrapper with
@@ -568,9 +600,12 @@ here, and it yields exactly one design, not three.
 \textbf{Post-search DSMC of the selected design.} The selected design is
 converted to a vehicle with Eq.~\eqref{eq:nose_ratio} and re-simulated once with
 the full DSMC chain at 2200 steps. That leg runs \emph{after} the search, never
-inside it. It returns the measured heat load $q_{\mathrm{hybrid}}$, which is
-compared with the IRVE-3 reference as a diagnostic, not a solver-in-the-loop
-gate.
+inside it. It returns the correlation-derived screening heat load
+$q_{\mathrm{hybrid}}$, which is compared with the IRVE-3 reference as a
+diagnostic, not a solver-in-the-loop gate. The raw DSMC surface heat load is
+not used as a heat-load verdict: its per-element flux is particle-noise
+dominated and its peak lies far above the flight reference, so the DSMC leg
+supports geometry, drag and pointwise flux comparison only.
 
 \textbf{The correction factor.} The factor is a fidelity ratio between the
 high-fidelity solver and the correlation it is supposed to reproduce, bounded
@@ -586,11 +621,11 @@ ratio would measure the difference between two flight states rather than the
 fidelity of the correlation. The factor is applied to the heat-load term alone;
 the drag and ballistic-coefficient terms of Eq.~\eqref{eq:ga_cost} are geometric
 integrals with no thermal-model bias. Because $|c-1|\leq 1$, the correction can
-at most halve or double the heat-load weight. The corrected objective is stated as Eq.~\eqref{eq:corrected_cost} in Chapter~\ref{chap:literature} and is applied after the selection to the single DSMC-measured design, with no second GA
+at most halve or double the heat-load weight. The corrected objective is stated as Eq.~\eqref{eq:corrected_cost} in Chapter~\ref{chap:literature} and is applied after the selection to the single DSMC-verified design, with no second GA
 search. The ten-seed campaign JSON is complete and Chapter~4 reports that campaign as the current record.
 
-\subsection{Second iteration: Prandtl--Meyer-aware design space and payload meshing}
-The first-pass methodology described above is retained as the baseline. The second iteration extends it in three ways. First, the design box is enlarged: the body radius is no longer capped near $3$\,m but is allowed over the $5$--$7$\,m range, with the remaining coordinates rescaled accordingly. Second, the Prandtl--Meyer angle of Eq.~\eqref{eq:prandtl_meyer} is evaluated at the shoulder for every candidate and used as a recirculation constraint, so that the attachment point of the expanded flow is kept clear of the payload. Third, the payload is included explicitly in the DSMC surface mesh of the validation leg, so that wake heating on the payload is resolved rather than inferred from the forebody correlation. The analytic search, the ten seeded runs and the single post-search validation leg are unchanged: only the bounds, the constraint set and the meshed surface are updated.
+\subsection{Second iteration: Prandtl-Meyer-aware design space and payload meshing}
+The first-pass methodology described above is retained as the baseline. The second iteration extends it in three ways. First, the design box is enlarged: the body radius is no longer capped near $3$\,m but is allowed over the $5$-$7$\,m range, with the remaining coordinates rescaled accordingly. Second, the Prandtl-Meyer angle of Eq.~\eqref{eq:prandtl_meyer} is evaluated at the shoulder for every candidate and used as a recirculation constraint, so that the attachment point of the expanded flow is kept clear of the payload. Third, the payload is included explicitly in the DSMC surface mesh of the validation leg, so that wake heating on the payload is resolved rather than inferred from the forebody correlation. The analytic search, the ten seeded runs and the single post-search validation leg are unchanged: only the bounds, the constraint set and the meshed surface are updated.
 
 \section{Multi-Solver Architecture}
 

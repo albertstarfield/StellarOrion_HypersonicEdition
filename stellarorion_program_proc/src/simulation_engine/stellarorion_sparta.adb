@@ -589,7 +589,8 @@ package body StellarOrion_Sparta is
       Chemistry    : Chemistry_Mode;
       Fnum         : Float;
       Restart_File : String;
-      Results_Dir  : String)
+      Results_Dir  : String;
+       Timestep     : Float := 1.0e-6)
    is
       File        : File_Type;
       Script_Path : constant String := Results_Dir & "/in.hiad";
@@ -717,7 +718,7 @@ package body StellarOrion_Sparta is
       Put_Line (File, "");
 
       if Is_Restart then
-         Put_Line (File, "read_restart    results_reference/" &
+         Put_Line (File, "read_restart    " & Results_Dir & "/" &
                    To_String (Restart_Bname));
          --  SPARTA restart files restore particles and surface elements but do
          --  not retain the surface-collision assignment issued in the fresh
@@ -892,7 +893,10 @@ package body StellarOrion_Sparta is
       Put_Line (File, "compute         4 grid all air nrho");
       Put_Line (File, "fix             4 ave/grid all 1 1 1 c_4[*]");
       Put_Line (File, "");
-      Put_Line (File, "timestep        1e-6");
+      if Timestep <= 0.0 then
+         raise Constraint_Error with "Timestep must be positive";
+      end if;
+      Put_Line (File, "timestep        " & Img (Timestep));
       Put_Line (File, "");
       Put_Line (File, "stats           " & Img (Stats_Interval));
       --  stats_style only includes global reduces (c_drag, c_lift, c_heat).
@@ -1801,16 +1805,28 @@ package body StellarOrion_Sparta is
          end;
       end if;
 
-      -- Sutton-Graves stagnation heat flux
-      declare
-         Rho_Inf : constant Float := Flight.Density_Kgm3;
-         Vstr    : constant Float := Flight.Velocity_Ms;
-         Nose_R  : constant Float := Geo.Nose_Radius_M;
-         Nr      : constant Float := (if Nose_R > 0.01 then Nose_R else 0.01);
-      begin
-         Result.Heat_Flux_Wm2 :=
-           C_SG * Sqrt (Rho_Inf / Nr) * (Vstr ** 3);
-      end;
+      -- Stagnation heat flux driving the reported heat load.
+      --
+      -- CORRELATION CONSISTENCY FIX (2026-12-09): this path previously used
+      -- Sutton-Graves while the analytic GA screening search uses Fay-Riddell
+      -- (--correlation fr, CORRELATION_DEFAULT = "fr").  The validation heat
+      -- load must be derived from the SAME correlation as the search it
+      -- validates, so the run-level flux is now Fay-Riddell.  The
+      -- Sutton-Graves value remains available independently in its own
+      -- heatflux_sg_Wm2 comparison column (computed below at line ~3441).
+      --
+      -- NOTE: this quantity is an ANALYTIC SCREENING LOAD (flux x 13.58 s),
+      -- not a trajectory-integrated DSMC heat load.  The raw DSMC surface
+      -- heat load (dsmc_surface_heat_load_jcm2) is NOT used as a validation
+      -- quantity: it is particle-noise dominated and its peak is far above
+      -- the flight reference.  [Citation: Fay & Riddell (1958);
+      --  Rapisarda (2023) Eq. 3.82; CALIBRATION_DESIGN.md §2.4]
+      Result.Heat_Flux_Wm2 := Fay_Riddell_Heat
+        (Density_Kgm3  => Flight.Density_Kgm3,
+         Nose_Radius_M => Geo.Nose_Radius_M,
+         Velocity_Ms   => Flight.Velocity_Ms,
+         Mach          => Flight.Mach,
+         Wall_Temp_K   => 1000.0);
 
       -- Parse grid.*.out for peak shock temperature
       declare

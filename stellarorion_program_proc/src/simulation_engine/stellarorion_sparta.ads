@@ -106,7 +106,8 @@ package StellarOrion_Sparta is
       Chemistry    : Chemistry_Mode;
       Fnum         : Float;
       Restart_File : String;
-      Results_Dir  : String)
+      Results_Dir  : String;
+      Timestep     : Float := 1.0e-6)
      with Post => True;
 
    -- -----------------------------------------------------------------
