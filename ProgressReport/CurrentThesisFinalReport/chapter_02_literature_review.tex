@@ -222,7 +222,7 @@ The five species are $N_2$, $O_2$, $NO$, $N$, $O$; compositions emerge from the 
 \section{Kinetic Theory and the Boltzmann Equation}
 \label{sec:boltzmann_lit}
 
-The Navier-Stokes equations of Sec.~\ref{sec:cfd_framework} assume $\lambda\ll L$; above $\sim50$\,km the gas is rarefied and the continuum assumption breaks \cite{bird1994molecular}.
+The Navier-Stokes equations of Sec.~\ref{sec:cfd_framework} assume $\lambda\ll L$; the near-continuum freestream at $\sim52$\,km still has slip at the wall and a locally transitional shock layer, where a continuum description remains valid but may lose detail \cite{bird1994molecular}.
 
 \subsection{The Liouville Theorem and Phase Space}
 
@@ -242,7 +242,7 @@ Chapman-Enskog recovers compressible Navier-Stokes as $Kn\to0$; the expansion an
 
 \section{The Direct Simulation Monte Carlo (DSMC) Method}
 
-For $Kn>0.01$ Navier-Stokes degrades and Bird's DSMC \cite{bird1994molecular} stochastically solves the Boltzmann equation. Each simulated particle represents $\sim10^{10}$-$10^{15}$ real molecules; time steps alternate ballistic streaming $\mathbf r_i^{n+1}=\mathbf r_i^n+\mathbf v_i^n\Delta t$ with pairwise collisions in cells (probability $\propto\sigma g$, post-collision velocities from momentum and energy conservation).
+For $Kn>0.01$ Navier-Stokes may lose detail and Bird's DSMC \cite{bird1994molecular} stochastically solves the Boltzmann equation. Each simulated particle represents $\sim10^{10}$-$10^{15}$ real molecules; time steps alternate ballistic streaming $\mathbf r_i^{n+1}=\mathbf r_i^n+\mathbf v_i^n\Delta t$ with pairwise collisions in cells (probability $\propto\sigma g$, post-collision velocities from momentum and energy conservation).
 
 \subsection{Physical Basis}
 

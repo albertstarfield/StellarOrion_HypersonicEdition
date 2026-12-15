@@ -5,7 +5,7 @@ PURPOSE
     Companion to figures/make_three_design_geometry_3d.py (Chapter 4,
     Figure 4.22).  That figure renders a 3D perspective (view_init elev=22,
     azim=-58); this one looks at the FRONT of the vehicle from an angle
-    (view_init elev=15, azim=-25), i.e. a three-quarter front view: the nose
+    (view_init elev=30, azim=200), i.e. a three-quarter front view: the nose
     and payload face are still presented to the reader, but the shield body
     recedes so its depth and the payload standoff are visible.  The same three
     designs are used: Reference, Pass-1 seed 42, Pass-2 seed 42.
@@ -23,7 +23,7 @@ AXIOMS
         four points are the coarse cavity box and are not the spec payload.
 
 THEORIES
-    T1. An angled front camera (elev=15, azim=-25) keeps the nose and payload
+    T1. An angled front camera (elev=30, azim=200) keeps the nose and payload
         face toward the reader while revealing shield depth; the silhouette
         is still dominated by the front cross-section of radius max(r).
     T2. Orthographic projection plus identical axis limits, box aspect and
@@ -156,7 +156,7 @@ def draw(ax, name: str, surf: Path, lim: float) -> None:
     ax.tick_params(axis="both", labelsize=7, pad=1)
     ax.set_box_aspect((X_MAX - X_MIN, 2.0 * lim, 2.0 * lim))
     ax.set_proj_type("ortho")
-    ax.view_init(elev=15, azim=-25)
+    ax.view_init(elev=30, azim=200)
     ax.grid(True, alpha=0.25)
 
 
