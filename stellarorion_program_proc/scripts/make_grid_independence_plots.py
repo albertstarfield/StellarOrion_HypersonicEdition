@@ -298,6 +298,8 @@ def render(rows: list[dict], out_png: Path, out_csv: Path) -> None:
                     (idx + 0.5, (value + series[idx + 1]) / 2.0),
                     textcoords="offset points", xytext=(0, 9),
                     ha="center", va="bottom", fontsize=8.0, color="#555555",
+                    bbox={"boxstyle": "round,pad=0.15", "facecolor": "white",
+                          "edgecolor": "none", "alpha": 0.8},
                 )
         ax.set_xticks(range(len(series)))
         ax.set_xticklabels(labels)
@@ -331,9 +333,8 @@ def render(rows: list[dict], out_png: Path, out_csv: Path) -> None:
         ax.set_ylim(low, high)
 
     fig.suptitle(
-        "Grid independence of the DSMC surface quantities "
-        "(same geometry and flight condition at every level)",
-        fontsize=11,
+        "Grid-refinement study: no independent limit (non-monotone series)",
+        fontsize=10.5,
     )
     out_png.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_png, dpi=200)

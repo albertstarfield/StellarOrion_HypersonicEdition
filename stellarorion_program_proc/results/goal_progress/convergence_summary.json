@@ -1,0 +1,43 @@
+{
+  "nominal": {
+    "body_mean": 62.66257669615385,
+    "body_max": 143.09,
+    "payload_wall": 1.35699
+  },
+  "variants": [
+    {
+      "variant": "grid 140x140",
+      "leg": "spec_grid200",
+      "metrics": {
+        "body_mean": 366.704006122449,
+        "body_max": 572.935,
+        "payload_wall": 0.0202106
+      },
+      "body_mean_change_pct": 485.20416085117176,
+      "payload_change_pct": -98.5106301446584
+    },
+    {
+      "variant": "fnum half",
+      "leg": "spec_fnum_half",
+      "metrics": {
+        "body_mean": 307.776532838,
+        "body_max": 516.981,
+        "payload_wall": 0.007165510000000001
+      },
+      "body_mean_change_pct": 391.16482127823343,
+      "payload_change_pct": -99.47195557815458
+    },
+    {
+      "variant": "timestep half",
+      "leg": "spec_dt_half",
+      "metrics": {
+        "body_mean": 100.25855769767442,
+        "body_max": 194.789,
+        "payload_wall": 0.0803808
+      },
+      "body_mean_change_pct": 59.997502470766044,
+      "payload_change_pct": -94.07653704154048
+    }
+  ],
+  "note": "Changes are variant-vs-nominal at step 2200; no grid-independent limit is implied."
+}

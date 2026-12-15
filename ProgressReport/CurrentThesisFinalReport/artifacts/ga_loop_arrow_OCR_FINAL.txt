@@ -1,0 +1,3 @@
+Twelve stages, ten seeded analytic GA runs, elite selection, post-search DSMC
+Ten-seed GA loop (10x, analytic only)
+Ten seeded analytic GA runs (DSMC outside the loops)

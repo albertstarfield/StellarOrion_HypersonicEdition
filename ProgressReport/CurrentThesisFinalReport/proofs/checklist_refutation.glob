@@ -1,0 +1,20 @@
+DIGEST 59c3d8081f9adc5f71dcdf51b8719a57
+Fchecklist_refutation
+R27:31 Stdlib.Arith.Arith <> <> lib
+R33:35 Stdlib.micromega.Lia <> <> lib
+def 49:63 <> checklist_items
+R67:69 Corelib.Init.Datatypes <> nat ind
+def 89:101 <> checked_items
+R105:107 Corelib.Init.Datatypes <> nat ind
+prf 124:134 <> all_checked
+R153:155 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R138:152 checklist_refutation <> checklist_items def
+R156:168 checklist_refutation <> checked_items def
+def 204:218 <> not_all_checked
+R238:240 Corelib.Init.Peano <> ::nat_scope:x_'<'_x not
+R225:237 checklist_refutation <> checked_items def
+R241:255 checklist_refutation <> checklist_items def
+binder 221:221 <> h:1
+R260:264 Corelib.Init.Logic <> False ind
+R281:293 checklist_refutation <> checked_items def
+R296:310 checklist_refutation <> checklist_items def

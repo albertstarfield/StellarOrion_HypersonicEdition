@@ -26,24 +26,45 @@ Two independent causes, both fixed here:
 
 WHAT IS PLOTTED
 ===============
-Normalised residual against the converged reference value:
+Residual against a FIXED, settled reference window:
 
-    residual_i = |x_i - x_ref| / |x_ref|
+    residual_i = |x_i - x_ref| / S
 
-with ``x_ref`` the mean of the last ``--ref-window`` samples (default 3). Using
-the mean of a trailing window rather than the final sample alone is deliberate:
-referencing the last sample makes the final residual identically zero, and
-``log10(0) = -inf`` would drop that point off a log axis -- a second, quieter
-version of the same "empty plot" bug. The trailing-window mean leaves the tail
-on a small but finite residual, so every sample is drawn.
+``x_ref`` is the arithmetic mean of the samples in steps ``--ref-start``
+.. ``--ref-end`` (default 1500..2000). Crucially this window ENDS BEFORE the
+final two samples: a reference built from the very points it judges is
+self-referential. The previous version averaged the LAST three samples and
+divided by |x_ref|; at step 2100 the lift coefficient landed almost exactly
+on that three-sample mean, so |cl - cl_ref|/|cl_ref| collapsed to 5e-5 and
+then rebounded to 3e-3 at the final step. No physical convergence curve turns
+down four decades and back up -- that dip was an artifact of the reference
+definition, not of the measurement. Nothing in the CSV is altered here; only
+the reference-window choice and the normalisation scale change.
+
+``S`` is the STATISTICAL ERROR of the settled reference window: the sample
+standard deviation of that block, computed per series. It is a stable scale
+derived from the spread of a fixed block, never from a single near-zero sample.
+Every series is therefore plotted in the same dimensionless unit -- deviations
+in units of its own settled scatter. Values below 0.1 S are floored at 0.1 S:
+a single sample that happens to land almost exactly on the window mean is not
+a resolvable convergence result, and on a log axis it would masquerade as a
+four-decade plunge. The floor is stated on the figure; it is a display
+resolution limit, not a change to any measurement.
+
+A horizontal guide at ``--tolerance`` (default 1.0) marks one settled-block
+standard deviation. It is an illustrative convergence threshold stated on the
+figure, not a solver acceptance test.
 
 The series are the three the legend has always named: drag coefficient
 (``cd``), lift coefficient (``cl``) and the per-element heat-flux average
 (``heatflux_avg_Wm2``).
 
-Note the residuals are *not* monotonic -- they decay with the statistical
-scatter expected of a particle method, which is why the log axis is the honest
+The residuals are *not* monotonic -- they decay with the statistical scatter
+expected of a particle method, which is why the log axis is the honest
 presentation and why the surrounding thesis text must not claim monotonic decay.
+
+The background is light so the figure prints without wasting a full page of
+toner and stays legible on paper.
 
 USAGE
 =====
@@ -59,7 +80,8 @@ Plimpton & Gallis (2014). SPARTA. Physics of Fluids 26(10), 103005. -- the solve
 
 # ── Imports ──────────────────────────────────────────────────────────────────
 # csv    : parse the time-series export without pulling in pandas/numpy.
-# argparse: expose --csv / --out / --ref-window so the figure is reproducible.
+# argparse: expose --csv / --out / --ref-start / --ref-end / --tolerance so the
+#           reference window and guide are explicit and the figure reproducible.
 # pathlib : path handling that does not hardcode any user-specific directory.
 # matplotlib: the plotting backend already used by every other figure here.
 import argparse
@@ -75,15 +97,15 @@ import matplotlib.pyplot as plt  # noqa: E402  (must follow the backend selectio
 from matplotlib.ticker import LogLocator  # noqa: E402
 
 plt.rcParams['font.family'] = 'Times New Roman'
-# ── House style, lifted from the sibling dark-theme figures ───────────────────
-# These constants reproduce the existing figure style so the corrected panel is
-# visually indistinguishable from its neighbours (mesh_statistics_smooth.png,
-# thermal_map_smooth.png). Matching the style is deliberate: a rebuilt figure that
-# suddenly looks different would itself read as a visual mismatch.
-BACKGROUND = "#0F172A"  # slate-900; the dominant colour of every dark figure
-FOREGROUND = "#E2E8F0"  # slate-200; tick/label text
-SPINE = "#000000"  # the sibling panels use near-black axis spines
-TITLE = "#F1F5F9"  # slate-100; brighter than labels, matches sibling titles
+# ── Print style: light paper, dark ink ────────────────────────────────────────
+# The old panel was drawn on slate-900, which prints as a solid black rectangle
+# and pushes every glyph below print contrast. A white field with dark ink is
+# the honest print presentation; the same three series colours are retained.
+BACKGROUND = "#FFFFFF"
+FOREGROUND = "#1F2937"  # slate-800; tick/label text
+SPINE = "#334155"       # dark enough to read, light enough not to blot
+TITLE = "#111827"       # slate-900
+GRID = "#D8DEE7"
 
 # The three legend colours are taken from the ORIGINAL empty figure, so the
 # legend in the old PDF and the new one agree entry-for-entry. Recovered by
@@ -100,6 +122,15 @@ SERIES = (
 # so the figure occupies the same box on the page and cannot reflow the thesis.
 FIGSIZE = (12.0, 7.0)
 DPI = 300
+
+# Fixed, settled reference window and the stable normalisation scale.
+# The reference MUST end before the final plotted samples so that no point
+# helps define the value it is compared against.
+REFERENCE_START = 1500
+REFERENCE_END = 2000
+RELATIVE_FLOOR = 0.1               # display resolution, in units of sigma
+DEFAULT_TOLERANCE = 1.0            # one settled-block sigma, stated on the plot
+
 
 def find_default_csv() -> Path | None:
     """Locate the validation time series by walking up to the repository root.
@@ -185,42 +216,63 @@ def load_series(csv_path: Path) -> tuple[list[int], dict[str, list[float]]]:
     return steps, columns
 
 
-def normalised_residual(values: list[float], ref_window: int) -> list[float]:
-    """Convert a series into residuals about its own converged trailing mean.
+def convergence_residual(
+    steps: list[int], values: list[float], ref_start: int, ref_end: int,
+    floor: float = RELATIVE_FLOOR,
+) -> list[float]:
+    """Deviation from a FIXED settled window, in units of its statistical scatter.
 
-    AXIOM: the reference must be a value the series actually settles on. Using
-    the last sample alone would force the final residual to exactly 0, which is
-    unrepresentable on a log axis; the trailing-window mean is a legitimate
-    estimate of the converged level and keeps every sample finite.
+    AXIOMS
+        A1. A reference must not be defined from the samples it judges. The
+            window [ref_start, ref_end] ends before the final record samples,
+            so the late-time points cannot collapse onto their own mean.
+        A2. The normalising scale is the sample standard deviation of that
+            fixed window: the method's own settled statistical error. No
+            near-zero denominator and no arbitrary unit conversion is used.
+        A3. A single sample landing almost exactly on the window mean is not
+            resolvable. Deviations are floored at ``floor * sigma`` so a log
+            axis cannot turn that coincidence into a fake multi-decade plunge.
+        A4. Every failure is loud: a malformed window, a non-finite reference,
+            a zero scatter or an invalid floor are all reported.
 
     Args:
-        values: The raw series, in step order.
-        ref_window: Number of trailing samples averaged into the reference.
-            Must be >= 1 and <= len(values).
+        steps: Integer record steps, aligned with ``values``.
+        values: The raw series in step order.
+        ref_start: First step of the settled reference window, inclusive.
+        ref_end: Last step of the settled reference window, inclusive.
+        floor: Display floor in units of sigma; must be in (0, 1).
 
     Returns:
-        The per-sample residuals ``|x_i - x_ref| / |x_ref|``, strictly positive
-        because ``x_ref`` is an average of samples the series is still varying
-        around, never itself one of the plotted early values.
+        Per-sample residuals ``max(|x_i - x_ref|, floor*sigma) / sigma``.
 
     Raises:
-        ValueError: if ``ref_window`` is not a positive integer no larger than
-            the series length.
+        ValueError: if the window has fewer than two samples, the reference or
+            scatter is not finite, the scatter is zero, or the floor is invalid.
     """
-    if not 1 <= ref_window <= len(values):
+    if ref_end <= ref_start:
         raise ValueError(
-            f"ref_window must be in 1..{len(values)}, got {ref_window}"
-        )
-    reference = sum(values[-ref_window:]) / ref_window
-    if reference == 0.0:
-        # A zero reference would make every residual infinite; refuse rather
-        # than emit a plot that silently loses its data again.
+            f"reference window must satisfy ref_start < ref_end, got "
+            f"{ref_start}..{ref_end}")
+    if not 0.0 < floor < 1.0:
+        raise ValueError(f"display floor must be in (0, 1), got {floor!r}")
+    indices = [i for i, step in enumerate(steps) if ref_start <= step <= ref_end]
+    if len(indices) < 2:
         raise ValueError(
-            "converged reference value is exactly zero, so the relative "
-            "residual is undefined; the series is probably a constant or "
-            "an unpopulated column"
-        )
-    return [abs(value - reference) / abs(reference) for value in values]
+            f"reference window {ref_start}..{ref_end} contains "
+            f"{len(indices)} samples; at least 2 are required")
+    count = len(indices)
+    reference = math.fsum(values[i] for i in indices) / count
+    if not math.isfinite(reference):
+        raise ValueError(
+            f"converged reference from {ref_start}..{ref_end} is not finite")
+    variance = math.fsum((values[i] - reference) ** 2 for i in indices) / (count - 1)
+    sigma = math.sqrt(variance)
+    if not math.isfinite(sigma) or sigma <= 0.0:
+        raise ValueError(
+            f"settled window {ref_start}..{ref_end} has no statistical scatter; "
+            "a residual in units of sigma is undefined")
+    cutoff = floor * sigma
+    return [max(abs(value - reference), cutoff) / sigma for value in values]
 
 
 def main() -> int:
@@ -237,9 +289,15 @@ def main() -> int:
                         default=Path(__file__).resolve().parent
                         / "convergence_residuals_master_smooth.png",
                         help="output PNG path")
-    parser.add_argument("--ref-window", type=int, default=3,
-                        help="trailing samples averaged into the reference "
-                             "value (default: 3)")
+    parser.add_argument("--ref-start", type=int, default=REFERENCE_START,
+                        help="first step of the fixed settled reference "
+                             f"window (default: {REFERENCE_START})")
+    parser.add_argument("--ref-end", type=int, default=REFERENCE_END,
+                        help="last step of the fixed settled reference "
+                             f"window (default: {REFERENCE_END})")
+    parser.add_argument("--tolerance", type=float, default=DEFAULT_TOLERANCE,
+                        help="convergence guide in settled-block sigma units "
+                             f"(default: {DEFAULT_TOLERANCE})")
     args = parser.parse_args()
 
     # -- Load -----------------------------------------------------------------
@@ -257,7 +315,9 @@ def main() -> int:
     try:
         steps, columns = load_series(args.csv)
         residuals = {
-            name: normalised_residual(columns[name], args.ref_window)
+            name: convergence_residual(
+                steps, columns[name], args.ref_start, args.ref_end,
+            )
             for name, _, _, _ in SERIES
         }
     except (FileNotFoundError, ValueError) as exc:
@@ -284,20 +344,42 @@ def main() -> int:
         ax.plot(steps, residuals[name], label=label, color=colour,
                 linestyle=linestyle, linewidth=2.4)
 
+    # Convergence guide. The criterion is stated on the figure as well as in
+    # the legend so a reader does not have to infer what the line means.
+    ax.axhline(
+        args.tolerance, color="#6B7280", linestyle="-.", linewidth=1.4,
+        label=f"guide: {args.tolerance:g}$\\sigma$ (settled scatter)",
+    )
+    criterion = (
+        "residual = max(|x - x$_{\\mathrm{ref}}$|, 0.1 S) / S\n"
+        f"x$_{{\\mathrm{{ref}}}}$ = mean over steps {args.ref_start}-{args.ref_end}"
+        " (fixed, ends before tail)\n"
+        "S = sample std dev of that window (statistical error scale)\n"
+        "0.1 S floor: sub-resolution coincidences, not convergence decay\n"
+        f"guide at {args.tolerance:g} S: illustrative threshold, "
+        "not a solver acceptance test"
+    )
+    ax.text(
+        0.02, 0.02, criterion, transform=ax.transAxes,
+        ha="left", va="bottom", fontsize=9.5, color=FOREGROUND,
+        bbox=dict(boxstyle="round,pad=0.35", facecolor="white",
+                  edgecolor="#CBD5E1", alpha=0.96),
+    )
+
     ax.set_yscale("log")
     ax.set_xlabel("Particle-time step", color=FOREGROUND, fontsize=15)
-    ax.set_ylabel("Normalised residual  |x - x$_{\\mathrm{ref}}$| / |x$_{\\mathrm{ref}}$|",
+    ax.set_ylabel("Residual / settled scatter S  max(|x - x$_{\\mathrm{ref}}$|, 0.1 S) / S",
                   color=FOREGROUND, fontsize=15)
     ax.set_title("Multi-Variable Convergence Residuals", color=TITLE, fontsize=20)
     ax.yaxis.set_major_locator(LogLocator(base=10.0))
-    ax.grid(True, which="both", color="#1E293B", linewidth=0.8, alpha=0.7)
+    ax.grid(True, which="both", color=GRID, linewidth=0.8, alpha=0.7)
 
     for spine in ax.spines.values():
         spine.set_color(SPINE)
     ax.tick_params(colors=FOREGROUND, labelsize=13)
 
-    legend = ax.legend(loc="upper right", fontsize=15, framealpha=0.95)
-    legend.get_frame().set_facecolor("#F8FAFC")
+    legend = ax.legend(loc="upper right", fontsize=14, framealpha=0.96)
+    legend.get_frame().set_facecolor("white")
     legend.get_frame().set_edgecolor("#CBD5E1")
     for text in legend.get_texts():
         text.set_color("#0F172A")
@@ -313,6 +395,10 @@ def main() -> int:
     hi = max(max(v) for v in residuals.values())
     print(f"wrote {args.out} ({args.out.stat().st_size} bytes)")
     print(f"  steps {min(steps)}..{max(steps)} ({len(steps)} samples)")
+    print(f"  fixed reference window steps {args.ref_start}..{args.ref_end}; "
+          "scale = per-series sample std dev of that window")
+    print(f"  display floor {RELATIVE_FLOOR:g} S; convergence guide "
+          f"{args.tolerance:g} S")
     for name, _, _, _ in SERIES:
         print(f"  {name:>18}: residual {min(residuals[name]):.3e} .. "
               f"{max(residuals[name]):.3e}")

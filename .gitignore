@@ -354,3 +354,11 @@ stellarorion_program_proc/obj_ga_runner/
 
 # Lean build cache (generated artifacts, never commit)
 stellarorion_program_proc/proofs/lean/.lake/
+
+# Generated SPARTA restart checkpoints (large binaries; not source or results)
+**/restart.*.sparta
+stellarorion_program_proc/results_reference/restart.900
+# Local scratch backups created during editing sessions
+*.bak_condense_*
+*.bak_reorder_*
+*.bak_narrative_*

@@ -1,0 +1,167 @@
+{
+  "keys": [
+    "heatflux_avg_Wm2",
+    "heatflux_max_Wm2",
+    "drag_avg_N",
+    "lift_avg_N"
+  ],
+  "metrics": {
+    "heatflux_avg_Wm2": {
+      "fnum1x": 284058.125,
+      "dt_half": 309743.0,
+      "rel_diff_pct": 9.042119460585752,
+      "scatter_dt_half_pct": 11.416006576419806,
+      "meets5": false,
+      "meets10": false
+    },
+    "heatflux_max_Wm2": {
+      "fnum1x": 1310893.3333333333,
+      "dt_half": 1308753.3333333333,
+      "rel_diff_pct": 0.1632474546619608,
+      "scatter_dt_half_pct": 8.83894596893736,
+      "meets5": false,
+      "meets10": true
+    },
+    "drag_avg_N": {
+      "fnum1x": 293.91918933333335,
+      "dt_half": 301.89264933333334,
+      "rel_diff_pct": 2.712806883444857,
+      "scatter_dt_half_pct": 3.5348787138626445,
+      "meets5": true,
+      "meets10": true
+    },
+    "lift_avg_N": {
+      "fnum1x": -121.74678566666667,
+      "dt_half": -121.90652233333333,
+      "rel_diff_pct": 0.1312040114997425,
+      "scatter_dt_half_pct": 2.603812281118663,
+      "meets5": true,
+      "meets10": true
+    }
+  },
+  "raw_Q_DSMC": {
+    "key": "dsmc_surface_heat_load_jcm2",
+    "last3_baseline": 1535.930908,
+    "last3_dt_half": 1883.038574,
+    "rel_diff_last3_pct": 22.599171889312604,
+    "peak_baseline": 1535.930908,
+    "peak_dt_half": 1883.038574,
+    "rel_diff_peak_pct": 22.599171889312604,
+    "final_baseline": 1535.930908,
+    "final_dt_half": 1883.038574,
+    "rel_diff_final_pct": 22.599171889312604,
+    "not_verdict": true
+  },
+  "temporal": {
+    "heatflux_avg_Wm2": {
+      "baseline_2200_4400_pct": 7.1974726287032125,
+      "dt_half_2200_4400_pct": 20.08568246853746,
+      "scatter_baseline_4400": 4.286897707995503,
+      "scatter_dt_half_4400": 11.416006576419806,
+      "note": "same steps; halving dt halves physical time; not equal-time convergence"
+    },
+    "heatflux_max_Wm2": {
+      "baseline_2200_4400_pct": 2.5201085676750905,
+      "dt_half_2200_4400_pct": 19.876823365195467,
+      "scatter_baseline_4400": 9.523276747663171,
+      "scatter_dt_half_4400": 8.83894596893736,
+      "note": "same steps; halving dt halves physical time; not equal-time convergence"
+    },
+    "drag_avg_N": {
+      "baseline_2200_4400_pct": 2.7369350009470925,
+      "dt_half_2200_4400_pct": 5.952511318704458,
+      "scatter_baseline_4400": 1.1541515910187385,
+      "scatter_dt_half_4400": 3.5348787138626445,
+      "note": "same steps; halving dt halves physical time; not equal-time convergence"
+    },
+    "lift_avg_N": {
+      "baseline_2200_4400_pct": 0.13665058831252588,
+      "dt_half_2200_4400_pct": 2.7502274993648776,
+      "scatter_baseline_4400": 3.2203848163471167,
+      "scatter_dt_half_4400": 2.603812281118663,
+      "note": "same steps; halving dt halves physical time; not equal-time convergence"
+    }
+  },
+  "matching_scope": {
+    "baseline": {
+      "in_hiad_present": true,
+      "nrho": 1.44835e+22,
+      "fnum": 3.5e+19,
+      "vstream": 2700.0,
+      "temp": 267.85,
+      "grid_NX_NY": [
+        149,
+        149
+      ],
+      "timestep": 1e-06,
+      "surface_HIAD_custom": true,
+      "surface_points_header": 81,
+      "surface_lines_header": 80,
+      "surface_tail_4_payload_ids": [
+        "77",
+        "78",
+        "79",
+        "80"
+      ]
+    },
+    "test": {
+      "in_hiad_present": true,
+      "nrho": 1.44835e+22,
+      "fnum": 3.5e+19,
+      "vstream": 2700.0,
+      "temp": 267.85,
+      "grid_NX_NY": [
+        149,
+        149
+      ],
+      "timestep": 5e-07,
+      "surface_HIAD_custom": true,
+      "surface_points_header": 81,
+      "surface_lines_header": 80,
+      "surface_tail_4_payload_ids": [
+        "77",
+        "78",
+        "79",
+        "80"
+      ]
+    },
+    "same_conditions_except_timestep": true,
+    "same_steps": 4400,
+    "physical_time_baseline_at_4400": 0.004399999999999999,
+    "physical_time_dt_half_at_4400": 0.0021999999999999997,
+    "equal_step_count_not_equal_physical_time": true,
+    "equal_physical_time_requires_dt_half_steps_8800": true,
+    "payload_meshed": true,
+    "surf_lines_required": 80,
+    "payload_lines_required": [
+      77,
+      78,
+      79,
+      80
+    ],
+    "body_lines_required": [
+      1,
+      76
+    ],
+    "single_point_screening": true,
+    "not_full_reentry": true,
+    "not_trajectory_integrated": true,
+    "matching_incomplete": true,
+    "note": "same DSMC conditions except timestep; matching/scope + convergence not proven; raw Q_DSMC not verdict; heat_load FR separate"
+  },
+  "meets5": {
+    "heatflux_avg_Wm2": false,
+    "heatflux_max_Wm2": false,
+    "drag_avg_N": true,
+    "lift_avg_N": true,
+    "overall": false
+  },
+  "meets10": {
+    "heatflux_avg_Wm2": false,
+    "heatflux_max_Wm2": true,
+    "drag_avg_N": true,
+    "lift_avg_N": true,
+    "overall": false
+  },
+  "converged": false
+}

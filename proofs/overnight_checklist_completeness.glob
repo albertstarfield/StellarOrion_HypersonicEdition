@@ -1,0 +1,41 @@
+DIGEST cf62f30582a20edf35432740cd017366
+Fovernight_checklist_completeness
+def 168:174 <> checked
+def 194:202 <> unchecked
+def 223:230 <> evidence
+def 250:256 <> reasons
+def 277:281 <> total
+prf 300:308 <> partition
+R331:333 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R319:321 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R312:318 overnight_checklist_completeness <> checked def
+R322:330 overnight_checklist_completeness <> unchecked def
+R334:338 overnight_checklist_completeness <> total def
+prf 375:389 <> checked_covered
+R400:402 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R393:399 overnight_checklist_completeness <> checked def
+R403:410 overnight_checklist_completeness <> evidence def
+prf 447:463 <> unchecked_covered
+R476:478 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R467:475 overnight_checklist_completeness <> unchecked def
+R479:485 overnight_checklist_completeness <> reasons def
+def 525:536 <> silent_items
+R553:555 Corelib.Init.Datatypes <> nat ind
+binder 539:541 <> tot:1
+binder 543:545 <> chk:2
+binder 547:549 <> rsn:3
+R560:562 Corelib.Init.Datatypes <> nat ind
+R576:578 Corelib.Init.Peano <> ::nat_scope:x_'-'_x not
+R570:572 Corelib.Init.Peano <> ::nat_scope:x_'-'_x not
+R567:569 overnight_checklist_completeness <> tot:1 var
+R573:575 overnight_checklist_completeness <> chk:2 var
+R579:581 overnight_checklist_completeness <> rsn:3 var
+prf 670:696 <> one_missing_reason_is_a_gap
+R723:725 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R700:711 overnight_checklist_completeness <> silent_items def
+prf 763:782 <> zero_missing_reasons
+R820:822 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R786:797 overnight_checklist_completeness <> silent_items def
+R799:803 overnight_checklist_completeness <> total def
+R805:811 overnight_checklist_completeness <> checked def
+R813:819 overnight_checklist_completeness <> reasons def

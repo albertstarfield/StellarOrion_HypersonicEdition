@@ -1,0 +1,8 @@
+DIGEST e915f52da95813b54452dd8c81116d55
+Fch2_illustrative_gate_20251205
+R122:126 Stdlib.Arith.Arith <> <> lib
+def 141:158 <> illustrative_count
+R162:164 Corelib.Init.Datatypes <> nat ind
+prf 182:199 <> illustrative_is_21
+R221:223 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R203:220 ch2_illustrative_gate_20251205 <> illustrative_count def

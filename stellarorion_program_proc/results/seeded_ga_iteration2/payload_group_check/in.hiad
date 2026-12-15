@@ -1,0 +1,34 @@
+# targeted payload/body per-group kinetic-energy check
+seed            12345
+dimension       2
+global          gridcut 0.0 comm/sort yes
+boundary        o ao p
+create_box      -5.00000E+00 9.00000E+00 0.0000 3.93750E+00 -0.5 0.5
+create_grid     99 99 1
+balance_grid    rcb cell
+global          nrho 1.44835E+22 fnum 3.50000E+19 weight cell radius
+species         air.species N2 O2 NO N O
+mixture         air N2 O2 NO N O
+mixture         air N2 frac 0.79
+mixture         air O2 frac 0.21
+mixture         air vstream 2.70000E+03 0.0 0.0
+mixture         air temp 2.67850E+02
+fix             in emit/face air xlo
+collide         vss air air.vss
+react           tce air.react
+read_surf       HIAD_custom.surf group hiad_surf
+surf_collide    1 diffuse 1.00000E+03 1.0
+surf_modify     all collide 1
+group           body surf id 1 1:76
+group           payload surf id 77 77:80
+compute         payraw surf payload air nflux mflux ke
+dump            raw surf payload 100 results/seeded_ga_iteration2/payload_group_check/surf_payload_raw2.*.out id c_payraw[*]
+compute         payavg surf payload air nflux mflux ke
+fix             payavg ave/surf payload 1 100 100 c_payavg[*]
+dump            avg surf payload 100 results/seeded_ga_iteration2/payload_group_check/surf_payload_avg2.*.out id f_payavg[*]
+compute         bodyraw surf body air nflux mflux ke
+dump            bodyraw surf body 100 results/seeded_ga_iteration2/payload_group_check/surf_body_raw2.*.out id c_bodyraw[*]
+timestep        1e-6
+stats           100
+stats_style     step cpu np
+run             100

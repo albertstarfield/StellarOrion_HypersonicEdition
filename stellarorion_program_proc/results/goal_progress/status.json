@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-15T05:18:15+00:00",
+  "tick": 58,
+  "interval_s": 900,
+  "pid": 87552,
+  "todo": {
+    "checked": 188,
+    "open": 2,
+    "items": [
+      "- [ ] **Commit / push** \u2014 only if user explicitly asks. (Nothing committed yet.)  Blocker: commit/push only on explicit operator request.",
+      "- [ ] Commit / push only on explicit operator request.  Blocker: commit/push only on explicit operator request."
+    ],
+    "error": ""
+  },
+  "processes": [
+    "33171 /opt/homebrew/bin/limactl hostagent --pidfile /Users/albertstarfield/.colima/_lima/colima-sparta16/ha.pid --socket /Users/albertstarfield/.colima/_lima/colima-sparta16/ha.sock --guestagent /opt/homebrew/share/lima/lima-guestagent.Linu",
+    "33966 ssh: /Users/albertstarfield/.colima/_lima/colima-sparta16/ssh.sock [mux]"
+  ],
+  "heartbeats": {
+    "convergence_summary.json": "{\n  \"nominal\": {\n    \"body_mean\": 62.66257669615385,\n    \"body_max\": 143.09,\n    \"payload_wall\": 1.35699\n  },\n  \"variants\": [\n    {\n      \"variant\": \"grid 140x140\",\n      \"leg\": \"spec_grid200\",\n      \"metrics\": {\n        \"body_mean\": 366.704006122449,\n        \"body_max\": 572.935,\n        \"payload_wall\": 0.0202106\n      },\n      \"body_mean_change_pct\": 485.20416085117176,\n      \"payload_change_pct\": -98.5106301446584\n    },\n    {\n      \"variant\": \"fnum half\",\n      \"leg\": \"spec_fnum_half\",\n      \"metrics\": {\n        \"body_mean\": 307.776532838,\n        \"body_max\": 516.981,\n        \"payload_wall\""
+  },
+  "error": ""
+}

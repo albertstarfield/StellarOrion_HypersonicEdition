@@ -1,0 +1,53 @@
+DIGEST 37b3da5035467ecb0a46122e953484a0
+FNarrativeScopeRule
+ind 73:77 <> topic
+constr 86:98 <> KnudsenRegime
+constr 104:117 <> ViscousEntropy
+constr 123:136 <> FrameworkChain
+constr 142:156 <> GnatproveTables
+constr 162:179 <> LeanRocqIdentities
+constr 185:199 <> PanelProvenance
+scheme 73:77 <> topic_rect
+scheme 73:77 <> topic_ind
+scheme 73:77 <> topic_rec
+scheme 73:77 <> topic_sind
+def 214:224 <> in_appendix
+R231:235 NarrativeScopeRule <> topic ind
+binder 227:227 <> t:3
+R240:243 Corelib.Init.Datatypes <> bool ind
+R256:256 NarrativeScopeRule <> t:3 var
+R267:281 NarrativeScopeRule <> GnatproveTables constr
+R286:289 Corelib.Init.Datatypes <> true constr
+R295:312 NarrativeScopeRule <> LeanRocqIdentities constr
+R317:320 Corelib.Init.Datatypes <> true constr
+R326:340 NarrativeScopeRule <> PanelProvenance constr
+R345:348 Corelib.Init.Datatypes <> true constr
+R359:363 Corelib.Init.Datatypes <> false constr
+def 384:403 <> described_in_chapter
+R410:414 NarrativeScopeRule <> topic ind
+binder 406:406 <> t:5
+R419:422 Corelib.Init.Datatypes <> bool ind
+R435:435 NarrativeScopeRule <> t:5 var
+R446:458 NarrativeScopeRule <> KnudsenRegime constr
+R463:466 Corelib.Init.Datatypes <> true constr
+R472:485 NarrativeScopeRule <> ViscousEntropy constr
+R490:493 Corelib.Init.Datatypes <> true constr
+R499:512 NarrativeScopeRule <> FrameworkChain constr
+R517:520 Corelib.Init.Datatypes <> true constr
+R526:540 NarrativeScopeRule <> GnatproveTables constr
+R545:548 Corelib.Init.Datatypes <> true constr
+R554:571 NarrativeScopeRule <> LeanRocqIdentities constr
+R576:579 Corelib.Init.Datatypes <> true constr
+R585:599 NarrativeScopeRule <> PanelProvenance constr
+R604:607 Corelib.Init.Datatypes <> true constr
+prf 623:638 <> scope_rule_holds
+binder 649:649 <> t:7
+R672:675 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R665:667 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R652:662 NarrativeScopeRule <> in_appendix def
+R664:664 NarrativeScopeRule <> t:7 var
+R668:671 Corelib.Init.Datatypes <> true constr
+R698:700 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R676:695 NarrativeScopeRule <> described_in_chapter def
+R697:697 NarrativeScopeRule <> t:7 var
+R701:704 Corelib.Init.Datatypes <> true constr

@@ -1,0 +1,1184 @@
+{
+  "objective": "execute and finish todo.md and track todo.md (do it overnight unattended)",
+  "created": "2026-12-10T06:47:50.956127",
+  "mode": "compensation checkpoint after server restarts; restore from disk",
+  "stage": "chapter4_full_figure_eyeball_audit_pass",
+  "paired_driver_pid_file": "/tmp/paired_c6.pid",
+  "paired_driver_status_file": "/tmp/paired_c6_status.log",
+  "paired_driver_script": "/tmp/run_paired_c6.sh",
+  "lock": "main.lock (held while active; clear only if no process holds it)",
+  "D1": {
+    "dir": "results/seeded_ga_iteration2/payload_clean_20261209_c6_2200",
+    "steps": 2200,
+    "csv": "results/seeded_ga_iteration2/payload_clean_20261209_c6_2200/validation_timeseries.csv",
+    "unified": "results/seeded_ga_iteration2/payload_clean_20261209_c6_2200/validation_pipeline_output/unified_comparison_data.json",
+    "run_log": "results/seeded_ga_iteration2/payload_clean_20261209_c6_2200/run.log",
+    "complete_outputs": true,
+    "process_note": "D1 outputs complete; bin/main may still be optional animation; wait for lock release"
+  },
+  "D2": {
+    "dir": "results/seeded_ga_iteration2/payload_clean_4400_20261209_c6",
+    "steps": 4400,
+    "csv": "results/seeded_ga_iteration2/payload_clean_4400_20261209_c6/validation_timeseries.csv",
+    "unified": "results/seeded_ga_iteration2/payload_clean_4400_20261209_c6/validation_pipeline_output/unified_comparison_data.json",
+    "run_log": "results/seeded_ga_iteration2/payload_clean_4400_20261209_c6/run.log",
+    "complete_outputs": false
+  },
+  "params": {
+    "surf_file": "results/seeded_ga_iteration2/HIAD_payload_meshed_10m_v1.surf",
+    "diameter": 10.0,
+    "nose": 1.833333,
+    "tradius": 0.05,
+    "angle": 40.0,
+    "skin": "scalloped",
+    "grid_factor": 0.5,
+    "cores": 6,
+    "fnum": "3.5e19",
+    "surf_lines": 80,
+    "surf_points": 81,
+    "payload": "77-80",
+    "body": "1-76"
+  },
+  "env": {
+    "DOCKER_HOST": "unix:///Users/albertstarfield/.colima/default/docker.sock",
+    "DOCKER_CONTEXT": "colima",
+    "STELLARORION_PYTHON": "$PWD/venv_validation/bin/python3"
+  },
+  "thesis": {
+    "dir": "ProgressReport/CurrentThesisFinalReport",
+    "build": "pdflatex x3 bibtex then converge; report_warnings.py VERDICT CLEAN",
+    "audit": "98 single-line captions, 0 real multi-line; U+2013=0 U+2014=0; abstracts updated (EN+ID)",
+    "pinn": 0,
+    "pdf_hash": "2c5e5244a92a179e8c21fd23..."
+  },
+  "todo": "TODO.md",
+  "commit_push": "no commit/push unless explicitly asked (operator: Leave it; no push)",
+  "updated": "2026-12-15T11:47:38+07:00",
+  "result": {
+    "heatflux_avg_Wm2_rel_diff_pct": 8.120568749137872,
+    "heatflux_max_Wm2_rel_diff_pct": 10.568416912981364,
+    "drag_avg_N_rel_diff_pct": 4.346416737854483,
+    "lift_avg_N_rel_diff_pct": 2.434254331262321,
+    "last3_spread_4400_pct": {
+      "heatflux_avg_Wm2": 8.31085855370809,
+      "heatflux_max_Wm2": 10.61832641366002,
+      "drag_avg_N": 2.8102502131146307,
+      "lift_avg_N": 7.659043751138202
+    },
+    "converged": false
+  },
+  "grid_scaling": {
+    "formula": "NX=NY=Integer(grid_factor*200)-1",
+    "0.35": 69,
+    "0.5": 99,
+    "0.65": 129,
+    "0.75": 149,
+    "0.7": 139,
+    "0.25": 49,
+    "note": "0.5 to 0.65 to 0.75 refines; 0.35/0.25 coarsen"
+  },
+  "grid065_run": {
+    "dir": "results/seeded_ga_iteration2/payload_clean_4400_20261209_c6_grid065",
+    "steps": 4400,
+    "grid_factor": 0.65,
+    "cores": 6,
+    "NX": 129,
+    "NY": 129,
+    "pid_file": "/tmp/payload_4400_grid065_retry.pid",
+    "fresh_retry": true,
+    "killed_partial_preserved": "results/seeded_ga_iteration2/payload_clean_4400_20261209_c6_grid065_killed_partial",
+    "baseline_grid050_dir": "results/seeded_ga_iteration2/payload_clean_4400_20261209_c6",
+    "payload_meshed": true,
+    "surf_lines": 80,
+    "fnum": 3.5e+19,
+    "diameter": 10.0,
+    "nose": 1.833333,
+    "tradius": 0.05,
+    "angle": 40.0,
+    "skin": "scalloped",
+    "surf_file": "results/seeded_ga_iteration2/HIAD_payload_meshed_10m_v1.surf"
+  },
+  "updated_grid_retry": "2026-12-10T16:20:11.407189",
+  "grid065_result": {
+    "vs_grid050_at_4400_last3_rel_diff_pct": {
+      "heatflux_avg_Wm2": 15.8568,
+      "heatflux_max_Wm2": 10.54,
+      "drag_avg_N": 0.2405,
+      "lift_avg_N": 6.2285
+    },
+    "temporal_at_grid65_rel_diff_4400_vs_2200_pct": {
+      "heatflux_avg_Wm2": 13.0879,
+      "heatflux_max_Wm2": 10.3323,
+      "drag_avg_N": 4.3967,
+      "lift_avg_N": 0.8329
+    },
+    "last3_scatter_4400_pct": {
+      "heatflux_avg_Wm2": 6.8432,
+      "heatflux_max_Wm2": 14.29,
+      "drag_avg_N": 4.1509,
+      "lift_avg_N": 3.5685
+    },
+    "matching_2200_grid050_vs_grid065_rel_diff_pct": {
+      "heatflux_avg_Wm2": 11.0477,
+      "heatflux_max_Wm2": 10.7755,
+      "drag_avg_N": 0.188,
+      "lift_avg_N": 4.5131
+    },
+    "Q_DSMC": {
+      "grid50": 1809.349,
+      "grid65": 1633.313
+    },
+    "heat_load_jcm2": 83.646927,
+    "converged": false,
+    "grid75_pending": false,
+    "evidence_figure": "ProgressReport/CurrentThesisFinalReport/figures/grid_convergence_payload_c6_grid050_grid065.png"
+  },
+  "updated_grid_result": "2026-12-10T18:49:59.594407",
+  "grid075_run": {
+    "dir": "results/seeded_ga_iteration2/payload_clean_4400_20261209_c6_grid075",
+    "steps": 4400,
+    "grid_factor": 0.75,
+    "cores": 6,
+    "NX": 149,
+    "NY": 149,
+    "pid_file": "/tmp/payload_4400_grid075.pid",
+    "baseline_grid050_dir": "results/seeded_ga_iteration2/payload_clean_4400_20261209_c6",
+    "baseline_grid065_dir": "results/seeded_ga_iteration2/payload_clean_4400_20261209_c6_grid065",
+    "payload_meshed": true,
+    "surf_lines": 80,
+    "surf_file": "results/seeded_ga_iteration2/HIAD_payload_meshed_10m_v1.surf",
+    "fnum": 3.5e+19,
+    "diameter": 10.0,
+    "nose": 1.833333,
+    "tradius": 0.05,
+    "angle": 40.0,
+    "skin": "scalloped",
+    "same_conditions": true
+  },
+  "updated_grid075": "2026-12-10T19:15:20.214381",
+  "grid075_result": {
+    "vs_grid065_at_4400_last3_rel_diff_pct": {
+      "heatflux_avg_Wm2": 5.9252,
+      "heatflux_max_Wm2": 2.8248,
+      "drag_avg_N": 0.3915,
+      "lift_avg_N": 0.7314
+    },
+    "full_ladder_at_4400": {
+      "heatflux_avg_Wm2": {
+        "grid050": 358851.31,
+        "grid065": 301949.07,
+        "grid075": 284058.12,
+        "050_065_pct": 15.8568,
+        "065_075_pct": 5.9252,
+        "050_75_pct": 20.8424
+      },
+      "heatflux_max_Wm2": {
+        "grid050": 1425083.3,
+        "grid065": 1274880,
+        "grid075": 1310893.3,
+        "050_065_pct": 10.54,
+        "065_075_pct": 2.8248,
+        "050_75_pct": 8.0129
+      },
+      "drag_avg_N": {
+        "grid050": 295.78566,
+        "grid065": 295.07431,
+        "grid075": 293.91919,
+        "050_065_pct": 0.2405,
+        "065_075_pct": 0.3915,
+        "050_75_pct": 0.631
+      },
+      "lift_avg_N": {
+        "grid050": -113.77624,
+        "grid065": -120.86276,
+        "grid075": -121.74679,
+        "050_065_pct": 6.2285,
+        "065_075_pct": 0.7314,
+        "050_75_pct": 7.0055
+      }
+    },
+    "meets10_065_075": true,
+    "meets5_065_075": false,
+    "meets5_full": false,
+    "last3_scatter_4400_grid075_pct": {
+      "heatflux_avg_Wm2": 4.2869,
+      "heatflux_max_Wm2": 9.5233,
+      "drag_avg_N": 1.1541,
+      "lift_avg_N": 3.2204
+    },
+    "temporal_grid75_2200_4400_rel_diff_pct": {
+      "heatflux_avg_Wm2": 7.1975,
+      "heatflux_max_Wm2": 2.5201,
+      "drag_avg_N": 2.7369,
+      "lift_avg_N": 0.1366
+    },
+    "Q_DSMC": {
+      "grid050": 1809.349,
+      "grid065": 1633.313,
+      "grid075": 1535.930908
+    },
+    "heat_load_jcm2": 83.646927,
+    "converged": false,
+    "evidence_figures": [
+      "ProgressReport/CurrentThesisFinalReport/figures/grid_convergence_payload_c6_grid050_grid065.png",
+      "ProgressReport/CurrentThesisFinalReport/figures/grid_convergence_payload_c6_ladder_050_065_075.png"
+    ],
+    "optional_animation_stopped_after_outputs": true
+  },
+  "updated_grid075_result": "2026-12-10T21:17:57.529656",
+  "fnum_half_run": {
+    "dir": "results/seeded_ga_iteration2/payload_clean_4400_20261209_c6_grid075_fnum_half",
+    "steps": 4400,
+    "grid_factor": 0.75,
+    "cores": 6,
+    "NX": 149,
+    "NY": 149,
+    "fnum_original": 3.5e+19,
+    "fnum_halved": 1.75e+19,
+    "expected_particles": "approximately 2x verified at step100 baseline Np=1,495,619 halved Np=2,991,528",
+    "pid_file": "/tmp/payload_4400_grid075_fnum_half.pid",
+    "baseline": "results/seeded_ga_iteration2/payload_clean_4400_20261209_c6_grid075",
+    "payload_meshed": true,
+    "surf_lines": 80,
+    "same_conditions_except_fnum": true,
+    "outputs_ready": true,
+    "validation_timeseries": "results/seeded_ga_iteration2/payload_clean_4400_20261209_c6_grid075_fnum_half/validation_timeseries.csv",
+    "unified_comparison_data": "results/seeded_ga_iteration2/payload_clean_4400_20261209_c6_grid075_fnum_half/validation_pipeline_output/unified_comparison_data.json"
+  },
+  "updated_fnum_half": "2026-12-10T21:36:50.904038",
+  "rendered_pass2_prandtl_meyer": {
+    "rendered_at": "2026-12-10T22:28:19.048103",
+    "chapter4_section": "Optimization Results / Pass-2 Prandtl--Meyer optimization (first)",
+    "source": "chapter_04_results.tex sec:pass2_prandtl_meyer",
+    "canonical_artifact": "results/seeded_ga_iteration2/campaign_iter2.json",
+    "reproducibility_artifacts": [
+      "campaign_iter2_recheck.json",
+      "campaign_iter2_recheck_defaults_after_patch.json",
+      "campaign_iter2_recheck_pm0.json",
+      "campaign_iter2_recheck_mr7.json"
+    ],
+    "X": [
+      5.0,
+      0.05,
+      40.0
+    ],
+    "J": 41.04563903808594,
+    "Q_Jcm2": 164.23074340820312,
+    "Q_target_Jcm2": 165.715973,
+    "Q_ratio": 0.9910374879837036,
+    "Penalty": 38.12710189819336,
+    "Penalty_share_pct": 92.88953173031491,
+    "Pen_R": 0.381271,
+    "Pen_N": 0.0,
+    "Pen_P": 0.0,
+    "Penalty_is_dominant_not_PM": true,
+    "Rmax": 3.617471233760293,
+    "Rmax_limit": 3.0,
+    "Payload_Nose_Radius_Min": 1.0433784192602817,
+    "Nose_Radius_Limit": 1.0,
+    "R_N": 1.8333,
+    "D": 10.0,
+    "C_PM": 0.0,
+    "nu_total_deg": 56.57281226440302,
+    "M2": 1.6579640389645147,
+    "reattach_radius_m": 0.4235783863075571,
+    "payload_radius_m": 0.275,
+    "w_PM": 100.0,
+    "lambda_pen": 100.0,
+    "mach_inf": 10.242661870573217,
+    "conditional_mr7": {
+      "artifact": "campaign_iter2_recheck_mr7.json",
+      "max_radius_limit": 7.0,
+      "canonical": false,
+      "X": [
+        7.0,
+        0.05,
+        42.63950037772115
+      ],
+      "J": 1.446746826171875,
+      "Penalty": 0.0,
+      "C_PM": 0.0
+    },
+    "conditional_pm0": "campaign_iter2_recheck_pm0; same canonical because C_PM=0; cannot relieve Penalty",
+    "figure": "ProgressReport/CurrentThesisFinalReport/figures/pass2_prandtl_meyer_optimization.png",
+    "figure_script": "ProgressReport/CurrentThesisFinalReport/figures/make_pass2_prandtl_meyer.py",
+    "scope": "screening; not validated wake solver; not DSMC/trajectory/full-reentry/matching/convergence proof; raw DSMC not verdict; Pass1 unchanged",
+    "rendered_rebuild": "pdflatex x3 -> bibtex -> pdflatex x4; report_warnings VERDICT CLEAN; PINN=0"
+  },
+  "particle_convergence": {
+    "run_dir": "results/seeded_ga_iteration2/payload_clean_4400_20261209_c6_grid075_fnum_half",
+    "baseline": "results/seeded_ga_iteration2/payload_clean_4400_20261209_c6_grid075",
+    "analysis_script": "results/seeded_ga_iteration2/analyze_fnum_half.py",
+    "steps": 4400,
+    "grid_factor": 0.75,
+    "NX": 149,
+    "NY": 149,
+    "cores": 6,
+    "payload_meshed": true,
+    "surf_lines": 80,
+    "fnum_original": 3.5e+19,
+    "fnum_halved": 1.75e+19,
+    "approx_total_particle_multiplier": 2.0,
+    "last3_at_4400_rel_diff_pct": {
+      "heatflux_avg_Wm2": 2.4436,
+      "heatflux_max_Wm2": 12.9459,
+      "drag_avg_N": 0.0006,
+      "lift_avg_N": 0.1549
+    },
+    "last3_scatter_4400_pct": {
+      "heatflux_avg_Wm2": 0.788,
+      "heatflux_max_Wm2": 5.0123,
+      "drag_avg_N": 0.9324,
+      "lift_avg_N": 1.7192
+    },
+    "values_fnum1x_fnum_half_last3": {
+      "heatflux_avg_Wm2": [
+        284058.12,
+        277117.02
+      ],
+      "heatflux_max_Wm2": [
+        1310893.3,
+        1141186.7
+      ],
+      "drag_avg_N": [
+        293.91919,
+        293.91757
+      ],
+      "lift_avg_N": [
+        -121.74679,
+        -121.55826
+      ]
+    },
+    "meets5": {
+      "heatflux_avg_Wm2": true,
+      "heatflux_max_Wm2": false,
+      "drag_avg_N": true,
+      "lift_avg_N": true,
+      "overall": false
+    },
+    "meets10": {
+      "heatflux_avg_Wm2": true,
+      "heatflux_max_Wm2": false,
+      "drag_avg_N": true,
+      "lift_avg_N": true,
+      "overall": false
+    },
+    "meets5_overall": false,
+    "meets10_overall": false,
+    "converged": false,
+    "temporal_grid75_fnum_half_2200_4400_rel_diff_pct": {
+      "heatflux_avg_Wm2": 12.2225,
+      "heatflux_max_Wm2": 14.7562,
+      "drag_avg_N": 2.4,
+      "lift_avg_N": 1.2209
+    },
+    "actual_Np_step100_fnum1x_fnum_half": [
+      1495619,
+      2991528
+    ],
+    "actual_Np_step100_ratio": 2.0001938996495765,
+    "actual_Np_step4400_fnum1x_fnum_half": [
+      1186201,
+      2369362
+    ],
+    "actual_Np_step4400_ratio": 1.9974371965628086,
+    "Np_step100_source": "run.log stats; fnum halving at fixed nrho approximately 2x particles",
+    "per_cell": {
+      "fields": {
+        "n": "grid_final f_2[1]",
+        "nrho": "grid_final f_4[*]"
+      },
+      "payload_region": {
+        "note": "proxy r=.30..60 z=.05..35; payload lines 77..80; actual payload rect r=.30..60 z=.05..35",
+        "cells": 44,
+        "n_baseline_avg": 55.31818181818182,
+        "n_half_avg": 113.45454545454545,
+        "ratio_total": 2.050944946589975,
+        "ratio_half_over_base_p50": 2.0208333333333335,
+        "n_baseline_total": 2434,
+        "n_half_total": 4992,
+        "zeros_baseline": 0,
+        "zeros_half": 0
+      },
+      "shock_proxy_top5_baseline_nrho": {
+        "note": "top 5 percent baseline number-density cells; independent shock boundary not tracked",
+        "cells": 1110,
+        "n_baseline_avg": 222.32072072072071,
+        "n_half_avg": 439.63873873873877,
+        "ratio_total": 1.9774978117807243,
+        "ratio_half_over_base_p50": 1.9782135076252723,
+        "n_baseline_total": 246776,
+        "n_half_total": 487999,
+        "zeros_baseline": 0,
+        "zeros_half": 0
+      },
+      "full_grid": {
+        "cells": 22201,
+        "n_baseline_total": 1186201,
+        "n_half_total": 2369362,
+        "ratio_total": 1.9974371965628086,
+        "zeros_baseline": 330,
+        "zeros_half": 327
+      }
+    },
+    "Q_DSMC_raw_fnum1x_fnum_half_final": [
+      1535.930908,
+      1522.698364
+    ],
+    "Q_DSMC_raw_not_verdict": true,
+    "heat_load_jcm2_FR": 83.646927,
+    "not_converged": true,
+    "rendered_insertion": false,
+    "canonical_rendered_results_rewritten": false
+  },
+  "updated_particle_convergence": "2026-12-11T05:47:30.050667",
+  "timestep_control": {
+    "flag": "--timestep <sec>",
+    "default_seconds": 1e-06,
+    "source_files": [
+      "src/simulation_engine/stellarorion_project.adb",
+      "src/simulation_engine/stellarorion_test_modes.ads",
+      "src/simulation_engine/stellarorion_test_modes.adb",
+      "src/simulation_engine/stellarorion_sparta.ads",
+      "src/simulation_engine/stellarorion_sparta.adb"
+    ],
+    "generated_deck_field": "timestep <Img(Timestep)>",
+    "positive_check": true,
+    "gprbuild_rc": 0,
+    "default_preserves_pass1_pass2": true,
+    "cli_help_verified": true
+  },
+  "timestep_refinement": {
+    "run_dir": "results/seeded_ga_iteration2/payload_clean_4400_20261209_c6_grid075_dt_half",
+    "baseline": "results/seeded_ga_iteration2/payload_clean_4400_20261209_c6_grid075",
+    "analysis_script": "results/seeded_ga_iteration2/analyze_dt_half.py",
+    "analysis_json": "results/seeded_ga_iteration2/timestep_convergence_grid075_dt_half.json",
+    "grid_factor": 0.75,
+    "NX": 149,
+    "NY": 149,
+    "steps": 4400,
+    "cores": 6,
+    "fnum": 3.5e+19,
+    "payload_meshed": true,
+    "surf_lines": 80,
+    "dt_baseline": 1e-06,
+    "dt_test": 5e-07,
+    "Np_fixed": true,
+    "physical_time_baseline_at_4400": 0.0044,
+    "physical_time_dt_half_at_4400": 0.0022,
+    "equal_step_count_not_equal_physical_time": true,
+    "equal_time_requires_dt_half_steps": 8800,
+    "equal_time_test_performed": false,
+    "last3_rel_diff_pct": {
+      "heatflux_avg_Wm2": 9.0421,
+      "heatflux_max_Wm2": 0.1632,
+      "drag_avg_N": 2.7128,
+      "lift_avg_N": 0.1312
+    },
+    "last3_scatter_4400_pct": {
+      "heatflux_avg_Wm2": 11.416,
+      "heatflux_max_Wm2": 8.8389,
+      "drag_avg_N": 3.5349,
+      "lift_avg_N": 2.6038
+    },
+    "meets5": {
+      "heatflux_avg_Wm2": false,
+      "heatflux_max_Wm2": false,
+      "drag_avg_N": true,
+      "lift_avg_N": true,
+      "overall": false
+    },
+    "meets10": {
+      "heatflux_avg_Wm2": false,
+      "heatflux_max_Wm2": true,
+      "drag_avg_N": true,
+      "lift_avg_N": true,
+      "overall": false
+    },
+    "converged": false,
+    "temporal_2200_4400_rel_diff_pct": {
+      "baseline": {
+        "heatflux_avg_Wm2": 7.1975,
+        "heatflux_max_Wm2": 2.5201,
+        "drag_avg_N": 2.7369,
+        "lift_avg_N": 0.1367
+      },
+      "dt_half": {
+        "heatflux_avg_Wm2": 20.0857,
+        "heatflux_max_Wm2": 19.8768,
+        "drag_avg_N": 5.9525,
+        "lift_avg_N": 2.7502
+      }
+    },
+    "Q_DSMC_raw": {
+      "baseline": 1535.930908,
+      "dt_half": 1883.038574,
+      "rel_diff_pct": 22.5992,
+      "not_verdict": true
+    },
+    "heat_load_jcm2_FR": 83.646927,
+    "matching_scope": {
+      "baseline": {
+        "nrho": 1.44835e+22,
+        "fnum": 3.5e+19,
+        "vstream": 2700.0,
+        "temp": 267.85,
+        "grid": [
+          149,
+          149
+        ],
+        "timestep": 1e-06,
+        "surface_points": 81,
+        "surface_lines": 80,
+        "payload_lines": [
+          77,
+          78,
+          79,
+          80
+        ]
+      },
+      "test": {
+        "nrho": 1.44835e+22,
+        "fnum": 3.5e+19,
+        "vstream": 2700.0,
+        "temp": 267.85,
+        "grid": [
+          149,
+          149
+        ],
+        "timestep": 5e-07,
+        "surface_points": 81,
+        "surface_lines": 80,
+        "payload_lines": [
+          77,
+          78,
+          79,
+          80
+        ]
+      },
+      "same_conditions_except_timestep": true,
+      "single_point_screening": true,
+      "not_full_reentry": true,
+      "not_trajectory_integrated": true,
+      "matching_incomplete": true,
+      "step9_regime_gate_fail": true,
+      "step9_comparison_warn": true,
+      "skip_pinn": true,
+      "unified_comparison_data_json_present": false,
+      "core_validation_timeseries_present": true,
+      "step9_flight_comparison": {
+        "heat_flux_Wcm2": {
+          "sim": 6.16,
+          "target": 13.8,
+          "error_pct": 55.37,
+          "status": "FAIL"
+        },
+        "heat_load_Jcm2": {
+          "sim": 83.65,
+          "target": 188.0,
+          "error_pct": 55.51,
+          "status": "FAIL"
+        },
+        "peak_decel_g": {
+          "sim": 8.77,
+          "target": 19.7,
+          "error_pct": 55.46,
+          "status": "FAIL"
+        },
+        "beta_kgm2": {
+          "sim": 29.52,
+          "target": 26.9,
+          "error_pct": 9.73,
+          "status": "PASS"
+        },
+        "Cd": {
+          "sim": 0.12,
+          "target": 1.47,
+          "error_pct": 91.75,
+          "status": "WARN"
+        },
+        "Kn": {
+          "value": 1.13516e-05,
+          "reference_band": [
+            0.01,
+            1.0
+          ],
+          "status": "FAIL"
+        },
+        "not_like_for_like": true,
+        "no_verdict_shift": true
+      }
+    },
+    "evidence_figure": "ProgressReport/CurrentThesisFinalReport/figures/timestep_convergence_payload_c6_grid075_dt_half.png",
+    "figure_script": "ProgressReport/CurrentThesisFinalReport/figures/make_timestep_convergence.py",
+    "rendered_thesis_convergence_insertion": false,
+    "no_verdict_shift": true,
+    "no_commit_push": true
+  },
+  "updated_timestep_refinement": "2026-12-11T07:25:06.076727",
+  "dash_cleanup": {
+    "source_scope": [
+      "ProgressReport/CurrentThesisFinalReport/*.tex",
+      "ProgressReport/CurrentThesisFinalReport/*.bib",
+      "ProgressReport/CurrentThesisFinalReport/IEEEtran.bst",
+      "ProgressReport/CurrentThesisFinalReport/figures/*.py"
+    ],
+    "U+2013_source": 0,
+    "U+2014_source": 0,
+    "TeX_triple_hyphen_active_tex_bib_bst": 0,
+    "rendered_U+2013": 0,
+    "rendered_U+2014": 0,
+    "replacements": {
+      "Unicode dash": "ASCII hyphen",
+      "LaTeX -- ligature": "single hyphen unless CLI flag protected as -{}-",
+      "page_ranges": "single hyphen",
+      "repeated_author_dashes": "Ibid.",
+      "n.dashify": "identity, dash-free"
+    },
+    "rendered_examples": [
+      "Fay-Riddell",
+      "Prandtl-Meyer",
+      "--correlation",
+      "--diameter",
+      "pp. 546-552"
+    ],
+    "rebuild": "pdflatex x3 -> bibtex -> pdflatex x4; BUILD_OK_7_OF_7; main.pdf 195 pages",
+    "report_warnings": "VERDICT CLEAN",
+    "PINN": 0,
+    "pass2_first_still_rendered": true,
+    "audited_at": "2026-12-11T09:09:18.506422"
+  },
+  "pass2_map_parity": {
+    "added_at": "2026-12-11T10:34:09+07:00",
+    "source_tree": "results/seeded_ga_iteration2/payload_clean_4400_20261209_c6_grid075",
+    "source_dump": "grid_final.out (4400 steps, grid_factor 0.75, payload meshed)",
+    "generators": [
+      "ProgressReport/CurrentThesisFinalReport/figures/make_pass2_map_pack.py",
+      "ProgressReport/CurrentThesisFinalReport/figures/make_pass2_support_plates.py",
+      "stellarorion_program_proc/scripts/make_vtu_visualization.py"
+    ],
+    "figures": [
+      "thermal_map_pass2_payload.png",
+      "pass2_field_panels.png",
+      "pass2_knudsen_map.png",
+      "pass2_mesh_panel.png",
+      "pass2_mesh_statistics.png",
+      "thermal_comparison_ref_vs_pass2.png",
+      "thermal_comparison_pass1_vs_pass2.png",
+      "pass2_heatflux_vs_x_panel.png",
+      "pass2_surface_pressure_vs_axial.png",
+      "pass2_field_development_strip.png"
+    ],
+    "chapter4_section": "4.12.2 Pass-2 flow-field and thermal maps (Sec. 4.12, before Pass-1 baseline)",
+    "figure_numbers": "4.11-4.20; captions short, provenance in body text",
+    "figure_4_14_caption": "shortened to one sentence; moved provenance into body text; renumbered to 4.24 after insertion",
+    "caveats": "qualitative single-point; different steps (2200 vs 4400) for comparisons; per-panel colour ranges; no grid/particle/timestep convergence, no trajectory integration, no matching/validation; development strip uses surface heat flux because only final volume dump archived; no volume snapshots invented",
+    "rebuild": "build_thesis.sh --clean converged in 4 passes; report_warnings VERDICT CLEAN; undefined cite/ref 0; hard errors 0",
+    "rendered_dashes": "U+2013 0, U+2014 0 (TeX -- that produced an en-dash replaced with comma/and list)",
+    "active_pdf": "ProgressReport/CurrentThesisFinalReport/main.pdf",
+    "todo": "TODO.md checked 98 open 19",
+    "commit_push": "none"
+  },
+  "figure_caption_single_line": {
+    "added_at": "2026-12-11T10:40:03+07:00",
+    "figure_captions_total": 46,
+    "rendered_one_line": 46,
+    "rendered_two_or_more": 0,
+    "shortened_captions": 28,
+    "before": {
+      "one": 17,
+      "two": 15,
+      "three_plus": 13
+    },
+    "scope": "figure captions only; table captions left unchanged",
+    "provenance": "moved into adjacent body text as Provenance paragraphs",
+    "build": "build_thesis.sh --clean, 4 passes, report_warnings VERDICT CLEAN, undefined 0, box defects 0",
+    "rendered_dashes": "U+2013 0, U+2014 0",
+    "active_pdf": "ProgressReport/CurrentThesisFinalReport/main.pdf",
+    "commit_push": "none"
+  },
+  "full_caption_reaudit": {
+    "at": "2026-12-11T10:53:25+07:00",
+    "method": "pdftotext -bbox-layout line-box audit, independent of first pdftotext -layout parser",
+    "figure_caption_blocks": 46,
+    "all_figure_captions_one_line": true,
+    "figure_table_blocks_total": 174,
+    "all_one_line": true,
+    "over_two_lines": 0,
+    "extra_fixed": "19 table captions and 2 starred caption blocks shortened; provenance moved to Provenance body paragraphs",
+    "max_source_caption_chars": 83,
+    "source_captions_over_84": 0,
+    "build": "VERDICT CLEAN, undefined 0, box defects 0, hard errors 0",
+    "rendered_dashes": "U+2013 0, U+2014 0",
+    "active_pdf": "ProgressReport/CurrentThesisFinalReport/main.pdf",
+    "commit_push": "none"
+  },
+  "payload_spec_fix": {
+    "at": "2026-12-11T11:08:02+07:00",
+    "root_cause": "make_pass2_map_pack.py drew payload from 4 coarse solver box points in HIAD_custom.surf (0.3,0.05)-(0.6,0.35) instead of the IRVE-3 spec capsule",
+    "fix": "unconditional spec FancyBboxPatch (h=1.7 m, r=0.275 m, s=0.15 m, RN_req=1.0434 m) with nose-arc placement identical to make_thermal_comparison.py; outlines use body points only",
+    "body_text": "Chapter 4 states hatched cyan body is spec payload and coarse box is the solver cavity representation",
+    "regenerated": [
+      "thermal_comparison_ref_vs_pass2.png",
+      "thermal_comparison_pass1_vs_pass2.png",
+      "thermal_map_pass2_payload.png",
+      "pass2_field_panels.png",
+      "pass2_knudsen_map.png",
+      "pass2_mesh_panel.png",
+      "pass2_mesh_statistics.png"
+    ],
+    "build": "VERDICT CLEAN, undefined 0, box defects 0, rendered U+2013 0 U+2014 0, captions all one line",
+    "active_pdf": "ProgressReport/CurrentThesisFinalReport/main.pdf",
+    "commit_push": "none"
+  },
+  "meshed_payload_parametrization": {
+    "at": "2026-12-11T11:15:34+07:00",
+    "submitted_to_dsmc": true,
+    "evidence": "in.hiad:27 read_surf HIAD_custom.surf; points 78-81 r=0.30..0.60 m z=0.05..0.35 m",
+    "spec_parametrized": false,
+    "evidence_not_spec": "augment_surf_with_payload() uses r=0.275 h=1.7 s=0.15 -> z=0.1503..1.8503, r=0.0003..0.275; no results tree has that output; box copied from external --surf-file per stellarorion_test_modes.adb:1339-1341; 14 payload-meshed trees share identical box",
+    "thesis": "Chapter 4 states box is not spec-parametrized; payload-wake conclusions provisional",
+    "open": "spec-parametrized payload-meshed DSMC leg not run",
+    "build": "VERDICT CLEAN, rendered U+2013 0 U+2014 0",
+    "active_pdf": "ProgressReport/CurrentThesisFinalReport/main.pdf",
+    "commit_push": "none"
+  },
+  "three_way_performance_comparison": {
+    "at": "2026-12-11T11:26:15+07:00",
+    "table": "Table 4.8: Reference (DSMC resimulated) / Pass-1 seed 42 / Pass-2 seed 42",
+    "sources": [
+      "results/00_reference/validation_pipeline_output/unified_comparison_data.json",
+      "results/seeded_ga_campaign/campaign.json",
+      "results/seeded_ga_iteration2/campaign_iter2.json"
+    ],
+    "wake_metric": "r_re = X1 exp(-2.5 nu_tot); touch = max(0,(0.275-r_re)/0.275)*100 at common M_inf=10.2427",
+    "r_re_m": [
+      0.09,
+      0.2541,
+      0.4236
+    ],
+    "wake_touch_pct": [
+      67.26,
+      7.58,
+      0.0
+    ],
+    "C_PM": [
+      0.4524,
+      0.0058,
+      0.0
+    ],
+    "own_mach_touch_pct": [
+      66.8,
+      0.0,
+      0.0
+    ],
+    "figure": "figures/fig_performance_comparison.png regenerated with six three-way panels",
+    "build": "VERDICT CLEAN, undefined 0, box defects 0, captions 174/174 one line, U+2013 0 U+2014 0",
+    "active_pdf": "ProgressReport/CurrentThesisFinalReport/main.pdf",
+    "commit_push": "none"
+  },
+  "three_way_payload_geometry_figure": {
+    "at": "2026-12-11T11:32:48+07:00",
+    "figure": "figures/payload_geometry_three_way.png",
+    "generator": "figures/make_payload_geometry_comparison.py",
+    "panels": [
+      "reference",
+      "Pass-1 seed 42",
+      "Pass-2 seed 42"
+    ],
+    "spec_payload": "same h=1.7 m r=0.275 m s=0.15 m capsule in every panel",
+    "r_re_m": [
+      0.09,
+      0.2541,
+      0.4236
+    ],
+    "touch_pct": [
+      67.26,
+      7.58,
+      0.0
+    ],
+    "pass2_note": "coarse SPARTA cavity box drawn to show it is not spec-parametrized",
+    "thesis": "Figure 4.23, one-line caption, body provenance",
+    "build": "VERDICT CLEAN, 176/176 captions one line, U+2013 0 U+2014 0",
+    "active_pdf": "ProgressReport/CurrentThesisFinalReport/main.pdf",
+    "commit_push": "none"
+  },
+  "methodology_fidelity_table": {
+    "at": "2026-12-11T13:20:25+07:00",
+    "table": "Table 3.13 Fidelity levels and their assumptions",
+    "rows": [
+      "High: DSMC",
+      "Low: analytic",
+      "Low: inviscid PM",
+      "Reference data",
+      "Not in pipeline"
+    ],
+    "note": "inviscid PM is a screening proxy, not a wake prediction",
+    "build": "VERDICT CLEAN, 179/179 captions one line, U+2013 0 U+2014 0",
+    "active_pdf": "ProgressReport/CurrentThesisFinalReport/main.pdf",
+    "commit_push": "none",
+    "columns": [
+      "High fidelity (DSMC)",
+      "Low fidelity (analytic)",
+      "Neglected at low fidelity"
+    ],
+    "caption": "Fidelity levels and phenomena neglected at low fidelity."
+  },
+  "main_thread_canvas": {
+    "at": "2026-12-11T21:44:58+07:00",
+    "file": "figures/prandtl_meyer_cost_canvas.png",
+    "rebuilt_from_scratch": true,
+    "form": "single clean three-design illustration; six text panels discarded",
+    "title": "Main-thread thesis: reference, Pass-1 and Pass-2",
+    "shows": [
+      "shield outline",
+      "spec payload capsule",
+      "Prandtl-Meyer expansion arc",
+      "recirculation reattachment band",
+      "touch percentage"
+    ],
+    "numbers_source": "Table 4.8 canonical GA X1 convention",
+    "commit_push": "none"
+  },
+  "revert_to_2200_figures": {
+    "at": "2026-12-11T22:02:52+07:00",
+    "source_tree": "results/seeded_ga_iteration2/payload_clean_20261209_c6_2200 (grid factor 0.5, 2200 steps)",
+    "simulation_run": false,
+    "vtu_postprocess": "make_vtu_visualization.py used on existing surf_*.vtu files only",
+    "regenerated": [
+      "thermal_map_pass2_payload.png",
+      "pass2_field_panels.png",
+      "pass2_knudsen_map.png",
+      "pass2_mesh_panel.png",
+      "pass2_mesh_statistics.png",
+      "thermal_comparison_ref_vs_pass2.png",
+      "thermal_comparison_pass1_vs_pass2.png",
+      "pass2_heatflux_vs_x_panel.png",
+      "pass2_surface_pressure_vs_axial.png",
+      "pass2_field_development_strip.png"
+    ],
+    "thesis": "chapter 4 caption/provenance 4400 -> 2200; comparison title same step 2200",
+    "build": "VERDICT CLEAN, 180/180 captions one line, U+2013 0 U+2014 0, 4400 count 0",
+    "active_pdf": "ProgressReport/CurrentThesisFinalReport/main.pdf",
+    "commit_push": "none"
+  },
+  "recirculation_theory_documented": {
+    "at": "2026-12-11T22:12:37+07:00",
+    "location": "chapter_03_methodology.tex, paragraph after Eq. prandtl_meyer",
+    "models": [
+      "free interaction (Chapman et al. 1958)",
+      "control-volume force balance eq L_w/h",
+      "Burggraf scaling",
+      "Crocco-Lees / Reeves-Lees integral methods",
+      "Chapman u_d*=0.587"
+    ],
+    "conclusion": "free-interaction + force balance is the defensible low-fidelity length model; exp() proxy is a fitted screen gain",
+    "bib_added": [
+      "chapman1958separated",
+      "gai2019reattachment",
+      "calgary2023nearwake"
+    ],
+    "thesis_rebuild": "VERDICT CLEAN, undefined 0, box defects 0, hard errors 0; dash audit pending at entry update",
+    "commit_push": "none"
+  },
+  "goalx_overnight_state": {
+    "at": "2026-12-11T22:31:16+07:00",
+    "objective": "Finish up todo.md until it is done and fix all issue overnight",
+    "todo_checked": 148,
+    "todo_open": 37,
+    "all_open_have_blocker_note": true,
+    "blocker_counts": {
+      "simulation": 16,
+      "operator_decision": 7,
+      "missing_source_art": 7,
+      "conditional": 5,
+      "commit_request": 2
+    },
+    "new_artifacts": [
+      "src/python/low_fidelity_recirculation.py",
+      "src/python/test_low_fidelity_recirculation.py",
+      "results/seeded_ga_iteration2/HIAD_spec_payload_1to1.surf",
+      "figures/goal_expansion_three_way.png",
+      "figures/goal_recirculation_three_way.png",
+      "figures/goal_hit_three_way.png",
+      "figures/goal_thermal_three_way.png"
+    ],
+    "tests": "low_fidelity_recirculation all checks passed",
+    "thesis": "main.pdf 200 pages, build exited 0, report_warnings VERDICT CLEAN from prior build",
+    "simulation_executed": false,
+    "commit_push": "none",
+    "asset_scan": {
+      "at": "2026-12-11T22:32:42+07:00",
+      "result": "all seven flagged source-art assets exist in repo (CurrentThesisFinalReport and _figure_backup_20261209); earlier blocker wording was inaccurate",
+      "todo_correction": "7 blocker notes rewritten to state asset exists but original external source/producer is unrecoverable; preserved, not fabricated",
+      "checked": 148,
+      "open": 37,
+      "open_without_blocker": 0
+    }
+  },
+  "original_assets_git_history": {
+    "at": "2026-12-12T06:21:32+07:00",
+    "recovered": {
+      "Flowchart.drawio": "recovered from commit da69e1af path ProgressReport/Iter2Latex/Iter2Latex/Albert_thesis_template/.$ch1flowchart.drawio.bkp; diagram ch1MethodologyFlowchart; existing rendered PNG preserved; drawio CLI v32.8.0 present",
+      "cp_temperature_nasa.png": "currently tracked; checksum matches committed version; no producer or original external source in git history",
+      "nasa_irve3_launch.jpg / nasa_irve3_tps.jpg": "present in repo; no original external source in git history",
+      "thesis_lhs_initial_population.png": "present in repo; producer script not in git history; earlier committed image copies exist",
+      "surf_2200.vtu (scalloped)": "currently tracked malformed committed version; sha256 matches Git LFS oid 2a64c630...; no corrected version in history"
+    },
+    "scalloped_check": "connectivity tokens 11856 vs offsets last=14592; type=9 quads; PointData absent; numberOfPoints=3696; numberOfCells=3648; original committed object itself malformed",
+    "commit_push": "none"
+  },
+  "reaudit": {
+    "at": "2026-12-12T07:22:08+07:00",
+    "checked": 150,
+    "open": 36,
+    "open_without_blocker": 0,
+    "payload_simulation_running": "payload_existing_2200c in background, not complete",
+    "thesis_build": "VERDICT CLEAN, rendered U+2013 0 U+2014 0",
+    "sha256_main_pdf": "f2b4f1e95dc71b10959795d7079ea1e5756b9f159ddc95a77b37294c0cabcfec",
+    "commit_push": "none"
+  },
+  "operator_decisions_confirmed": {
+    "at": "2026-12-12T07:46:48+07:00",
+    "radius_convention": "PHYSICAL body radius r_max",
+    "gamma": 1.4,
+    "recirculation_model": "recommended free-interaction + control-volume force balance + Burggraf; legacy exp retained for canonical Pass-2",
+    "note": "canonical Pass-2 optimization still used GA-driver X1 C_PM=0; physical three-way values are post hoc recompute, not re-optimization"
+  },
+  "payload_contact_check": {
+    "at": "2026-12-12T09:02:41+07:00",
+    "run": "payload_existing_2200c HIAD_payload_meshed_10m_v1.surf 2200 steps grid .5 cores4 fnum3.5e19 correlation fr",
+    "surf": "surf_resume.2200.out (last 100-step averaged window before step 2200; original surf.* to 1600 + resume to 2200)",
+    "payload_ids": [
+      77,
+      78,
+      79,
+      80
+    ],
+    "payload_lines_basis": "appended closed inner box from HIAD_payload_meshed_10m_v1.surf, not spec payload",
+    "metric": "f_1[3] SPARTA compute-surf kinetic-energy flux per surface element",
+    "step_2200": {
+      "payload_max": 16673.7,
+      "payload_mean": 5677.94,
+      "payload_min": -5883.0,
+      "shield_max": 1522090.0,
+      "shield_mean": 440059.35,
+      "shield_min": -16077.5,
+      "payload_rel_max_pct": 1.095,
+      "payload_rel_mean_pct": 1.29
+    },
+    "contact_verdict": "payload inner-box lines are receiving kinetic-energy flux; cannot verdict payload contact at spec because mesh is not payload at required location; C_PM=0 canonical vs physical table convention discrepancy remains; not converged",
+    "commit_push": "none"
+  },
+  "printed_box_correction": {
+    "at": "2026-12-12T11:38:08+07:00",
+    "actual": "printed inner closed box inside body at axial z=0.30 to 0.60 m, radial r=0.05 to 0.35 m",
+    "supersedes": "earlier scratch prints with r/z swapped or z=0.05-0.35 r=0.30-0.60; repository TODO labels partly conflicting",
+    "point_in_polygon": "printed reading verified inside body: all corners + center inside",
+    "rendered_figure": "Figure 4.23 corrected printed box",
+    "chapter": "corrected printed meshed box dimensions",
+    "build": "clean rebuild after clearing corrupted aux; report_warnings VERDICT CLEAN; undefined=0; hard errors=0; box=0; rendered U+2013=0 U+2014=0",
+    "pdf_sha256": "a3c6eec2491e799c5a6085506c82b342c24416a4baa91f7f69af71db7fe013c7",
+    "verified": "report_warnings VERDICT CLEAN; rendered U+2013=0 U+2014=0; 180/180 captions one line; corrected z=.30-.60 r=.05-.35 rendered",
+    "todo_checked": 156,
+    "todo_open": 31
+  },
+  "asset_repair_and_producer_recovery": {
+    "at": "2026-12-13T23:25:50+07:00",
+    "scalloped_vtu": {
+      "defect": "connectivity 11856 tokens vs offsets last 14592; adjacent ints concatenated",
+      "repair": "connectivity replaced from 00_reference VTU; point set byte-identical; CellData unchanged",
+      "output": "figures/surf_2200_scalloped_repaired.vtu and figures/scalloped_heatflux_cross_section_repaired.png",
+      "generator": "figures/make_scalloped_heatflux_cross_section.py",
+      "visual_check": "Image Specialist PASS; no clipping; labels/colorbar correct; fills canvas",
+      "q_max_Wcm2": 182.49
+    },
+    "lhs_initial_population": {
+      "producer_recovered": "git commit da69e1af, Week 19 tools/make_lhs_population_picture.py",
+      "installed": "figures/make_lhs_population_picture.py",
+      "reproducible": "two runs same SHA-256 9c0410c4b3e1a2c0dc086ddcb5db07d7e5ec94dc9499cffa4a7f5d451c9460c6",
+      "size": "2310x1194 px, 50 data rows"
+    },
+    "pdf_sha256": "3733cd35df5cff8b79f693a1f517ff9f209809e99a436d426815047a4c2ab977",
+    "build": "report_warnings VERDICT CLEAN, undefined 0, box 0, hard 0, U+2013 0 U+2014 0, captions 180/180 one line",
+    "commit_push": "none"
+  },
+  "final_reaudit": {
+    "at": "2026-12-13T23:33:20+07:00",
+    "checked": 174,
+    "open": 13,
+    "open_without_blocker": 0,
+    "pdf_sha256": "3733cd35df5cff8b79f693a1f517ff9f209809e99a436d426815047a4c2ab977",
+    "build": "report_warnings VERDICT CLEAN; undefined=0; box=0; hard=0; U+2013=0; U+2014=0",
+    "remaining": [
+      "commit/push permission",
+      "cp_temperature_nasa original source",
+      "NASA IRVE-3 original photos",
+      "spec payload correctly inserted inside body",
+      "spec-payload reference/Pass-1/Pass-2 legs",
+      "modelled Lw/h validation",
+      "F_rN calibration for full recommended model"
+    ],
+    "commit_push": "none"
+  },
+  "nasa_photo_provenance": {
+    "at": "2026-12-13T23:45:57+07:00",
+    "urls": [
+      "https://commons.wikimedia.org/wiki/File:Black-Brant-11_IRVE-3_4.jpg",
+      "https://commons.wikimedia.org/wiki/File:IRVE-3_fully_inflated_during_test_at_NASA_Langley.jpg"
+    ],
+    "launch_sha256": "cd89d6741d36ff93c167be881dee535fc18d7c875f5439614f673f77618ab617",
+    "tps_sha256": "8fce74e28f45c79e25cbdf23db467cb4e21e08434e3e13e53c7279053e31c24c",
+    "match_local": "byte-for-byte YES for both"
+  },
+  "final_state_dec13": {
+    "at": "2026-12-13T23:49:58+07:00",
+    "todo_checked": 177,
+    "todo_open": 10,
+    "all_open_have_blocker": true,
+    "remaining": "commit permission + spec-payload geometry/legs/validation/propagation",
+    "spec_geometry_conflict": "generated 10m-nominal body has zmax=0.932 m, rmax=1.544 m; spec payload h=1.7 m cannot fit inside; need user decision on geometry scaling or payload placement",
+    "pdf_sha256": "3733cd35df5cff8b79f693a1f517ff9f209809e99a436d426815047a4c2ab977",
+    "build": "VERDICT CLEAN; undefined 0; box 0; hard 0",
+    "commit_push": "none"
+  },
+  "chapter4_comparison_figures": {
+    "at": "2026-12-14T17:23:29+07:00",
+    "figures": [
+      "figures/pass1_vs_pass2_comparison.png",
+      "figures/three_design_geometry_3d.png"
+    ],
+    "generators": [
+      "figures/make_pass1_vs_pass2_comparison.py",
+      "figures/make_three_design_geometry_3d.py"
+    ],
+    "visual_review": "Image Specialist PASS after iterative fixes",
+    "build": "report_warnings VERDICT CLEAN; undefined 0; box 0; hard 0; U+2013 0 U+2014 0",
+    "pdf_sha256": "07abe3c346bbb4fa38452d7cba8d08700e8bf1a50caf981bc29531a6ce37031e"
+  },
+  "audit_fix_campaign": {
+    "at": "2026-12-14T18:39:26+07:00",
+    "auditors": 6,
+    "fix_agents": 6,
+    "result": "all concrete caption/readability/narrative findings fixed or explicitly flagged",
+    "build": "CLEAN; undefined 0; box 0; hard 0",
+    "captions": "184 blocks, 0 over one line",
+    "rendered": "U+2013=0; U+2014=0; 4400=0; 188.00=0; validated optimal=0; Validation parity=0",
+    "pdf_sha256": "4512455a090e18ac715af93c0a05644e54bdb7dacb941d2d1d7fddab4599993c",
+    "residual": "114.23/8.65 single-point FR/SG values not reconcilable to a stated radius; flagged in text",
+    "visual_review": "Image Specialist PASS on all regenerated figures/plates after iterative corrections"
+  },
+  "spec_payload_campaign": {
+    "at": "2026-12-15T02:21:11+07:00",
+    "legs": [
+      "spec1to1_2200",
+      "spec_pass1_2200",
+      "spec_reference_2200",
+      "spec_fnum_half",
+      "spec_dt_half",
+      "spec_grid200"
+    ],
+    "all_rc0_step2200": true,
+    "comparison": "payload wall KE flux 1.6560 / 2.2825 / 1.3570 W/cm^2 (reference / Pass-1 / Pass-2)",
+    "convergence": "no converged limit: body-mean changes +391.2% / +60.0% / +485.2%",
+    "thesis": "Table 4.8, Figure 4.23, Ch3/Ch4 provenance updated; build CLEAN; captions 184/184 one line; dashes 0",
+    "pdf_sha256": "458c95d4bd66431e3d26d884d2f75439440921e9d250a26dbd22c24c8e339956",
+    "open": "commit/push (operator no-push); L_w/h validation and J2 recirculation cost need F_r,N from a printed figure only",
+    "visual_review": "Image Specialist PASS on all regenerated figures including payload_geometry_three_way.png"
+  },
+  "l507_l534": {
+    "refined_leg": "results/goal_progress/spec1to1_refined",
+    "refined_DONE": {
+      "finished_at": "2026-12-14T22:51:28Z",
+      "rc": 0,
+      "last_restart": "2200",
+      "surf_dumps": 23
+    },
+    "model": {
+      "p_dsl_pa": 1977.35,
+      "p_base_pa": 5.33115,
+      "tau_dsl_pa": 421.435718,
+      "Lw_m": 1.2868040381665038,
+      "Lw_over_h": 4.679287411514559,
+      "x_reattachment_model_m": 2.1378220381665036,
+      "C_PM_model": 0.385450149619152
+    },
+    "observation": {
+      "x_reattachment_obs_m": 2.569883298874,
+      "peak_line": 95,
+      "peak_ke_wcm2": 8.480089999999999
+    },
+    "comparison": {
+      "model_source": "/Users/albertstarfield/Documents/NeoSchool14/for_someone/StellarOrion_HypersonicEdition/stellarorion_program_proc/results/goal_progress/spec1to1_2200/recirculation_model.json",
+      "observation_source": "/Users/albertstarfield/Documents/NeoSchool14/for_someone/StellarOrion_HypersonicEdition/stellarorion_program_proc/results/goal_progress/spec1to1_refined/reattachment_observation.json",
+      "campaign_source": "/Users/albertstarfield/Documents/NeoSchool14/for_someone/StellarOrion_HypersonicEdition/stellarorion_program_proc/results/seeded_ga_iteration2/campaign_iter2.json",
+      "x_reattachment_model_m": 2.1378220381665036,
+      "x_reattachment_obs_m": 2.569883298874,
+      "dx_m": 0.4320612607074965,
+      "Lw_model_m": 1.2868040381665038,
+      "relative_discrepancy": 0.3357630594034479,
+      "claim_scope": "no-validation",
+      "claim": "The analytic station differs from the observed station by more than 30% of the wake length; no validation is claimed.",
+      "C_PM_model": 0.385450149619152,
+      "J_base": 41.04563903808594,
+      "w_PM": 100.0,
+      "J2": 79.59065400000114,
+      "note": "C_PM from analytical force-balance model with DSMC-measured p_DSL/tau_DSL, not the fitted exp() screen; F_r,N not used."
+    },
+    "thesis_evidence": "chapter_04_results.tex paragraph \"Analytical recirculation penalty from measured DSMC pressure (post hoc)\"",
+    "claim": "no-validation: dx=0.4321 m = 33.6% of Lw > 30% pre-declared bound; convergence variants not converged; C_PM and J2 post-hoc only",
+    "abstracts_updated": [
+      "abstract.tex",
+      "abstrak.tex"
+    ]
+  },
+  "legacy_figure_replacement": {
+    "figures": [
+      "tps_thermal_print.png",
+      "tps_balance_print.png",
+      "tps_ply_conduction.png",
+      "flight_history_panel.png",
+      "field_development_strip.png"
+    ],
+    "data": "results/tps_conduction/{00_reference,Pass1,Pass2} + validation_timeseries.csv of 3 trees",
+    "numbers_ref": "results/goal_progress/TPS_THREE_WAY_NUMBERS.md",
+    "plan": "results/goal_progress/PLAN_LEGACY_FIGURES.md",
+    "build": "VERDICT CLEAN; U+2013=0 U+2014=0; captions one line",
+    "claim": "Pass-2 mean T_s 830.234 K (+28.88 vs ref 801.354); Pass-1 798.307 K (-3.05); legacy FAILED candidate removed"
+  },
+  "chapter4_reorder": {
+    "order": "reference results (4.3-4.7) -> validation (4.8) -> Pass-1 -> Pass-2 -> synthesis -> grid/conv/mesh -> discussion",
+    "bridge": "added theorem-to-result bridge under Optimization Results; fixed \"reported first\" -> \"builds directly on Pass-1 baseline\"",
+    "safety": "22 labels + all figure refs byte-identical to backup; backup chapter_04_results.tex.bak_reorder_20261215012410",
+    "build": "VERDICT CLEAN; U+2013=0 U+2014=0; PDF hash 17de3dec1be8941f807016ef"
+  },
+  "chapter3_reorder": {
+    "order": "theory -> research design -> geometry -> DSMC -> multi-solver -> boundary conditions -> surface extraction -> aerothermo analysis -> validation -> optimization -> infrastructure/standards",
+    "bridge": "added two-stage Pass-1->Pass-2 bridge under Survivability Optimization, mirroring Chapter 4",
+    "safety": "17 labels + all figure refs byte-identical to backup; backup chapter_03_methodology.tex.bak_reorder_*",
+    "build": "VERDICT CLEAN; U+2013=0 U+2014=0; PDF hash 07941efb311b99a42af6eaa6",
+    "ch4_note": "chapter 4 previously reordered to theorem->result, reference->Pass-1->Pass-2"
+  },
+  "chapter2_condense": {
+    "words": "4807 -> 4390 (-417, ~8.7%) across 23 prose paragraphs (7 in first pass + 16 in tight pass)",
+    "preserved": "cite keys, eqrefs, labels, and all numeric tokens (19.7, 14.36, 195.17, 195.06, 175C, 2000C, LOFTID date, etc.) identical to backup; AccSupp untouched",
+    "build": "VERDICT CLEAN; U+2013=0 U+2014=0",
+    "backup": "chapter_02_literature_review.tex.bak_condense_*"
+  },
+  "chapter4_audit": {
+    "overview": "rewritten to methodology summary -> analytical result -> DSMC results by design (ref/Pass-1/Pass-2)",
+    "new_subsection": "4.1.1 Summary of the methodology (label sec:results_method_summary)",
+    "dividers": "5 LaTeX comment dividers: method summary, ref, pass-1, pass-2, three-way synthesis",
+    "grid_factor_def": "added in Ch3 Cartesian Grid subsection: N_axis=round(F*200)-1 -> 139 at F=0.7; PDF verified",
+    "fig4_29": "regenerated from reference grid.2200.out with 3-way outlines, grid factor 0.7, no legacy strings; visual PASS",
+    "build": "VERDICT CLEAN; 0 undefined refs/cites; U+2013=0 U+2014=0; figure refs identical; PDF hash ce3f148b387598a0fb7c7815",
+    "backup": "chapter_04_results.tex.bak_narrative_*"
+  },
+  "chapter4_eyeball_audit": {
+    "figures_audited": 37,
+    "result": "37/37 PASS after fix (36 initially PASS; survivability_panel had stale footnote)",
+    "fix": "survivability_panel.png footnote: removed \"round-2 optimised tree\", now points to three-way per-ply Figure 4.27; regenerated via make_results_plates.py; visual PASS",
+    "narration": "method summary -> reference results -> Pass-1 -> Pass-2 -> three-way synthesis -> verification -> discussion; 5 dividers present; 0 legacy strings; 3-way captions consistent",
+    "build": "VERDICT CLEAN; 0 undefined refs/cites; U+2013=0 U+2014=0; 37 PNGs all present"
+  }
+}

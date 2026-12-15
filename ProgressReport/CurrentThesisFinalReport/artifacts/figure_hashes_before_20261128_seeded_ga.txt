@@ -1,0 +1,4 @@
+# Pre-regeneration SHA-256 hashes (20261128_seeded_ga)
+ecbf6baaf1bc3955ecb0b2bf7cca8ae775b8ea27f44ac60542efd7b86c1fa623  figures/fignew_pipeline.png
+a89a79b1016857e7fc109333749119623857f9f320ec1cebec4320f5ad9519ef  figures/flowchart.png
+334aaebc8ca94ee7e4367cd6757276bafce8054ecd718669ec9e3e8fee8126ba  figures/software_pipeline.png

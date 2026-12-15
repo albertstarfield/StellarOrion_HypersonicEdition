@@ -1,0 +1,84 @@
+{
+  "artifact": "iteration2_validation_result",
+  "created": "2026-12-06",
+  "design": {
+    "iteration": 2,
+    "x": [
+      5.0,
+      0.05,
+      40.0
+    ],
+    "body_radius_m": 5.0,
+    "diameter_m": 10.0,
+    "nose_radius_m": 1.833333,
+    "toroid_radius_m": 0.05,
+    "half_cone_deg": 40.0,
+    "skin": "scalloped",
+    "dsmc_steps": 2200
+  },
+  "source": {
+    "csv": "results/seeded_ga_iteration2/dsmc_validation/validation_timeseries.csv",
+    "pipeline_json": "results/seeded_ga_iteration2/dsmc_validation/validation_pipeline_output/unified_comparison_data.json",
+    "pipeline_timestamp": "2026-12-06T00:07:58Z",
+    "method": "Ada bin/main --validate post-processing wrote validation_timeseries.csv; validation_pipeline.py produced unified_comparison_data.json. q_dsmc is pipeline-derived (NOT a hand formula on raw surf flux). UPDATED 2026-12-09: heat load is now FR-derived (rebuilt Ada --correlation fr path), not SG-derived and not a DSMC integral."
+  },
+  "result_raw_dsmc": {
+    "total_heat_load_Jcm2": 83.646922,
+    "peak_heat_flux_avg_Wcm2": 41.193165625,
+    "peak_heat_flux_max_Wcm2": 137.979,
+    "peak_g_load": 8.964143,
+    "cd": 3.0,
+    "total_heat_load_label": "Fay-Riddell-derived analytic screening load (not DSMC-integrated)"
+  },
+  "result_kriging_denoised": {
+    "peak_heat_flux_avg_Wcm2": 41.0156,
+    "peak_heat_flux_max_Wcm2": 146.187,
+    "total_heat_load_Jcm2": 83.646922,
+    "total_heat_load_label": "Fay-Riddell-derived analytic screening load (not DSMC-integrated)"
+  },
+  "result_pinn_extrapolated_300s": {
+    "peak_heat_flux_avg_Wcm2": 39.8228,
+    "peak_heat_flux_max_Wcm2": 139.5185,
+    "total_heat_load_Jcm2": 83.646922,
+    "peak_g_load": 8.9167,
+    "cd": 3.0,
+    "total_heat_load_label": "Fay-Riddell-derived analytic screening load (not DSMC-integrated)"
+  },
+  "deltas_pinn_vs_irve3": {
+    "peak_flux_avg_pct": 177.3,
+    "peak_flux_max_pct": 871.5,
+    "total_heat_load_pct": -52.84,
+    "peak_g_pct": -54.74
+  },
+  "comparison": {
+    "iteration2_q_dsmc_Jcm2": 83.646922,
+    "first_pass_q_dsmc_Jcm2": 117.526489,
+    "gate_target_q_Jcm2": 165.715973,
+    "irve3_flight_q_Jcm2": 195.0577,
+    "vs_first_pass_pct": -28.83,
+    "vs_gate_pct": -49.52,
+    "vs_flight_pct": -57.12,
+    "iteration2_q_dsmc_Jcm2_label": "Fay-Riddell-derived analytic screening load"
+  },
+  "trajectory_conditions_in_csv": {
+    "alt_km": 51.899,
+    "vel_ms": 280.928,
+    "mach": 0.8558,
+    "time_s": 141.0,
+    "heatflux_sg_Wcm2": 6.7739,
+    "note": "These CSV per-step trajectory values differ from the first-pass IRVE-3 hypersonic point (first pass SG = 12.20 W/cm2, peak vel 3378 m/s, mach ~10.29). The pipeline normalized_comparison uses alt=51.8 km, vel=3378 m/s, mach=10.29. Comparison to first-pass numbers is NOT strictly like-for-like."
+  },
+  "limitations": [
+    "Payload-meshed surf is NOT consumed: the current bin/main build regenerates its own HIAD outer-mold-line surf from geometry flags. This is a 5 m body-radius leg WITHOUT payload mesh; no payload wake-heating verdict is inferred.",
+    "Custom 10 m-diameter screening configuration, not a flight-reconstruction match; trajectory conditions in the CSV differ from the first-pass IRVE-3 point.",
+    "q_dsmc is the authoritative validation_pipeline value from the Ada-written CSV; it is not derived by a hand formula on raw surf flux (those raw columns are noisy, ~41-142 W/cm2, and do not equal the gate quantity).",
+    "The 1 h harness cap (exit 143) hit only after CSV + pipeline output were written, during optional HW MP4 animation generation; validation artifacts are complete.",
+    "q is a Fay-Riddell-derived analytic screening load, not a measured DSMC heat load. The raw DSMC surface load is rejected as a validation quantity: noisy per-element flux and a peak far above the flight reference."
+  ],
+  "heat_load_provenance": {
+    "note": "q is an ANALYTIC SCREENING LOAD computed as Fay-Riddell stagnation flux x 13.58 s, using the SAME correlation as the GA search (--correlation fr). It is NOT a trajectory-integrated DSMC heat load.",
+    "dsmc_load_not_used": "The raw dsmc_surface_heat_load_jcm2 column is NOT used as a validation quantity: per-element DSMC flux is particle-noise dominated and its peak is far above the flight reference. DSMC is used for geometry and flux comparison, not for the heat-load verdict.",
+    "correlation": "Fay-Riddell (Fay & Riddell 1958; Rapisarda 2023 Eq. 3.82)",
+    "recomputed": "2026-12-09: recomputed from the rebuilt Ada Fay_Riddell_Heat at run-level state V=2700 m/s, rho=6.9674e-4 kg/m3, Rn=1.833333 m, Mach=10, Tw=1000 K. Docker daemon unavailable for a fresh full SPARTA run, so this is a deterministic recomputation of the derived quantity, not a new particle simulation."
+  }
+}

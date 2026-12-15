@@ -47,13 +47,16 @@ INK = "#222222"
 GRID = "#E8E8E8"
 
 # Only the reference and the one design selected by the ten-seed campaign.
+# Short legend keys: the long originals ("selected design (seed 42, Fay--Riddell)",
+# "fixed payload: h=1.7 m, r=0.275 m (IRVE-3)") overran the left axes and were
+# clipped at the right border. Full provenance stays in the figure footnote.
 TREES = [
-    ("00_reference", "#004488", "-", "reference (IRVE-3)"),
+    ("00_reference", "#004488", "-", "reference"),
     (
         "seeded_ga_campaign/elite1_seed42",
         "#BB5566",
         "-",
-        "selected design (seed 42, Fay--Riddell)",
+        "selected (seed 42)",
     ),
 ]
 
@@ -123,11 +126,15 @@ def main():
         (0.0, -0.275), 1.7, 0.55,
         facecolor="#DDDDDD", edgecolor="#777777",
         linewidth=1.2, linestyle="--", alpha=0.85,
-        label="fixed payload: h=1.7 m, r=0.275 m (IRVE-3)",
+        label="payload h=1.7 m",
     )
     ax_full.add_patch(payload)
-    ax_full.text(0.85, 0.045, "payload height 1.7 m", ha="center", va="bottom",
-                 fontsize=5.2, color="#666666")
+    # Grey #666666 on the grey band was unreadable. Move the note just above
+    # the shaded strip and put it on an opaque white box in dark ink.
+    ax_full.text(0.62, 0.17, "payload height 1.7 m", ha="center", va="bottom",
+                 fontsize=6.0, color=INK,
+                 bbox=dict(boxstyle="round,pad=0.15", facecolor="white",
+                           edgecolor="none", alpha=0.92))
     ax_full.set_xlim(-0.03, 1.34)
     ax_full.set_ylim(0, 1.97)
     ax_full.set_aspect("equal", adjustable="box")

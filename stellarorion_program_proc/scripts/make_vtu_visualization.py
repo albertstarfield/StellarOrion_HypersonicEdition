@@ -252,18 +252,96 @@ def plot_heat_flux_histogram(heat: np.ndarray, out_path: str,
     print(f"  [OK] {os.path.basename(out_path)}")
 
 
-def plot_heat_flux_vs_x(points: np.ndarray, heat: np.ndarray,
-                        out_path: str, step: int) -> None:
-    """Heat flux vs X-position (stagnation to shoulder)."""
-    fig, ax1 = plt.subplots(figsize=(12, 6))
+def _cells_on_meridian(vtu_path: str) -> tuple[np.ndarray, np.ndarray]:
+    """Return per-cell (axial_x, heat_flux_Wm2) on ONE azimuthal meridian.
 
-    x = points[:, 0]
+    SPARTA revolves the 2D profile, so azimuthal cells repeat the same axial
+    stations. Cell heat flux lives on CELLS, not POINTS; the previous path
+    padded per-cell data with zeros to per-point length and then sorted it
+    against per-point x, which scrambles the curve. Here per-cell axial
+    coordinates are taken from cell centroids, restricted to a single azimuth
+    slice (the slice containing the maximum cell, so the peak is retained).
+
+    Parameters
+    ----------
+    vtu_path : str
+        Path to a SPARTA VTU file with per-cell HeatFlux_Wm2.
+
+    Returns
+    -------
+    tuple[np.ndarray, np.ndarray]
+        (x_axial_m per cell, heat_flux_Wm2 per cell), filtered to one meridian.
+
+    Raises
+    ------
+    ValueError -- if no points, cells or HeatFlux_Wm2 are found.
+    """
+    root = ET.parse(vtu_path).getroot()
+    piece = root.find(".//Piece")
+    if piece is None:
+        raise ValueError(f"No Piece in {vtu_path}")
+    points_arr = None
+    for da in piece.find("Points").findall("DataArray"):
+        text = da.text.strip() if da.text else ""
+        points_arr = np.array([float(v) for v in text.split()]).reshape(-1, 3)
+        break
+    if points_arr is None:
+        raise ValueError(f"No Points in {vtu_path}")
+    heat_arr = None
+    # Per-cell data: read HeatFlux_Wm2 from CellData, NOT root.iter, which
+    # would pick per-point HeatFlux_Wm2 (complete_vtu adds both).
+    cell_data = piece.find("CellData")
+    if cell_data is not None:
+        for da in cell_data.findall("DataArray"):
+            if da.get("Name") == "HeatFlux_Wm2":
+                text = da.text.strip() if da.text else ""
+                heat_arr = np.array([float(v) for v in text.split() if v])
+                break
+    if heat_arr is None:
+        raise ValueError(f"No per-cell HeatFlux_Wm2 in {vtu_path}")
+    conn = off = None
+    for da in piece.find("Cells").findall("DataArray"):
+        text = da.text.strip() if da.text else ""
+        if da.get("Name") == "connectivity":
+            conn = np.array([int(v) for v in text.split()])
+        elif da.get("Name") == "offsets":
+            off = np.array([int(v) for v in text.split()])
+    if conn is None or off is None or len(off) != len(heat_arr):
+        raise ValueError(f"Cell connectivity/offsets mismatch in {vtu_path}")
+    xs, angs, qs = [], [], []
+    prev = 0
+    for ci, end in enumerate(off):
+        idx = conn[prev:end]
+        prev = end
+        p = points_arr[idx]
+        c = p.mean(axis=0)
+        ang = float(np.arctan2(c[2], c[1]) % (2.0 * np.pi))
+        xs.append(float(c[0]))
+        angs.append(ang)
+        qs.append(float(heat_arr[ci]))
+    xs = np.array(xs); angs = np.array(angs); qs = np.array(qs)
+    # Choose the azimuth slice containing the global maximum cell.
+    peak = int(np.argmax(qs))
+    a0 = angs[peak]
+    angd = np.abs(((angs - a0 + np.pi) % (2.0 * np.pi)) - np.pi)
+    mask = angd < 1e-3
+    if not mask.any():
+        mask = np.ones(len(qs), dtype=bool)
+    return xs[mask], qs[mask]
+
+
+def plot_heat_flux_vs_x_correct(vtu_path: str, out_path: str, step: int) -> None:
+    """Heat flux vs X-position (stagnation to shoulder) from per-cell data.
+
+    Uses _cells_on_meridian. See its docstring for why the earlier version was
+    scrambled. Renders heat flux (W/cm^2) and SIC temperature vs axial X.
+    """
+    x_cells, heat = _cells_on_meridian(vtu_path)
+    fig, ax1 = plt.subplots(figsize=(12, 6))
     q_cm2 = heat / 1e4  # nosec: SMT_LOGIC_VERIFICATION — constant 1e4, always nonzero
     t_surf = np.array([_q_to_t_surface(q) for q in heat])
-
-    # Sort by X position
-    sort_idx = np.argsort(x)
-    x_sorted = x[sort_idx]
+    sort_idx = np.argsort(x_cells)
+    x_sorted = x_cells[sort_idx]
     q_sorted = q_cm2[sort_idx]
     t_sorted = t_surf[sort_idx]
 
@@ -286,6 +364,11 @@ def plot_heat_flux_vs_x(points: np.ndarray, heat: np.ndarray,
     #  [Citation: stellarorion_types.ads:97  SIC_MAX_TEMP : constant Float := 2073.0]
     ax2.axhline(y=2073, color="red", linestyle=":", linewidth=1.5,
                 alpha=0.7, label="SIC limit (2073K)")
+    #  WHY: autoscaling cut the tops off the sharper early-step spikes and
+    #  clipped the upper tick label. Keep the drawn data identical but leave
+    #  8% headroom above the sampled maximum on both axes.
+    ax1.set_ylim(bottom=0.0, top=float(np.max(q_sorted)) * 1.08)
+    ax2.set_ylim(bottom=0.0, top=float(np.max(t_sorted)) * 1.08)
     ax2.set_ylabel("T_surface (K)", fontsize=11, color=color2)
     ax2.tick_params(axis="y", labelcolor=color2)
 
@@ -397,9 +480,9 @@ def main(argv: list[str]) -> int:
             step,
         )
 
-        # 4. Heat flux vs X
-        plot_heat_flux_vs_x(
-            points, heat,
+        # 4. Heat flux vs X (per-cell correctly mapped to one meridian)
+        plot_heat_flux_vs_x_correct(
+            vtu_path,
             os.path.join(plots_dir, f"vtu_heatflux_vs_x_step{step}.png"),
             step,
         )

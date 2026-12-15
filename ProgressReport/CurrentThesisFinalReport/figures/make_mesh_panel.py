@@ -71,8 +71,8 @@ CITATIONS
 
 Outputs
     Lost+Found/ProgressReport/CurrentThesisFinalReport/figures/
-    mesh_statistics_smooth.png   (2160 x 1788 px, dpi 300, no transparent
-    padding)
+    mesh_statistics_smooth.png   (dpi 300; height follows the data-aspect
+    layout, no transparent padding)
 """
 
 from __future__ import annotations
@@ -133,14 +133,17 @@ ZOOM_Z = (0.30, 1.35)
 ZOOM_R = (0.60, 1.95)
 
 # ---------------------------------------------------------------------------
-# Figure geometry (inches).  Chosen so the panels sit exactly on their data
-# aspect and no dead margin remains (THEORY T2).
+# Figure geometry (inches).  Panels sit exactly on their data aspect (THEORY
+# T2); the sole deliberate margin is the >= 1 cm right band needed by the long
+# monospace stat lines.
 # ---------------------------------------------------------------------------
 FIG_W = 6.50
 MARGIN_L = 0.62
-MARGIN_R = 0.18
+MARGIN_R = 0.45          # >= 1 cm: keeps the long monospace stat lines and the
+                         # suptitle clear of the right edge at print size.
 TITLE_BAND = 0.68
-XLABEL_BAND = 0.42
+XLABEL_BAND = 0.52       # extra room below panel (b) so its x label and the
+                         # statistics/legend block do not share a baseline.
 GAP_H = 0.46
 GAP_W = 0.24
 ZOOM_W = 2.18          # panel (b) width; height follows from the data aspect
@@ -544,28 +547,30 @@ def main() -> int:
         f"  Cell size dz / dr          {dz:.5f} / {dr:.5f} m",
         f"  Cell aspect dz / dr        {dz / dr:.2f}",
         f"  Cells across body z / r    {cells_across_z:.1f} / {cells_across_r:.1f}",
-        f"  Domain z / r (m)           {z_edges[0]:.1f}..{z_edges[-1]:.1f} / "
+        f"  Domain z / r (m)       {z_edges[0]:.1f}..{z_edges[-1]:.1f} / "
         f"{r_edges[0]:.1f}..{r_edges[-1]:.4f}",
         f"  Cells outside surface      {log_facts['cells_outside']}",
         f"  Cells inside surface       {log_facts['cells_inside']}",
         f"  Cells overlapping surface  {log_facts['cells_overlapping']}",
         f"  Reference body  len {ref_length:.4f} m  r_max {ref_rmax:.4f} m",
-        f"  Selected (seed 42, FR)  len {opt_length:.4f} m  r_max {opt_rmax:.4f} m",
+        f"  Selected (seed 42, FR) len {opt_length:.4f} m r_max {opt_rmax:.4f} m",
         f"  Freestream  Mach {freestream['mach']:.5f}  T_inf {freestream['t_inf']:.2f} K",
         f"  Zoom window (b)  z {ZOOM_Z[0]:.2f}..{ZOOM_Z[1]:.2f} m  "
         f"r {ZOOM_R[0]:.2f}..{ZOOM_R[1]:.2f} m",
     ]
+    # Top inset: a little vertical air between panel (b)'s label band and the
+    # first statistics line, so the two blocks do not read as one row.
     ax_stats.text(
         0.0,
-        1.0,
+        0.97,
         "\n".join(stats_lines),
         transform=ax_stats.transAxes,
         ha="left",
         va="top",
         color=TEXT_COL,
-        fontsize=8.0,
+        fontsize=6.6,
         family="monospace",
-        linespacing=1.35,
+        linespacing=1.30,
     )
 
     handles = [
@@ -584,20 +589,24 @@ def main() -> int:
         edgecolor=SPINE_COL,
         framealpha=1.0,
         labelcolor=TEXT_COL,
-        fontsize=8.0,
+        fontsize=7.0,
         handlelength=2.2,
         borderpad=0.5,
         labelspacing=0.45,
     )
     legend.get_frame().set_linewidth(0.8)
 
+    # Two short lines: one line at 10 pt overran the canvas and clipped its
+    # final digits even before any margin was reserved.
     fig.suptitle(
-        "SPARTA computational mesh - validation reference tree 00_reference, step 2200",
+        "SPARTA computational mesh - validation reference tree 00_reference\n"
+        "step 2200",
         x=0.5,
         y=0.985,
         color=TITLE_COL,
-        fontsize=10.0,
+        fontsize=9.0,
         fontweight="bold",
+        linespacing=1.05,
     )
 
     fig.savefig(OUTPUT_PNG, dpi=300, facecolor=FIG_BG, edgecolor="none")

@@ -1,0 +1,126 @@
+{
+  "run_dir": "results/seeded_ga_iteration2/payload_clean_4400_20261209_c6_grid075_fnum_half",
+  "baseline": "results/seeded_ga_iteration2/payload_clean_4400_20261209_c6_grid075",
+  "analysis_script": "results/seeded_ga_iteration2/analyze_fnum_half.py",
+  "steps": 4400,
+  "grid_factor": 0.75,
+  "NX": 149,
+  "NY": 149,
+  "cores": 6,
+  "payload_meshed": true,
+  "surf_lines": 80,
+  "fnum_original": 3.5e+19,
+  "fnum_halved": 1.75e+19,
+  "approx_total_particle_multiplier": 2.0,
+  "last3_at_4400_rel_diff_pct": {
+    "heatflux_avg_Wm2": 2.4436,
+    "heatflux_max_Wm2": 12.9459,
+    "drag_avg_N": 0.0006,
+    "lift_avg_N": 0.1549
+  },
+  "last3_scatter_4400_pct": {
+    "heatflux_avg_Wm2": 0.788,
+    "heatflux_max_Wm2": 5.0123,
+    "drag_avg_N": 0.9324,
+    "lift_avg_N": 1.7192
+  },
+  "values_fnum1x_fnum_half_last3": {
+    "heatflux_avg_Wm2": [
+      284058.12,
+      277117.02
+    ],
+    "heatflux_max_Wm2": [
+      1310893.3,
+      1141186.7
+    ],
+    "drag_avg_N": [
+      293.91919,
+      293.91757
+    ],
+    "lift_avg_N": [
+      -121.74679,
+      -121.55826
+    ]
+  },
+  "meets5": {
+    "heatflux_avg_Wm2": true,
+    "heatflux_max_Wm2": false,
+    "drag_avg_N": true,
+    "lift_avg_N": true,
+    "overall": false
+  },
+  "meets10": {
+    "heatflux_avg_Wm2": true,
+    "heatflux_max_Wm2": false,
+    "drag_avg_N": true,
+    "lift_avg_N": true,
+    "overall": false
+  },
+  "meets5_overall": false,
+  "meets10_overall": false,
+  "converged": false,
+  "temporal_grid75_fnum_half_2200_4400_rel_diff_pct": {
+    "heatflux_avg_Wm2": 12.2225,
+    "heatflux_max_Wm2": 14.7562,
+    "drag_avg_N": 2.4,
+    "lift_avg_N": 1.2209
+  },
+  "actual_Np_step100_fnum1x_fnum_half": [
+    1495619,
+    2991528
+  ],
+  "actual_Np_step100_ratio": 2.0001938996495765,
+  "actual_Np_step4400_fnum1x_fnum_half": [
+    1186201,
+    2369362
+  ],
+  "actual_Np_step4400_ratio": 1.9974371965628086,
+  "Np_step100_source": "run.log stats; fnum halving at fixed nrho approximately 2x particles",
+  "per_cell": {
+    "fields": {
+      "n": "grid_final f_2[1]",
+      "nrho": "grid_final f_4[*]"
+    },
+    "payload_region": {
+      "note": "proxy r=.30..60 z=.05..35; payload lines 77..80; actual payload rect r=.30..60 z=.05..35",
+      "cells": 44,
+      "n_baseline_avg": 55.31818181818182,
+      "n_half_avg": 113.45454545454545,
+      "ratio_total": 2.050944946589975,
+      "ratio_half_over_base_p50": 2.0208333333333335,
+      "n_baseline_total": 2434,
+      "n_half_total": 4992,
+      "zeros_baseline": 0,
+      "zeros_half": 0
+    },
+    "shock_proxy_top5_baseline_nrho": {
+      "note": "top 5 percent baseline number-density cells; independent shock boundary not tracked",
+      "cells": 1110,
+      "n_baseline_avg": 222.32072072072071,
+      "n_half_avg": 439.63873873873877,
+      "ratio_total": 1.9774978117807243,
+      "ratio_half_over_base_p50": 1.9782135076252723,
+      "n_baseline_total": 246776,
+      "n_half_total": 487999,
+      "zeros_baseline": 0,
+      "zeros_half": 0
+    },
+    "full_grid": {
+      "cells": 22201,
+      "n_baseline_total": 1186201,
+      "n_half_total": 2369362,
+      "ratio_total": 1.9974371965628086,
+      "zeros_baseline": 330,
+      "zeros_half": 327
+    }
+  },
+  "Q_DSMC_raw_fnum1x_fnum_half_final": [
+    1535.930908,
+    1522.698364
+  ],
+  "Q_DSMC_raw_not_verdict": true,
+  "heat_load_jcm2_FR": 83.646927,
+  "not_converged": true,
+  "rendered_insertion": false,
+  "canonical_rendered_results_rewritten": false
+}

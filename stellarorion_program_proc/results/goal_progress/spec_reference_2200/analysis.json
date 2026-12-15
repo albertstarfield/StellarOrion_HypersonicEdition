@@ -1,0 +1,15 @@
+{
+  "leg": "spec_reference_2200",
+  "dump": "spec_reference_2200/surf.2200.out",
+  "step": 2200,
+  "body_cells_positive": 53,
+  "body_mean_ke_Wcm2": 76.43960678490565,
+  "body_max_ke_Wcm2": 191.552,
+  "payload_ke_Wcm2": {
+    "front_cap": -0.0092184,
+    "wall": 1.6560400000000002,
+    "aft_cap": 1.61907,
+    "axis": -0.568028
+  },
+  "note": "Payload wall heating is spatially unresolved: the 1:1 patch is one SPARTA line, so no axial reattachment station can be read from this dump; L_w/h additionally needs F_r,N, which is not available in the repository."
+}

@@ -432,7 +432,7 @@ def main(argv: list[str]) -> int:
                  fontsize=12, fontweight="bold")
     ax.set_xlabel("SPARTA Step", fontsize=11)
     ax.set_ylabel("Temperature (K)", fontsize=11)
-    ax.legend(loc="upper right", fontsize=9)
+    ax.legend(loc="lower left", fontsize=9)
     ax.grid(True, alpha=0.3)
     fig.tight_layout()
     fig.savefig(os.path.join(plots_dir, "survivability_assessment.png"),

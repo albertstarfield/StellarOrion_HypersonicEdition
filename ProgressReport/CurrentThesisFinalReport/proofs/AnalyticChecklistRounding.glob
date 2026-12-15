@@ -1,0 +1,104 @@
+DIGEST f33281626f979847412fee442e27acf9
+FAnalyticChecklistRounding
+R27:32 Stdlib.QArith.QArith <> <> lib
+def 74:76 <> pct
+R85:85 Stdlib.QArith.QArith_base <> Q rec
+binder 79:79 <> a:1
+binder 81:81 <> b:2
+R90:90 Stdlib.QArith.QArith_base <> Q rec
+R99:102 Stdlib.QArith.QArith_base <> ::Q_scope:x_'*'_x not
+R112:112 Stdlib.QArith.QArith_base <> ::Q_scope:x_'*'_x not
+R108:110 Stdlib.QArith.QArith_base <> ::Q_scope:x_'-'_x not
+R104:106 Stdlib.QArith.QArith_base <> ::Q_scope:x_'/'_x not
+R103:103 AnalyticChecklistRounding <> a:1 var
+R107:107 AnalyticChecklistRounding <> b:2 var
+def 130:133 <> q_sg
+R137:137 Stdlib.QArith.QArith_base <> Q rec
+R155:157 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+def 185:192 <> q_flight
+R196:196 Stdlib.QArith.QArith_base <> Q rec
+R205:207 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+def 226:229 <> heat
+R233:233 Stdlib.QArith.QArith_base <> Q rec
+R255:257 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+def 288:298 <> heat_flight
+R302:302 Stdlib.QArith.QArith_base <> Q rec
+R312:314 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+def 333:336 <> beta
+R340:340 Stdlib.QArith.QArith_base <> Q rec
+R362:364 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+def 396:406 <> beta_flight
+R410:410 Stdlib.QArith.QArith_base <> Q rec
+R419:421 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+def 440:444 <> decel
+R448:448 Stdlib.QArith.QArith_base <> Q rec
+R471:473 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+def 506:517 <> decel_flight
+R521:521 Stdlib.QArith.QArith_base <> Q rec
+R530:532 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+def 551:560 <> beta_ratio
+R564:564 Stdlib.QArith.QArith_base <> Q rec
+R587:589 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+prf 619:634 <> flux_rounds_76_6
+R648:651 Stdlib.QArith.QArith_base <> ::Q_scope:x_'<='_x_'<'_x not
+R669:671 Stdlib.QArith.QArith_base <> ::Q_scope:x_'<='_x_'<'_x not
+R643:645 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R652:654 AnalyticChecklistRounding <> pct def
+R656:659 AnalyticChecklistRounding <> q_sg def
+R661:668 AnalyticChecklistRounding <> q_flight def
+R676:678 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R700:702 AnalyticChecklistRounding <> pct def
+R705:708 AnalyticChecklistRounding <> q_sg def
+R711:718 AnalyticChecklistRounding <> q_flight def
+R721:723 Stdlib.QArith.QArith_base <> Qle def
+R726:728 Stdlib.QArith.QArith_base <> Qlt def
+prf 792:807 <> heat_rounds_76_5
+R819:822 Stdlib.QArith.QArith_base <> ::Q_scope:x_'<='_x_'<'_x not
+R843:845 Stdlib.QArith.QArith_base <> ::Q_scope:x_'<='_x_'<'_x not
+R815:817 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R823:825 AnalyticChecklistRounding <> pct def
+R827:830 AnalyticChecklistRounding <> heat def
+R832:842 AnalyticChecklistRounding <> heat_flight def
+R849:851 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R872:874 AnalyticChecklistRounding <> pct def
+R877:880 AnalyticChecklistRounding <> heat def
+R883:893 AnalyticChecklistRounding <> heat_flight def
+R896:898 Stdlib.QArith.QArith_base <> Qle def
+R901:903 Stdlib.QArith.QArith_base <> Qlt def
+prf 967:982 <> beta_rounds_19_3
+R993:996 Stdlib.QArith.QArith_base <> ::Q_scope:x_'<='_x_'<'_x not
+R1017:1019 Stdlib.QArith.QArith_base <> ::Q_scope:x_'<='_x_'<'_x not
+R989:991 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R997:999 AnalyticChecklistRounding <> pct def
+R1001:1004 AnalyticChecklistRounding <> beta def
+R1006:1016 AnalyticChecklistRounding <> beta_flight def
+R1023:1025 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R1047:1049 AnalyticChecklistRounding <> pct def
+R1052:1055 AnalyticChecklistRounding <> beta def
+R1058:1068 AnalyticChecklistRounding <> beta_flight def
+R1071:1073 Stdlib.QArith.QArith_base <> Qle def
+R1076:1078 Stdlib.QArith.QArith_base <> Qlt def
+prf 1142:1164 <> decel_rounds_minus_27_7
+R1177:1180 Stdlib.QArith.QArith_base <> ::Q_scope:x_'<='_x_'<'_x not
+R1203:1205 Stdlib.QArith.QArith_base <> ::Q_scope:x_'<='_x_'<'_x not
+R1173:1175 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R1181:1183 AnalyticChecklistRounding <> pct def
+R1185:1189 AnalyticChecklistRounding <> decel def
+R1191:1202 AnalyticChecklistRounding <> decel_flight def
+R1210:1212 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R1234:1236 AnalyticChecklistRounding <> pct def
+R1239:1243 AnalyticChecklistRounding <> decel def
+R1246:1257 AnalyticChecklistRounding <> decel_flight def
+R1260:1262 Stdlib.QArith.QArith_base <> Qle def
+R1265:1267 Stdlib.QArith.QArith_base <> Qlt def
+prf 1331:1352 <> beta_ratio_rounds_9_84
+R1368:1371 Stdlib.QArith.QArith_base <> ::Q_scope:x_'<='_x_'<'_x not
+R1388:1390 Stdlib.QArith.QArith_base <> ::Q_scope:x_'<='_x_'<'_x not
+R1361:1363 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R1372:1374 AnalyticChecklistRounding <> pct def
+R1376:1385 AnalyticChecklistRounding <> beta_ratio def
+R1395:1397 Stdlib.QArith.QArith_base <> ::Q_scope:x_'#'_x not
+R1421:1423 AnalyticChecklistRounding <> pct def
+R1426:1435 AnalyticChecklistRounding <> beta_ratio def
+R1438:1440 Stdlib.QArith.QArith_base <> Qle def
+R1443:1445 Stdlib.QArith.QArith_base <> Qlt def

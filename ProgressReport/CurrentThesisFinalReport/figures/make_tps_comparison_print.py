@@ -1,13 +1,14 @@
-"""Render the TPS reference-vs-optimized comparison at print size.
+"""Render the three-way TPS comparison at print size.
 
 PURPOSE
-    Figure 4.15 of the thesis was assembled from the program's own wide PNGs
-    (``make_reused_tps_panel.py``).  Each source PNG was drawn for a screen at
-    6.0-8.6 in wide with 7-9 pt type, then placed in a 2.83 in cell and the
-    whole plate scaled to ``0.95\\textwidth``.  Measured result: the panel type
-    printed at 1.5-3.4 pt, which is not readable on paper.  This module redraws
-    the SAME numbers at the size they are printed, so every glyph lands at its
-    declared point size.
+    Figures 4.15 and 4.16 of the thesis were originally assembled from the
+    program's own wide PNGs (``make_reused_tps_panel.py``), drawn for a screen
+    at 6.0-8.6 in wide with 7-9 pt type and then shrunk into a 2.83 in cell so
+    the panel type printed at 1.5-3.4 pt -- not readable on paper.  This module
+    redraws the SAME numbers at the size they are printed, so every glyph lands
+    at its declared point size.  The comparison is now THREE-WAY: the reference
+    geometry, Pass-1, and Pass-2 replace the earlier two-column
+    reference-vs-legacy-candidate layout.
 
 AXIOMS
     A1. The numbers belong to the solver, not to the renderer.  Every series is
@@ -20,18 +21,21 @@ AXIOMS
     A3. Nothing is dropped silently.  The wide layup table that the screen
         figure carried inline is not repeated here because the same layup is
         tabulated in Chapter 3 (``TPS Material Presets``); the two strip columns
-        (peak and low element) are kept so the contrast survives.
-    A4. The palette stays the program's dark theme so the figure matches the
-        rest of Chapter 4, but the text is raised to #c8cede: the original
-        #8892b0 grey-on-black is below print contrast at 7 pt.
+        (peak and low element) are kept under every tree so the contrast
+        survives across all three geometries.
+    A4. The print variant uses a WHITE field with dark ink. The original dark
+        theme filled a third of the page with near-black and printed the
+        #c8cede labels below legible contrast at 7 pt; on paper a light field
+        with dark text and axes is both cheaper and readable.
 
 THEORIES
-    T1. One row per plot type, reference left and optimized right, keeps the
-        comparison horizontal; the peak/low contrast lives INSIDE each tree's
-        cell as two strips, which is the level of nesting 5.77 in can carry.
+    T1. One row per plot type, reference | Pass-1 | Pass-2 left to right, keeps
+        the three-way comparison horizontal; the peak/low contrast lives INSIDE
+        each tree's cell as two strips, which is the level of nesting 5.77 in
+        can carry.
     T2. The surface energy balance needs four panels per tree, which cannot be
-        nested in half a page; it becomes its own figure with short column
-        titles so no title is wider than its axes.
+        nested in a third of a page; it becomes its own figure with short
+        column titles so no title is wider than its narrower three-up axes.
     T3. A horizontal colorbar under the strips costs 0.28 in and saves a column
         the screen figure spent on a vertical bar taller than the data.
 
@@ -39,9 +43,14 @@ APPLICATIONS
     Writes ``figures/tps_thermal_print.png``   -> Figure 4.15 (thermal response)
     Writes ``figures/tps_balance_print.png``   -> Figure 4.16 (energy balance)
     Both are deterministic functions of the CSV records; re-running overwrites.
+    Each row is read from one of the three canonical step-2200 trees:
+    00_reference (reference), Pass1 (Pass-1), Pass2 (Pass-2).
 
 CITATIONS
     [1] stellarorion_program_proc/results/tps_conduction/<tree>/tps_step2200_*.csv
+        <tree> in {00_reference, Pass1, Pass2}; Pass1 from
+        seeded_ga_campaign/elite1_seed42, Pass2 from
+        seeded_ga_iteration2/dsmc_validation.
     [2] stellarorion_program_proc/results/tps_conduction/<tree>/tps_step2200_summary.json
     [3] Matplotlib, "Constrained layout guide", https://matplotlib.org/stable/users/explain/axes/constrainedlayout_guide.html
 """
@@ -75,22 +84,26 @@ import make_ply_heatflux_plots as M  # noqa: E402
 WIDTH_IN = 415.12572 / 72.0
 DPI = 600
 
-BG = "#0a0a0f"
-PANEL = "#15151f"
-INK = "#c8cede"
-DIM = "#5a5a6a"
-ACCENT = "#e94560"
-SEP = "#4a4a5c"
+# Light print palette. RAD/COND stay bright because they are bar fills with
+# dark in-bar labels; their scatter counterparts are darkened for a white field.
+BG = "#ffffff"
+PANEL = "#ffffff"
+INK = "#222222"
+DIM = "#8a8a99"
+ACCENT = "#b0203c"
+SEP = "#b8b8c4"
 RAD = "#45c4ff"
 COND = "#ffb454"
-RESID = "#7dffb2"
-LAT = "#c39bff"
+RAD_DARK = "#0a7fb5"
+COND_DARK = "#c26900"
+RESID = "#0a8a55"
+LAT = "#7b3fa1"
 
 FS_TITLE = 8.0
 FS_LABEL = 7.5
 FS_TICK = 6.8
 
-TREES = [("00_reference", "reference"), ("03_opt_geometry", "optimized")]
+TREES = [("00_reference", "reference"), ("Pass1", "Pass-1"), ("Pass2", "Pass-2")]
 
 
 def _paths(tree: str) -> dict[str, Path]:
@@ -179,7 +192,7 @@ def _load(tree: str) -> dict:
 
 
 def _style(ax) -> None:
-    """Apply the print variant of the program's dark theme."""
+    """Apply the light print theme: white face, dark ink, muted spines."""
     ax.set_facecolor(PANEL)
     ax.tick_params(colors=INK, labelsize=FS_TICK, length=2.2, width=0.5)
     for spine in ax.spines.values():
@@ -291,7 +304,7 @@ def _axes_rects(fig) -> dict[str, tuple[float, float, float, float]]:
 
 def _stack_strip(ax, rows: list[dict], profile: list[tuple[float, float]],
                  cmap, norm: Normalize, title: str,
-                 show_depth: bool = False) -> None:
+                 show_depth: bool = False, title_fs: float = FS_TITLE) -> None:
     """Draw the through-thickness temperature of one element as a graded strip.
 
     The strip spans the stack depth on y and a fixed width on x; each ply is one
@@ -338,7 +351,11 @@ def _stack_strip(ax, rows: list[dict], profile: list[tuple[float, float]],
             linewidth=0.0 if span < hairline else 0.5))
         if span < text_mm:
             continue
-        ax.text(1.08, edges[i] + 0.5 * span, f"{t_k:,.0f} K",
+        #  Start the value at the strip's own right edge (x=1.0) rather than
+        #  1.08: with three columns the neighbouring strip is only half a
+        #  column away, and an 0.08 data-unit overhang printed the value over
+        #  the next panel's frame.  The audit's CROSS_AXES check catches that.
+        ax.text(1.0, edges[i] + 0.5 * span, f"{t_k:,.0f} K",
                 transform=ax.transData, ha="left", va="center",
                 color=INK, fontsize=FS_TICK)
     ax.set_xlim(0.0, 1.9)
@@ -351,19 +368,24 @@ def _stack_strip(ax, rows: list[dict], profile: list[tuple[float, float]],
     else:
         ax.set_yticks(depths)
         ax.set_yticklabels(["" for _ in depths])
-    ax.set_title(title, fontsize=FS_TITLE, pad=3.0)
+    # Each strip heading must fit between its neighbour's heading.  With three
+    # trees the columns are narrower, so the caller wraps the heading onto two
+    # lines ("peak element" / id) at the same declared point size; that keeps
+    # the glyph size honest while halving the heading's horizontal footprint.
+    ax.set_title(title, fontsize=title_fs, pad=3.0)
     _style(ax)
 
 
 def figure_thermal(data: dict[str, dict], out: Path) -> dict:
-    """Render Figure 4.15: stack temperature and per-ply flux, both trees.
+    """Render Figure 4.15: stack temperature and per-ply flux, all three trees.
 
-    Two columns, one per tree, each holding two temperature strips and one flux
-    panel, with a full 0.62 in gutter between the columns.  The first attempt
-    left only 0.10 in there and the right column's y label printed its brackets
-    on top of the left column's bars -- a collision a canvas audit cannot see
-    and a text-versus-axes audit can, which is why the audit below now checks
-    that too.
+    Three columns -- reference | Pass-1 | Pass-2 -- each holding two temperature
+    strips and one flux panel.  Three-up means the gutters and the strip
+    headings have to be tighter than in the old two-column plate: the gutters
+    shrink to keep every column at a legible width, and each strip heading wraps
+    onto two lines at the same declared point size so adjacent headings and the
+    neighbouring panel's frame stay clear.  The text-versus-axes audit below is
+    what proves no y label printed its brackets on top of a neighbouring panel.
     """
     base = plt.get_cmap("inferno")
     #  Truncated so the 300 K ply stays a visible violet instead of the near-black
@@ -378,7 +400,11 @@ def figure_thermal(data: dict[str, dict], out: Path) -> dict:
     h_strip = 1.75
     h_flux = 1.42
     pad = 0.34
-    col_head = 0.34
+    #  Header clearance.  Raising col_head lifts only the column header (the
+    #  strips and flux stay fixed above the colour bar), which is what keeps a
+    #  two-line strip heading from printing into "reference" / "Pass-1" /
+    #  "Pass-2".  At 0.34 the audit measured a 22 px overlap; 0.50 clears it.
+    col_head = 0.50
     cbar_h = 0.36
     height = col_head + h_strip + pad + h_flux + 0.36 + cbar_h
     fig = plt.figure(figsize=(WIDTH_IN, height), dpi=DPI, facecolor=BG)
@@ -388,9 +414,14 @@ def figure_thermal(data: dict[str, dict], out: Path) -> dict:
         return fig.add_axes((x_in / WIDTH_IN, y_in / height,
                              w_in / WIDTH_IN, h_in / height))
 
-    left_in = 0.62
-    gutter = 0.62
-    col_w = (WIDTH_IN - left_in - 0.03 - gutter) / 2.0
+    ncols = len(TREES)
+    left_in = 0.50
+    gutter = 0.34
+    right_margin = 0.03
+    #  One gutter fewer than columns; the old two-up plate could afford a
+    #  0.62 in gutter, three-up cannot without shrinking every panel.
+    col_w = (WIDTH_IN - left_in - right_margin
+             - (ncols - 1) * gutter) / ncols
     y_strip = height - col_head - h_strip
     y_flux = y_strip - pad - h_flux
 
@@ -404,9 +435,12 @@ def figure_thermal(data: dict[str, dict], out: Path) -> dict:
                                         ("low_element", "median"))):
             ax = ax_at(x0 + k * 0.50 * col_w, y_strip, 0.44 * col_w, h_strip)
             ax.set_label(f"{tag} element {d[key]}")
+            #  Wrap the id onto a second line so the heading fits the narrower
+            #  three-up strip; the font size is unchanged.
+            heading = f"{tag} element\n{d[key]}"
             _stack_strip(ax, d["by_element"][d[key]], d["profiles"].get(d[key], []),
-                         cmap, norm, f"{tag} element {d[key]}",
-                         show_depth=(col == 0 and k == 0))
+                         cmap, norm, heading,
+                         show_depth=(col == 0 and k == 0), title_fs=6.6)
 
         axf = ax_at(x0, y_flux, col_w - 0.06, h_flux)
         axf.set_label(f"{label} per-ply flux")
@@ -428,8 +462,11 @@ def figure_thermal(data: dict[str, dict], out: Path) -> dict:
         axf.yaxis.get_offset_text().set_fontsize(FS_TICK)
         _style(axf)
 
+    # Keep the bar's bottom at 0.34 in so its own label stays on the canvas,
+    # but make the bar thinner: at 0.09 in high the flux panels' x labels
+    # printed over its top edge.
     cax = ax_at(left_in + 0.22 * (WIDTH_IN - left_in), 0.34,
-                0.56 * (WIDTH_IN - left_in), 0.09)
+                0.56 * (WIDTH_IN - left_in), 0.05)
     cax.set_label("node temperature bar")
     cb = fig.colorbar(ScalarMappable(norm=norm, cmap=cmap), cax=cax,
                       orientation="horizontal")
@@ -448,18 +485,21 @@ def figure_thermal(data: dict[str, dict], out: Path) -> dict:
 def figure_balance(data: dict[str, dict], out: Path) -> dict:
     """Render Figure 4.16: the four surface-energy-balance diagnostics.
 
-    Four rows by two columns: each row is one diagnostic and the two columns
-    are the two trees, so a row reads across as a like-for-like comparison.
-    The first attempt was two rows by four columns and the y tick labels of
-    columns (b)-(d) ran across the neighbouring panel's frame -- 20 labels per
-    row bisected by a spine.  Transposing gives every column 0.58 in of gutter,
-    which is more than a logarithmic label needs, and moves the quantity name
+    Four rows by three columns -- reference | Pass-1 | Pass-2: each row is one
+    diagnostic and the three columns are the three trees, so a row reads across
+    as a like-for-like three-way comparison.  An earlier two-rows-by-four-
+    columns layout had the y tick labels of columns (b)-(d) running across the
+    neighbouring panel's frame -- 20 labels per row bisected by a spine.
+    Transposing to four rows and narrowing the gutters for three-up gives every
+    column enough space for a logarithmic label, and moves the quantity name
     into one rotated row label so no axis carries both a title and a y label.
     """
     rows = 4
-    cols = 2
+    cols = len(TREES)
     h_row = 0.92
-    h_gap = 0.30
+    # 0.42 in: the (c) x label needs room above panel (d); at 0.30 in the two
+    # panels' text collided by 21 px at 600 dpi.
+    h_gap = 0.42
     top = 0.26
     bottom = 0.42
     height = top + rows * h_row + (rows - 1) * h_gap + bottom
@@ -473,12 +513,14 @@ def figure_balance(data: dict[str, dict], out: Path) -> dict:
         return bottom + (rows - 1 - r) * (h_row + h_gap)
 
     left_in = 0.66
-    gutter = 0.58
-    col_w = (WIDTH_IN - left_in - 0.03 - gutter) / cols
+    #  0.40 in: enough for the log-scale y tick labels of the next column to
+    #  stay clear of this column's frame now that three panels share the page.
+    gutter = 0.40
+    col_w = (WIDTH_IN - left_in - 0.03 - (cols - 1) * gutter) / cols
     row_labels = [
         "(a) re-radiated\nshare [%]",
         "(b) mean\nsplit [%]",
-        "(c) $q_{cond}$ vs\n$q_{conv}$ [W/m$^2$]",
+        "(c) $q_{cond}$\n[W/m$^2$]",
         "(d) closure\nresidual [W/m$^2$]",
     ]
     #  Two lines each, at the label size rather than the title size: one line of
@@ -536,8 +578,11 @@ def figure_balance(data: dict[str, dict], out: Path) -> dict:
         ax_a = axes[0]
         ax_a.scatter([temp for _r, _t, temp in scored],
                      [f * 100.0 for f in fractions],
-                     s=1.6, alpha=0.45, color=RAD, linewidths=0)
-        ax_a.axhline(mean_frac * 100.0, color=INK, linestyle="--", linewidth=0.8)
+                     s=1.6, alpha=0.55, color=RAD_DARK, linewidths=0)
+        ax_a.axhline(mean_frac * 100.0, color=INK, linestyle="--", linewidth=0.8,
+                     label="mean radiative fraction")
+        ax_a.legend(loc="lower right", fontsize=4.6, frameon=True,
+                    facecolor="white", edgecolor=DIM, framealpha=0.92)
         ax_a.text(0.04, mean_frac * 100.0 + 1.8, f"{mean_frac * 100.0:.1f} %",
                   transform=ax_a.get_yaxis_transform(), color=INK,
                   fontsize=FS_TICK, ha="left", va="bottom")
@@ -562,9 +607,10 @@ def figure_balance(data: dict[str, dict], out: Path) -> dict:
 
         #  (c) conduction against the imposed flux, with the lateral term
         ax_c = axes[2]
-        ax_c.scatter(q_conv, q_cond, s=1.6, alpha=0.45, color=COND, linewidths=0)
+        ax_c.scatter(q_conv, q_cond, s=1.6, alpha=0.55, color=COND_DARK,
+                     linewidths=0)
         if any(abs(v) > 0.0 for v in q_lateral):
-            ax_c.scatter(q_conv, [abs(v) for v in q_lateral], s=1.6, alpha=0.45,
+            ax_c.scatter(q_conv, [abs(v) for v in q_lateral], s=1.6, alpha=0.55,
                          color=LAT, linewidths=0)
         xs_c = [v for v in q_conv if v > 0.0]
         ys_c = [v for v in q_cond if v > 0.0]
@@ -573,23 +619,32 @@ def figure_balance(data: dict[str, dict], out: Path) -> dict:
             ax_c.set_ylim(min(ys_c) * 0.6, max(ys_c) * 1.6)
         lo = max(min(xs_c), min(ys_c)) if xs_c and ys_c else 1.0
         hi = min(max(xs_c), max(ys_c)) if xs_c and ys_c else 10.0
-        ax_c.plot([lo, hi], [lo, hi], color=INK, linestyle="--", linewidth=0.8)
+        ax_c.plot([lo, hi], [lo, hi], color=INK, linestyle="--", linewidth=0.9,
+                  label="$q_{cond} = q_{conv}$ (unity)")
+        ax_c.legend(loc="upper left", fontsize=4.6, frameon=True,
+                    facecolor="white", edgecolor=DIM, framealpha=0.92)
         ax_c.set_xscale("log")
         ax_c.set_yscale("log")
+        # (c) and (d) plot different quantities against the same imposed flux;
+        # labelling both axes removes the old combined "q_cond vs q_conv" string.
+        ax_c.set_xlabel("$q_{conv}$ [W/m$^2$]", fontsize=FS_LABEL, labelpad=1.5)
 
         #  (d) the closure residual against the imposed flux
         ax_d = axes[3]
         resid = [abs(v) for v in residual]
         positive = [v for v in resid if v > 0.0]
-        ax_d.scatter(q_conv, resid, s=1.6, alpha=0.45, color=RESID, linewidths=0)
+        ax_d.scatter(q_conv, resid, s=1.6, alpha=0.55, color=RESID, linewidths=0)
         ax_d.set_xscale("log")
         ax_d.set_yscale("log")
+        ax_d.set_xlabel("$q_{conv}$ [W/m$^2$]", fontsize=FS_LABEL, labelpad=1.5)
         if xs_c:
             ax_d.set_xlim(min(xs_c) * 0.6, max(xs_c) * 1.6)
         if positive:
             ax_d.set_ylim(min(positive) * 0.6, max(positive) * 1.6)
         ax_d.axhline(M._BALANCE_REL_TOL * min(q_conv), color=ACCENT,
-                     linestyle=":", linewidth=0.8)
+                     linestyle=":", linewidth=1.0, label="closure tolerance")
+        ax_d.legend(loc="upper left", fontsize=4.6, frameon=True,
+                    facecolor="white", edgecolor=DIM, framealpha=0.92)
 
         for ax in axes:
             _style(ax)

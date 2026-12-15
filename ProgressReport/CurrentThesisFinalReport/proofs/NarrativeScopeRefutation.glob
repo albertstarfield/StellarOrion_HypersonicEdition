@@ -1,0 +1,47 @@
+DIGEST cd937959f29bcdc22ad4e5b495a0de19
+FNarrativeScopeRefutation
+ind 122:128 <> section
+constr 137:146 <> Ch2Knudsen
+constr 152:174 <> AppB3GnatproveDischarge
+scheme 122:128 <> section_rect
+scheme 122:128 <> section_ind
+scheme 122:128 <> section_rec
+scheme 122:128 <> section_sind
+def 189:198 <> InAppendix
+R205:211 NarrativeScopeRefutation <> section ind
+binder 201:201 <> s:3
+R232:232 NarrativeScopeRefutation <> s:3 var
+R243:265 NarrativeScopeRefutation <> AppB3GnatproveDischarge constr
+R270:273 Corelib.Init.Logic <> True ind
+R284:288 Corelib.Init.Logic <> False ind
+def 309:322 <> DescribedInCh2
+R329:335 NarrativeScopeRefutation <> section ind
+binder 325:325 <> s:5
+R356:356 NarrativeScopeRefutation <> s:5 var
+R367:376 NarrativeScopeRefutation <> Ch2Knudsen constr
+R381:384 Corelib.Init.Logic <> True ind
+R390:412 NarrativeScopeRefutation <> AppB3GnatproveDischarge constr
+R417:421 Corelib.Init.Logic <> False ind
+def 442:461 <> AllAppendixDescribed
+R486:492 NarrativeScopeRefutation <> section ind
+binder 482:482 <> s:7
+R507:510 Corelib.Init.Notations <> ::type_scope:x_'->'_x not
+R495:504 NarrativeScopeRefutation <> InAppendix def
+R506:506 NarrativeScopeRefutation <> s:7 var
+R511:524 NarrativeScopeRefutation <> DescribedInCh2 def
+R526:526 NarrativeScopeRefutation <> s:7 var
+def 541:547 <> witness
+R551:557 NarrativeScopeRefutation <> section ind
+R562:584 NarrativeScopeRefutation <> AppB3GnatproveDischarge constr
+prf 594:612 <> witness_in_appendix
+R616:625 NarrativeScopeRefutation <> InAppendix def
+R627:633 NarrativeScopeRefutation <> witness def
+prf 671:691 <> witness_not_described
+R695:696 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R697:710 NarrativeScopeRefutation <> DescribedInCh2 def
+R712:718 NarrativeScopeRefutation <> witness def
+prf 765:774 <> refutation
+R778:779 Corelib.Init.Logic <> ::type_scope:'~'_x not
+R780:799 NarrativeScopeRefutation <> AllAppendixDescribed def
+R828:848 NarrativeScopeRefutation <> witness_not_described thm
+R870:888 NarrativeScopeRefutation <> witness_in_appendix thm

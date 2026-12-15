@@ -125,7 +125,7 @@ The specific geometric parameters for the numerical model are detailed in Table 
         Forebody Cone Angle ($\theta_c$) & $60^\circ$ & Rapisarda MDAO Baseline \\ \hline
         Toroid Count ($N$) & 6 & Rapisarda MDAO Baseline \\ \hline
         Toroid Radius ($r_{tor}$) & 0.135\,m & Rapisarda Table 4.1 \\ \hline
-        Nose Radius ($R_N$) & 1.5\,m & IRVE-3 Specification (3\,m diameter) \\ \hline
+        \shortstack[l]{Reference radius used as\\ nose radius in the correlation;\\ meshed nose 0.55\,m} & 1.5\,m & IRVE-3 Specification (3\,m diameter) \\ \hline
         Entry Mass ($m$) & 281\,kg & IRVE-3 Flight Article \\ \hline
     \end{tabular}
 \end{table}
@@ -228,8 +228,74 @@ While DSMC is a particle-based approach, a Cartesian coordinate system is necess
     \item \textbf{Macroscopic Sampling:} Cells serve as sampling volumes for accumulating density, temperature, pressure, and velocity statistics from the particle data.
 \end{enumerate}
 
+\noindent\textbf{Definition of the grid factor.} Because the label $\texttt{grid factor}=0.7$ recurs in the default-parameter and flight-condition tables and in the mesh figures, its precise meaning is stated here. In the production DSMC engine the grid factor $F$ is a dimensionless mesh-density multiplier applied to a nominal reference resolution of 200 cells per axis: the number of Cartesian cells along each axis is $N_{\text{axis}}=\text{round}(F\times200)-1$. For the production value $F=0.7$ this gives $N_{\text{axis}}=139$, hence the $139\times139$ grid with $19\,321$ cells reported in Section~\ref{sec:grid_independence_results} and drawn in the mesh figures of Chapter~\ref{ch:results}. The engine's grid-independence sweep evaluates $F\in\{0.3,0.5,0.7,0.8,1.0,1.2\}$ and the CLI default is $F=0.7$; the value was retained as a production choice on the basis of IRVE-3 MDAO agreement with flight data, not because the series reached a grid-independent limit (Section~\ref{sec:grid_independence_results}). The interactive sidecar's mesh preview uses a separate cell-size estimator ($dx=F\times\min(\text{extent})$) and does not set the production resolution. [Citation: \texttt{stellarorion\_sparta.adb} $N=\text{round}(F\,200)-1$; \texttt{stellarorion\_reports.adb} grid sweep; \texttt{stellarorion\_project.adb} CLI default; Roache (1994) grid-independence reporting; Rapisarda (2023) IRVE-3 MDAO.]
+
 The mesh-density choice was checked in a Cartesian refinement campaign; the retained table, figure and non-convergence verdict now live in Chapter~\ref{ch:results} (Section~\ref{sec:grid_independence_results}, Table~\ref{tab:grid_study}, Figure~\ref{fig:grid_independence}) and are not repeated here.
 
+
+\section{Multi-Solver Architecture}
+
+The computational framework accommodates multiple backends for addressing diverse flow regimes.
+
+\begin{table}[H]
+    \centering
+    \caption{Solver Regimes and Selection Logic.}
+    \label{tab:solver_regimes}
+    \begin{tabularx}{\textwidth}{|l|>{\RaggedRight\arraybackslash}p{0.22\textwidth}|>{\RaggedRight\arraybackslash}X|}
+        \hline
+        \textbf{Stage} & \textbf{Solver} & \textbf{Rationale} \\ \hline
+        Exploration & Analytic GA & Closed-form evaluation of 1000s of candidates \\ \hline
+% PINN NOTE (2026-11-26): PINN is not part of the reported pipeline; it is recorded only as future work in the conclusion.
+        Validation & DSMC only & Independent kinetic check of the analytic ranking \\ \hline
+        High-Density (Future) & Fluent / OpenFOAM & For low-altitude peak heating ($Kn < 0.01$) \\ \hline
+    \end{tabularx}
+\end{table}
+
+\section{Boundary Conditions and Domain Setup}
+
+\subsection{Freestream Inlet}
+The simulation's domain is established by introducing freestream particles from the inlet boundary. The particle velocity distribution adheres to the Maxwell-Boltzmann distribution at specified freestream temperature and velocity conditions.
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Freestream inlet specification for the DSMC domain.}
+    \label{tab:freestream_inlet_settings}
+    \begin{tabular}{ll}
+        \toprule
+        Velocity $v_\infty$ & $3378$\,m\,s$^{-1}$ \\
+        Temperature $T_\infty$ & $268.41$\,K \\
+        Species fractions & N$_2$ $78\,\%$, O$_2$ $21\,\%$, NO $1\,\%$; N and O generated in the shock layer \\
+        \bottomrule
+    \end{tabular}
+    \normalsize
+\end{table}
+
+
+\subsection{Vehicle Surface}
+The vehicle's surface is characterized by a diffuse reflection boundary under fully accommodated thermal wall conditions.
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Vehicle-surface model settings.}
+    \label{tab:vehicle_wall_settings}
+    \begin{tabular}{>{\RaggedRight\arraybackslash}p{0.42\textwidth}>{\RaggedRight\arraybackslash}p{0.50\textwidth}}
+        \toprule
+        Wall temperature & $1000$\,K isothermal (\texttt{surf\_collide 1 diffuse 1000 1.0} in \texttt{in.hiad}) \\
+        Reflection model & diffuse (maximally entropic) \\
+        Catalytic efficiency & not specified (default non-catalytic; \texttt{react tce air.react} enabled, no \texttt{surf\_react}) \\
+        \bottomrule
+    \end{tabular}
+    \normalsize
+\end{table}
+
+
+\subsection{Symmetry and Outflow}
+\begin{itemize}
+    \item \textbf{Symmetry Plane:} For 2D axisymmetric simulations, the centerline enforces rotational symmetry.
+
+    \item \textbf{Outflow:} Particles leaving the domain are deleted and re-injected at the inlet to maintain steady-state mass flux.
+\end{itemize}
 
 \section{Surface Data Extraction and Flight Metrics}
 
@@ -292,11 +358,11 @@ The symbols are:
 \end{itemize}
 
 \subsubsection*{IRVE-3 Validation}
-For the IRVE-3 baseline configuration the correlation is evaluated at the SPARTA DSMC run condition ($h = 51.8$\,km under ISA, which yields $\rho_{\infty} = 7.851 \times 10^{-4}$\,kg/m$^3$), using the IRVE-3 sphere-cone nose radius $R_N = 1.5$\,m (a 3\,m aeroshell diameter) and the run velocity $V_{\infty} = 3{,}378$\,m/s:
+For the IRVE-3 baseline configuration the correlation is evaluated at the SPARTA DSMC run condition ($h = 51.8$\,km under ISA, which yields $\rho_{\infty} = 7.851 \times 10^{-4}$\,kg/m$^3$), using the IRVE-3 reference radius $R_N = 1.5$\,m (a 3\,m aeroshell diameter) as the nose radius in the correlation, with the meshed nose being $0.55$\,m, and the run velocity $V_{\infty} = 3{,}378$\,m/s:
 
 The evaluated value at this run condition is Eq.~\eqref{eq:sg_flight_evaluation} in Chapter~\ref{chap:literature}.
 
-The correlation constant is the value implemented in the thermal model, $C_{SG} = 1.7415 \times 10^{-4}$; an earlier revision of this work used $1.83 \times 10^{-4}$, which raises the computed flux by about $5\,\%$ and produced the $16.14$\,W/cm$^2$ quoted in that revision. The evaluation above uses the $1.5$\,m body radius as the nose radius, which is the convention of the validation comparison. The validation comparison evaluates this correlation at the reference radius; the current ten-seed search instead evaluates Fay-Riddell at the physical nose radius $R_n=\kappa X_1$ of Eq.~\eqref{eq:nose_ratio} (Chapter~\ref{ch:results}). The $12.20$\,W/cm$^2$ value in the validation export is a third, legacy evaluation at a hardcoded $V_{\infty} = 2700$\,m/s and $\rho_{\infty} = 6.9674 \times 10^{-4}$\,kg/m$^3$; it is not the run condition and is not used here. Rapisarda (2023) reports a trajectory-integrated Sutton-Graves peak of 15.26\,W/cm$^2$ (+6.26\% above the 14.36\,W/cm$^2$ flight measurement) and a Fay-Riddell CFD prediction of 13.83\,W/cm$^2$ (-3.69\% below flight)~\cite{rapisarda2023mdao}. The Fay-Riddell correlation is more physically accurate for HIAD geometries because it accounts for the actual shock layer structure.
+The correlation constant is the value implemented in the thermal model, $C_{SG} = 1.7415 \times 10^{-4}$; an earlier revision of this work used $1.83 \times 10^{-4}$, which raises the computed flux by about $5\,\%$ and produced the $16.14$\,W/cm$^2$ quoted in that revision. The evaluation above uses the $1.5$\,m reference radius as the nose radius in the correlation (the meshed nose is $0.55$\,m), which is the convention of the validation comparison. The validation comparison evaluates this correlation at the reference radius; the current ten-seed search instead evaluates Fay-Riddell at the physical nose radius $R_n=\kappa X_1$ of Eq.~\eqref{eq:nose_ratio} (Chapter~\ref{ch:results}). The $12.20$\,W/cm$^2$ value in the validation export is a third, legacy evaluation at a hardcoded $V_{\infty} = 2700$\,m/s and $\rho_{\infty} = 6.9674 \times 10^{-4}$\,kg/m$^3$; it is not the run condition and is not used here. Rapisarda (2023) reports a trajectory-integrated Sutton-Graves peak of 15.26\,W/cm$^2$ (+6.26\% above the 14.36\,W/cm$^2$ flight measurement) and a Fay-Riddell CFD prediction of 13.83\,W/cm$^2$ (-3.69\% below flight)~\cite{rapisarda2023mdao}. The Fay-Riddell correlation is more physically accurate for HIAD geometries because it accounts for the actual shock layer structure.
 
 \subsubsection*{Note on SPARTA Surface Energy}
 The raw SPARTA DSMC kinetic energy ($ke$) surface computation cannot be used directly as an absolute heat flux in W/m$^2$. SPARTA's \texttt{fix ave/surf} outputs kinetic energy per simulated particle per timestep per face element, which is a simulation-internal unit that depends on $f_{num}$, timestep $dt$, and face area in a non-trivially-normalized way. It is retained only as a \textbf{relative shape-ranking signal}, not as an absolute surface flux. Absolute thermal comparisons use the correlations described above, while the current search scores candidates with the Fay-Riddell default (Chapter~\ref{ch:results}).
@@ -362,8 +428,43 @@ Statistical convergence and spatial convergence are different requirements, and 
 % field) and the default optimizer is now a simple genetic algorithm; the
 % Bayesian-optimization material has been removed from this thesis.
 
+\section{Data Processing and Validation}
+
+\subsection{Field Maps}
+The SPARTA grid dumps present field maps of macroscopic quantities derived from particle statistics.
+
+\begin{table}[H]
+    \centering
+    \caption{SPARTA Grid Data Columns and Physical Variables.}
+    \label{tab:grid_data}
+    \begin{tabularx}{\textwidth}{|>{\RaggedRight\arraybackslash}p{0.13\textwidth}|>{\RaggedRight\arraybackslash}X|>{\RaggedRight\arraybackslash}p{0.07\textwidth}|}
+        \hline
+        \textbf{Column} & \textbf{Physical Variable} & \textbf{Unit} \\ \hline
+        1-4 & Cell bounds ($x_{lo}, y_{lo}, x_{hi}, y_{hi}$) & m \\ \hline
+        5 & Number Density ($n$) & m$^{-3}$ \\ \hline
+        6-8 & Velocity Components ($u, v, w$) & m/s \\ \hline
+        9 & Translational Temperature ($T$) & K \\ \hline
+        10 & Pressure ($p$) & Pa \\ \hline
+    \end{tabularx}
+\end{table}
+
+\subsection{Knudsen Number Field}
+The local Knudsen number is computed from the SPARTA grid data:
+
+The local Knudsen number is given by Eq.~\eqref{eq:kn_local} in Chapter~\ref{chap:literature}.
+
+The identification of continuum ($Kn < 0.001$), slip-flow ($0.001 < Kn < 0.01$), transitional ($0.01 < Kn < 1$), and, where applicable, free-molecular ($Kn > 1$) regions within the flow field follows the regime classification of Chapter~\ref{chap:literature}.
+
+\subsection{Validation Against Flight Data}
+The numerical model is validated against IRVE-3 flight data~\cite{old2013irve3postflight} and the Rapisarda (2023) MDAO reconstruction~\cite{rapisarda2023mdao}. Table~\ref{tab:validation} reports the flight data alongside both the MDAO reference model and the present SPARTA DSMC solution, so that the published reference model is not mistaken for a result of this work.
+
+Two distinct tolerance statements apply to this table. First, the MDAO reference model reproduces the flight heat flux and heat load to within $-3.7\%$ and $+0.06\%$ respectively, comfortably inside the $\pm 10\%$ margin normally required of a calibrated reconstruction; this confirms that the IRVE-3 flight data adopted here are internally consistent and suitable as a validation target. Second, the geometry-sensitive quantities computed by this work satisfy that same margin: the ballistic coefficient deviates by $+3.0\%$ and the drag coefficient is 1.4625.
+
+The single-trajectory-point evaluation of the DSMC solution does \emph{not} satisfy the $\pm 10\%$ margin, but the deviations fall in opposite directions on the two classes of quantity and have different causes. The two \emph{integrated} quantities are under-predicted for the heat load and over-predicted for the deceleration: total heat load by $-15.0\%$ and peak deceleration by $+15.3\%$. The flight reconstruction and the MDAO model integrate the heating and deceleration history across the complete reentry, whereas the DSMC run samples a single trajectory point ($h = 51.8$\,km, Mach 10.29, $V = 3{,}378$\,m/s) under ISA conditions; integrating over the full trajectory raises the accumulated heat load towards the measured value, while the deceleration peak occurs in the early transient at the high-dynamic-pressure condition, which is a different instant from the flight peak. The \emph{pointwise} stagnation heat flux behaves oppositely, over-predicting by $+6.9\%$, because the Sutton-Graves figure is a continuum correlation built on a spherical nose cap: it carries neither the heat-shielding effect of the scalloped torus nor the rarefied-flow departure that the DSMC solver resolves, and it therefore acts as a conservative upper bound on the stagnation flux at this condition. The ballistic coefficient closes the argument from the other side, agreeing to $+3.0\%$ and confirming that the scalloped geometry is reproduced correctly. The numerical framework is consequently judged sound on the strength of the geometry-sensitive agreement, with the trajectory-integration gap and the correlation-versus-solver gap carried forward separately and explicitly as stated limitations rather than absorbed into a tolerance claim.
+
 \section{Survivability Optimization}
 \label{sec:ga_opt}
+The optimization method is presented in two stages so that each cost model precedes the result it produces: Pass~1 uses the Fay-Riddell analytic screening cost of Eq.~\eqref{eq:ga_cost}, and Pass~2 extends the design space with the Prandtl-Meyer expansion (Eq.~\eqref{eq:prandtl_meyer}) and the control-volume recirculation balance (Eq.~\eqref{eq:wake_force_balance}). The reference configuration and the validated flight condition established above remain the basis for both stages.
 
 The optimization process employs a genetic algorithm (GA) with an initial population that is a Latin hypercube sample of the design box. It excludes central composite screens, response surface data, Gaussian-process surrogates, and Bayesian acquisition methods. Each individual, including the initial population, is evaluated using the closed-form cost function defined by~\eqref{eq:ga_cost}. The high-fidelity DSMC solver is not integrated into the search loop; it is employed only for validating the baseline reference and the single lowest-cost design selected in Sec.~\ref{sec:seeded_ga_search}. The entire search from the design box to the accepted geometry is outlined in Figure~\ref{fig:optimization_flowchart}.
 
@@ -387,7 +488,7 @@ The flowchart traces the research end to end: the literature review and paper se
 \subsection{Design Space and Parameters}
 The search operation utilizes the vector $\mathbf{x}=(X_1,X_2,X_3,N_t,m)$, the body radius $X_1=D/2$, the minor radius $X_2=r_{tor}$, the half-cone angle $X_3=\theta_c$, the toroid count $N_t$, and the vehicle mass $m$. The bounds are established by the defaults of the production runner (Table~\ref{tab:design_variables}). The mass affects the ballistic coefficient ratio and does not alter the geometry, as it influences the vehicle and deceleration load, and the toroid count remains fixed at six during the campaign. The nose bluntness used by the stagnation-point correlations is not a separate coordinate; it is derived from the body radius.
 The nose-radius mapping is stated as Eq.~\eqref{eq:nose_ratio} in Chapter~\ref{chap:literature}.
-The $1.5$\,m reference body radius is mapped to the $0.55$\,m nose of the reference DSMC run.
+The $1.5$\,m reference radius, used as the nose radius in the correlation, maps to the $0.55$\,m meshed nose of the reference DSMC run.
 
 \begin{table}[H]
     \centering
@@ -432,12 +533,28 @@ Table~\ref{tab:design_variables} fixes the search box; Table~\ref{tab:design_con
 
 
 \paragraph{First-pass failure: no Prandtl-Meyer recirculation constraint.}
-The extent of the wake recirculation region is governed by the expansion fan at the aeroshell shoulder. The shoulder turning angle is related to the post-shock Mach number by the Prandtl-Meyer function
+The extent of the wake recirculation region is governed by the expansion fan at the aeroshell shoulder. The shoulder turning angle is related to the post-shock Mach number by the Prandtl-Meyer function, where $\gamma=1.4$ is the ratio of specific heats for calorically perfect air:
 \begin{equation}
 \nu(M)=\sqrt{\frac{\gamma+1}{\gamma-1}}\arctan\sqrt{\frac{\gamma-1}{\gamma+1}\left(M^2-1\right)}-\arctan\sqrt{M^2-1},
 \label{eq:prandtl_meyer}
 \end{equation}
 and this angle sets where the expanded flow reattaches. The first-pass cost function and constraint set contained no term derived from $\nu(M)$, so the recirculation attachment point on the payload was unconstrained. A design that scores well on stagnation heating and drag can therefore still place the payload inside the wake-heated recirculation zone and degrade payload integrity. This omission is documented here as a failed first pass; it motivated the second-iteration methodology below.
+
+\paragraph{Analytical recirculation model for low fidelity.}
+The Prandtl-Meyer angle of Eq.~\eqref{eq:prandtl_meyer} gives the inviscid shoulder turn but not a reattachment radius. A low-fidelity reattachment model must add either a viscous-inviscid interaction or a control-volume balance. Four published options are recorded here. First, free-interaction theory~\cite{chapman1958separated} sets the pressure rise at separation from the upstream skin friction and Mach number rather than from the downstream geometry. Second, a control-volume balance over the bubble, with no net mass flux through the dividing streamline, gives the wake-length ratio~\cite{calgary2023nearwake}
+\begin{equation}
+\frac{L_w}{h}=\frac{p_{DSL}-p_{Base}}{\tau_{DSL}}
+=\frac{\tau_{Base}+\tau_{DSL}}{p_{CL}-p_{DSL}} ,
+\label{eq:wake_force_balance}
+\end{equation}
+where $p_{DSL}$ and $\tau_{DSL}$ are the pressure and shear on the dividing streamline, $p_{Base}$ the base pressure and $p_{CL}$ the centreline pressure. Third, Burggraf's large-separation asymptotics, as reported by Gai et al.~\cite{gai2019reattachment}, give
+\begin{equation}
+l_p\sim3.47\,(\alpha-1.55)^{3/2},\qquad l_R\sim(\alpha Re)^{-1/2},
+\label{eq:burggraf_scaling}
+\end{equation}
+with plateau length $l_p$ independent of wall temperature; $\alpha$ is the Stewartson scaled deflection. Fourth, the Crocco-Lees and Reeves-Lees integral methods close the near wake with an entrainment equation and the Prandtl-Meyer function, at the cost of a documented critical-point singularity~\cite{calgary2023nearwake}. Chapman's isentropic recompression value $u_d^*=0.587$ is a dividing-streamline velocity ratio~\cite{gai2019reattachment}, not a separation length.
+
+The free-interaction pressure combined with Eq.~\eqref{eq:wake_force_balance} is the defensible low-fidelity length model because it uses only $Re$, $c_f$ and pressures that the analytic core can estimate. Closed-form components are implemented in \texttt{low\_fidelity\_recirculation.py}: Sutherland viscosity, $Re$, laminar $c_f$, Burggraf scaling, the force balance of Eq.~\eqref{eq:wake_force_balance}, and the Chapman $u_d^*$ check; the operator has selected the \emph{physical} body-radius convention $r_{body}=r_{max}$. The remaining unimplemented link is free-interaction pressure: it needs the correlation parameter $F_{r,N}$, which is available in print only as Figure~5.16 of the cited thesis and must not be invented. Nothing is wired into the canonical Pass-2 objective. The reattachment law currently used in the canonical Pass-2 screen, $r_{re}=X_1\exp(-k\nu_{tot})$ with $k=2.5$, is a fitted screening gain: it contains no Reynolds number, skin friction, pressure or shear, and is not derived from any of the four relations above; its $C_{PM}=0$ result is canonical under the GA-driver $X_1$ convention. Under the operator-selected physical convention the three-way table recomputes $C_{PM}$ post hoc; it is not a re-optimization. $\gamma=1.4$ is fixed here as a calorically-perfect screening constant; real-gas effects are active at the post-shock temperature and are discussed in the Gas Model section of Chapter~4. It must not be read as a validated recirculation prediction.
 
 \subsection{Latin Hypercube Initialisation}
 The initial population is a Latin hypercube (LHS) over the five effective coordinates~\cite{mckay1979lhs}. Each coordinate is divided into $P=50$ equal strata, the stratum assignment is a fresh random permutation for every coordinate, and one individual is placed inside each stratum of each coordinate. The design is therefore stratified in every one-dimensional marginal: no stratum is empty and no stratum receives two individuals, which is the property that a uniform random draw does not have. The stratified start covers the box before the first fitness evaluation and avoids the clustering that otherwise leaves whole regions of the search space unvisited.
@@ -625,105 +742,7 @@ at most halve or double the heat-load weight. The corrected objective is stated 
 search. The ten-seed campaign JSON is complete and Chapter~4 reports that campaign as the current record.
 
 \subsection{Second iteration: Prandtl-Meyer-aware design space and payload meshing}
-The first-pass methodology described above is retained as the baseline. The second iteration extends it in three ways. First, the design box is enlarged: the body radius is no longer capped near $3$\,m but is allowed over the $5$-$7$\,m range, with the remaining coordinates rescaled accordingly. Second, the Prandtl-Meyer angle of Eq.~\eqref{eq:prandtl_meyer} is evaluated at the shoulder for every candidate and used as a recirculation constraint, so that the attachment point of the expanded flow is kept clear of the payload. Third, the payload is included explicitly in the DSMC surface mesh of the validation leg, so that wake heating on the payload is resolved rather than inferred from the forebody correlation. The analytic search, the ten seeded runs and the single post-search validation leg are unchanged: only the bounds, the constraint set and the meshed surface are updated.
-
-\section{Multi-Solver Architecture}
-
-The computational framework accommodates multiple backends for addressing diverse flow regimes.
-
-\begin{table}[H]
-    \centering
-    \caption{Solver Regimes and Selection Logic.}
-    \label{tab:solver_regimes}
-    \begin{tabularx}{\textwidth}{|l|>{\RaggedRight\arraybackslash}p{0.22\textwidth}|>{\RaggedRight\arraybackslash}X|}
-        \hline
-        \textbf{Stage} & \textbf{Solver} & \textbf{Rationale} \\ \hline
-        Exploration & Analytic GA & Closed-form evaluation of 1000s of candidates \\ \hline
-% PINN NOTE (2026-11-26): PINN is not part of the reported pipeline; it is recorded only as future work in the conclusion.
-        Validation & DSMC only & Independent kinetic check of the analytic ranking \\ \hline
-        High-Density (Future) & Fluent / OpenFOAM & For low-altitude peak heating ($Kn < 0.01$) \\ \hline
-    \end{tabularx}
-\end{table}
-
-\section{Boundary Conditions and Domain Setup}
-
-\subsection{Freestream Inlet}
-The simulation's domain is established by introducing freestream particles from the inlet boundary. The particle velocity distribution adheres to the Maxwell-Boltzmann distribution at specified freestream temperature and velocity conditions.
-
-\begin{table}[H]
-    \centering
-    \small
-    \caption{Freestream inlet specification for the DSMC domain.}
-    \label{tab:freestream_inlet_settings}
-    \begin{tabular}{ll}
-        \toprule
-        Velocity $v_\infty$ & $3378$\,m\,s$^{-1}$ \\
-        Temperature $T_\infty$ & $268.41$\,K \\
-        Species fractions & N$_2$ $78\,\%$, O$_2$ $21\,\%$, NO $1\,\%$; N and O generated in the shock layer \\
-        \bottomrule
-    \end{tabular}
-    \normalsize
-\end{table}
-
-
-\subsection{Vehicle Surface}
-The vehicle's surface is characterized by a diffuse reflection boundary under fully accommodated thermal wall conditions.
-\begin{table}[H]
-    \centering
-    \small
-    \caption{Vehicle-surface model settings.}
-    \label{tab:vehicle_wall_settings}
-    \begin{tabular}{>{\RaggedRight\arraybackslash}p{0.42\textwidth}>{\RaggedRight\arraybackslash}p{0.50\textwidth}}
-        \toprule
-        Wall temperature & $1000$\,K isothermal (\texttt{surf\_collide 1 diffuse 1000 1.0} in \texttt{in.hiad}) \\
-        Reflection model & diffuse (maximally entropic) \\
-        Catalytic efficiency & not specified (default non-catalytic; \texttt{react tce air.react} enabled, no \texttt{surf\_react}) \\
-        \bottomrule
-    \end{tabular}
-    \normalsize
-\end{table}
-
-
-\subsection{Symmetry and Outflow}
-\begin{itemize}
-    \item \textbf{Symmetry Plane:} For 2D axisymmetric simulations, the centerline enforces rotational symmetry.
-
-    \item \textbf{Outflow:} Particles leaving the domain are deleted and re-injected at the inlet to maintain steady-state mass flux.
-\end{itemize}
-
-\section{Data Processing and Validation}
-
-\subsection{Field Maps}
-The SPARTA grid dumps present field maps of macroscopic quantities derived from particle statistics.
-
-\begin{table}[H]
-    \centering
-    \caption{SPARTA Grid Data Columns and Physical Variables.}
-    \label{tab:grid_data}
-    \begin{tabularx}{\textwidth}{|>{\RaggedRight\arraybackslash}p{0.13\textwidth}|>{\RaggedRight\arraybackslash}X|>{\RaggedRight\arraybackslash}p{0.07\textwidth}|}
-        \hline
-        \textbf{Column} & \textbf{Physical Variable} & \textbf{Unit} \\ \hline
-        1-4 & Cell bounds ($x_{lo}, y_{lo}, x_{hi}, y_{hi}$) & m \\ \hline
-        5 & Number Density ($n$) & m$^{-3}$ \\ \hline
-        6-8 & Velocity Components ($u, v, w$) & m/s \\ \hline
-        9 & Translational Temperature ($T$) & K \\ \hline
-        10 & Pressure ($p$) & Pa \\ \hline
-    \end{tabularx}
-\end{table}
-
-\subsection{Knudsen Number Field}
-The local Knudsen number is computed from the SPARTA grid data:
-
-The local Knudsen number is given by Eq.~\eqref{eq:kn_local} in Chapter~\ref{chap:literature}.
-
-The identification of continuum ($Kn < 0.001$), slip-flow ($0.001 < Kn < 0.01$), transitional ($0.01 < Kn < 1$), and, where applicable, free-molecular ($Kn > 1$) regions within the flow field follows the regime classification of Chapter~\ref{chap:literature}.
-
-\subsection{Validation Against Flight Data}
-The numerical model is validated against IRVE-3 flight data~\cite{old2013irve3postflight} and the Rapisarda (2023) MDAO reconstruction~\cite{rapisarda2023mdao}. Table~\ref{tab:validation} reports the flight data alongside both the MDAO reference model and the present SPARTA DSMC solution, so that the published reference model is not mistaken for a result of this work.
-
-Two distinct tolerance statements apply to this table. First, the MDAO reference model reproduces the flight heat flux and heat load to within $-3.7\%$ and $+0.06\%$ respectively, comfortably inside the $\pm 10\%$ margin normally required of a calibrated reconstruction; this confirms that the IRVE-3 flight data adopted here are internally consistent and suitable as a validation target. Second, the geometry-sensitive quantities computed by this work satisfy that same margin: the ballistic coefficient deviates by $+3.0\%$ and the drag coefficient is 1.4625.
-
-The single-trajectory-point evaluation of the DSMC solution does \emph{not} satisfy the $\pm 10\%$ margin, but the deviations fall in opposite directions on the two classes of quantity and have different causes. The two \emph{integrated} quantities are under-predicted for the heat load and over-predicted for the deceleration: total heat load by $-15.0\%$ and peak deceleration by $+15.3\%$. The flight reconstruction and the MDAO model integrate the heating and deceleration history across the complete reentry, whereas the DSMC run samples a single trajectory point ($h = 51.8$\,km, Mach 10.29, $V = 3{,}378$\,m/s) under ISA conditions; integrating over the full trajectory raises the accumulated heat load towards the measured value, while the deceleration peak occurs in the early transient at the high-dynamic-pressure condition, which is a different instant from the flight peak. The \emph{pointwise} stagnation heat flux behaves oppositely, over-predicting by $+6.9\%$, because the Sutton-Graves figure is a continuum correlation built on a spherical nose cap: it carries neither the heat-shielding effect of the scalloped torus nor the rarefied-flow departure that the DSMC solver resolves, and it therefore acts as a conservative upper bound on the stagnation flux at this condition. The ballistic coefficient closes the argument from the other side, agreeing to $+3.0\%$ and confirming that the scalloped geometry is reproduced correctly. The numerical framework is consequently judged sound on the strength of the geometry-sensitive agreement, with the trajectory-integration gap and the correlation-versus-solver gap carried forward separately and explicitly as stated limitations rather than absorbed into a tolerance claim.
+The first-pass methodology described above is retained as the baseline. The second iteration extends it in three ways. First, the design box is enlarged: the body radius is no longer capped near $3$\,m but is allowed over the $5$-$7$\,m range, with the remaining coordinates rescaled accordingly. Second, the Prandtl-Meyer angle of Eq.~\eqref{eq:prandtl_meyer} is evaluated at the shoulder for every candidate and used as a recirculation constraint, so that the attachment point of the expanded flow is kept clear of the payload. Third, the payload is included explicitly in the DSMC surface mesh of all three validation legs at the 1:1 specification dimensions; because the 1.7 m payload cannot fit inside the shallow shield, the rectangle is placed aft of the aft face so the surfaces remain disjoint. Payload-wake conclusions remain provisional (see Chapter~4). The analytic search, the ten seeded runs and the single post-search validation leg are unchanged: only the bounds, the constraint set and the meshed surface are updated.
 
 \section{Computational Infrastructure}
 

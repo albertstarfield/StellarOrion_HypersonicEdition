@@ -1,0 +1,157 @@
+** DO NOT REMOVE THIS THING **
+# RevList
+1. Need to be more elaborate on where DSMC is being used where?
+2. Figure subtitle all of them are too long.
+3. Literature Review Theorem and Chapter 3 are too long let's see hat we can remove or reduced
+4. Figure 
+5. apturing the Boltzmann-level
+molecular collisions and transport phenomena in the transitional flow regime (It's supposed to be Slip region)
+6. Knudsen Number Field Mapping: To analyze the spatial distribution of the
+Knudsen number across the HIAD surface and surrounding flow field, identifying continuum (Kn < 0.01), transitional (0.01 < Kn < 1), and, where applicable, free-molecular (Kn > 1) regions to characterize the flow physics governing
+aerothermal loads. (this doesn't required because for obvious reason it is already automatic)
+7. Aerothermal Load Prediction: To determine the surface distributions of heat
+flux ( ˙q), pressure, and shear stress using the Sutton-Graves stagnation-point correlation and SPARTA surface compute quantities, with validation against IRVE-3
+flight data
+8. Analytic vs Flight result comparison
+9. Objective remove 3 4 5 on chapter 1 (Chapter 1 don't be too technical just Vision)
+
+
+## PDF comment extraction (Rev_ThesisDraftNov27_2026_SeetheInsideComment.pdf)
+
+Source: `/Users/albertstarfield/Documents/.../CurrentThesisFinalReport/Rev_ThesisDraftNov27_2026_SeetheInsideComment.pdf` (236 pages, unencrypted). 12 annotations by "Wahyu Suryo Samudro", all on the table-of-contents pages 4-7 (i.e. each note points at a section entry rather than at body text). The highlight on page 4 targets the word "Acknowledgement".
+
+Correlation of each comment to the thesis section it sits next to:
+
+1. Page 4 (highlight) — Acknowledgement — "For this Acknowledgement, it will be released later when nearing the final version of the draft." (The acknowledgement is still placeholder lorem ipsum; release it only near the final draft.)
+2. Page 5 — TOC overview — "Can be summarized for the context." (The whole TOC/overview can be summarized for context.)
+3. Page 6 — 2.8.3 Thermodynamic Gas Models / 2.9.1 Boltzmann / 2.9.3 H-Theorem — "No need to be that long just the direct, and only write what needed." (Shorten the gas-model and kinetic-theory sections to direct prose.)
+4. Page 6 — 2.8 Gas Models / 2.8.1 Equation of State — "5-gas just direct, to the point we want to use this." (State the 5-species choice directly.)
+5. Page 6 — 2.4.3 Rigid vs. Flexible Structures / 2.5 Impact of Surface Geometry — "Summerize then Detail what we're going to use." (Summarize then detail for the rigid-vs-flexible and surface-geometry sections.)
+6. Page 6 — 2.4.3 Rigid vs. Flexible Structures — "For Rigid and Flexible structures, this is just only used for assumption thus no need for comparison theorem." (The rigid-vs-flexible comparison is only an assumption here; no comparison theorem is needed — drop the theorem-style framing.)
+7. Page 6 — ~2.4/2.5 (page range 17-22) — "Only the HIAD focused no need the other one." (Keep only the HIAD focus; drop the other decelerator comparisons.)
+8. Page 6 — ~2.4/2.5 (page range 17-22) — "Focus more on this detail." (The opposite of item 7 for that same band: develop the HIAD detail rather than the comparison.)
+9. Page 7 — 2.10.1 Physical Basis — "I think this required subchapter rather than coagulate one." (Split the DSMC physical-basis material into its own subsection instead of coagulating it.)
+10. Page 7 — 2.13.1 Neural Network Approximation Theory / 2.14 Parametric HIAD Geometry — "This one is required just let it be." (Keep that section as-is.)
+11. Page 7 — 2.11 Knudsen Number / 2.12 Continuum CFD vs. DSMC / 2.13 ML in CFD — "Why there's this, no need." (One of those sections is unnecessary; candidate to cut: ML in CFD, since PINN is recorded as future work only.)
+12. Page 7 — (later TOC entries) — "No need to write this." (A section further down the TOC is redundant.)
+
+Note: items 7 and 8 appear contradictory (drop other decelerators vs. focus more on HIAD detail); they likely refer to different sub-bands on the same TOC page. Items 11 and 12 are consistent with the earlier "PINN is for future work" decision (the ML-in-CFD and PINN material was already removed from the main pipeline).
+
+Lean/Rocq check of the correlation count: proofs at ~/.hermes/cache/scratch/proofs/ (see this turn's run).
+
+
+## Chapter 2 scope — precise and compact
+
+Only what the thesis actually uses belongs in Chapter 2; basic theorems and full derivations go to the appendix. Keep in Chapter 2:
+
+- Knudsen regime classification (continuum / slip / transitional / free-molecular) — `chapter_02_literature_review.tex:138`, `:156-157`.
+- Viscous / entropy background as motivation only — `:54`, `:56`, `:123`, `:130`.
+- Framework construction chain and anchor-to-layer mapping — `:1298-1336`.
+- Gas-model selection (5-species, VSS) and the EOS hierarchy — `:763`, `:799`.
+- Sutton--Graves correlation and the crest bound — `:578`, `:580`.
+- Parametric HIAD geometry and design variables — `:1089`, `:1095`.
+- No-slip / slip-flow distinction and the 2D/3D canvases — `:172`, `:1295`, `:1175-1182`.
+
+Move to the appendix (must be described in Chapter 2 first, nothing else):
+
+- GNATprove level-4 discharge tables — `appendix.tex:206-234`.
+- Lean/Rocq identity proofs and theorem names — `appendix.tex:340-343`, `:1021-1042`.
+- Per-panel field-panel provenance and accessibility text — `chapter_04_results.tex:78-233`.
+- Figure sizing / generator "axiom" notes — `chapter_03_methodology.tex:490`.
+
+Rule: the main chapter tracks the storyline and states theory anchors; the appendix holds full derivations, equations, and verification detail; nothing appears in the appendix that Chapter 2 does not introduce.
+
+
+## Figures with long descriptions (separated into paragraphs, not captions)
+
+Enumerated 44 figure captions longer than 120 characters in the canonical chapters. Each one is to be shortened to a one-line caption, with the description moved into a prose paragraph immediately after the figure (the same treatment already applied to Figures 4.14 and 4.15). Source: the pre-change copies (`*.tex.bak_captionmove`).
+
+
+- [ ] **fig:ref_vs_opt_dsmc** — `chapter_04_gate.tex:94` — old caption 609 chars
+- [ ] **fig:tps_balance** — `chapter_04_results.tex:384` — old caption 1508 chars
+- [ ] **fig:thermal_map** — `chapter_04_results.tex:74` — old caption 963 chars
+- [ ] **fig:mach_map** — `chapter_04_results.tex:103` — old caption 886 chars
+- [ ] **fig:velocity_vectors** — `chapter_04_results.tex:115` — old caption 809 chars
+- [ ] **fig:pressure_map** — `chapter_04_results.tex:86` — old caption 774 chars
+- [ ] **fig:scallop_pocket** — `chapter_04_results.tex:193` — old caption 766 chars
+- [ ] **fig:convergence** — `chapter_04_results.tex:225` — old caption 721 chars
+- [ ] **fig:knudsen_map** — `chapter_04_results.tex:138` — old caption 687 chars
+- [ ] **fig:mesh_stats** — `chapter_04_results.tex:237` — old caption 664 chars
+- [ ] **fig:ga_trajectory** — `chapter_04_results.tex:333` — old caption 618 chars
+- [ ] **fig:tps_ply** — `chapter_04_results.tex:207` — old caption 616 chars
+- [ ] **fig:sutton_graves_parametric** — `chapter_02_literature_review.tex:590` — old caption 598 chars
+- [ ] **fig:irve3_layout** — `chapter_03_methodology.tex:195` — old caption 582 chars
+- [ ] **fig:knudsen_regime_map** — `chapter_02_literature_review.tex:1295` — old caption 578 chars
+- [ ] **fig:hiad_parametric_cross_section** — `chapter_02_literature_review.tex:1180` — old caption 576 chars
+- [ ] **(unlabelled)** — `chapter_03_methodology.tex:737` — old caption 568 chars
+- [ ] **(unlabelled)** — `chapter_04_results.tex:160` — old caption 544 chars
+- [ ] **fig:optimization_flowchart** — `chapter_03_methodology.tex:507` — old caption 532 chars
+- [ ] **fig:tps_technology_grid** — `chapter_02_literature_review.tex:338` — old caption 524 chars
+- [ ] **fig:hiad_comparison** — `chapter_03_methodology.tex:176` — old caption 515 chars
+- [ ] **fig:software_pipeline** — `chapter_03_methodology.tex:104` — old caption 477 chars
+- [ ] **fig:lhs_initial_population** — `chapter_03_methodology.tex:547` — old caption 471 chars
+- [ ] **fig:hiad_design_sensitivity** — `chapter_02_literature_review.tex:1189` — old caption 465 chars
+- [ ] **fig:flowchart_ch1** — `chapter_01_introduction.tex:118` — old caption 448 chars
+- [ ] **fig:scalloped_wall_flow** — `chapter_02_literature_review.tex:482` — old caption 440 chars
+- [ ] **fig:cp_nasa_polynomial** — `chapter_02_literature_review.tex:863` — old caption 399 chars
+- [ ] **fig:ga_convergence** — `chapter_04_results.tex:317` — old caption 393 chars
+- [ ] **fig:framework_derivation_chain** — `chapter_02_literature_review.tex:1315` — old caption 375 chars
+- [ ] **fig:scalloped_wall_flow_parametric** — `chapter_02_literature_review.tex:1155` — old caption 367 chars
+- [ ] **fig:geometry_3d** — `chapter_04_results.tex:467` — old caption 332 chars
+- [ ] **fig:governing_equations** — `chapter_03_methodology.tex:91` — old caption 303 chars
+- [ ] **fig:recirculation_zones** — `chapter_02_literature_review.tex:537` — old caption 281 chars
+- [ ] **fig:dsmc_flowchart** — `chapter_02_literature_review.tex:1027` — old caption 243 chars
+- [ ] **fig:methodology_derivation** — `chapter_03_methodology.tex:15` — old caption 229 chars
+- [ ] **fig:geometry_3d_reference** — `chapter_04_results.tex:458` — old caption 228 chars
+- [ ] **fig:grid_mesh** — `chapter_04_results.tex:150` — old caption 214 chars
+- [ ] **fig:temperature_chemistry_regime** — `chapter_02_literature_review.tex:784` — old caption 168 chars
+- [ ] **fig:aerothermodynamics** — `chapter_02_literature_review.tex:179` — old caption 153 chars
+- [ ] **fig:blunt_body_theory** — `chapter_02_literature_review.tex:271` — old caption 145 chars
+- [ ] **fig:stowed_deployed** — `chapter_03_methodology.tex:225` — old caption 141 chars
+- [ ] **fig:sbli** — `chapter_02_literature_review.tex:506` — old caption 138 chars
+- [ ] **fig:tps_reuse** — `chapter_04_results.tex:367` — old caption 129 chars
+- [ ] **(unlabelled)** — `appendix.tex:379` — old caption 123 chars
+
+Status: after the move, only 4 numbered captions remain above 120 characters, and each is a table caption (validation-metrics table in chapter_03_methodology.tex:761 and chapter_04_results.tex:178, the GA two-pass table in chapter_04_gate.tex:43, plus the appendix derivation-chain table at appendix.tex:379) rather than a figure caption. Two additional unnumbered caption-star source-notes under appendix tables (appendix.tex:263, :285) also exceed 120 characters but are intentional long notes, not counted in the 4 captions. The rebuild is clean: 0 undefined references, 0 overfull, 0 underfull.
+
+
+## Required revisions (reviewer notes, 2026-11-27)
+
+- [ ] Page 4 — Acknowledgement: release only near the final draft (still placeholder lorem ipsum).
+- [ ] Page 5 — TOC overview: summarize for context.
+- [ ] Page 6 — 2.8.3 Thermodynamic Gas Models / 2.9.1 Boltzmann / 2.9.3 H-Theorem: shorten to direct prose, only what is needed.
+- [ ] Page 6 — 2.8 Gas Models / 2.8.1 Equation of State: state the 5-species choice directly.
+- [ ] Page 6 — 2.4.3 Rigid vs. Flexible Structures / 2.5 Impact of Surface Geometry: summarize then detail what we use.
+- [ ] Page 6 — 2.4.3 Rigid vs. Flexible Structures: rigid/flexible is only an assumption; drop the comparison theorem.
+- [ ] Page 6 — ~2.4/2.5 (pp.17-22): keep only the HIAD focus; drop other decelerator comparisons.
+- [ ] Page 6 — ~2.4/2.5 (pp.17-22): focus more on HIAD detail.
+- [ ] Page 7 — 2.10.1 Physical Basis: split DSMC physical basis into its own subsection.
+- [ ] Page 7 — 2.13.1 Neural Network Approximation Theory / 2.14 Parametric HIAD Geometry: keep as-is.
+- [ ] Page 7 — 2.11 Knudsen Number / 2.12 Continuum CFD vs. DSMC / 2.13 ML in CFD: candidate to cut ML in CFD (PINN is future work only).
+- [ ] Page 7 — later TOC entries: redundant section, remove.
+
+## Chapter 2 scope — keep in Chapter 2
+
+- [ ] Knudsen regime classification (continuum/slip/transitional/free-molecular) — `chapter_02_literature_review.tex:138`, `:156-157`.
+- [ ] Viscous/entropy background as motivation only — `:54`, `:56`, `:123`, `:130`.
+- [ ] Framework construction chain and anchor-to-layer mapping — `:1298-1336`.
+- [ ] Gas-model selection (5-species, VSS) and EOS hierarchy — `:763`, `:799`.
+- [ ] Sutton--Graves correlation and crest bound — `:578`, `:580`.
+- [ ] Parametric HIAD geometry and design variables — `:1089`, `:1095`.
+- [ ] No-slip/slip distinction and 2D/3D canvases — `:172`, `:1295`, `:1175-1182`.
+
+## Chapter 2 scope — move to appendix (describe in Ch.2 first)
+
+- [ ] GNATprove level-4 discharge tables — `appendix.tex:206-234`.
+- [ ] Lean/Rocq identity proofs and theorem names — `appendix.tex:340-343`, `:1021-1042`.
+- [ ] Per-panel field-panel provenance and accessibility text — `chapter_04_results.tex:78-233`.
+- [ ] Figure sizing / generator "axiom" notes — `chapter_03_methodology.tex:490`.
+
+
+## Algorithm flowchart replacement (re-execute optimization pipeline)
+
+- [ ] Re-execute the full optimization pipeline (DSMC + GA passes) and regenerate all result artifacts.
+- [ ] Replace the algorithm flowchart figure (`fig:optimization_flowchart`, `chapter_03_methodology.tex:507`) with the regenerated pipeline output.
+- [ ] Replace every figure derived from the old pipeline run (fig:tps_balance, fig:ga_trajectory, fig:ga_convergence, fig:ref_vs_opt_dsmc) with regenerated results.
+- [ ] Update all in-text numbers/tables that cite the old run (validation tables, GA two-pass table `tab:ga_two_pass`).
+- [ ] Re-run GNATprove/Lean/Rocq checks on any numeric claims that changed.

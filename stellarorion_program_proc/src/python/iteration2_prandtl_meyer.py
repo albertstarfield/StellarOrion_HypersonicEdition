@@ -318,6 +318,7 @@ def augment_surf_with_payload(
     payload_height_m: float = PAYLOAD_HEIGHT_M,
     standoff_m: float = PAYLOAD_STANDOFF_M,
     n_ring: int = 16,
+    placement: str = "auto",
 ) -> int:
     """Append a payload surface patch to a COPY of a HIAD .surf.
 
@@ -331,10 +332,24 @@ def augment_surf_with_payload(
         N points
         N lines
         Points
-        id r z          (1-based; r = radial, z = axial)
+        id x y          (1-based; x = axial, y = radial in SPARTA coordinates)
         Lines
         line_id i j     (1-based)
     A 3D variant (`id x y z`) is also accepted for robustness.
+
+    AXIOM A1: the first column is the axial coordinate and the second is the
+    radial coordinate. This is proven by the SPARTA domain in ``in.hiad``
+    (axial x = -5..9, radial y = 0..3.9375) and by the surf bounds printed by
+    SPARTA for the spec-1to1 run: xlo/xhi 0.000288..0.932383, ylo/yhi 0..1.85.
+    The earlier docstring called the first column radial, which caused the
+    payload patch to be emitted on the wrong axis; that patch crossed the body
+    and SPARTA aborted with "Cell type mis-match when marking on self".
+
+    Placement: a 1:1 payload (h=1.7 m) cannot fit inside the 0.932 m-deep
+    shield. With ``placement="auto"`` the payload is placed aft of the body's
+    aft face (standoff measured from that face) so the surfaces do not
+    intersect; ``placement="nose"`` keeps the original nose-arc placement and
+    is retained for reproducibility of the earlier failed run.
     """
     src = Path(surf_path)
     lines = src.read_text(encoding="utf-8").splitlines()
@@ -375,23 +390,34 @@ def augment_surf_with_payload(
         if len(ln.split()) >= 3 and all(p.isdigit() for p in ln.split()[:3])
     ]
 
-    # Payload sits on the axis, offset by `standoff_m` from the nose apex
-    # (apex = minimum axial coordinate).  For the 2D profile the payload is a
-    # closed rectangle: front cap, cylindrical wall, aft cap.  For 3D we build
-    # rings + centre points as before.
-    axial_idx = 2 if dim == 3 else 1  # index of axial coordinate in the tuple
+    # Payload placement (AXIOM A1).  For 2D the axial coordinate is column 0;
+    # for 3D it is column 2.  ``auto`` detects that a full-height payload
+    # cannot fit inside the shield and puts it aft of the aft face, which
+    # keeps the two surfaces disjoint so SPARTA can mark cells consistently.
+    if placement not in ("auto", "nose", "aft"):
+        raise ValueError(f"placement must be auto/nose/aft, got {placement!r}")
+    axial_idx = 2 if dim == 3 else 0
     z_apex = min(p[axial_idx] for p in points.values())
-    z0 = z_apex + standoff_m
+    z_aft = max(p[axial_idx] for p in points.values())
+    if placement == "auto":
+        placement = "nose" if z_apex + standoff_m + payload_height_m <= z_aft else "aft"
+    z0 = (z_apex if placement == "nose" else z_aft) + standoff_m
     z1 = z0 + payload_height_m
+    if placement == "aft":
+        print(
+            f"[augment_surf_with_payload] spec payload h={payload_height_m} m cannot "
+            f"fit inside the {z_aft - z_apex:.4f} m-deep shield; placed aft of the "
+            f"aft face at x={z0:.4f}..{z1:.4f} m (surfaces remain disjoint)."
+        )
     next_id = max(points) + 1
     new_points: list[tuple[float, ...]] = []
     new_lines: list[tuple[int, int, int]] = []  # (line_id, i, j)
     line_id = len(existing_lines) + 1
 
     if dim == 2:
-        # CLOSED rectangle in (r,z) so SPARTA's watertight check passes.
-        # A tiny inner radius (matching the original nose point) avoids a
-        # degenerate on-axis closing line; 4 lines give every point degree 2.
+        # CLOSED rectangle in (axial, radial) = SPARTA (x, y) so the surface
+        # is watertight. A tiny inner radius avoids a degenerate axis line;
+        # four lines give every point degree 2.
         r_inner = 0.000287532806
         ids = {
             "front_axis": next_id,
@@ -400,10 +426,10 @@ def augment_surf_with_payload(
             "aft_axis": next_id + 3,
         }
         new_points = [
-            (r_inner, z0),
-            (payload_radius_m, z0),
-            (payload_radius_m, z1),
-            (r_inner, z1),
+            (z0, r_inner),
+            (z0, payload_radius_m),
+            (z1, payload_radius_m),
+            (z1, r_inner),
         ]
         for i, j in (
             (ids["front_axis"], ids["front_wall"]),

@@ -1,0 +1,55 @@
+DIGEST cdb6dff7d9d868a870e5275b47003db1
+Fovernight_arithmetic_rocq
+R392:395 Stdlib.Bool.Bool <> <> lib
+def 544:598 <> Unnamed_thm
+R592:594 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R549:555 Corelib.Init.Nat <> ltb def
+R567:569 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R560:562 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R585:587 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R578:580 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R595:598 Corelib.Init.Datatypes <> true constr
+def 638:692 <> Unnamed_thm0
+R686:688 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R643:649 Corelib.Init.Nat <> ltb def
+R661:663 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R654:656 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R679:681 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R672:674 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R689:692 Corelib.Init.Datatypes <> true constr
+def 843:895 <> Unnamed_thm1
+R889:891 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R848:854 Corelib.Init.Nat <> ltb def
+R866:868 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R860:862 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R883:885 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R877:879 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R892:895 Corelib.Init.Datatypes <> true constr
+def 935:987 <> Unnamed_thm2
+R981:983 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R940:946 Corelib.Init.Nat <> ltb def
+R958:960 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R952:954 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R975:977 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R969:971 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R984:987 Corelib.Init.Datatypes <> true constr
+def 1153:1213 <> Unnamed_thm3
+R1199:1201 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R1158:1164 Corelib.Init.Nat <> div def
+R1175:1177 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R1169:1171 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R1193:1195 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R1187:1189 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R1209:1211 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R1203:1205 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+def 1253:1326 <> Unnamed_thm4
+R1312:1314 Corelib.Init.Logic <> ::type_scope:x_'='_x not
+R1258:1264 Corelib.Init.Nat <> div def
+R1283:1285 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R1276:1278 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R1270:1272 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R1288:1290 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R1307:1309 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R1301:1303 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not
+R1322:1324 Corelib.Init.Peano <> ::nat_scope:x_'+'_x not
+R1316:1318 Corelib.Init.Peano <> ::nat_scope:x_'*'_x not

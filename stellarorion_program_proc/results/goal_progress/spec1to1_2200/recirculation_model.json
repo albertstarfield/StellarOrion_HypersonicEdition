@@ -1,0 +1,19 @@
+{
+  "source": "spec1to1_2200/surface_state.csv",
+  "r_max_m": 1.517108,
+  "x_shoulder_m": 0.910815,
+  "p_dsl_pa": 1977.35,
+  "p_dsl_line": 40,
+  "p_dsl_x_m": 0.851018,
+  "tau_dsl_pa": 421.435718,
+  "p_base_pa": 5.33115,
+  "p_base_line": 73,
+  "p_base_x_m": 0.932383,
+  "h_m": 0.275,
+  "Lw_m": 1.2868040381665038,
+  "Lw_over_h": 4.679287411514559,
+  "x_reattachment_model_m": 2.1378220381665036,
+  "payload_touch_fraction_model": 0.6208463172308845,
+  "C_PM_model": 0.385450149619152,
+  "note": "F_r,N not used: p_DSL and tau_DSL measured from SPARTA surf dump."
+}

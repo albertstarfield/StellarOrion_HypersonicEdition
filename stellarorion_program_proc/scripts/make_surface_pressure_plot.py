@@ -376,7 +376,7 @@ def render(
     p_kpa = [row[1] / 1000.0 for row in profile]
     peak_index = max(range(len(p_kpa)), key=lambda index: p_kpa[index])
 
-    fig, ax = plt.subplots(figsize=(10.0, 4.8), constrained_layout=True)
+    fig, ax = plt.subplots(figsize=(10.0, 4.8))
     ax.plot(x, p_kpa, "o-", color="#8e44ad", linewidth=2.0, markersize=5.5,
             label="SPARTA native surface pressure" if native else "derived surface pressure")
     ax.axhline(0.0, color="#888888", linewidth=1.0, linestyle=":")
@@ -398,10 +398,14 @@ def render(
         else "Pressure derived from the per-surface force projected onto the band normal "
         "(shear is tangential and cancels);\naxisymmetric band area 2*pi*r*L.\n"
     )
+    #  WHY: the note used to sit at y=0.01, directly under the x tick labels,
+    #  and printed a raw results-tree path that is meaningless in the thesis.
+    #  Reserve bottom margin and use an opaque box so the note cannot collide.
+    fig.subplots_adjust(bottom=0.24, top=0.93)
     fig.text(
-        0.01, 0.01,
-        source_note + f"Source: {dump.parent.name}/{dump.name}.",
+        0.01, 0.03, source_note.strip(),
         fontsize=7.0, color="#444444", ha="left", va="bottom",
+        bbox=dict(facecolor="white", edgecolor="none", alpha=0.9, pad=2.0),
     )
     out_png.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_png, dpi=200)

@@ -1,0 +1,17 @@
+{
+  "model_source": "/Users/albertstarfield/Documents/NeoSchool14/for_someone/StellarOrion_HypersonicEdition/stellarorion_program_proc/results/goal_progress/spec1to1_2200/recirculation_model.json",
+  "observation_source": "/Users/albertstarfield/Documents/NeoSchool14/for_someone/StellarOrion_HypersonicEdition/stellarorion_program_proc/results/goal_progress/spec1to1_refined/reattachment_observation.json",
+  "campaign_source": "/Users/albertstarfield/Documents/NeoSchool14/for_someone/StellarOrion_HypersonicEdition/stellarorion_program_proc/results/seeded_ga_iteration2/campaign_iter2.json",
+  "x_reattachment_model_m": 2.1378220381665036,
+  "x_reattachment_obs_m": 2.569883298874,
+  "dx_m": 0.4320612607074965,
+  "Lw_model_m": 1.2868040381665038,
+  "relative_discrepancy": 0.3357630594034479,
+  "claim_scope": "no-validation",
+  "claim": "The analytic station differs from the observed station by more than 30% of the wake length; no validation is claimed.",
+  "C_PM_model": 0.385450149619152,
+  "J_base": 41.04563903808594,
+  "w_PM": 100.0,
+  "J2": 79.59065400000114,
+  "note": "C_PM from analytical force-balance model with DSMC-measured p_DSL/tau_DSL, not the fitted exp() screen; F_r,N not used."
+}
