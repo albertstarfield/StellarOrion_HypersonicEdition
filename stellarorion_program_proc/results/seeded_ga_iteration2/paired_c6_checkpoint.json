@@ -2,7 +2,7 @@
   "objective": "execute and finish todo.md and track todo.md (do it overnight unattended)",
   "created": "2026-12-10T06:47:50.956127",
   "mode": "compensation checkpoint after server restarts; restore from disk",
-  "stage": "chapter4_full_figure_eyeball_audit_pass",
+  "stage": "all_work_pushed_to_origin",
   "paired_driver_pid_file": "/tmp/paired_c6.pid",
   "paired_driver_status_file": "/tmp/paired_c6_status.log",
   "paired_driver_script": "/tmp/run_paired_c6.sh",
@@ -52,8 +52,15 @@
     "pdf_hash": "2c5e5244a92a179e8c21fd23..."
   },
   "todo": "TODO.md",
-  "commit_push": "no commit/push unless explicitly asked (operator: Leave it; no push)",
-  "updated": "2026-12-15T11:47:38+07:00",
+  "commit_push": {
+    "commit": "ab6fd3f47e01ce2cf89b639d7c02064f8b31e501",
+    "remote": "origin/main == local HEAD (ahead 0, behind 0)",
+    "lfs": "481 objects / 716 MB uploaded",
+    "excluded": "generated restart.*.sparta checkpoints (14 GB) via .gitignore; venvs already ignored",
+    "operator": "explicit \"git upload it\" instruction reversed prior no-push",
+    "todo": "190/190 checked; 0 open"
+  },
+  "updated": "2026-12-15T12:48:42+07:00",
   "result": {
     "heatflux_avg_Wm2_rel_diff_pct": 8.120568749137872,
     "heatflux_max_Wm2_rel_diff_pct": 10.568416912981364,

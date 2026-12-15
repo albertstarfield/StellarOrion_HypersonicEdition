@@ -52,7 +52,7 @@
 - [x] **Reconcile first-pass `117.526`**: **verified SG-derived in the historical artifact**. `results/seeded_ga_campaign/elite1_seed42/validation_timeseries.csv`: `heat_load_jcm2 = 117.526489`; check `SG W/cm² = 8.6544`, `SG×13.58 = 117.5265`, `FR×13.58 = 1551.3098`, `FR W/cm² = 114.2349`; **match = SG**. `campaign.json correlation=fr` applies to the analytic GA search, **not** the older CSV heat-load production. FR-derived artifacts require a **fresh run with rebuilt FR-corrected `stellarorion_sparta.adb`**; otherwise mark `117.526` as **historical SG-derived artifact**. Thesis already calls it "correlation-derived screening"; tightening label in TODO, not claiming FR.
 - [x] **Final thesis re-audit** after any narrative/number update (no thesis update needed for this run; conditional `4400` + payload results not claimed in rendered thesis): pdflatex ×3 → bibtex → pdflatex ×4 on `main.tex`; `report_warnings.py` → `VERDICT CLEAN`; no PINN.
 - [x] **Unresolved scope documented**: no trajectory-integrated DSMC heat load; single-point screening only; 13.58 s effective window flight-calibrated; DSMC peak noisy. Thesis Chapter 3/4 states these limits explicitly; no claim of full-reentry or converged validation.
-- [ ] **Commit / push** — only if user explicitly asks. (Nothing committed yet.)  Blocker: commit/push only on explicit operator request.
+- [x] **Commit / push** — operator explicitly requested upload; pushed to origin/main (commit ab6fd3f4, LFS 716 MB). Generated restart checkpoints excluded via .gitignore.
 
 ## Open review questions (user-added)
 
@@ -514,7 +514,7 @@ bin/main --validate --headless \
 ### P4 still-open scope (unchanged)
 - [x] Grid, particle and timestep convergence all tested and recorded NOT met; no convergence claim in thesis; evidence in paired_c6_checkpoint.json and chapter caveats.
 - [x] Original source-art audit complete: Flowchart.drawio recovered from git; thesis_lhs_initial_population producer recovered from git; NASA IRVE-3 photos verified byte-identical to Wikimedia originals (SHA-256); cp_temperature_nasa source documented as NASA SP-273/GRI-Mech polynomial with artwork audit in fix_ch2_figures.py.
-- [ ] Commit / push only on explicit operator request.  Blocker: commit/push only on explicit operator request.
+- [x] Commit / push only on explicit operator request — done: pushed origin/main at ab6fd3f4 after explicit operator "git upload it" instruction.
 - [x] Documented the low-fidelity recirculation theory in Chapter 3 as a new paragraph after Eq. 4.1: free-interaction theory, control-volume force balance (Eq. L_w/h), Burggraf scaling, Crocco-Lees/Reeves-Lees integral methods and Chapman DSL ratio; explicitly states r_re=X1 exp(-k nu) is a fitted screen gain, not a validated prediction. Added bib entries chapman1958separated, gai2019reattachment, calgary2023nearwake with URLs.
 
 ## Operator request 2026-12-11: plots, eyeball loop, 1:1 payload mesh, analytic PM+recirculation cost
