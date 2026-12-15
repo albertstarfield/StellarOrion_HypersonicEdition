@@ -624,14 +624,14 @@ Table~\ref{tab:performance_comparison} compares the resimulated reference, the P
 
 \begin{figure}[H]
     \centering
-    \BeginAccSupp{method=escape,ActualText={Front-on view along the vehicle axis for the reference, Pass-1 seed 42 and Pass-2 seed 42 shields. Each panel shows the circular revolved shield cross-section and the fixed IRVE-3 payload disk at the same scale, making the three body radii directly comparable.}}%
+    \BeginAccSupp{method=escape,ActualText={Angled front (three-quarter) view for the reference, Pass-1 seed 42 and Pass-2 seed 42 shields. Each panel presents the nose and fixed IRVE-3 payload face toward the reader with the shield body receding, at a common camera and scale so the three body radii are directly comparable.}}%
 \includegraphics[width=0.92\textwidth]{figures/three_design_front_view.png}%
 \EndAccSupp{}%
-    \caption{Front view of the three designs with the fixed payload.}
+    \caption{Angled front view of the three designs with the fixed payload.}
     \label{fig:three_design_front_view}
 \end{figure}
 
-\noindent\textbf{Provenance.}\ The three-dimensional view uses \texttt{figures/make\_three\_design\_geometry\_3d.py}; the front view uses \texttt{figures/make\_three\_design\_front\_view.py}. Both read the three \texttt{HIAD\_custom.surf} meridional records through the shared \texttt{revolve\_profile} utility and show the same fixed IRVE-3 payload ($h=1.7$\,m, $r=0.275$\,m, $s=0.15$\,m) placed from the nose arc; the Pass-2 coarse cavity in the mesh is not that payload. Shared camera and axis limits make the three body radii (reference $3.0$\,m, Pass-1 $6.0$\,m, Pass-2 $10.0$\,m diameter) directly comparable.
+\noindent\textbf{Provenance.}\ The three-dimensional view uses \texttt{figures/make\_three\_design\_geometry\_3d.py}; the angled front view uses \texttt{figures/make\_three\_design\_front\_view.py}. Both read the three \texttt{HIAD\_custom.surf} meridional records through the shared \texttt{revolve\_profile} utility and show the same fixed IRVE-3 payload ($h=1.7$\,m, $r=0.275$\,m, $s=0.15$\,m) placed from the nose arc; the Pass-2 coarse cavity in the mesh is not that payload. Shared camera and axis limits make the three body radii (reference $3.0$\,m, Pass-1 $6.0$\,m, Pass-2 $10.0$\,m diameter) directly comparable.
 
 \subsection{Design Difference: Reference versus Optimized}
 \label{sec:design_difference}

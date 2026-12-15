@@ -4,10 +4,11 @@
 PURPOSE
     Companion to figures/make_three_design_geometry_3d.py (Chapter 4,
     Figure 4.22).  That figure renders a 3D perspective (view_init elev=22,
-    azim=-58); this one looks straight down the vehicle x axis
-    (view_init elev=0, azim=0) so each HIAD shield appears as its circular
-    cross-section and the fixed spec payload is seen head-on as a disk.  The
-    same three designs are used: Reference, Pass-1 seed 42, Pass-2 seed 42.
+    azim=-58); this one looks at the FRONT of the vehicle from an angle
+    (view_init elev=15, azim=-25), i.e. a three-quarter front view: the nose
+    and payload face are still presented to the reader, but the shield body
+    recedes so its depth and the payload standoff are visible.  The same three
+    designs are used: Reference, Pass-1 seed 42, Pass-2 seed 42.
     No new simulation is run; geometry is read from the same HIAD_custom.surf
     records with the same shared utilities and payload constants.
 
@@ -22,17 +23,18 @@ AXIOMS
         four points are the coarse cavity box and are not the spec payload.
 
 THEORIES
-    T1. Looking down x (elev=0, azim=0) projects the revolved surface onto the
-        y-z plane: the head-on shield silhouette is a disk of radius max(r).
+    T1. An angled front camera (elev=15, azim=-25) keeps the nose and payload
+        face toward the reader while revealing shield depth; the silhouette
+        is still dominated by the front cross-section of radius max(r).
     T2. Orthographic projection plus identical axis limits, box aspect and
         camera across all three panels makes the three radii directly
         comparable; no per-panel renormalisation is applied.  The common
         limit is derived from the data so nothing is clipped.
-    T3. The payload cylinder spans x in [Z0, Z1] at radius R_PAY, so head-on
-        it reads as a centred cyan disk (side wall plus front-face cap).
+    T3. The payload cylinder spans x in [Z0, Z1] at radius R_PAY, so from the
+        front it reads as a cyan disk with a visible standoff from the nose.
 
 APPLICATIONS
-    Chapter 4, Figure 4.22 companion: front/axial view of the three designs.
+    Chapter 4, Figure 4.22 companion: angled front view of the three designs.
 
 CITATIONS
     [1] matplotlib 3.x -- Axes3D.view_init / set_proj_type / plot_surface
@@ -125,6 +127,11 @@ def draw(ax, name: str, surf: Path, lim: float) -> None:
     """Draw one head-on panel: revolved shield plus the spec payload disk."""
     x, r = profile_points(name, surf)
     X, Y, Z = revolve_profile(x, r)
+    # Close the azimuthal seam: revolve_profile uses endpoint=False, so wrap
+    # the first column onto the end to avoid a wedge at the exact front view.
+    X = np.concatenate([X, X[:, :1]], axis=1)
+    Y = np.concatenate([Y, Y[:, :1]], axis=1)
+    Z = np.concatenate([Z, Z[:, :1]], axis=1)
     ax.plot_surface(X, Y, Z, facecolor="#457b9d", edgecolor="#1d3557",
                     linewidth=0.25, alpha=0.45, shade=True)
     px, py, pz = payload_mesh()
@@ -134,18 +141,22 @@ def draw(ax, name: str, surf: Path, lim: float) -> None:
     ax.plot_surface(cx, cy, cz, facecolor="#00E5FF", edgecolor="#006B7D",
                     linewidth=0.0, alpha=1.0, shade=False)
     ax.set_title(name, fontsize=11)
-    ax.set_xlabel("x [m]"); ax.set_ylabel("y [m]"); ax.set_zlabel("z [m]")
+    # The camera looks at the front from an angle; an axial x-label collides
+    # with the right-hand tick at print size, so label only the radial axes.
+    ax.set_xlabel(""); ax.set_ylabel("y [m]"); ax.set_zlabel("z [m]")
     ax.set_xlim(X_MIN, X_MAX)
     ax.set_ylim(-lim, lim)
     ax.set_zlim(-lim, lim)
     ticks = np.linspace(-lim, lim, 5)
     ax.set_yticks(ticks)
     ax.set_zticks(ticks)
-    ax.set_xticks([0.0, 1.0, 2.0])
+    # No axial ticks: an angled front view reads radial extent, and an x tick
+    # collided with the lower z-limit label at print size.
+    ax.set_xticks([])
     ax.tick_params(axis="both", labelsize=7, pad=1)
     ax.set_box_aspect((X_MAX - X_MIN, 2.0 * lim, 2.0 * lim))
     ax.set_proj_type("ortho")
-    ax.view_init(elev=0, azim=0)
+    ax.view_init(elev=15, azim=-25)
     ax.grid(True, alpha=0.25)
 
 
@@ -154,11 +165,11 @@ def main() -> int:
     fig = plt.figure(figsize=(15.5, 5.6), dpi=200)
     for i, (name, surf) in enumerate(DESIGNS, 1):
         draw(fig.add_subplot(1, 3, i, projection="3d"), name, surf, lim)
-    fig.suptitle("Three-design front view with the fixed IRVE-3 payload",
+    fig.suptitle("Three-design angled front view with the fixed IRVE-3 payload",
                  fontsize=13, weight="bold")
     fig.text(0.5, 0.035,
              "Blue: revolved shield; cyan: spec payload disk (r=0.275 m); "
-             "viewed along the axis (x); Pass-2 coarse cavity is not the spec payload.",
+             "viewed at the front from an angle; Pass-2 coarse cavity is not the spec payload.",
              ha="center", fontsize=8.5, color="#333333")
     fig.subplots_adjust(left=0.02, right=0.98, top=0.88, bottom=0.14, wspace=0.12)
     fig.savefig(OUT, dpi=200, facecolor="white", bbox_inches="tight")
